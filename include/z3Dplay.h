@@ -26,6 +26,7 @@
 #define TRANS_TRIGGER_START 20
 #define TRANS_MODE_OFF 0 // PlayState.transitionMode
 #define TRANS_TYPE_FADE_BLACK 2
+#define TRANS_TYPE_FADE_BLACK_FAST 4 // mm's
 #define TRANS_TYPE_FADE_WHITE 3
 #define TRANS_TYPE_FADE_WHITE_FAST 5
 #define TRANS_TYPE_FADE_BLACK_SLOW 6
@@ -416,11 +417,12 @@ typedef struct PlayState {
     /* 0x8824 */ f32 lightBlend;             // mm's envCtx.lightBlend
     /* 0x8828 */ uint8_t lightBlendOverride; // mm's envCtx.lightBlendOverride
     /* 0x8829 */ char unk_8829[0x1];
-    /* 0x882A */ s8 unk_882A;       // mm's envCtx.stormState: a bit of the room behavior command (FUN_0043aa2c)
-    /* 0x882B */ u8 lightningState; // mm's envCtx.lightningState
-    /* 0x882C */ u8 timeSeqState;   // mm's envCtx.timeSeqState: TIMESEQ_*
-    /* 0x882D */ char unk_882D[0x5];
-    /* 0x8832 */ u8 sandstormState; // mm's envCtx.sandstormState
+    /* 0x882A */ s8 unk_882A;           // mm's envCtx.stormState: a bit of the room behavior command (FUN_0043aa2c)
+    /* 0x882B */ u8 lightningState;     // mm's envCtx.lightningState
+    /* 0x882C */ u8 timeSeqState;       // mm's envCtx.timeSeqState: TIMESEQ_*
+    /* 0x882D */ u8 fillScreen;         // mm's envCtx.fillScreen
+    /* 0x882E */ u8 screenFillColor[4]; // mm's envCtx.screenFillColor
+    /* 0x8832 */ u8 sandstormState;     // mm's envCtx.sandstormState
     /* 0x8833 */ char unk_8833[0x7];
     /* 0x883A */ u8 unk_883A; // func_80966F74 clears it where mm clears its rain
     /* 0x883B */ u8 unk_883B; // FUN_004da8cc removes its actor while it is set

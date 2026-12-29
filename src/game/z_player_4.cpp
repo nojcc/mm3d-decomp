@@ -89,12 +89,6 @@ static inline void func_8082DE50(PlayState* play, Player* self) {
     FUN_00211734(play, self);
 }
 
-// mm's Player_StopHorizontalMovement.
-static inline void Player_StopHorizontalMovement(Player* self) {
-    self->speedXZ = 0.0f;
-    self->actor.speed = 0.0f;
-}
-
 // mm's func_8082DAD4.
 static inline void func_8082DAD4(Player* self) {
     Player_StopHorizontalMovement(self);

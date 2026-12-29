@@ -4,8 +4,6 @@
  * 0x2901DC). */
 #include "global.h"
 
-extern "C" void Player_Action_95(Player* self, PlayState* play);
-
 extern "C" bool FUN_00222514(Player* player) {
     return player->actionFunc == Player_Action_95;
 }

@@ -16,12 +16,7 @@ void FUN_0041364c(EnBomjima* self, PlayState* play) {
             bombal->csId = self->unk_BD0;
             Actor_ChangeFocus(&self->actor, play, &bombal->actor);
             CLEAR_WEEKEVENTREG(PACK_WEEKEVENTREG_FLAG(83, 0x04));
-            self->unk_2BC = 0;
-            self->unk_2C0 = 0;
-            self->unk_2BE = 0;
-            self->unk_2A2 = 0;
-            self->unk_290 = 0;
-            self->unk_29A = 0;
+            func_80BFE65C(self);
             Message_CloseTextbox(play);
             self->actionFunc = func_80BFEA94;
         }

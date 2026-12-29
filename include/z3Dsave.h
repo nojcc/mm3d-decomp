@@ -316,8 +316,8 @@ typedef struct CommonData {
     /* 0x13754 */ uint16_t dungeonSceneSharedIndex; // mm's gSaveContext.dungeonSceneSharedIndex: strayFairies' index
     /* 0x13756 */ char unk_13756[0x2];
     /* 0x13758 */ uint32_t unk_13758;
-    /* 0x1375C */ char unk_1375C[0x1];
-    /* 0x1375D */ uint8_t cutsceneTrigger; // the N64 game's gSaveContext.cutsceneTrigger (Cutscene_IsPlaying)
+    /* 0x1375C */ uint8_t cutsceneTransitionControl; // mm's gSaveContext.cutsceneTransitionControl
+    /* 0x1375D */ uint8_t cutsceneTrigger;           // the N64 game's gSaveContext.cutsceneTrigger (Cutscene_IsPlaying)
     /* 0x1375E */ char unk_1375E[0x2];
     /* 0x13760 */ uint16_t unk_13760;
     /* 0x13762 */ uint8_t unk_13762;
@@ -474,6 +474,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_83_02 PACK_WEEKEVENTREG_FLAG(83, 0x02)
 #define WEEKEVENTREG_83_10 PACK_WEEKEVENTREG_FLAG(83, 0x10)
 #define WEEKEVENTREG_73_10 PACK_WEEKEVENTREG_FLAG(73, 0x10)
+#define WEEKEVENTREG_73_20 PACK_WEEKEVENTREG_FLAG(73, 0x20)
 #define WEEKEVENTREG_85_02 PACK_WEEKEVENTREG_FLAG(85, 0x02)
 #define CLEAR_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] &= (u8) ~(1 << ((flag) & 0xF)))
 #define EVENTINF_17 0x17 // mm's

@@ -426,7 +426,10 @@ typedef struct Player {
     /* 0x11DF1 */ u8 viewMode; // PLAYER_VIEW_* (PLAYER_VIEW_MODE); mm's unk_AA5
     /* 0x11DF2 */ char unk_11DF2[0xE];
     /* 0x11E00 */ s16 unk_11E00; // Player_StartMode_Telescope clears it
-    /* 0x11E02 */ char unk_11E02[0x16];
+    /* 0x11E02 */ char unk_11E02[0x4];
+    /* 0x11E06 */ Vec3s headLimbRot;  // mm's name, at mm's offset plus 0x1135A
+    /* 0x11E0C */ Vec3s upperLimbRot; // mm's name
+    /* 0x11E12 */ char unk_11E12[0x6];
     /* 0x11E18 */ f32 unk_ABC;                           // mm's name
     /* 0x11E1C */ f32 unk_AC0;                           // mm's name (ObjKendoKanban_Settled sets it)
     /* 0x11E20 */ PlayerUpperActionFunc upperActionFunc; // mm's
@@ -440,7 +443,8 @@ typedef struct Player {
     /* 0x11E38 */ char unk_11E38[0x2];
     /* 0x11E3A */ s8 meleeWeaponAnimation; // PLAYER_MWA_*; the game reads it signed (LDRSB), as mm declares it
     /* 0x11E3B */ s8 meleeWeaponState;
-    /* 0x11E3C */ char unk_11E3C[0x2];
+    /* 0x11E3C */ s8 unk_ADC; // mm's name, at mm's offset plus 0x11360
+    /* 0x11E3D */ char unk_11E3D[0x1];
     /* 0x11E3E */ u8 controlStickDataIndex; // where controlStickSpinAngles was written last
     /* 0x11E3F */ char unk_11E3F[0x1];
     /* 0x11E40 */ s8 controlStickSpinAngles[6]; // mm keeps 4; its frames are shorter
@@ -454,17 +458,19 @@ typedef struct Player {
         s16 csDelayTimer; // mm's (Player_Action_StartWarpSongArrive)
     } av2;                // mm's av2 (BossHakugin_Throw)
     /* 0x11E50 */ char unk_11E50[0x1C];
-    /* 0x11E6C */ f32 unk_B08; // mm's name; the great fairy's training compares it with 0.85f
-    /* 0x11E70 */ f32 unk_B0C; // mm's name, at mm's offset plus 0x11364 like unk_B08
-    /* 0x11E74 */ char unk_11E74[0x18];
-    /* 0x11E8C */ s16 unk_B28;   // mm's name, at mm's offset plus 0x11364 like unk_B08 (FUN_0023bd34 tests it for 0)
-    /* 0x11E8E */ s16 unk_11E8E; // FUN_0020ec38 sets it; FUN_001fad04 counts it down
+    /* 0x11E6C */ f32 unk_B08;    // mm's name; the great fairy's training compares it with 0.85f
+    /* 0x11E70 */ f32 unk_B0C;    // mm's name, at mm's offset plus 0x11364 like unk_B08
+    /* 0x11E74 */ f32 unk_B10[6]; // mm's name, at mm's offset plus 0x11364
+    /* 0x11E8C */ s16 unk_B28;    // mm's name, at mm's offset plus 0x11364 like unk_B08 (FUN_0023bd34 tests it for 0)
+    /* 0x11E8E */ s16 unk_11E8E;  // FUN_0020ec38 sets it; FUN_001fad04 counts it down
     /* 0x11E90 */ char unk_11E90[0x1];
     /* 0x11E91 */ u8 unk_B2B;    // mm's: EnOt's func_80B5CEC8 sets 29 near the seahorse
     /* 0x11E92 */ s16 unk_11E92; // FUN_003e07f0 sets it to 58
     /* 0x11E94 */ char unk_11E94[0x14];
     /* 0x11EA8 */ f32 unk_B40; // mm's name, at mm's offset plus 0x11368 like turnRate (Player_UpperAction_4)
-    /* 0x11EAC */ char unk_11EAC[0xA];
+    /* 0x11EAC */ char unk_11EAC[0x4];
+    /* 0x11EB0 */ f32 unk_B48; // mm's name, at mm's offset plus 0x11368
+    /* 0x11EB4 */ char unk_11EB4[0x2];
     /* 0x11EB6 */ s16 turnRate; // mm's
     /* 0x11EB8 */ char unk_11EB8[0x4];
     /* 0x11EBC */ f32 yDistToLedge; // mm's name
@@ -533,6 +539,12 @@ typedef struct Player {
     // and Goht's flashes pick one of 17 where mm picks one of 18.
     /* 0x12BEC */ Vec3f bodyPartsPos[PLAYER_BODYPART_MAX - 1];
 } Player; // size = 0x12CB8
+
+// mm's Player_StopHorizontalMovement.
+static inline void Player_StopHorizontalMovement(Player* self) {
+    self->speedXZ = 0.0f;
+    self->actor.speed = 0.0f;
+}
 
 extern PlayerStatics D_0068D59C;
 extern s8 D_0068DFEA[];                  // mm's sActionHandlerList4

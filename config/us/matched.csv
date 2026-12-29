@@ -1470,6 +1470,7 @@ address,name,unit
 001ef690,FUN_001ef690,src/game/unsorted/destroy_cylinder_skeleton_face
 001ef6ec,Effect_Destroy,src/game/z_effect
 001efc54,FUN_001efc54,src/game/actors/En_Arrow/z_en_arrow
+001f0034,func_80839A84,src/game/z_player_14
 001f0320,Audio_IsSequencePlaying,src/game/unsorted/seq_player_mgr_wrappers
 001f066c,DynaPolyActor_SetActorOnTop,src/game/z_bg_item
 001f067c,DynaPolyActor_SetSwitchPressed,src/game/z_bg_item
@@ -1793,6 +1794,7 @@ address,name,unit
 00236f58,Math_Vec3f_DistXZ,src/game/z_lib
 002371a4,FUN_002371a4,src/game/unsorted/global_word_loads
 002371b4,FUN_002371b4,src/game/z_bgcheck_2
+002372e8,BgCheck_SphVsFirstDynaPolyList,src/game/z_bgcheck_6
 00237588,FUN_00237588,src/game/z_bgcheck_5
 00237f44,Effect_Add,src/game/z_effect
 00238ff8,FUN_00238ff8,src/game/unsorted/request_kind_3
@@ -2021,6 +2023,7 @@ address,name,unit
 0026b70c,FUN_0026b70c,src/game/unsorted/limb_0_offset_61c
 0026b808,FUN_0026b808,src/game/actors/En_Test7/z_en_test7_3
 0026b888,func_8096FAAC,src/game/actors/En_Kakasi/z_en_kakasi
+0026b980,EnJso2_UpdateSubCam,src/game/actors/En_Jso2/z_en_jso2_6
 0026ba98,Camera_CalcAtForScreen,src/game/z_camera
 0026bc1c,EnNwc_ChangeState,src/game/actors/En_Nwc/z_en_nwc_5
 0026c09c,EnInvadepohDemo_CowTail_Init,src/game/actors/En_Invadepoh_Demo/z_en_invadepoh_demo
@@ -2036,6 +2039,7 @@ address,name,unit
 0026f210,func_808F5A94,src/game/actors/En_In/z_en_in
 0026f2a8,func_80953F14,src/game/actors/Bg_Ingate/z_bg_ingate
 0026f484,SubS_ChangeAnimationByInfoS,src/game/z_sub_s
+0026f51c,FUN_0026f51c,src/game/actors/En_Mag/z_en_mag_2
 0026f724,FUN_0026f724,src/game/unsorted/bubble_on_masked_frames
 0026f764,FUN_0026f764,src/game/actors/Boss_07/z_boss_07
 0026fb50,EnBb_Revive,src/game/actors/En_Bb/z_en_bb
@@ -4245,6 +4249,7 @@ address,name,unit
 0043c2d8,FUN_0043c2d8,src/game/unsorted/empty_and_const
 0043c2e0,EnBigokuta_UpdateOrSetupCam,src/game/actors/En_Bigokuta/z_en_bigokuta
 0043c44c,func_80A292A8,src/game/actors/En_Bigpamet/z_en_bigpamet_12
+0043d58c,Camera_ClampDist2,src/game/z_camera_10
 0043d6e4,FUN_0043d6e4,src/game/unsorted/offset_turns_by_angles
 0043e1d0,FUN_0043e1d0,src/game/unsorted/second_base_vcall_20
 0043e1e8,FUN_0043e1e8,src/game/unsorted/second_base_vcall_20_2

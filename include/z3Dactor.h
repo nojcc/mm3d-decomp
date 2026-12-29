@@ -762,7 +762,7 @@ struct AnimPlayer {
                                               // Step skips its step while it is nonzero
     virtual float FUN_00610a4c();             // [14] 0x610A4C: returns `frame`
     virtual void vfunc_3C(float frame);       // [15] 0x22401C: takes a frame in s0
-    virtual void vfunc_40();                  // [16] 0x6109CC, not read yet
+    virtual float vfunc_40();                 // [16] 0x6109CC: returns `anim`'s frame count
     virtual char FUN_006109c4();              // [17] 0x6109C4: returns `done`, loaded signed
     virtual void vfunc_48();                  // [18] 0 in the vtable: --vfe removed it
     virtual CmabResource* FUN_006109bc();     // [19] 0x6109BC: returns `anim`

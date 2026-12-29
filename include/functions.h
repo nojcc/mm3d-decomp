@@ -1978,34 +1978,37 @@ void FUN_001da174(void* self, s32 arg1);             // 0x1DA174
 uint32_t FUN_0022af58(struct Player* self);          // 0x22AF58
 void FUN_001d2ec8(void* a, void* b, void* c, int d); // 0x1D2EC8
 // Callbacks passed to FUN_001d2ec8.
-void FUN_0022a97c(void);                           // 0x22A97C, where mm sets Player_Action_Talk
-void FUN_001dd828(void);                           // 0x1DD828
-void FUN_001fc924(void);                           // 0x1FC924
-void FUN_00203500(void);                           // 0x203500
-void FUN_0012a3b4(struct Model* model, s16 value); // 0x12A3B4
-s32 FUN_002bdf58(void* a, void* b, void* c);       // 0x2BDF58
-void FUN_002f6dcc(void* self, s32 index);          // 0x2F6DCC
-void FUN_0020b8b8(char* mgr, void* model);         // 0x20B8B8
-void FUN_005ef200(void* self, s32 objectId, s32 index, struct PlayState* play); // 0x5EF200
-void FUN_005ef2bc(void* self);                                                  // 0x5EF2BC
-uint32_t FUN_001df8b8(void);                                                    // 0x1DF8B8
-void FUN_001b6574(s32 arg0, void* arg1);                                        // 0x1B6574
-void FUN_0040e820(struct PlayState* play, struct Player* player, s32 arg2);     // 0x40E820
-s32 FUN_00448140(void* self);                                                   // 0x448140
-u8 FUN_00595e70(struct PlayState* play, s32 scene);                             // 0x595E70
-void FUN_00502948(void);                                                        // 0x502948
-void FUN_0051104c(f32 x, f32 y);                                                // 0x51104C
-void FUN_005d69cc(void* self);                                                  // 0x5D69CC
-void FUN_005ffe98(struct Unk5FFE98* self, s32 arg);                             // 0x5FFE98
-void FUN_005ffea8(void* self, s32 arg);                                         // 0x5FFEA8
-void FUN_005ff8f0(struct Unk5FF8F0* self);                                      // 0x5FF8F0
-void FUN_005ff9b0(struct Unk5FF8F0* self);                                      // 0x5FF9B0
-void FUN_005ff830(struct Unk5FF8F0* self, u8 arg1, s32 sound);                  // 0x5FF830
-void FUN_0011aee8(s32 count, u32* names);                                       // 0x11AEE8
-void FUN_001455c8(void* self);                                                  // 0x1455C8
-void FUN_001294b8(void);                                                        // 0x1294B8
-void FUN_0014887c(u32 screens);                                                 // 0x14887C
-void GSPGPU_SetLcdForceBlack_WithSession(void);                                 // 0x154020
+void FUN_0022a97c(void);                                            // 0x22A97C, where mm sets Player_Action_Talk
+void Player_Action_95(struct Player* self, struct PlayState* play); // 0x200764
+void FUN_001e9e2c(struct Player* self, struct PlayState* play);     // 0x1E9E2C, where mm sets Player_Action_93
+s32 FUN_001f54f0(struct CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x1F54F0
+void FUN_001dd828(void);                                                          // 0x1DD828
+void FUN_001fc924(void);                                                          // 0x1FC924
+void FUN_00203500(void);                                                          // 0x203500
+void FUN_0012a3b4(struct Model* model, s16 value);                                // 0x12A3B4
+s32 FUN_002bdf58(void* a, void* b, void* c);                                      // 0x2BDF58
+void FUN_002f6dcc(void* self, s32 index);                                         // 0x2F6DCC
+void FUN_0020b8b8(char* mgr, void* model);                                        // 0x20B8B8
+void FUN_005ef200(void* self, s32 objectId, s32 index, struct PlayState* play);   // 0x5EF200
+void FUN_005ef2bc(void* self);                                                    // 0x5EF2BC
+uint32_t FUN_001df8b8(void);                                                      // 0x1DF8B8
+void FUN_001b6574(s32 arg0, void* arg1);                                          // 0x1B6574
+void FUN_0040e820(struct PlayState* play, struct Player* player, s32 arg2);       // 0x40E820
+s32 FUN_00448140(void* self);                                                     // 0x448140
+u8 FUN_00595e70(struct PlayState* play, s32 scene);                               // 0x595E70
+void FUN_00502948(void);                                                          // 0x502948
+void FUN_0051104c(f32 x, f32 y);                                                  // 0x51104C
+void FUN_005d69cc(void* self);                                                    // 0x5D69CC
+void FUN_005ffe98(struct Unk5FFE98* self, s32 arg);                               // 0x5FFE98
+void FUN_005ffea8(void* self, s32 arg);                                           // 0x5FFEA8
+void FUN_005ff8f0(struct Unk5FF8F0* self);                                        // 0x5FF8F0
+void FUN_005ff9b0(struct Unk5FF8F0* self);                                        // 0x5FF9B0
+void FUN_005ff830(struct Unk5FF8F0* self, u8 arg1, s32 sound);                    // 0x5FF830
+void FUN_0011aee8(s32 count, u32* names);                                         // 0x11AEE8
+void FUN_001455c8(void* self);                                                    // 0x1455C8
+void FUN_001294b8(void);                                                          // 0x1294B8
+void FUN_0014887c(u32 screens);                                                   // 0x14887C
+void GSPGPU_SetLcdForceBlack_WithSession(void);                                   // 0x154020
 void FUN_00137634(u32 screen);                 // 0x137634: waits for a frame (0x400, 0x401, 0x402)
 void FUN_0011ae00(s32 size, s32 requestCount); // 0x11AE00: storage for the bound command list
 void FUN_0011b050(s32 count, u32* lists);      // 0x11B050: makes count command lists
@@ -2068,8 +2071,8 @@ void FUN_001983f8(struct Unk169AEC* self, ZARInfo* zarInfo, s32 i, u8 a, s32 b, 
 void FUN_004e9c44(void* self, void* a, void* b, void* c, void* d, u32 e, f32 x, f32 y, f32 z); // 0x4E9C44
 struct EnWeatherTag;
 // mm's func_80966608
-s32 FUN_00444b50(struct EnWeatherTag* self, struct PlayState* play, s32 a, s32 b, s32 c, s32 d, s32 e,
-                 s32 f);                                                                                // 0x444B50
+s32 FUN_00444b50(struct EnWeatherTag* self, struct PlayState* play, s32 a, s32 b, u8 lightConfig,
+                 u8 changeLightNextConfig, u16 changeDuration, u8 weatherMode);                         // 0x444B50
 void FUN_0012b8c8(void* self, s32 a);                                                                   // 0x12B8C8
 void FUN_0012c6a8(struct LayoutDrawManager* self, u32 queue);                                           // 0x12C6A8
 void FUN_001ca37c(void* self);                                                                          // 0x1CA37C

@@ -69,7 +69,7 @@ typedef struct EnBomjima {
     /* 0xBA0 */ s16 cutsceneTimer;
     /* 0xBA2 */ s16 unk_2C6;
     /* 0xBA4 */ s16 unk_2C8; // mm's name, after its offset there
-    /* 0xBA6 */ char unk_BA6[0x2];
+    /* 0xBA6 */ s16 unk_2CA; // mm's name, after its offset there
     /* 0xBA8 */ f32 animEndFrame;
     /* 0xBAC */ char unk_BAC[0x4];
     /* 0xBB0 */ s16 csIdList[4];
@@ -90,6 +90,9 @@ typedef struct EnBomjima {
 } EnBomjima;
 
 extern ColliderCylinderInit sEnBomjimaCylinderInit; // 0x00671984, mm's sCylinderInit
+extern u16 D_80C00A4C[];                            // 0x0067196C
+extern u16 D_80C00A44[];                            // 0x00671972
+extern u16 D_80C00A8C[];                            // 0x0067197A
 extern u16 D_80C00A54[];                            // 0x006719BC
 extern u16 D_80C00A70[];                            // 0x006719D6
 

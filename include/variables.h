@@ -201,7 +201,8 @@ extern Unk68A768 D_0068A768[];
 
 // An object FUN_00138954 clears a field of.
 typedef struct Unk6688A0 {
-    /* 0x00 */ char unk_00[0x2];
+    /* 0x00 */ u8 openingEntranceIndex; // mm's gOpeningEntranceIndex
+    /* 0x01 */ char unk_01[0x1];
     /* 0x02 */ u8 unk_02;
 } Unk6688A0;
 

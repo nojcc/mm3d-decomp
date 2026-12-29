@@ -28,7 +28,9 @@ typedef struct EnJso2 {
     /* 0x65B8 */ char unk_65B8[0x2];
     /* 0x65BA */ s16 attackTimer;
     /* 0x65BC */ s16 timer;
-    /* 0x65BE */ char unk_65BE[0xA];
+    /* 0x65BE */ char unk_65BE[0x2];
+    /* 0x65C0 */ f32 subCamMaxVelocityFrac;
+    /* 0x65C4 */ f32 subCamVelocity;
     /* 0x65C8 */ s32 type;
     /* 0x65CC */ s16 drawDmgEffAlpha;
     /* 0x65CE */ s16 drawDmgEffType;
@@ -60,6 +62,11 @@ typedef struct EnJso2 {
     /* 0xB752 */ s16 blowUpFrameCounter;
     /* 0xB754 */ f32 subCamFov;
     /* 0xB758 */ f32 subCamFovNext;
+    /* 0xB75C */ Vec3f subCamEye;
+    /* 0xB768 */ Vec3f subCamAt;
+    /* 0xB774 */ char unk_B774[0xC];
+    /* 0xB780 */ Vec3f subCamEyeNext;
+    /* 0xB78C */ Vec3f subCamAtNext;
 } EnJso2;
 
 #define EN_JSO2_ACTION_CIRCLE_PLAYER 3

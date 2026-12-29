@@ -28,8 +28,8 @@ typedef enum CutsceneState {
 } CutsceneState;
 
 typedef struct CsScriptEntry {
-    /* 0x0 */ void* script; // FUN_0014ef68 reads its +0x2C
-    /* 0x4 */ char unk_04[0x2];
+    /* 0x0 */ void* script;     // FUN_0014ef68 reads its +0x2C
+    /* 0x4 */ u16 nextEntrance; // mm's
     /* 0x6 */ s8 spawn;
     /* 0x7 */ char unk_07[0x1];
 } CsScriptEntry; // size = 0x8
@@ -71,6 +71,17 @@ typedef struct CsCmdHeader {
     /* 0x0 */ uint8_t id[4];    // u32
     /* 0x4 */ uint8_t count[4]; // s32 entries; CS_CMD_CAMERA: bytes of data
 } CsCmdHeader;                  // size = 0x8
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64cutscene.h.
+typedef enum {
+    /* 1 */ CS_DESTINATION_DEFAULT = 1,
+    /* 2 */ CS_DESTINATION_BOSS_WARP
+} CsDestinationType;
+
+typedef struct CsCmdDestination {
+    /* 0x0 */ u16 type; // CsDestinationType; MM3D also takes 3 and 4 as the default does
+    /* 0x2 */ u16 startFrame;
+} CsCmdDestination;
 
 typedef struct CsCmdText {
     /* 0x0 */ uint16_t textId; // CS_TEXT_NONE: no text

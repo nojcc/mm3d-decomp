@@ -51,6 +51,7 @@ struct Actor;
 // Polygons a check passes through (CollisionPoly's xpFlags)
 #define COLPOLY_IGNORE_NONE 0
 #define COLPOLY_IGNORE_CAMERA (1 << 0)
+#define COLPOLY_VIB_FLAG_4 (1 << 2) // vtxData[1]'s flags
 #define COLPOLY_IGNORE_ENTITY (1 << 1)
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64bgcheck.h: a flag in a vertex word's top three bits.
@@ -139,12 +140,33 @@ typedef struct BgActor {
     /* 0x54 */ char unk_54[0x18];
 } BgActor; // size = 0x6C
 
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64bgcheck.h.
+typedef struct SSNode {
+    /* 0x0 */ s16 polyId;
+    /* 0x2 */ u16 next; // index of the next node, or SS_NULL
+} SSNode;               // size = 0x4
+
+typedef struct DynaSSNodeList {
+    /* 0x0 */ SSNode* tbl;
+    /* 0x4 */ char unk_4[0x8];
+} DynaSSNodeList; // size = 0xC
+
+// A polygon of the dynamic collision: DynaCollisionContext.polyList has 0x20 bytes an entry, the header's 0x14.
+typedef struct Unk2372E8Poly {
+    /* 0x00 */ CollisionPoly poly;
+    /* 0x14 */ Vec3f unk_14; // the unit normal in floats (0x1D3CE0, 0x2373FC)
+} Unk2372E8Poly;             // size = 0x20
+
 typedef struct DynaCollisionContext {
     /* 0x0000 */ u8 bitFlag; // DYNAPOLY_*
     /* 0x0001 */ char unk_0001[0x3];
     /* 0x0004 */ BgActor bgActors[BG_ACTOR_MAX];
     /* 0x151C */ u16 bgActorFlags[BG_ACTOR_MAX]; // BGACTOR_*
-    /* 0x1580 */ char unk_1580[0x2C];
+    /* 0x1580 */ Unk2372E8Poly* polyList;
+    /* 0x1584 */ Vec3f* vtxList; // floats, where the header's are Vec3s
+    /* 0x1588 */ char unk_1588[0x8];
+    /* 0x1590 */ DynaSSNodeList polyNodes;
+    /* 0x159C */ char unk_159C[0x10];
 } DynaCollisionContext; // size = 0x15AC
 
 typedef struct CollisionContext {

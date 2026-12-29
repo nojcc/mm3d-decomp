@@ -7,7 +7,7 @@
  * func_80966E0C passes the current light config where mm passes 0 (0x3BDA28), and func_80966E84 and func_80966F74 the
  * day's (0x46D50C to 0x46D540, 0x46D470 to 0x46D4A4). The bytes at +0x883A and +0x883D of PlayState are where mm sets
  * its rain and snow (0x46D4D8, 0x46D56C, 0x3BDA5C); func_80966E0C sets 64 where mm sets 128 (0x3BDA58). FUN_003bd9b4
- * is mm's func_80966EF0: it passes the current light config (0x3BD9C0) sets the rain to 30, mm's 60 (0x3BDA00), and
+ * is mm's func_80966EF0: it passes the current light config (0x3BD9C0), sets the rain to 30, mm's 60 (0x3BDA00), and
  * calls FUN_001aef64 for mm's Environment_PlayStormNatureAmbience (0x3BD9FC). FUN_004af9b4 is an empty state
  * func_80966B08 ends in (0x3EA0EC). */
 #include "game/actors/En_Weather_Tag/z_en_weather_tag.h"

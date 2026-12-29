@@ -41,7 +41,7 @@ typedef struct Camera {
     /* 0x0A8 */ PosRot focalActorPosRot;
     /* 0x0BC */ struct Actor* target;
     /* 0x0C0 */ PosRot targetPosRot;
-    /* 0x0D4 */ char unk_0D4[0x4];
+    /* 0x0D4 */ float rUpdateRateInv;     // mm's at 0xC0
     /* 0x0D8 */ float pitchUpdateRateInv; // mm's at 0xC4
     /* 0x0DC */ char unk_0DC[0x4];
     /* 0x0E0 */ float yOffsetUpdateRate;
