@@ -87,7 +87,7 @@ typedef struct EnInvadepohDemo {
     /* 0x224 */ SkelAnime skelAnime;
     /* 0x2B0 */ char jointTable[0x514];
     /* 0x7C4 */ char morphTable[0x514];
-    /* 0xCD8 */ char unk_CD8[0x1F0]; // FUN_00592378 passes it to FUN_001fdb54
+    /* 0xCD8 */ FaceAnimations faceAnims; // MM3D's: Romani's; FUN_00592378 destroys it
     /* 0xEC8 */ s16 ufoRotZ;
     /* 0xECC */ struct Model* model; // MM3D's: the UFO's flash
     /* 0xED0 */ char unk_ED0[0x10];

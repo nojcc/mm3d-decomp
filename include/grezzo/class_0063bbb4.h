@@ -34,7 +34,8 @@ struct Unk63BBB4Resource {
     /* 0x000 */ char unk_000[0x5];
     /* 0x005 */ s8 unk_05; // vfunc_58 does its work only while it is set
     /* 0x006 */ u8 unk_06; // FUN_0061867c builds the model's unk_A0 (slot 3) only while it is clear
-    /* 0x007 */ char unk_007[0x61];
+    /* 0x007 */ u8 unk_07; // with unk_06, FUN_005e4f24 takes meshCount meshes, or none in mode 0
+    /* 0x008 */ char unk_008[0x60];
     /* 0x068 */ void* unk_68;
     /* 0x06C */ char unk_06C[0x3];
     /* 0x06F */ u8 unk_6F; // Unk63BCE4's slot 11 clears it
@@ -46,7 +47,8 @@ struct Unk63BBB4Resource {
     /* 0x4F4 */ u8 unk_4F4; // slot 20 gives joint unk_4FC the matrix unk_540 while it is set
     /* 0x4F5 */ u8 useCount;
     /* 0x4F6 */ bool unk_4F6; // for each shape's depthWrite while unk_06 is set
-    /* 0x4F7 */ char unk_4F7[0x5];
+    /* 0x4F7 */ u8 unk_4F7;   // FUN_005e4f24 builds the commands only while it is clear
+    /* 0x4F8 */ char unk_4F8[0x4];
     /* 0x4FC */ s32 unk_4FC;
     /* 0x500 */ char unk_500[0x40];
     /* 0x540 */ MtxF unk_540;
@@ -148,9 +150,47 @@ struct Unk63BCE4Shapes {
     /* 0x8 */ Unk63BBB4JointSet* jointSets; // FUN_0015a9bc says how many
 };
 
+// The header of a model file's mesh chunk, as far as FUN_005e4f24 reads it.
+struct Unk63BBB4MeshChunk {
+    /* 0x0 */ char unk_00[0x8];
+    /* 0x8 */ s32 count;
+    /* 0xC */ s16 opaqueCount; // the meshes mode 0 draws; mode 1 draws the rest
+};
+
+struct Unk63BBB4Mesh {
+    /* 0x0 */ char unk_00[0xC];
+}; // size = 0xC
+
+struct Unk63BBB4MeshSet {
+    /* 0x00 */ const Unk63BBB4MeshChunk* chunk;
+    /* 0x04 */ char unk_04[0x10];
+    /* 0x14 */ Unk63BBB4Mesh* meshes;
+};
+
+struct Unk63BBB4Model {
+    /* 0x0 */ char unk_00[0xC];
+    /* 0xC */ Unk63BBB4MeshSet* meshSet;
+};
+
+// What FUN_006103b0 gives for a mesh.
+struct Unk6103B0Shape {
+    /* 0x0 */ char unk_00[0x8];
+    /* 0x8 */ u16 count;
+};
+
+struct Unk6103B0Result {
+    /* 0x00 */ const Unk6103B0Shape* shape;
+    /* 0x04 */ const void* unk_04;
+    /* 0x08 */ u16 unk_08;
+    /* 0x0C */ f32 unk_0C[9];
+}; // size = 0x30
+
 struct Unk63BCE4Owner {
-    /* 0x00 */ char unk_00[0x14];
+    /* 0x00 */ char unk_00[0x10];
+    /* 0x10 */ Unk63BBB4Model* model;
     /* 0x14 */ Unk63BCE4Shapes* shapes;
+    /* 0x18 */ char unk_18[0x16];
+    /* 0x2E */ u8 unk_2E; // set once FUN_005e4f24 or FUN_005eac24 has built the shapes
 };
 
 // A skeleton's matrices, a count of them and the model's.
@@ -205,14 +245,14 @@ struct Unk63BBB4 {
     /* 0x0C */ void* unk_0C;
     /* 0x10 */ Unk63BBB4Resource* res;
     /* 0x14 */ Unk140E10* unk_14; // what vfunc_58 hands res->unk_68
-    /* 0x18 */ char unk_18[0x1];
+    /* 0x18 */ u8 mode;           // FUN_005e4f24's
     /* 0x19 */ u8 unk_19;
     /* 0x1A */ char unk_1A[0x1];
     /* 0x1B */ u8 unk_1B; // slot 20 calls FUN_005e3ab8 while it is set
     /* 0x1C */ char unk_1C[0x18];
     /* 0x34 */ Unk5E373CEntry* unk_34; // by vfunc_68's index
     /* 0x38 */ Unk63BBB4Pose* unk_38;  // one per joint set
-    /* 0x3C */ char unk_3C[0x4];
+    /* 0x3C */ s32 meshCount;
     /* 0x40 */ s32 jointCount;
     /* 0x44 */ s8* jointShown; // jointCount flags
     /* 0x48 */ char unk_48[0xF8];
@@ -224,7 +264,11 @@ struct Unk63BBB4 {
 extern "C" {
 MtxF* FUN_00140960(MtxF* dest, const MtxF* src); // 0x140960: *dest = *src, returns dest
 s32 FUN_0015a9bc(void* obj); // 0x15A9BC: a count read from its header (through obj + 4 and the offset at +0x2C)
-void FUN_005e3ab8(struct Unk63BBB4* self);                 // 0x5E3AB8
+void FUN_005e34b4(struct Unk63BBB4* self); // 0x5E34B4: draws
+void FUN_005e3ab8(struct Unk63BBB4* self); // 0x5E3AB8
+// 0x5E40A0: builds mesh index's commands; offset is the shapes before it
+void FUN_005e40a0(struct Unk63BBB4* self, Unk63BBB4Mesh* mesh, s32 index, s32 offset);
+Unk6103B0Result FUN_006103b0(const Unk63BBB4Mesh* mesh);   // 0x6103B0
 void FUN_005e4364(struct Unk63BBB4* self);                 // 0x5E4364
 void FUN_005e44bc(struct Unk63BBB4* self);                 // 0x5E44BC
 void FUN_005e7d34(Unk63BBB4Resource* res, MtxF* mtx);      // 0x5E7D34

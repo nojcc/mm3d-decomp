@@ -346,12 +346,17 @@ class SfxPlayMgr {
 
     /* 0x000 */ char unk_000[0x39C];
     /* 0x39C */ Unk1C66FC unk_39C;
-    /* 0x3A8 */ char unk_3A8[0x2A0];
+    /* 0x3A8 */ char unk_3A8[0x188];
+    /* 0x530 */ char unk_530[0x118]; // FUN_00145880 starts a sound with it
     /* 0x648 */ SeqPlayerHandle unk_648;
     /* 0x64C */ char unk_64C[0x88];
     /* 0x6D4 */ u8 unk_6D4; // set until FUN_0015a330 has run (0x15A3CC); FUN_0015a3dc tests it
     /* 0x6D5 */ char unk_6D5[0x3];
     /* 0x6D8 */ f32 volume; // the Adjust Volume option's scale, set by Audio_SetVolumeSetting
+    /* 0x6DC */ char unk_6DC[0x8];
+    /* 0x6E4 */ f32 unk_6E4;
+    /* 0x6E8 */ s32 unk_6E8; // the sound FUN_00145880 started
+    /* 0x6EC */ bool unk_6EC;
 };
 
 // Each returns one bit of what FUN_001c66fc gives for sfxId.
@@ -360,6 +365,8 @@ u32 FUN_001c66fc(Unk1C66FC* self, u32 sfxId);  // 0x1C66FC
 u32 FUN_001cd398(SfxPlayMgr* self, u32 sfxId); // 0x1CD398: 0x1000
 u32 FUN_001cd3ac(SfxPlayMgr* self, u32 sfxId); // 0x1CD3AC: 0x4000
 u32 FUN_001cd3c0(SfxPlayMgr* self, u32 sfxId); // 0x1CD3C0: 0x40000000
+// 0x145880: starts the sound into handle; whether it failed
+s32 FUN_00145880(SfxPlayMgr* self, struct OcarinaMgrUnk00* handle, s32 sfxId);
 }
 #endif
 

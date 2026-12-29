@@ -3,8 +3,11 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Dm_Stk/z_dm_stk.c.
  * DmStk_ClockTower_Idle, with DmStk_ClockTower_AdjustHeightAndRotation inlined. `this` is `self`; FUN_003422c8 stands
  * where mm has DmStk_ClockTower_DeflectHit. MM3D's: it does nothing while FUN_00515af4 is true (0x3BE32C), and it plays
- * a sound (0x3BE3E4). */
+ * a sound (0x3BE3E4).
+ * DmStk_ClockTower_IdleWithOcarina (0x3818AC, NON_MATCHING) inlines the same helper. MM3D's: Tatl's message waits past
+ * 1200 frames (mm's 800), a Deku bubble that hits gets unk_2F5 set, and a sound plays. */
 #include "game/actors/Dm_Stk/z_dm_stk.h"
+#include "game/actors/En_Arrow/z_en_arrow.h"
 
 extern "C" {
 
@@ -42,4 +45,34 @@ void DmStk_ClockTower_Idle(DmStk* self, PlayState* play) {
         Audio_PlaySfx_2(0x1000449);
     }
 }
+
+#ifdef NON_MATCHING
+// About 19 words off: the registers of the actor and the play state.
+void DmStk_ClockTower_IdleWithOcarina(DmStk* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (play->csCtx.state == CS_STATE_IDLE) {
+        DmStk_ClockTower_AdjustHeightAndRotation(self, play);
+        self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
+        self->tatlMessageTimer++;
+        if (self->tatlMessageTimer > 1200) {
+            self->tatlMessageTimer = 0;
+            if (!(player->stateFlags2 & PLAYER_STATE2_USING_OCARINA)) {
+                // Why are you just standing around?
+                Message_StartTextbox(play, 0x2014, &self->actor);
+            }
+        }
+
+        if ((self->collider.base.acFlags & AC_HIT) && (self->actor.colChkInfo.damageEffect == 0xF)) {
+            self->hasBeenHit = true;
+            self->actionFunc = DmStk_ClockTower_StartDropOcarinaCutscene;
+            if ((self->collider.base.ac != NULL) && (self->collider.base.ac->id == ACTOR_EN_ARROW) &&
+                (self->collider.base.ac->params == ARROW_TYPE_DEKU_BUBBLE)) {
+                ((EnArrow*)self->collider.base.ac)->unk_2F5 = 1;
+            }
+        }
+        Audio_PlaySfx_2(0x1000449);
+    }
+}
+#endif
 }

@@ -26,4 +26,11 @@ struct Unk168600 {
 
 extern "C" void FUN_00168520(Unk168600* self); // 0x168520: frees what it holds
 
+extern "C" {
+void* FUN_00167030(u32 heap, Unk79CEC0* list, s32 arg2, s32 arg3); // 0x167030
+void FUN_0020af3c(void* self, const f32* values);                  // 0x20AF3C: copies twelve floats to +0x2CC
+extern const f32 D_006502C4[];                                     // FUN_001682a8 hands it to FUN_0020af3c
+extern const s32 D_006502F4[3];                                    // the indices of its textures
+}
+
 #endif

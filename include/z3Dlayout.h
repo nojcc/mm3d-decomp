@@ -77,9 +77,15 @@ struct TextStyle {
     /* 0x18 */ s32 vertical;
     /* 0x1C */ s32 color; // the colour code it starts with
     /* 0x20 */ s32 spacing;
-    /* 0x24 */ char unk_24[0x2C];
+    /* 0x24 */ char unk_24[0x4];
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ char unk_30[0x20];
     /* 0x50 */ Color_RGBAf colors[10]; // by colour code
-    /* 0xF0 */ char unk_F0[0xC];
+    /* 0xF0 */ char unk_F0[0x3];
+    /* 0xF3 */ u8 unk_F3; // FUN_001c4b40 and FUN_001d7440 set it and the two floats
+    /* 0xF4 */ f32 unk_F4;
+    /* 0xF8 */ f32 unk_F8;
 }; // size = 0xFC
 
 // Where a text's print has got to.
@@ -106,7 +112,12 @@ struct TextElement : public UiElement {
     /* 0x308 */ s32 unk_308; // the count of the glyphs once laid out (0x195E78)
 }; // size = 0x30C (at least)
 
-extern "C" void FUN_0016929c(TextElement* self, const TextElement* other); // 0x16929C: copies a text
+extern "C" {
+void FUN_0016929c(TextElement* self, const TextElement* other);  // 0x16929C: copies a text
+void FUN_00195e78(TextElement* self, struct Unk63D224* message); // 0x195E78: lays a message out
+void FUN_001c4b40(TextElement* self, s8 on);                     // 0x1C4B40
+void FUN_001d7440(TextElement* self, bool on);                   // 0x1D7440
+}
 #endif
 
 // The class whose vtable address point is 0x63AB10 (header at 0x63AB08); its constructor is 0x5C5770.

@@ -50,15 +50,20 @@ typedef struct ScheduleScreen {
     /* 0x050 */ struct Unk63BADC* unk_050;  // the texture of the prompt's map (FUN_005af5cc makes it)
     /* 0x054 */ struct UiLayout* promptLayout;
     /* 0x058 */ struct UiAnimPlayer* promptState; // promptLayout stays queued while it plays
-    /* 0x05C */ void* unk_05C[3];                 // promptLayout's animations (FUN_005af5cc)
+    /* 0x05C */ struct UiAnim* unk_05C[3];        // promptLayout's animations (FUN_005af5cc)
     /* 0x068 */ uint16_t* listItems;              // the list's items, headings included: SCHEDULE_ITEM_*
     /* 0x06C */ char unk_06C[0x7];
     /* 0x073 */ uint8_t listCount; // listItems' count; none hides the list's cursor
-    /* 0x074 */ char unk_074[0x8];
+    /* 0x074 */ char unk_074[0x4];
+    /* 0x078 */ struct Unk63C4D8* unk_078;        // ScheduleScreen_ListShow gives it listTop + 2
     /* 0x07C */ ScheduleScreenUnk07C* unk_07C[9]; // FUN_005aa0a0 finds the one whose unk_178 is an id
-    /* 0x0A0 */ char unk_0A0[0x134];
+    /* 0x0A0 */ struct UiAnimPlayer* unk_0A0[36]; // four by unk_07C entry
+    /* 0x130 */ void* unk_130;                    // ScheduleScreen_CompleteEvent plays it on unk_0A0[i][2]
+    /* 0x134 */ char unk_134[0xA0];
     /* 0x1D4 */ struct UiLayout* listCursor; // _DrawList, queue 2 order 1
-    /* 0x1D8 */ char unk_1D8[0x7C];
+    /* 0x1D8 */ char unk_1D8[0x70];
+    /* 0x248 */ struct UiAnimPlayer* unk_248; // ScheduleScreen_ListShow plays list's animations on it
+    /* 0x24C */ char unk_24C[0x8];
     /* 0x254 */ int8_t listTop;   // the item in the list's first row place, from -2
     /* 0x255 */ int8_t listIndex; // the item under the cursor, from 1
     /* 0x256 */ char unk_256[0x1];
@@ -415,14 +420,32 @@ typedef struct {
 
 typedef u8 ScheduleScript;
 
+// The names of the prompt's animations, which FUN_005af5cc copies whole.
+typedef struct SchedulePromptAnims {
+    /* 0x0 */ const char* names[3]; // "in_even_map_anim", "out_even_map_anim" and "idle_map_img_anim"
+} SchedulePromptAnims;              // size = 0xC
+extern const SchedulePromptAnims D_00620FC0;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 s32 Schedule_RunScript(struct PlayState* play, ScheduleScript* script, ScheduleOutput* output); // 0x3DCB88
 ScheduleData* FUN_0018efd0(void);                                                               // 0x18EFD0
-void FUN_0013ba44(ScheduleData* self);                                                          // 0x13BA44
-ScheduleStepLinks* FUN_001c6260(ScheduleData* self, s32 step);                                  // 0x1C6260
+ScheduleEvent* FUN_001c0f40(ScheduleData* self, s32 index);                                     // 0x1C0F40
+u16* FUN_001c10c8(void* schedule, s32 step);                                                    // 0x1C10C8
+struct ScheduleEventState* FUN_005b5144(void* schedule, s32 event);                             // 0x5B5144
+s32 FUN_005aa0a0(ScheduleScreen* self, u8 id);                                                  // 0x5AA0A0
+bool ScheduleScreen_CompleteEvent(ScheduleScreen* self, u8 event);                              // 0x5B35E0
+void ScheduleScreen_ListShow(ScheduleScreen* self, struct UiScreenContext* context, s32 parts,
+                             const char* animName);                                                       // 0x5B3860
+void FUN_005b2330(ScheduleScreen* self);                                                                  // 0x5B2330
+void FUN_005b3724(ScheduleScreen* self);                                                                  // 0x5B3724
+void FUN_005aeddc(ScheduleScreen* self);                                                                  // 0x5AEDDC
+void FUN_005ab48c(ScheduleScreen* self, s32 arg1, s32 arg2);                                              // 0x5AB48C
+void ScheduleScreen_FillEntry(ScheduleScreen* self, struct UiScreenContext* context, s32 arg2, s32 arg3); // 0x5AC2A8
+void FUN_0013ba44(ScheduleData* self);                                                                    // 0x13BA44
+ScheduleStepLinks* FUN_001c6260(ScheduleData* self, s32 step);                                            // 0x1C6260
 s32 FUN_001bb184(ScheduleData* self, u16 id); // 0x1BB184: the index of the person with an id, 0xFF without one
 void FUN_005ae8e0(ScheduleScreen* self);      // 0x5AE8E0
 void FUN_00139c80(ScheduleScreen* self);      // 0x139C80

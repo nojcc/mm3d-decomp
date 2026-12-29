@@ -166,7 +166,7 @@ void FUN_004b6d04(Unk4B6D04* self) {
 }
 
 void FUN_00592378(EnInvadepohDemo* self, PlayState* play) {
-    FUN_001fdb54(self->unk_CD8);
+    FUN_001fdb54(&self->faceAnims);
     FUN_001fd148(&self->skelAnime);
 }
 }

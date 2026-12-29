@@ -133,7 +133,13 @@ struct UnkMessageValues {
 
 // A message as FUN_001bdc70 finds it by its id.
 struct UnkMessageEntry {
-    /* 0x00 */ char unk_00[0x24];
+    /* 0x00 */ char unk_00[0x4];
+    /* 0x04 */ u8 unk_04; // MessageSet_Parse keeps these three bytes and unk_14's sign in the set
+    /* 0x05 */ u8 unk_05;
+    /* 0x06 */ u8 unk_06;
+    /* 0x07 */ char unk_07[0xD];
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ char unk_18[0xC];
     /* 0x24 */ UnkEncodedString text[14]; // by language
 }; // size = 0xCC
 
@@ -261,6 +267,8 @@ struct Unk63D224 : Unk63D224List, Unk63D224Handler {
     virtual void vfunc_108();                                                                  // [66]
     virtual void vfunc_10C();                                                                  // [67]
 
+    // MessageSet_Parse (0x1B89D4): parses the message with this id; false if there is none or something did not fit
+    bool Parse(u32 id, s32 language, UnkMessageValues* values);
     void* Alloc(u32 size);                      // 0x6089F8: from the end of the pool, NULL when there is no room
     void AddText(const UnkEncodedString* text); // 0x60874C: adds a run of characters
     s32 FUN_00612b28(s32 code);                 // 0x612B28: the number that a code of vfunc_98 and vfunc_A0 stands for
@@ -316,11 +324,14 @@ struct Unk63D224 : Unk63D224List, Unk63D224Handler {
     /* 0x3C */ s32 language;
     /* 0x40 */ s32 unk_40;
     /* 0x44 */ s8 unk_44; // set when something did not fit
-    /* 0x45 */ u8 unk_45;
+    /* 0x45 */ s8 unk_45; // whether the message's unk_14 is not negative
+    /* 0x46 */ u8 unk_46; // the message's unk_06
+    /* 0x47 */ u8 unk_47; // whether the message's unk_05 is 0
+    /* 0x48 */ u8 unk_48; // the message's unk_04
 };
 
-extern "C" void FUN_001454b8(Unk63D224* self); // 0x1454B8: destroys the elements and clears it
-
-extern "C" void FUN_001454b8(Unk63D224* self); // 0x1454B8: destroys the elements and forgets them all
+extern "C" bool FUN_001b89ac(Unk63D224* self,
+                             const wchar_t* text); // 0x1B89AC: sets the text itself; false if it did not fit
+extern "C" void FUN_001454b8(Unk63D224* self);     // 0x1454B8: destroys the elements and clears it
 
 #endif

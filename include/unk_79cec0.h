@@ -117,6 +117,7 @@ extern const Unk79CEC0Desc D_0066E220;
 extern const Unk79CEC0Desc D_0066BD64;
 extern const Unk79CEC0Desc D_0066DAEC;
 extern const Unk79CEC0Desc D_0066DF7C;
+extern const Unk79CEC0Desc D_006501A0; // MultiTorchModelContainer.cpp's
 // The descriptions of the draw lists that are static in src/game/unsorted/free_lists_and_models_*.cpp, by several
 // types.
 extern const Unk79CEC0Desc D_0066BEA0;
@@ -125,6 +126,11 @@ extern const Unk79CEC0Desc D_0066CE3C;
 extern const Unk79CEC0Desc D_0066CF54;
 extern const Unk79CEC0Desc D_0066D584;
 extern const Unk79CEC0Desc D_0066D69C;
+extern const Unk79CEC0Desc D_0066D7E0;
+extern const Unk79CEC0Desc D_0066D8F8;
+extern const Unk79CEC0Desc D_0066DC18;
+extern const Unk79CEC0Desc D_0066DD30;
+extern const Unk79CEC0Desc D_0066DE48;
 // z_eff_ss_bomb2.cpp's draw list and texture sampler, then the list's description.
 struct Unk66C6BCStatics {
     /* 0x00 */ class Unk79CEC0* list;
@@ -161,23 +167,32 @@ extern const Unk1F1EBCDesc D_00623B18;
 extern const Unk1F1EBCDesc D_00623C4C;
 extern const Unk1F1EBCDesc D_00623E6C;
 extern const Unk1F1EBCDesc D_00623F4C;
-extern const Unk1F1EBCDesc D_006233A0; // z_eff_blure.cpp's
-extern const Unk1F1EBCDesc D_00623598; // z_eff_shield_particle.cpp's
-extern const Unk1F1EBCDesc D_006235C0; // z_eff_spark.cpp's
-extern const Unk1F1EBCDesc D_00623608; // z_eff_ss_blast.cpp's
+extern const Unk1F1EBCDesc D_00623B98; // z_eff_ss_hitmark.cpp's
+extern const Unk1F1EBCDesc D_00623DFC; // z_eff_ss_kirakira.cpp's
+// The textures of z_eff_ss_hitmark.cpp's samplers, which FUN_004c985c copies whole.
+typedef struct Unk4C985CTextures {
+    /* 0x00 */ s32 index[10];
+} Unk4C985CTextures; // size = 0x28
+extern const Unk4C985CTextures D_00623BC0;
+extern const Unk1F1EBCDesc D_0061D76C[3]; // MultiTorchModelContainer.cpp's, by texture
+extern const Unk1F1EBCDesc D_006233A0;    // z_eff_blure.cpp's
+extern const Unk1F1EBCDesc D_00623598;    // z_eff_shield_particle.cpp's
+extern const Unk1F1EBCDesc D_006235C0;    // z_eff_spark.cpp's
+extern const Unk1F1EBCDesc D_00623608;    // z_eff_ss_blast.cpp's
 extern const Unk1F1EBCDesc D_00626190;
 extern const f32 D_00626150[];
-void FUN_001f1ebc(struct Unk1F202C* self, void* texture, Unk1F1EBCDesc* desc); // 0x1F1EBC
-void FUN_001f20c4(Unk79CEC0Desc* self, s32 arg1);                              // 0x1F20C4: fills it
-void FUN_001f2264(Unk79CEC0Desc* self, s32 on);                                // 0x1F2264: clears flags bit 3 when on
-void FUN_001f227c(Unk79CEC0Desc* self, s32 on);                                // 0x1F227C: clears flags bit 4 when on
-void FUN_001f19f8(Unk79CEC0Desc* self, s32 arg1);                              // 0x1F19F8
-Unk79CEC0* FUN_00194bd4(Unk79CEC0* self, const Unk79CEC0Desc* desc);           // 0x194BD4: readies an empty list
-Unk79CEC0* FUN_001f592c(Unk79CEC0* self, const Unk79CEC0Desc* desc);           // 0x1F592C
-void FUN_001f1e90(Unk79CEC0* self, s32 index, u32 value);                      // 0x1F1E90
-void FUN_003002fc(Unk79CEC0Desc* self);                                        // 0x3002FC: clears it
-void FUN_005e1a14(Unk79CEC0Desc* self, s32 index, void* value);                // 0x5E1A14
-void FUN_005e1ad8(Unk79CEC0Desc* self, u16 value);                             // 0x5E1AD8
+void FUN_001f1ebc(struct Unk1F202C* self, void* texture, const Unk1F1EBCDesc* desc); // 0x1F1EBC
+Unk79CEC0* FUN_0017db0c(Unk79CEC0* self, const Unk79CEC0Desc* desc);                 // 0x17DB0C
+void FUN_001f20c4(Unk79CEC0Desc* self, s32 arg1);                                    // 0x1F20C4: fills it
+void FUN_001f2264(Unk79CEC0Desc* self, s32 on);                      // 0x1F2264: clears flags bit 3 when on
+void FUN_001f227c(Unk79CEC0Desc* self, s32 on);                      // 0x1F227C: clears flags bit 4 when on
+void FUN_001f19f8(Unk79CEC0Desc* self, s32 arg1);                    // 0x1F19F8
+Unk79CEC0* FUN_00194bd4(Unk79CEC0* self, const Unk79CEC0Desc* desc); // 0x194BD4: readies an empty list
+Unk79CEC0* FUN_001f592c(Unk79CEC0* self, const Unk79CEC0Desc* desc); // 0x1F592C
+void FUN_001f1e90(Unk79CEC0* self, s32 index, u32 value);            // 0x1F1E90
+void FUN_003002fc(Unk79CEC0Desc* self);                              // 0x3002FC: clears it
+void FUN_005e1a14(Unk79CEC0Desc* self, s32 index, void* value);      // 0x5E1A14
+void FUN_005e1ad8(Unk79CEC0Desc* self, u16 value);                   // 0x5E1AD8
 }
 
 #endif

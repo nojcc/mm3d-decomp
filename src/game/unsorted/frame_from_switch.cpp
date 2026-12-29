@@ -3,29 +3,23 @@
  * FUN_001d7440 (0x1D7440): sets the flag at +0x11B and the float after it to 30 or 0, and clears the next one.
  * Written from the game's code. */
 #include "global.h"
-
-typedef struct Unk1C4B40 {
-    /* 0x000 */ char unk_000[0x11B];
-    /* 0x11B */ bool unk_11B;
-    /* 0x11C */ f32 unk_11C;
-    /* 0x120 */ f32 unk_120;
-} Unk1C4B40;
+#include "z3Dlayout.h"
 
 extern "C" {
 
-void FUN_001c4b40(Unk1C4B40* self, bool on) {
+void FUN_001c4b40(TextElement* self, s8 on) {
     u32 frame = on ? 49 : 0;
 
-    self->unk_11C = frame;
-    self->unk_11B = on;
-    self->unk_120 = 0.0f;
+    self->style.unk_F4 = frame;
+    self->style.unk_F3 = on;
+    self->style.unk_F8 = 0.0f;
 }
 
-void FUN_001d7440(Unk1C4B40* self, bool on) {
+void FUN_001d7440(TextElement* self, bool on) {
     u32 frame = on ? 30 : 0;
 
-    self->unk_11C = frame;
-    self->unk_11B = on;
-    self->unk_120 = 0.0f;
+    self->style.unk_F4 = frame;
+    self->style.unk_F3 = on;
+    self->style.unk_F8 = 0.0f;
 }
 }

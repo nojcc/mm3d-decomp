@@ -39,14 +39,17 @@ class Unk7CE458 {
     void FUN_00145c8c(s32 arg); // 0x145C8C
     // Where mm calls AudioSfx_PlaySfx: MM3D passes the frequency and volume scales by value.
     void PlaySfx(u32 sfxId, Vec3f* pos, s32 token, f32 freqScale, f32 volume, s32 arg5, s32 arg6); // 0x1FDC20
-    void FUN_0021b168(Vec3f* pos, u32 sfxId, s32 arg2, f32 arg3);                                  // 0x21B168
-    u8 FUN_00135ee8(s32 index);                                                                    // 0x135EE8
-    void FUN_0023d51c(f32 arg);                                                                    // 0x23D51C
+    // 0x21B168: mm's Audio_PlaySfx_AtPosForMetalEffectsWithSyncedFreqAndVolume
+    void FUN_0021b168(Vec3f* pos, u32 sfxId, s32 arg2, f32 freqVolParam);
+    u8 FUN_00135ee8(s32 index); // 0x135EE8
+    void FUN_0023d51c(f32 arg); // 0x23D51C
 
     /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ Unk7CE458Unk04 unk_04[1]; // the constructor and the destructor go through it as an array
-    /* 0x30 */ char unk_30[0xC];
-    /* 0x3C */ u8 unk_3C[7]; // built by 0x180828
+    /* 0x04 */ Unk7CE458Unk04 unk_04[1];           // the constructor and the destructor go through it as an array
+    /* 0x30 */ f32 sfxSyncedVolume;                // mm's sSfxSyncedVolume
+    /* 0x34 */ f32 sfxSyncedVolumeForMetalEffects; // mm's sSfxSyncedVolumeForMetalEffects
+    /* 0x38 */ f32 sfxSyncedFreq;                  // mm's sSfxSyncedFreq
+    /* 0x3C */ u8 unk_3C[7];                       // built by 0x180828
 };
 
 #endif

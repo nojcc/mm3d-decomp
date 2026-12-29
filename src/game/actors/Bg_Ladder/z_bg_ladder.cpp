@@ -6,7 +6,7 @@
  * each size's model with func_003B9C2C(actor, play, size, 1) and takes its mesh from FUN_00334434(actor, play, size)
  * where mm's loads gWoodenLadder12RungCol and the others; FUN_004d66a0 and FUN_004e9810 are mm's
  * DynaPoly_DisableCollision and DynaPoly_EnableCollision; CutsceneManager_Queue and CutsceneManager_IsNext take MM3D's
- * second argument (1 and 0). BgLadder_Draw is not ported.
+ * second argument (1 and 0). BgLadder_Draw is in z_bg_ladder_2.cpp.
  * BgLadder_Init takes play as play2, with mm's usual alias for it (mm's own has none): play2 goes to every call that
  * takes play whole. Size is an s32 because a C++ conversion to mm's BgLadderSize reads params as a byte.
  * FUN_003c4424 (mm's BgLadder_Destroy) also frees MM3D's model (0x3C4440). */

@@ -24,7 +24,8 @@ typedef struct DmStk {
     /* 0xC4C */ DmStkActionFunc actionFunc;
     /* 0xC50 */ ColliderCylinder collider;
     /* 0xCA8 */ s16 animIndex;
-    /* 0xCAA */ char unk_CAA[0x48];
+    /* 0xCAA */ char unk_CAA[0x46];
+    /* 0xCF0 */ u16 tatlMessageTimer;
     /* 0xCF2 */ s16 unk_CF2; // the angle it bobs by (FUN_00341e58)
     /* 0xCF4 */ char unk_CF4[0x1];
     /* 0xCF5 */ u8 handType;

@@ -1389,7 +1389,8 @@ void UiAnimPlayer_SetAnim(void* player, void* anim);                   // 0x1C11
 void UiAnimPlayer_SetFrame(void* player, f32 frame);                   // 0x192984
 void FUN_00161958(struct UiAnimPlayer* player);                        // 0x161958: clears playing
 f32 FUN_00224454(f32 x, f32 y); // 0x224454: the remainder of x over y, as fmodf (UiAnimPlayer_SetFrame)
-void UiWidget_SetMessage(void* self, void* widget, s32 arg, s32 id, s32 a, s32 b, s32 c); // 0x169170
+// 0x169170: sets a text widget's message, or hides it for -1; false when it did not fit
+bool UiWidget_SetMessage(void* self, void* widget, s32 messageId, s32 color, s32 a, s32 b, s32 alignment);
 
 struct Player* FUN_002f3c4c(struct PlayState* play); // 0x2F3C4C
 s32 FUN_001c12b0(void);

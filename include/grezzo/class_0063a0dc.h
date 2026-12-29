@@ -65,7 +65,8 @@ LayoutDrawManager* LayoutDrawManager_Get(void);                                 
 void LayoutDrawManager_Draw(LayoutDrawManager* mgr, UiLayout* layout, s32 queue, s32 order); // 0x17EAFC
 void UiLayout_Calc(UiLayout* layout, f32 step);                                              // 0x1619A0
 void Play_UiUpdated(PlayState* play);                                                        // 0x161964
-// The message window's step with the owner's step; the window's code, unread.
+extern const Color_RGBAf D_0061FA00;                                                         // white
+// Draws the window, a layout, with a matrix, a colour and a texture matrix that change nothing. arg1 is not used.
 void FUN_00196adc(MessageWindow* window, s32 arg1, f32 step); // 0x196ADC
 // The Items and Masks screens' grid slots (vtables 0x639EE4 and 0x639F94): 28 gives a cell's size, 29 the save's grid
 // byte under it and 34 its layout; column 5 on Items and 6 on Masks is the item buttons' column.

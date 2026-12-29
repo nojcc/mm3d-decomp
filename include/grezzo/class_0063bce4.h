@@ -79,14 +79,15 @@ struct Unk63BCE4 {
     /* 0x0C */ Unk63BCE4MaterialFile* unk_0C;
     /* 0x10 */ Unk63BBB4Resource* res;
     /* 0x14 */ Unk140E10* unk_14; // what slot 19 hands res->unk_68
-    /* 0x18 */ char unk_18[0x1];
+    /* 0x18 */ u8 mode;           // FUN_005eac24's
     /* 0x19 */ u8 unk_19;
     /* 0x1A */ u8 unk_1A; // slot 17 calls FUN_005e95d4 while it is set
     /* 0x1B */ char unk_1B[0x9];
     /* 0x24 */ Unk5E6C30* unk_24; // one per material
     /* 0x28 */ char unk_28[0x8];
     /* 0x30 */ Unk5E373CEntry* unk_30; // one per material, as Unk63BBB4's unk_34
-    /* 0x34 */ char unk_34[0x8];
+    /* 0x34 */ char unk_34[0x4];
+    /* 0x38 */ s32 meshCount;
     /* 0x3C */ s32 jointCount;
     /* 0x40 */ s8* jointShown; // jointCount flags
     /* 0x44 */ char unk_44[0x110];
@@ -99,11 +100,14 @@ struct Unk63BCE4 {
 extern "C" {
 u32* FUN_001565e4(Unk1565E4* self, u32* cur);                                // 0x1565E4: returns the new cur
 void FUN_005e9c7c(struct Unk63BCE4* self, Unk63BBB4Shape* shape, s32 index); // 0x5E9C7C
-void FUN_005e6c30(Unk5E6C30* self, Unk63BBB4Resource* res);                  // 0x5E6C30
-void FUN_005e6ce8(Unk5E6C30* self, s32 index, u8 value);                     // 0x5E6CE8
-void FUN_005e6ee4(Unk5E6C30* self, Unk63BBB4Resource* res, void* arg2);      // 0x5E6EE4
-void FUN_005e8000(Unk63BBB4Resource* res, MtxF* mtx);                        // 0x5E8000
-void FUN_005e95d4(struct Unk63BCE4* self);                                   // 0x5E95D4
+void FUN_005e9254(struct Unk63BCE4* self);                                   // 0x5E9254: draws
+// 0x5EA054: as Unk63BBB4's FUN_005e40a0
+void FUN_005ea054(struct Unk63BCE4* self, Unk63BBB4Mesh* mesh, s32 index, s32 offset);
+void FUN_005e6c30(Unk5E6C30* self, Unk63BBB4Resource* res);             // 0x5E6C30
+void FUN_005e6ce8(Unk5E6C30* self, s32 index, u8 value);                // 0x5E6CE8
+void FUN_005e6ee4(Unk5E6C30* self, Unk63BBB4Resource* res, void* arg2); // 0x5E6EE4
+void FUN_005e8000(Unk63BBB4Resource* res, MtxF* mtx);                   // 0x5E8000
+void FUN_005e95d4(struct Unk63BCE4* self);                              // 0x5E95D4
 
 // Write a material's registers through the buffer in use.
 void FUN_005e6648(Unk140E10* self, const Unk5E6C30* material); // 0x5E6648

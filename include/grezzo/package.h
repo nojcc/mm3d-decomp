@@ -5,10 +5,50 @@
 #define MM3D_PACKAGE_H
 
 #include "global.h"
+#include "zar_info.h"
 
+// The header of a package's archive.
+struct Unk63AB4CArchiveHeader {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ u16 typeCount;
+};
+
+// What the archive keeps for each of its files.
+struct Unk63AB4CFileInfo {
+    /* 0x00 */ u32 size;
+    /* 0x04 */ char unk_04[0x8];
+}; // size = 0xC
+
+// An open archive, laid out as ZARInfo from its +0x4.
 struct Unk63AB4CSub {
-    /* 0x00 */ char unk_00[0x14];
+    /* 0x00 */ u8* buf; // the archive; the offsets count from here
+    /* 0x04 */ Unk63AB4CArchiveHeader* header;
+    /* 0x08 */ ZARFileTypeEntry* fileTypes;
+    /* 0x0C */ Unk63AB4CFileInfo* fileInfos;
+    /* 0x10 */ u32* fileOffsets;
 }; // size = 0x14
+
+// What an entry is: made for a type, then handed the file.
+struct Unk63AB4CResource {
+    virtual void vfunc_00();
+    virtual void vfunc_04();
+    virtual void vfunc_08(const void* data, u32 size);
+
+    /* 0x4 */ u16 type;
+    /* 0x6 */ u16 id;
+    /* 0x8 */ s32 unk_08; // FUN_005c5a30's last argument, which it moves through a float register (0x5C5A54, 0x5C5B4C)
+};
+
+// Gives an entry's size for a type and makes one.
+struct Unk63AB4CFactory {
+    virtual u32 vfunc_00(s32 type);
+    virtual Unk63AB4CResource* vfunc_04(void* mem, u32 size, s32 type, s32 arg);
+};
+
+// Gives the archive's name for a type.
+struct Unk63AB4CTypeNames {
+    virtual const char* vfunc_00(s32 type);
+};
 
 struct Unk63AB4CHeader {
     /* 0x00 */ char unk_00[0x8];
@@ -17,10 +57,9 @@ struct Unk63AB4CHeader {
 
 struct Unk63AB4C {
     void FUN_005c5bcc(s32 a1, Unk63AB4CHeader* header, u16 id); // [0] 0x5C5BCC: allocates count entries, cleared
-    // 0x5C5A30. It reads its last argument from the stack as a float; declared s32 here, as a hard-float f32
-    // parameter would go in s0.
-    void FUN_005c5a30(Unk63AB4CSub* sub, s32 a1, s32 a2, s32 a3, s32 a5);
-    void FUN_005c5b88(s32 a1, s32 a2, s32 a3, s32 alt, s32 a5); // [2] 0x5C5B88
+    // 0x5C5A30: the entry id, made from file index of a type
+    void FUN_005c5a30(Unk63AB4CSub* sub, s32 id, s32 type, s32 index, s32 arg5);
+    void FUN_005c5b88(s32 id, s32 type, s32 index, s32 alt, s32 arg5); // [2] 0x5C5B88
 
     /* 0x00 */ void* vtable;
     /* 0x04 */ char unk_04[0x6];
@@ -30,8 +69,11 @@ struct Unk63AB4C {
     /* 0x30 */ Unk63AB4CSub unk_30;
     /* 0x44 */ char unk_44[0x14];
     /* 0x58 */ s32 count;
-    /* 0x5C */ void** entries; // slot 0 allocates count of them from heap, recording Package.cpp:558
+    /* 0x5C */ Unk63AB4CResource** entries; // slot 0 allocates count of them from heap, recording Package.cpp:558
     /* 0x60 */ void* heap;
+    /* 0x64 */ char unk_64[0x8];
+    /* 0x6C */ Unk63AB4CFactory* factory;
+    /* 0x70 */ Unk63AB4CTypeNames* typeNames;
 };
 
 #endif

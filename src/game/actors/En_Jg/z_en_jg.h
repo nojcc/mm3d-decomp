@@ -34,6 +34,7 @@ typedef void (*EnJgActionFunc)(struct EnJg*, PlayState*);
 
 #define EN_JG_ACTION_FIRST_THAW 0
 #define EN_JG_ACTION_SPAWNING 1
+#define EN_JG_ACTION_FROZEN_OR_NON_FIRST_THAW 2
 #define EN_JG_ACTION_LULLABY_INTRO_CS 3
 
 typedef struct EnJg {

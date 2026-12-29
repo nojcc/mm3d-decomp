@@ -13,6 +13,9 @@ typedef struct EffZoraband {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ s16 alpha;
     /* 0x1FA */ u16 stateFlags;
+    /* 0x1FC */ char unk_1FC[0x4];     // mm's actionFunc, not read here
+    /* 0x200 */ struct Model* unk_200; // EffZoraband_Draw draws it at the alpha
+    /* 0x204 */ struct Model* unk_204;
 } EffZoraband;
 
 #define EFFZORABAND_GET_F(thisx) ((thisx)->params & 0xF)

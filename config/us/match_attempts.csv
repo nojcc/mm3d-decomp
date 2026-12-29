@@ -15106,3 +15106,28 @@ run,address,name,outcome,words_off,reason
 72,004a242c,EnPametfrog_Draw,near_miss,3,mm's EnPametfrog_Draw with the spin on a copy of the matrix that is not used; the register of the zero arguments differs (0x4A24EC)
 72,0022677c,Player_SetEquipmentData,near_miss,23,"mm's Player_SetEquipmentData, with a test for the Giant's Mask (0x22684C); registers only"
 72,001205e0,FUN_001205e0,near_miss,34,"copies one eye's screen into its image, dimmed in 16 bits when small; armcc exchanges the loops of the small image"
+73,002983e8,EnJg_Freeze,match,0,mm's EnJg_Freeze with a longer freeze and the frame tested at a rate of 2/3; curFrame stored before freezeTimer where he spawns (0x2984D4)
+73,0046aa58,EnJs_GetRemainingMasks,match,0,mm's EnJs_GetRemainingMasks through func_001F3D5C
+73,001b89d4,MessageSet_Parse,match,0,"empties the message set in place, finds the message with an id and parses its text"
+73,0032d7dc,FUN_0032d7dc,match,0,stops the main and the sub music and plays the sound 0x1000A47 into a handle
+73,0039dcc8,EnLiftNuts_RunGame,near_miss,47,mm's EnLiftNuts_RunGame with EnLiftNuts_SetupEndGame inlined; registers; 1 distinct form
+73,003818ac,DmStk_ClockTower_IdleWithOcarina,near_miss,19,mm's DmStk_ClockTower_IdleWithOcarina with its helper inlined; registers; 1 distinct form
+73,00332c7c,EnInvadepohDemo_Romani_WaitForObject,near_miss,11,mm's EnInvadepohDemo_Romani_WaitForObject with her face animations; registers; 1 distinct form
+73,0030bfa0,EnDekubaba_SetupWait,near_miss,56,mm's EnDekubaba_SetupWait with floats copied through core registers; the order of the stores and the registers differ; 2 distinct forms
+73,004873c4,func_8093A418,near_miss,26,mm's func_8093A418 with a model faded through its material; registers; 2 distinct forms
+73,0041b2c8,BgLadder_Draw,near_miss,13,mm's BgLadder_Draw with a model faded through its material; the registers of the material and the alpha differ; 2 distinct forms
+73,0021b168,FUN_0021b168,near_miss,10,mm's Audio_PlaySfx_AtPosForMetalEffectsWithSyncedFreqAndVolume with one helper inlined; registers
+73,005e4f24,FUN_005e4f24,near_miss,14,draws a model's opaque or other meshes and builds their commands the first time; registers
+73,005eac24,FUN_005eac24,near_miss,14,the same as FUN_005e4f24 for the class at 0x63BCE4; registers
+73,001682a8,FUN_001682a8,near_miss,20,"makes the torch container's draw list, three texture samplers and model; registers; 2 distinct forms"
+73,00196adc,FUN_00196adc,near_miss,17,"draws the message window with an identity matrix, white and an identity texture matrix; the order they are set up in differs; 1 distinct form"
+73,005c5a30,FUN_005c5a30,near_miss,44,"makes a package's entry for one of an archive's files; armcc keeps the last argument in a core register, the game in s16 (0x5C5A54)"
+73,005b3860,ScheduleScreen_ListShow,near_miss,12,shows the parts of the notebook's list that its bits ask for; the game tests the item's event bit with two shifts (0x5B3888) and reads the list through other addresses
+73,005b35e0,ScheduleScreen_CompleteEvent,near_miss,31,stamps a notebook event whose steps are done; registers
+73,005af5cc,FUN_005af5cc,near_miss,47,makes the notebook's prompt layout and its animations; the order the names are loaded in and the registers differ
+73,004c985c,FUN_004c985c,near_miss,44,"makes z_eff_ss_hitmark.cpp's draw list and texture sampler at the first use, by type; the game copies the sampler's description through float registers"
+73,004ca4fc,FUN_004ca4fc,near_miss,35,"makes z_eff_ss_kirakira.cpp's draw list and texture sampler at the first use, by type; the game copies the sampler's description through float registers; 2 distinct forms"
+73,005efd54,FUN_005efd54,near_miss,47,takes a node of an effect pool and makes its effect; the registers of the constructor's 0 and 1 differ; 2 distinct forms
+73,005efe88,FUN_005efe88,near_miss,47,the same as FUN_005efd54 with FUN_0021ae2c; 2 distinct forms
+73,0049965c,EffZoraband_Draw,near_miss,4,mm's EffZoraband_Draw with two models; two registers differ; 2 distinct forms
+73,00169170,UiWidget_SetMessage,near_miss,53,sets a text widget's message and style; the game keeps two of the style's words in float registers

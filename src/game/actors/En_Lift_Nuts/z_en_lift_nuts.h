@@ -19,8 +19,12 @@ typedef struct EnLiftNuts {
     /* 0x250 */ SkelAnime skelAnime;
     /* 0x2DC */ EnLiftNutsActionFunc actionFunc;
     /* 0x2E0 */ Vec3f waypointPos;
-    /* 0x2EC */ char unk_2EC[0xB18];
+    /* 0x2EC */ char unk_2EC[0x8];
+    /* 0x2F4 */ s16* minigameScore; // shared with EnGamelupy
+    /* 0x2F8 */ char unk_2F8[0xB0C];
     /* 0xE04 */ s16 textId;
+    /* 0xE06 */ char unk_E06[0x6];
+    /* 0xE0C */ s16 timer;
 } EnLiftNuts;
 
 #define ENLIFTNUTS_MINIGAME_STATE_RUNNING 2
@@ -29,6 +33,7 @@ typedef struct EnLiftNuts {
 #define WEEKEVENTREG_WON_DEKU_PLAYGROUND_DAY_2 PACK_WEEKEVENTREG_FLAG(14, 0x20)
 #define WEEKEVENTREG_RECEIVED_DEKU_PLAYGROUND_HEART_PIECE PACK_WEEKEVENTREG_FLAG(14, 0x80)
 
+void FUN_0045ac50(EnLiftNuts* self, PlayState* play);                  // 0x45AC50, mm's EnLiftNuts_EndGame
 void FUN_004cb670(EnLiftNuts* self, PlayState* play);                  // 0x4CB670
 void EnLiftNuts_Hide(EnLiftNuts* self, PlayState* play);               // 0x45AFA0
 void EnLiftNuts_SpawnDust(EnLiftNuts* self, PlayState* play);          // 0x47F898

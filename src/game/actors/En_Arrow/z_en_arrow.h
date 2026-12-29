@@ -43,7 +43,8 @@ typedef struct EnArrow {
     /* 0x2EC */ f32 unk_144; // mm's name (the bubble's), after its offset there
     /* 0x2F0 */ char unk_2F0[0x4];
     /* 0x2F4 */ u8 unk_148; // mm's name (the bubble's), after its offset there
-    /* 0x2F5 */ char unk_2F5[0x3];
+    /* 0x2F5 */ u8 unk_2F5; // DmStk_ClockTower_IdleWithOcarina sets it on the bubble that hits
+    /* 0x2F6 */ char unk_2F6[0x2];
     /* 0x2F8 */ f32 unk_2F8;
     /* 0x2FC */ char unk_2FC[0x18];
     /* 0x314 */ AnimPlayer unk_314;

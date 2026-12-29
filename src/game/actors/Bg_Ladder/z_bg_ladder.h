@@ -32,6 +32,7 @@ typedef struct BgLadder {
 } BgLadder;
 
 extern InitChainEntry sBgLadderInitChain[]; // 0x0065DEB4, mm's sInitChain
+extern const Color_RGBAf D_00622084;        // white, clear: BgLadder_Draw sets its alpha
 
 void BgLadder_Init(Actor* thisx, PlayState* play);            // 0x3C4248
 void BgLadder_DoNothing(BgLadder* self, PlayState* play);     // 0x565448
