@@ -5,6 +5,7 @@
  * windows are is not known. */
 #include "global.h"
 #include "unk_1b38e8.h"
+#include "sound/seq_player_mgr.h"
 
 s32 SeqPlayerMgr::FUN_005a9954(s32 index) {
     Unk1B38E8Link link(&handles[index]);

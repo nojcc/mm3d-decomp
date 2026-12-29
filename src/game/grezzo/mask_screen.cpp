@@ -4,7 +4,7 @@
 #include "global.h"
 #include "grezzo/class_0063a7fc.h"
 
-void FUN_0059f27c(ItemScreen* self, UiScreenContext* context) {
+void FUN_0059f27c(MasksScreen* self, UiScreenContext* context) {
     f32 step = context->owner->step;
     u32 i;
 
@@ -34,7 +34,7 @@ u8 FUN_0060a5fc(ItemScreen* self, s32 column, s32 row) {
     return gCommonData.save.maskGrid[row][column];
 }
 
-UiLayout* FUN_0059f6ac(ItemScreen* self, s32 column, s32 row) {
+UiLayout* FUN_0059f6ac(MasksScreen* self, s32 column, s32 row) {
     if (column == 6) {
         return FUN_005bfdc4(self, row);
     }
@@ -47,14 +47,14 @@ Vec3f* FUN_0060a5e0(MasksScreen* self, s32 column, s32 row) {
 
 // The masks follow the items in the item numbering.
 u8 FUN_0060a61c(MasksScreen* self, s32 column, s32 row) {
-    return ((ItemScreen*)self)->vtable->getGridItem(self, column, row) + 24;
+    return self->GetGridItem(column, row) + 24;
 }
 
 u8 FUN_0023d77c(ItemScreen* self, s32 slot) {
     return FUN_0023d784(slot);
 }
 
-s32 FUN_0059f410(ItemScreen* self, UiLayout* layout, s32* column, s32* row) {
+s32 FUN_0059f410(MasksScreen* self, UiLayout* layout, s32* column, s32* row) {
     s32 i;
 
     for (i = 0; i < 24; i++) {
@@ -85,7 +85,7 @@ s32 FUN_0059f6d0(ItemScreen* self, s32 item, s32* column, s32* row) {
         for (c = 0; c < 6; c++) {
             s32 slot = gCommonData.save.maskGrid[r][c]; // the grid holds slots, not masks
 
-            if (self->vtable->getSlotItem(self, slot) == item) {
+            if (self->GetSlotItem(slot) == item) {
                 *column = c;
                 *row = r;
                 return true;
@@ -111,7 +111,7 @@ void FUN_0059fffc(ItemScreen* self, UiScreenContext* context) {
 void FUN_0059f184(MasksScreen* self, UiScreenContext* context, u32 state, u32 last, s32 arg4) {
     u32 i;
 
-    FUN_005c0620((ItemScreen*)self, context, state, last, arg4);
+    FUN_005c0620(self, context, state, last, arg4);
     switch (last) {
         case 1:
         case 11:
@@ -120,7 +120,7 @@ void FUN_0059f184(MasksScreen* self, UiScreenContext* context, u32 state, u32 la
             }
             break;
         case 10:
-            ((ItemScreen*)self)->unk_BC = 1;
+            self->unk_BC = 1;
             break;
         case 0:
         case 2:
@@ -143,17 +143,17 @@ void FUN_0059f184(MasksScreen* self, UiScreenContext* context, u32 state, u32 la
         case 6:
         case 7:
         case 8:
-            FUN_005a008c((ItemScreen*)self);
+            FUN_005a008c(self);
             break;
         case 9:
             break;
         default:
             return;
     }
-    FUN_0059f49c((ItemScreen*)self);
+    FUN_0059f49c(self);
 }
 
-void MaskScreen_Draw(ItemScreen* self, UiScreenContext* context) {
+void MaskScreen_Draw(MasksScreen* self, UiScreenContext* context) {
     u32 i;
 
     ItemScreen_DrawBase(self, context);
@@ -168,10 +168,9 @@ void MaskScreen_Draw(ItemScreen* self, UiScreenContext* context) {
 
                 if (cell == D_00656010) {
                     order = 7;
-                } else if ((UiLayout*)self->vtable->getCell(self, self->cursorColumn, self->cursorRow) == cell) {
+                } else if ((UiLayout*)self->GetCell(self->cell[0], self->cell[1]) == cell) {
                     order = 4;
-                } else if (FUN_0060a640(self) &&
-                           (UiLayout*)self->vtable->getCell(self, self->unk_1A, self->unk_1B) == cell) {
+                } else if (FUN_0060a640(self) && (UiLayout*)self->GetCell(self->unk_1A[0], self->unk_1A[1]) == cell) {
                     order = 3;
                 } else {
                     order = 2;
@@ -190,7 +189,7 @@ static inline bool HasMask(s32 slot) {
 }
 
 // Puts each item button's icon at its mask's cell, for the masks.
-void FUN_0059f49c(ItemScreen* self) {
+void FUN_0059f49c(MasksScreen* self) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
@@ -212,7 +211,7 @@ void FUN_0059f49c(ItemScreen* self) {
             }
         }
     end:
-        FUN_005c1ea4(self, i, found, &((MasksScreen*)self)->cellPos[r][c]);
+        FUN_005c1ea4(self, i, found, &self->cellPos[r][c]);
     }
 }
 
@@ -228,7 +227,7 @@ void MasksScreen::InitLayouts(UiScreenContext* context) {
         unk_CC = UiLayout_FindPlayer(page, "leftPaneTransition");
         unk_C4 = UiLayout_FindAnim(page, "in_menu_mask_anim");
         unk_C8 = UiLayout_FindAnim(page, "out_menu_mask_anim");
-        FUN_005c0f74((ItemScreen*)this, page, this);
+        FUN_005c0f74(this, page, this);
     }
     FindSpots();
     for (s32 i = 0; i < 24; i++) {
@@ -243,15 +242,15 @@ void MasksScreen::InitLayouts(UiScreenContext* context) {
         cellPos[(s32)i / 6][(s32)i % 6] = ((PlaceElement*)spots[i]->element)->pos;
     }
     unk_BC = 0;
-    FUN_005a008c((ItemScreen*)this);
-    FUN_005c2674((ItemScreen*)this, context);
+    FUN_005a008c(this);
+    FUN_005c2674(this, context);
     if (GetUnk9D()) {
         UiAnimPlayer_Play(unk_CC, unk_C4, 0, 0.0f);
-        FUN_005bfd68((ItemScreen*)this, context, 1, 0);
+        FUN_005bfd68(this, context, 1, 0);
     } else {
         FUN_00191e88(unk_CC, unk_C8, 0.0f);
-        FUN_0059f49c((ItemScreen*)this);
-        FUN_005bfd68((ItemScreen*)this, context, 2, 0);
+        FUN_0059f49c(this);
+        FUN_005bfd68(this, context, 2, 0);
     }
 }
 #endif
@@ -259,7 +258,7 @@ void MasksScreen::InitLayouts(UiScreenContext* context) {
 #ifdef NON_MATCHING
 // About 19 words off. It matches with the call in a helper that reads the touch position through two getters. Nothing
 // shows the game has them, so that is steering (CONTRIBUTING section 6).
-void FUN_0059f2dc(ItemScreen* self, UiScreenContext* context, const TouchInput* touch, f32 step) {
+void FUN_0059f2dc(MasksScreen* self, UiScreenContext* context, const TouchInput* touch, f32 step) {
     if (self->page != NULL) {
         ((Unk63C814*)self->page)
             ->vfunc_14(step, touch->status.x, touch->status.y, TouchInput_GetPressed(touch) != 0,

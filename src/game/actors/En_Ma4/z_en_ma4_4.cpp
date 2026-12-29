@@ -3,6 +3,7 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Ma4/z_en_ma4.c.
  * EnMa4_HorsebackGameWait is NON_MATCHING: see the comment on it. `this` is `self`. */
 #include "game/actors/En_Ma4/z_en_ma4.h"
+#include "sound/seq_player_mgr.h"
 
 extern "C" {
 

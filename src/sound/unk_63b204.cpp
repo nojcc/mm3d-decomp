@@ -3,10 +3,7 @@
  * (0x60B8D4). Slot 0 is not defined here, so this file does not emit the vtable. No assert string names the file.
  * Written from the game's code. */
 #include "sound/archive.h"
-
-inline void* operator new(size_t, void* p) throw() {
-    return p;
-}
+#include "sound/placement_new.h"
 
 // The file itself, or else the one with its id in one of the groups that are in the archive.
 void* Unk63B204::vfunc_08(u32 fileId) {

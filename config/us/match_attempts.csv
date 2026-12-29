@@ -15248,3 +15248,15 @@ run,address,name,outcome,words_off,reason
 77,00502a3c,FUN_00502a3c,near_miss,89,takes PlayState; the game does not load the flags again after each store
 77,003a5148,EnRailgibud_TurnAwayAndShakeHead,near_miss,23,EnRailgibud_SetupWalkToHome comes from z_en_railgibud.h; the game saves fewer registers
 77,003d5b2c,EnTalkGibud_AttemptPlayerFreeze,near_miss,57,EnTalkGibud_SetupWalkToPlayer comes from z_en_talk_gibud.h; the game inlines it and armcc calls it here
+77,00168284,FUN_00168284,match,0,the constructor of Unk168050 (the shared type): clears its four pairs; in src/game/unsorted/unk_168050_ctor.cpp
+77,005acd34,FUN_005acd34,near_miss,5,"matched with each mark's two words copied as one local pair struct, a second type for what UiWidget already describes; ruled out as steering (CONTRIBUTING section 6), so the clean form with UiWidget is in the file: the game stores the pair with one strd at 0x5ACD68, armcc with two stores; tried UiWidget_Hide and SetVisible, each in place and through a pointer"
+77,005f5c04,FUN_005f5c04,match,0,"plays its other animation, with the shared UiWidget in place of a local pair struct; in src/game/unsorted/play_other_animation.cpp"
+77,0059de40,FUN_0059de40,match,0,the constructor of the map entry at vtable 0x639ED4 (Unk60A214); in src/game/unsorted/map_entry_ctor.cpp
+77,00130a20,FUN_00130a20,match,0,SeqPlayerHandle's constructor (include/z3Daudio.h), kept out of line by its calls; in src/game/unsorted/seq_player_mgr_restore_bgm.cpp
+77,00130a2c,FUN_00130a2c,match,0,SeqPlayerHandle's destructor (include/z3Daudio.h), kept out of line by its calls; in src/game/unsorted/seq_player_mgr_dtor.cpp
+77,00571060,FUN_00571060,match,0,the action of the actor FUN_0049cabc sets up: steps its skeleton's animation; in src/game/unsorted/skeleton_face_and_shadow.cpp
+77,001563c0,FUN_001563c0,match,0,"the constructor of the model class at vtable 0x63BBB4 (Unk63BBB4), its first fields set in a base class; in src/game/grezzo/class_0063bbb4_ctor.cpp"
+77,00141408,FUN_00141408,match,0,the constructor of the model class at vtable 0x63BE00 (Unk63BE00); in src/game/grezzo/class_0063be00_ctor.cpp
+77,00223d74,FUN_00223d74,match,0,PlayerSkelAnime's constructor; in src/game/grezzo/player_skel_anime_ctor.cpp
+77,00614c70,FUN_00614c70,match,0,a button held on UiDialogLayout: slot 1 of its listener (the vtable at 0x63CA5C); in src/game/grezzo/class_0063ca20.cpp
+77,00615728,FUN_00615728,match,0,"a button pressed on the map screen, handed on to an inline member as 0x6158AC's is: slot 0 of its listener; in src/game/grezzo/class_00639e04.cpp"

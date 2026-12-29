@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 15.029456,
+    "fuzzy_match_percent": 15.024939,
     "total_code": "5311942",
-    "matched_code": "798356",
-    "matched_code_percent": 15.029456,
+    "matched_code": "798116",
+    "matched_code_percent": 15.024938,
     "matched_data_percent": 100.0,
     "total_functions": 17619,
-    "matched_functions": 7695,
-    "matched_functions_percent": 43.674442,
+    "matched_functions": 7694,
+    "matched_functions_percent": 43.668766,
     "complete_data_percent": 100.0,
-    "total_units": 3891
+    "total_units": 3889
   },
   "units": [
     {
@@ -78912,12 +78912,12 @@
       "name": "src/game/grezzo/class_00639e04",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "96",
-        "matched_code": "96",
+        "total_code": "224",
+        "matched_code": "224",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "matched_functions": 1,
+        "total_functions": 2,
+        "matched_functions": 2,
         "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
@@ -78936,20 +78936,30 @@
           "metadata": {}
         },
         {
-          "name": "i._ZThn4_N9Unk639E048vfunc_04EP13UiStateLayoutffbP15UiScreenContext",
-          "size": "100",
+          "name": "i",
+          "size": "232",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "_ZThn4_N9Unk639E048vfunc_04EP13UiStateLayoutffbP15UiScreenContext",
+          "name": "_ZThn4_N9MapScreen8vfunc_00EP13UiStateLayoutffP15UiScreenContext",
+          "size": "128",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "demangled_name": "{virtual override thunk({offset(-4)}, MapScreen::vfunc_00(UiStateLayout*, float, float, UiScreenContext*))}"
+          },
+          "address": "0"
+        },
+        {
+          "name": "_ZThn4_N9MapScreen8vfunc_04EP13UiStateLayoutffbP15UiScreenContext",
           "size": "96",
           "fuzzy_match_percent": 100.0,
           "metadata": {
-            "demangled_name": "{virtual override thunk({offset(-4)}, Unk639E04::vfunc_04(UiStateLayout*, float, float, bool, UiScreenContext*))}"
+            "demangled_name": "{virtual override thunk({offset(-4)}, MapScreen::vfunc_04(UiStateLayout*, float, float, bool, UiScreenContext*))}"
           },
-          "address": "0"
+          "address": "132"
         }
       ],
       "metadata": {
@@ -81021,29 +81031,29 @@
       ],
       "functions": [
         {
-          "name": "_ZN9Unk63A7FC6UpdateEP15UiScreenContext",
+          "name": "_ZN10ItemScreen6UpdateEP15UiScreenContext",
           "size": "4",
           "fuzzy_match_percent": 100.0,
           "metadata": {
-            "demangled_name": "Unk63A7FC::Update(UiScreenContext*)"
+            "demangled_name": "ItemScreen::Update(UiScreenContext*)"
           },
           "address": "0"
         },
         {
-          "name": "_ZThn32_N9Unk63A7FC8OnButtonEP13UiStateLayoutffbbP15UiScreenContext",
+          "name": "_ZThn32_N10ItemScreen8OnButtonEP13UiStateLayoutffbbP15UiScreenContext",
           "size": "24",
           "fuzzy_match_percent": 100.0,
           "metadata": {
-            "demangled_name": "{virtual override thunk({offset(-32)}, Unk63A7FC::OnButton(UiStateLayout*, float, float, bool, bool, UiScreenContext*))}"
+            "demangled_name": "{virtual override thunk({offset(-32)}, ItemScreen::OnButton(UiStateLayout*, float, float, bool, bool, UiScreenContext*))}"
           },
           "address": "4"
         },
         {
-          "name": "_ZThn32_N9Unk63A7FC8vfunc_04EP13UiStateLayoutffbP15UiScreenContext",
+          "name": "_ZThn32_N10ItemScreen8vfunc_04EP13UiStateLayoutffbP15UiScreenContext",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {
-            "demangled_name": "{virtual override thunk({offset(-32)}, Unk63A7FC::vfunc_04(UiStateLayout*, float, float, bool, UiScreenContext*))}"
+            "demangled_name": "{virtual override thunk({offset(-32)}, ItemScreen::vfunc_04(UiStateLayout*, float, float, bool, UiScreenContext*))}"
           },
           "address": "28"
         }
@@ -81084,7 +81094,7 @@
           "metadata": {}
         },
         {
-          "name": "i._ZN9Unk63A7FCC2Ev",
+          "name": "i._ZN10ItemScreenC2Ev",
           "size": "60",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
@@ -81092,11 +81102,11 @@
       ],
       "functions": [
         {
-          "name": "_ZN9Unk63A7FCC2Ev",
+          "name": "_ZN10ItemScreenC2Ev",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {
-            "demangled_name": "Unk63A7FC::Unk63A7FC()"
+            "demangled_name": "ItemScreen::ItemScreen()"
           },
           "address": "0"
         }
@@ -84588,6 +84598,59 @@
       }
     },
     {
+      "name": "src/game/grezzo/class_0063bbb4_ctor",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "152",
+        "matched_code": "152",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "metadata": {}
+        },
+        {
+          "name": "i._ZN9Unk63BBB4C1EP14Unk63BCE4Owner",
+          "size": "156",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "_ZN9Unk63BBB4C1EP14Unk63BCE4Owner",
+          "size": "152",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "demangled_name": "Unk63BBB4::Unk63BBB4(Unk63BCE4Owner*)"
+          },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/game/grezzo/class_0063bbb4_ctor.cpp",
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": false
+      }
+    },
+    {
       "name": "src/game/grezzo/class_0063bbb4_inline",
       "measures": {
         "fuzzy_match_percent": 100.0,
@@ -85629,6 +85692,59 @@
       ],
       "metadata": {
         "source_path": "src/game/grezzo/class_0063be00.cpp",
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": false
+      }
+    },
+    {
+      "name": "src/game/grezzo/class_0063be00_ctor",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "28",
+        "matched_code": "28",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "metadata": {}
+        },
+        {
+          "name": "i._ZN9Unk63BE00C1EP14Unk63BCE4Owner",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "_ZN9Unk63BE00C1EP14Unk63BCE4Owner",
+          "size": "28",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "demangled_name": "Unk63BE00::Unk63BE00(Unk63BCE4Owner*)"
+          },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/game/grezzo/class_0063be00_ctor.cpp",
         "progress_categories": [
           "game"
         ],
@@ -89228,12 +89344,12 @@
       "name": "src/game/grezzo/class_0063ca20",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "364",
-        "matched_code": "364",
+        "total_code": "508",
+        "matched_code": "508",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
-        "matched_functions": 2,
+        "total_functions": 3,
+        "matched_functions": 3,
         "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
@@ -89253,7 +89369,7 @@
         },
         {
           "name": "i",
-          "size": "364",
+          "size": "508",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -89274,6 +89390,15 @@
             "demangled_name": "UiDialogLayout::vfunc_20()"
           },
           "address": "200"
+        },
+        {
+          "name": "_ZThn368_N14UiDialogLayout8vfunc_04EP13UiStateLayoutffbP15UiScreenContext",
+          "size": "144",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "demangled_name": "{virtual override thunk({offset(-368)}, UiDialogLayout::vfunc_04(UiStateLayout*, float, float, bool, UiScreenContext*))}"
+          },
+          "address": "364"
         }
       ],
       "metadata": {
@@ -96094,6 +96219,59 @@
       }
     },
     {
+      "name": "src/game/grezzo/player_skel_anime_ctor",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "40",
+        "matched_code": "40",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "metadata": {}
+        },
+        {
+          "name": "i._ZN15PlayerSkelAnimeC1Ev",
+          "size": "44",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "_ZN15PlayerSkelAnimeC1Ev",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "demangled_name": "PlayerSkelAnime::PlayerSkelAnime()"
+          },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/game/grezzo/player_skel_anime_ctor.cpp",
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": false
+      }
+    },
+    {
       "name": "src/game/grezzo/schedule_screen",
       "measures": {
         "fuzzy_match_percent": 100.0,
@@ -97238,59 +97416,6 @@
       ],
       "metadata": {
         "source_path": "src/game/grezzo/unk_15112c.cpp",
-        "progress_categories": [
-          "game"
-        ],
-        "auto_generated": false
-      }
-    },
-    {
-      "name": "src/game/grezzo/unk_1563c0",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "total_code": "152",
-        "matched_code": "152",
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "matched_functions": 1,
-        "matched_functions_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "metadata": {}
-        },
-        {
-          "name": "i._ZN9Unk1563C0C1EPv",
-          "size": "156",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "_ZN9Unk1563C0C1EPv",
-          "size": "152",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {
-            "demangled_name": "Unk1563C0::Unk1563C0(void*)"
-          },
-          "address": "0"
-        }
-      ],
-      "metadata": {
-        "source_path": "src/game/grezzo/unk_1563c0.cpp",
         "progress_categories": [
           "game"
         ],
@@ -107874,12 +107999,12 @@
       "name": "src/game/unsorted/call_return_self",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "120",
-        "matched_code": "120",
+        "total_code": "100",
+        "matched_code": "100",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 6,
-        "matched_functions": 6,
+        "total_functions": 5,
+        "matched_functions": 5,
         "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
@@ -107899,7 +108024,7 @@
         },
         {
           "name": "i",
-          "size": "120",
+          "size": "100",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -107939,15 +108064,6 @@
           "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "80"
-        },
-        {
-          "name": "_ZN15SeqPlayerHandleD1Ev",
-          "size": "20",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {
-            "demangled_name": "SeqPlayerHandle::~SeqPlayerHandle()"
-          },
-          "address": "100"
         }
       ],
       "metadata": {
@@ -111076,57 +111192,6 @@
       ],
       "metadata": {
         "source_path": "src/game/unsorted/clear_names_f8.cpp",
-        "progress_categories": [
-          "game"
-        ],
-        "auto_generated": false
-      }
-    },
-    {
-      "name": "src/game/unsorted/clear_six_words_halfword",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "total_code": "36",
-        "matched_code": "36",
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "matched_functions": 1,
-        "matched_functions_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "metadata": {}
-        },
-        {
-          "name": "i.FUN_00168284",
-          "size": "36",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "FUN_00168284",
-          "size": "36",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {},
-          "address": "0"
-        }
-      ],
-      "metadata": {
-        "source_path": "src/game/unsorted/clear_six_words_halfword.cpp",
         "progress_categories": [
           "game"
         ],
@@ -143841,13 +143906,10 @@
       "name": "src/game/unsorted/hide_marks_then_animate",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "240",
-        "matched_code": "240",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "matched_functions": 1,
         "matched_functions_percent": 100.0,
+        "complete_code_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -143863,21 +143925,6 @@
         {
           "name": ".text",
           "metadata": {}
-        },
-        {
-          "name": "i.FUN_005acd34",
-          "size": "240",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "FUN_005acd34",
-          "size": "240",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {},
-          "address": "0"
         }
       ],
       "metadata": {
@@ -150784,7 +150831,7 @@
           "metadata": {}
         },
         {
-          "name": "i._ZN9Unk59DE40C1Ev",
+          "name": "i._ZN9Unk60A214C1Ev",
           "size": "116",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
@@ -150792,11 +150839,11 @@
       ],
       "functions": [
         {
-          "name": "_ZN9Unk59DE40C1Ev",
+          "name": "_ZN9Unk60A214C1Ev",
           "size": "112",
           "fuzzy_match_percent": 100.0,
           "metadata": {
-            "demangled_name": "Unk59DE40::Unk59DE40()"
+            "demangled_name": "Unk60A214::Unk60A214()"
           },
           "address": "0"
         }
@@ -156825,12 +156872,12 @@
       "name": "src/game/unsorted/offset_tails",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "72",
-        "matched_code": "72",
+        "total_code": "64",
+        "matched_code": "64",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 9,
-        "matched_functions": 9,
+        "total_functions": 8,
+        "matched_functions": 8,
         "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
@@ -156850,7 +156897,7 @@
         },
         {
           "name": "i",
-          "size": "72",
+          "size": "64",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -156906,18 +156953,11 @@
           "address": "48"
         },
         {
-          "name": "FUN_00571060",
-          "size": "8",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {},
-          "address": "56"
-        },
-        {
           "name": "FUN_0057c440",
           "size": "8",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "64"
+          "address": "56"
         }
       ],
       "metadata": {
@@ -164200,57 +164240,6 @@
       ],
       "metadata": {
         "source_path": "src/game/unsorted/post_limb_draw_translation.cpp",
-        "progress_categories": [
-          "game"
-        ],
-        "auto_generated": false
-      }
-    },
-    {
-      "name": "src/game/unsorted/press_current_window",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "total_code": "144",
-        "matched_code": "144",
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "matched_functions": 1,
-        "matched_functions_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "metadata": {}
-        },
-        {
-          "name": "i.FUN_00614c70",
-          "size": "144",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "FUN_00614c70",
-          "size": "144",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {},
-          "address": "0"
-        }
-      ],
-      "metadata": {
-        "source_path": "src/game/unsorted/press_current_window.cpp",
         "progress_categories": [
           "game"
         ],
@@ -172459,57 +172448,6 @@
       }
     },
     {
-      "name": "src/game/unsorted/select_button_in_state_4",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "total_code": "128",
-        "matched_code": "128",
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "matched_functions": 1,
-        "matched_functions_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "metadata": {}
-        },
-        {
-          "name": "i.FUN_00615728",
-          "size": "132",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "FUN_00615728",
-          "size": "128",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {},
-          "address": "0"
-        }
-      ],
-      "metadata": {
-        "source_path": "src/game/unsorted/select_button_in_state_4.cpp",
-        "progress_categories": [
-          "game"
-        ],
-        "auto_generated": false
-      }
-    },
-    {
       "name": "src/game/unsorted/self_plus_word",
       "measures": {
         "fuzzy_match_percent": 100.0,
@@ -172763,59 +172701,6 @@
       }
     },
     {
-      "name": "src/game/unsorted/seq_player_handle_ctor",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "total_code": "12",
-        "matched_code": "12",
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "matched_functions": 1,
-        "matched_functions_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "metadata": {}
-        },
-        {
-          "name": "i._ZN15SeqPlayerHandleC1Ev",
-          "size": "12",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "_ZN15SeqPlayerHandleC1Ev",
-          "size": "12",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {
-            "demangled_name": "SeqPlayerHandle::SeqPlayerHandle()"
-          },
-          "address": "0"
-        }
-      ],
-      "metadata": {
-        "source_path": "src/game/unsorted/seq_player_handle_ctor.cpp",
-        "progress_categories": [
-          "game"
-        ],
-        "auto_generated": false
-      }
-    },
-    {
       "name": "src/game/unsorted/seq_player_handle_stop",
       "measures": {
         "fuzzy_match_percent": 100.0,
@@ -172958,12 +172843,12 @@
       "name": "src/game/unsorted/seq_player_mgr_dtor",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "68",
-        "matched_code": "68",
+        "total_code": "88",
+        "matched_code": "88",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "matched_functions": 1,
+        "total_functions": 2,
+        "matched_functions": 2,
         "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
@@ -172982,8 +172867,8 @@
           "metadata": {}
         },
         {
-          "name": "i._ZN12SeqPlayerMgrD1Ev",
-          "size": "72",
+          "name": "i",
+          "size": "92",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -172997,6 +172882,15 @@
             "demangled_name": "SeqPlayerMgr::~SeqPlayerMgr()"
           },
           "address": "0"
+        },
+        {
+          "name": "_ZN15SeqPlayerHandleD1Ev",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "demangled_name": "SeqPlayerHandle::~SeqPlayerHandle()"
+          },
+          "address": "72"
         }
       ],
       "metadata": {
@@ -173202,12 +173096,12 @@
       "name": "src/game/unsorted/seq_player_mgr_restore_bgm",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "424",
-        "matched_code": "424",
+        "total_code": "436",
+        "matched_code": "436",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
-        "matched_functions": 2,
+        "total_functions": 3,
+        "matched_functions": 3,
         "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
@@ -173227,7 +173121,7 @@
         },
         {
           "name": "i",
-          "size": "464",
+          "size": "476",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -173250,6 +173144,15 @@
             "demangled_name": "SeqPlayerMgr::SeqPlayerMgr()"
           },
           "address": "392"
+        },
+        {
+          "name": "_ZN15SeqPlayerHandleC1Ev",
+          "size": "12",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "demangled_name": "SeqPlayerHandle::SeqPlayerHandle()"
+          },
+          "address": "464"
         }
       ],
       "metadata": {
@@ -177879,12 +177782,12 @@
       "name": "src/game/unsorted/skeleton_face_and_shadow",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "204",
-        "matched_code": "204",
+        "total_code": "212",
+        "matched_code": "212",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "matched_functions": 1,
+        "total_functions": 2,
+        "matched_functions": 2,
         "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
@@ -177903,8 +177806,8 @@
           "metadata": {}
         },
         {
-          "name": "i.FUN_0049cabc",
-          "size": "204",
+          "name": "i",
+          "size": "212",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -177916,6 +177819,13 @@
           "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
+        },
+        {
+          "name": "FUN_00571060",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "204"
         }
       ],
       "metadata": {
@@ -190219,6 +190129,59 @@
       }
     },
     {
+      "name": "src/game/unsorted/unk_168050_ctor",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "36",
+        "matched_code": "36",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "metadata": {}
+        },
+        {
+          "name": "i._ZN9Unk168050C1Ev",
+          "size": "36",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "_ZN9Unk168050C1Ev",
+          "size": "36",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {
+            "demangled_name": "Unk168050::Unk168050()"
+          },
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/game/unsorted/unk_168050_ctor.cpp",
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": false
+      }
+    },
+    {
       "name": "src/game/unsorted/unk_17f1f4",
       "measures": {
         "fuzzy_match_percent": 100.0,
@@ -193685,64 +193648,6 @@
       ],
       "metadata": {
         "source_path": "src/game/unsorted/voice_may_start.cpp",
-        "progress_categories": [
-          "game"
-        ],
-        "auto_generated": false
-      }
-    },
-    {
-      "name": "src/game/unsorted/vtable_store_after_base",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "total_code": "68",
-        "matched_code": "68",
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "total_functions": 2,
-        "matched_functions": 2,
-        "matched_functions_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".bss",
-          "metadata": {}
-        },
-        {
-          "name": ".data",
-          "metadata": {}
-        },
-        {
-          "name": ".text",
-          "metadata": {}
-        },
-        {
-          "name": "i",
-          "size": "76",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "FUN_00141408",
-          "size": "28",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {},
-          "address": "0"
-        },
-        {
-          "name": "FUN_00223d74",
-          "size": "40",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {},
-          "address": "32"
-        }
-      ],
-      "metadata": {
-        "source_path": "src/game/unsorted/vtable_store_after_base.cpp",
         "progress_categories": [
           "game"
         ],
@@ -214711,20 +214616,20 @@
       ],
       "functions": [
         {
-          "name": "_ZN9Unk63B07C8vfunc_10EPvS0_iRKa",
+          "name": "_ZN9Unk63B07C8vfunc_10EP15SeqPlayerHandleiP13Unk165438InfoRKa",
           "size": "64",
           "fuzzy_match_percent": 100.0,
           "metadata": {
-            "demangled_name": "Unk63B07C::vfunc_10(void*, void*, int, signed char const&)"
+            "demangled_name": "Unk63B07C::vfunc_10(SeqPlayerHandle*, int, Unk165438Info*, signed char const&)"
           },
           "address": "0"
         },
         {
-          "name": "_ZN9Unk63B07C8vfunc_14EPvS0_iS0_RKa",
+          "name": "_ZN9Unk63B07C8vfunc_14EP15SeqPlayerHandleiP13Unk165438InfoPvRKa",
           "size": "68",
           "fuzzy_match_percent": 100.0,
           "metadata": {
-            "demangled_name": "Unk63B07C::vfunc_14(void*, void*, int, void*, signed char const&)"
+            "demangled_name": "Unk63B07C::vfunc_14(SeqPlayerHandle*, int, Unk165438Info*, void*, signed char const&)"
           },
           "address": "64"
         }
@@ -215046,11 +214951,11 @@
           "address": "0"
         },
         {
-          "name": "_ZN9Unk63B2388vfunc_08EPvS0_ii",
+          "name": "_ZN9Unk63B2388vfunc_08EP15SeqPlayerHandleiiP13Unk165438Info",
           "size": "48",
           "fuzzy_match_percent": 100.0,
           "metadata": {
-            "demangled_name": "Unk63B238::vfunc_08(void*, void*, int, int)"
+            "demangled_name": "Unk63B238::vfunc_08(SeqPlayerHandle*, int, int, Unk165438Info*)"
           },
           "address": "212"
         }
@@ -220332,28 +220237,12 @@
           "address": "50600"
         },
         {
-          "name": "_ZN18SeqPlayerMgrUnk3B4C1Ev",
-          "size": "332",
-          "metadata": {
-            "demangled_name": "SeqPlayerMgrUnk3B4::SeqPlayerMgrUnk3B4()"
-          },
-          "address": "50664"
-        },
-        {
-          "name": "_ZN18SeqPlayerMgrUnk3B4D1Ev",
-          "size": "28",
-          "metadata": {
-            "demangled_name": "SeqPlayerMgrUnk3B4::~SeqPlayerMgrUnk3B4()"
-          },
-          "address": "51020"
-        },
-        {
           "name": "_ZN9Unk1329A8C1Ev",
           "size": "124",
           "metadata": {
             "demangled_name": "Unk1329A8::Unk1329A8()"
           },
-          "address": "51060"
+          "address": "50664"
         },
         {
           "name": "_ZN9Unk132A2CC1Ev",
@@ -220361,7 +220250,7 @@
           "metadata": {
             "demangled_name": "Unk132A2C::Unk132A2C()"
           },
-          "address": "51192"
+          "address": "50796"
         },
         {
           "name": "_ZN9Unk1330E4C1Ev",
@@ -220369,7 +220258,7 @@
           "metadata": {
             "demangled_name": "Unk1330E4::Unk1330E4()"
           },
-          "address": "51252"
+          "address": "50856"
         },
         {
           "name": "_ZN9Unk1353B8D1Ev",
@@ -220377,7 +220266,23 @@
           "metadata": {
             "demangled_name": "Unk1353B8::~Unk1353B8()"
           },
-          "address": "51512"
+          "address": "51116"
+        },
+        {
+          "name": "_ZN9Unk63B238C1Ev",
+          "size": "332",
+          "metadata": {
+            "demangled_name": "Unk63B238::Unk63B238()"
+          },
+          "address": "51164"
+        },
+        {
+          "name": "_ZN9Unk63B238D1Ev",
+          "size": "28",
+          "metadata": {
+            "demangled_name": "Unk63B238::~Unk63B238()"
+          },
+          "address": "51520"
         },
         {
           "name": "_ZN9Unk63C0C8C1Ev",
@@ -268954,9 +268859,9 @@
     {
       "name": "asm/text_5a0000",
       "measures": {
-        "total_code": "52584",
+        "total_code": "52824",
         "matched_data_percent": 100.0,
-        "total_functions": 109,
+        "total_functions": 110,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -268975,7 +268880,7 @@
         },
         {
           "name": "i",
-          "size": "53056",
+          "size": "53296",
           "metadata": {}
         }
       ],
@@ -269425,100 +269330,106 @@
           "address": "29356"
         },
         {
+          "name": "FUN_005acd34",
+          "size": "240",
+          "metadata": {},
+          "address": "29664"
+        },
+        {
           "name": "FUN_005ace24",
           "size": "572",
           "metadata": {},
-          "address": "29664"
+          "address": "29904"
         },
         {
           "name": "FUN_005ad060",
           "size": "320",
           "metadata": {},
-          "address": "30236"
+          "address": "30476"
         },
         {
           "name": "FUN_005adde4",
           "size": "148",
           "metadata": {},
-          "address": "30564"
+          "address": "30804"
         },
         {
           "name": "FUN_005ade7c",
           "size": "2660",
           "metadata": {},
-          "address": "30716"
+          "address": "30956"
         },
         {
           "name": "FUN_005ae970",
           "size": "1132",
           "metadata": {},
-          "address": "33376"
+          "address": "33616"
         },
         {
           "name": "FUN_005aeddc",
           "size": "192",
           "metadata": {},
-          "address": "34508"
+          "address": "34748"
         },
         {
           "name": "FUN_005aee9c",
           "size": "1744",
           "metadata": {},
-          "address": "34700"
+          "address": "34940"
         },
         {
           "name": "FUN_005af5cc",
           "size": "328",
           "metadata": {},
-          "address": "36444"
+          "address": "36684"
         },
         {
           "name": "ItemScreen_SlotUsable",
           "size": "92",
           "metadata": {},
-          "address": "36772"
+          "address": "37012"
         },
         {
           "name": "ItemScreen_StepColumn",
           "size": "156",
           "metadata": {},
-          "address": "36876"
+          "address": "37116"
         },
         {
           "name": "OptionsScreen_Init",
           "size": "1732",
           "metadata": {},
-          "address": "37032"
+          "address": "37272"
         },
         {
           "name": "OptionsScreen_Update",
           "size": "1292",
           "metadata": {},
-          "address": "38796"
+          "address": "39036"
         },
         {
           "name": "ScheduleScreen_FillEntry",
           "size": "2652",
           "metadata": {},
-          "address": "40088"
+          "address": "40328"
         },
         {
           "name": "ScheduleScreen_FillPerson",
           "size": "2528",
           "metadata": {},
-          "address": "42752"
+          "address": "42992"
         },
         {
           "name": "ScheduleScreen_FillTable",
           "size": "3132",
           "metadata": {},
-          "address": "45280"
+          "address": "45520"
         },
         {
           "name": "ScheduleScreen_UpdateCommon",
           "size": "256",
           "metadata": {},
-          "address": "48412"
+          "address": "48652"
         },
         {
           "name": "_ZN10OcarinaMgr12FUN_005a0364Ev",
@@ -269526,7 +269437,7 @@
           "metadata": {
             "demangled_name": "OcarinaMgr::FUN_005a0364()"
           },
-          "address": "48668"
+          "address": "48908"
         },
         {
           "name": "_ZN10OcarinaMgr12FUN_005a0700Ev",
@@ -269534,7 +269445,7 @@
           "metadata": {
             "demangled_name": "OcarinaMgr::FUN_005a0700()"
           },
-          "address": "49412"
+          "address": "49652"
         },
         {
           "name": "_ZN10OcarinaMgr12FUN_005a0754Ejh",
@@ -269542,7 +269453,7 @@
           "metadata": {
             "demangled_name": "OcarinaMgr::FUN_005a0754(unsigned int, unsigned char)"
           },
-          "address": "49496"
+          "address": "49736"
         },
         {
           "name": "_ZN10OcarinaMgr12FUN_005a07ecEi",
@@ -269550,7 +269461,7 @@
           "metadata": {
             "demangled_name": "OcarinaMgr::FUN_005a07ec(int)"
           },
-          "address": "49648"
+          "address": "49888"
         },
         {
           "name": "_ZN12SeqPlayerMgr12FUN_005a9500Eiii",
@@ -269558,7 +269469,7 @@
           "metadata": {
             "demangled_name": "SeqPlayerMgr::FUN_005a9500(int, int, int)"
           },
-          "address": "49700"
+          "address": "49940"
         },
         {
           "name": "_ZN12SeqPlayerMgr12FUN_005a9558Eiii",
@@ -269566,7 +269477,7 @@
           "metadata": {
             "demangled_name": "SeqPlayerMgr::FUN_005a9558(int, int, int)"
           },
-          "address": "49788"
+          "address": "50028"
         },
         {
           "name": "_ZN12SeqPlayerMgr12FUN_005a98b0Eii",
@@ -269574,7 +269485,7 @@
           "metadata": {
             "demangled_name": "SeqPlayerMgr::FUN_005a98b0(int, int)"
           },
-          "address": "49876"
+          "address": "50116"
         },
         {
           "name": "_ZN12SeqPlayerMgr12FUN_005a9b18EP5Vec3fif",
@@ -269582,7 +269493,7 @@
           "metadata": {
             "demangled_name": "SeqPlayerMgr::FUN_005a9b18(Vec3f*, int, float)"
           },
-          "address": "50040"
+          "address": "50280"
         },
         {
           "name": "_ZN12SeqPlayerMgr12FUN_005a9bc4EP5Vec3fi",
@@ -269590,7 +269501,7 @@
           "metadata": {
             "demangled_name": "SeqPlayerMgr::FUN_005a9bc4(Vec3f*, int)"
           },
-          "address": "50100"
+          "address": "50340"
         },
         {
           "name": "_ZN12SeqPlayerMgr12FUN_005a9c9cEv",
@@ -269598,7 +269509,7 @@
           "metadata": {
             "demangled_name": "SeqPlayerMgr::FUN_005a9c9c()"
           },
-          "address": "50288"
+          "address": "50528"
         },
         {
           "name": "_ZN12SeqPlayerMgr12FUN_005a9d4cEif",
@@ -269606,7 +269517,7 @@
           "metadata": {
             "demangled_name": "SeqPlayerMgr::FUN_005a9d4c(int, float)"
           },
-          "address": "50464"
+          "address": "50704"
         },
         {
           "name": "_ZN9Unk63A0948vfunc_14Ev",
@@ -269614,7 +269525,7 @@
           "metadata": {
             "demangled_name": "Unk63A094::vfunc_14()"
           },
-          "address": "50536"
+          "address": "50776"
         },
         {
           "name": "_ZN9Unk63A19C8vfunc_08Ei",
@@ -269622,7 +269533,7 @@
           "metadata": {
             "demangled_name": "Unk63A19C::vfunc_08(int)"
           },
-          "address": "51716"
+          "address": "51956"
         },
         {
           "name": "_ZN9Unk63A19C8vfunc_14EiPi",
@@ -269630,7 +269541,7 @@
           "metadata": {
             "demangled_name": "Unk63A19C::vfunc_14(int, int*)"
           },
-          "address": "51732"
+          "address": "51972"
         },
         {
           "name": "_ZN9Unk63A19C8vfunc_18Ei",
@@ -269638,7 +269549,7 @@
           "metadata": {
             "demangled_name": "Unk63A19C::vfunc_18(int)"
           },
-          "address": "51792"
+          "address": "52032"
         },
         {
           "name": "_ZN9Unk63A19C8vfunc_20Ev",
@@ -269646,7 +269557,7 @@
           "metadata": {
             "demangled_name": "Unk63A19C::vfunc_20()"
           },
-          "address": "51808"
+          "address": "52048"
         },
         {
           "name": "_ZN9Unk63A2408vfunc_18Ev",
@@ -269654,7 +269565,7 @@
           "metadata": {
             "demangled_name": "Unk63A240::vfunc_18()"
           },
-          "address": "51824"
+          "address": "52064"
         },
         {
           "name": "_ZN9Unk63A2688vfunc_1CEv",
@@ -269662,7 +269573,7 @@
           "metadata": {
             "demangled_name": "Unk63A268::vfunc_1C()"
           },
-          "address": "52556"
+          "address": "52796"
         },
         {
           "name": "_ZN9Unk63A8AC8vfunc_2CEP15UiScreenContext",
@@ -269670,7 +269581,7 @@
           "metadata": {
             "demangled_name": "Unk63A8AC::vfunc_2C(UiScreenContext*)"
           },
-          "address": "53044"
+          "address": "53284"
         }
       ],
       "metadata": {
@@ -272248,10 +272159,10 @@
           "address": "42336"
         },
         {
-          "name": "_ZN9Unk63B07C8vfunc_08EPvS0_hi",
+          "name": "_ZN9Unk63B07C8vfunc_08EP15SeqPlayerHandleihP13Unk165438Info",
           "size": "52",
           "metadata": {
-            "demangled_name": "Unk63B07C::vfunc_08(void*, void*, unsigned char, int)"
+            "demangled_name": "Unk63B07C::vfunc_08(SeqPlayerHandle*, int, unsigned char, Unk165438Info*)"
           },
           "address": "43464"
         },
@@ -272288,10 +272199,10 @@
           "address": "43688"
         },
         {
-          "name": "_ZN9Unk63B23812FUN_005d20ccEPvS0_S0_P9Unk63B07Cii",
+          "name": "_ZN9Unk63B23812FUN_005d20ccEP15SeqPlayerHandleiPvP9Unk63B07CiP13Unk165438Info",
           "size": "3972",
           "metadata": {
-            "demangled_name": "Unk63B238::FUN_005d20cc(void*, void*, void*, Unk63B07C*, int, int)"
+            "demangled_name": "Unk63B238::FUN_005d20cc(SeqPlayerHandle*, int, void*, Unk63B07C*, int, Unk165438Info*)"
           },
           "address": "43744"
         },
@@ -280754,16 +280665,16 @@
       "id": "game",
       "name": "Game",
       "measures": {
-        "fuzzy_match_percent": 15.118376,
+        "fuzzy_match_percent": 15.113826,
         "total_code": "5274720",
-        "matched_code": "797452",
-        "matched_code_percent": 15.118376,
+        "matched_code": "797212",
+        "matched_code_percent": 15.113826,
         "matched_data_percent": 100.0,
         "total_functions": 17287,
-        "matched_functions": 7677,
-        "matched_functions_percent": 44.409092,
+        "matched_functions": 7676,
+        "matched_functions_percent": 44.40331,
         "complete_data_percent": 100.0,
-        "total_units": 3844
+        "total_units": 3842
       }
     },
     {

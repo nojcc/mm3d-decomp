@@ -8,11 +8,12 @@
 #include "sound/unk_63b238.h"
 
 struct Unk63B07C {
-    virtual ~Unk63B07C();                                                              // [0] 0x1651FC, [1] 0
-    virtual u8 vfunc_08(void* arg1, void* arg2, u8 arg3, s32 arg4);                    // [2] 0x5D0F48
-    virtual void vfunc_0C();                                                           // [3] 0
-    virtual s32 vfunc_10(void* arg1, void* arg2, s32 arg3, const s8& arg4);            // [4] 0x5D0F08
-    virtual u8 vfunc_14(void* arg1, void* arg2, s32 arg3, void* arg4, const s8& arg5); // [5] 0x5D0F7C
+    virtual ~Unk63B07C();                                                                       // [0] 0x1651FC, [1] 0
+    virtual u8 vfunc_08(SeqPlayerHandle* handle, s32 id, u8 arg3, Unk165438Info* info);         // [2] 0x5D0F48
+    virtual void vfunc_0C();                                                                    // [3] 0
+    virtual s32 vfunc_10(SeqPlayerHandle* handle, s32 id, Unk165438Info* info, const s8& arg4); // [4] 0x5D0F08
+    virtual u8 vfunc_14(SeqPlayerHandle* handle, s32 id, Unk165438Info* info, void* arg4,
+                        const s8& arg5); // [5] 0x5D0F7C
 
     /* 0x04 */ Unk63B238* unk_04;
     /* 0x08 */ char unk_08[0x4C];

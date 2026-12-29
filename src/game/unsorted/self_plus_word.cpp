@@ -1,6 +1,6 @@
 /* armcc 5.04 b82 matched TU. */
 /* self plus a word, and a byte masked with a constant. No assert string names the file. */
-#include "global.h"
+#include "sdk/sound_archive.h"
 
 // A file with the offset of its data, from its start, at +4 (FUN_00180420's).
 struct Unk199584 {
@@ -14,20 +14,20 @@ uint32_t FUN_00126db0(char* self) {
     return *(uint8_t*)(self + 736) & 1;
 }
 
-char* FUN_00198bdc(char* self) {
-    return self + *(uint32_t*)(self + 4);
+void* FUN_00198bdc(Unk198BE8* self) {
+    return (char*)self + self->table04Offset;
 }
 
-char* FUN_0019900c(char* self) {
-    return self + *(uint32_t*)(self + 52);
+Unk1BD4CCTable* FUN_0019900c(Unk1BD4CC* self) {
+    return (Unk1BD4CCTable*)((char*)self + self->table2Offset);
 }
 
-char* FUN_00199018(char* self) {
-    return self + *(uint32_t*)(self + 60);
+Unk1BD4CCTable* FUN_00199018(Unk1BD4CC* self) {
+    return (Unk1BD4CCTable*)((char*)self + self->table3COffset);
 }
 
-char* FUN_00199024(char* self) {
-    return self + *(uint32_t*)(self + 44);
+Unk1BD4CCTable* FUN_00199024(Unk1BD4CC* self) {
+    return (Unk1BD4CCTable*)((char*)self + self->table4Offset);
 }
 
 char* FUN_00199584(Unk199584* file) {
@@ -50,16 +50,16 @@ char* FUN_0060bbf8(char* self) {
     return self + *(uint32_t*)(self + 4);
 }
 
-char* FUN_0060c5a4(char* self) {
-    return self + *(uint32_t*)(self + 36);
+Unk1BD4CCTable* FUN_0060c5a4(Unk1BD4CC* self) {
+    return (Unk1BD4CCTable*)((char*)self + self->table6Offset);
 }
 
-char* FUN_0060c5b0(char* self) {
-    return self + *(uint32_t*)(self + 28);
+Unk1BD4CCTable* FUN_0060c5b0(Unk1BD4CC* self) {
+    return (Unk1BD4CCTable*)((char*)self + self->table5Offset);
 }
 
-char* FUN_0060c5bc(char* self) {
-    return self + *(uint32_t*)(self + 20);
+Unk1BD4CCTable* FUN_0060c5bc(Unk1BD4CC* self) {
+    return (Unk1BD4CCTable*)((char*)self + self->tableOffset);
 }
 
 char* FUN_0060e9e8(char* self) {

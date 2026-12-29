@@ -7,6 +7,7 @@
  * func_8095AA70 also sets the shadow's scale to 36 (0x545148). */
 #include "game/actors/En_Owl/z_en_owl.h"
 #include "z3Daudio.h"
+#include "sound/seq_player_mgr.h"
 
 extern "C" {
 

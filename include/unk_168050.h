@@ -25,8 +25,10 @@ typedef struct Unk168050Obj {
     /* 0x2C8 */ s32 unk_2C8;
 } Unk168050Obj;
 
-// What FUN_00168284 clears and FUN_00168050 fills in.
+// FUN_00168050 fills it in.
 typedef struct Unk168050 {
+    Unk168050(); // 0x168284
+
     /* 0x00 */ Unk168050Obj* unk_00[2]; // the models
     /* 0x08 */ Unk79CEC0* unk_08[2];
     /* 0x10 */ Unk1F202C* unk_10[2];

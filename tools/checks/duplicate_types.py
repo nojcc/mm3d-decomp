@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""duplicate_types.py: one definition per type, one declaration per function and global, and fields instead of byte offsets.
+"""duplicate_types.py: one definition per type, macro and helper, one declaration per function and global, and fields
+instead of byte offsets.
 
     python3 tools/checks/duplicate_types.py                  check src/ and include/ against the allowlist
     python3 tools/checks/duplicate_types.py --base origin/main   also: the allowlist did not grow since that commit
     python3 tools/checks/duplicate_types.py --write          drop from the allowlist what is fixed
     python3 tools/checks/duplicate_types.py --list           print every case with its file and line
 
-It reads the source as text and counts four things:
+It reads the source as text and counts six things:
 
   type     a struct, class, union or enum name with more than one definition (value: how many)
   global   a global declared in more than one file, or with more than one type (value: how many files or types)
   function a function declared in more than one file; its definition does not count (value: how many files)
+  macro    a macro with a value defined in more than one file (value: how many files). An effect's names for its
+           registers (#define rScale regs[1]) do not count: they belong to their file, as in mm
+  helper   a static or inline function with a body in more than one file (value: how many files)
   offset   a fixed byte offset from a pointer, instead of a field: a cast through char* or u8* plus a
            constant, or a pointer plus a constant cast to another pointer type (key: the file, value: how many)
 
@@ -65,6 +69,9 @@ TYPEDEF = re.compile(r"\btypedef\s+(?:struct|union|enum)\s*([A-Za-z_]\w*)?\s*\{"
 # A prototype without its semicolon: what comes before the name, the name and the parameters.
 PROTOTYPE = re.compile(r"([^()=]*[\s*&])([A-Za-z_]\w*)\s*\((.*)\)\s*", re.S)
 NOT_A_TYPE = {"return", "typedef", "static", "using", "else", "goto", "delete", "new", "friend"}
+# A macro with a value, except an effect's name for one of its registers.
+MACRO = re.compile(r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)(?:\(|[ \t]+(?!regs\[)\S)", re.M)
+KINDS = ("type", "global", "function", "macro", "helper", "offset")
 EXTERN = re.compile(r"\bextern\s+(?!\")([^;{}()=]*?[\s*&])([A-Za-z_]\w*)\s*((?:\[[^\]]*\]\s*)*);")
 
 
@@ -117,22 +124,30 @@ def top_level(text):
     return "".join(out)
 
 
-def prototypes(text):
-    """(name, offset) of each function the text declares without defining it."""
-    found = []
+def signatures(text, after):
+    """(what comes before the name, name, parameters, offset) of each top-level function followed by after."""
     end = 0
     for part in re.split(r"([;{}])", top_level(text)):
         start = end + len(part) - len(part.lstrip())
         end += len(part)
-        proto = PROTOTYPE.fullmatch(part.strip())
-        if not proto or text[end : end + 1] != ";":
-            continue
-        words = re.findall(r"\w+", proto.group(1))
+        m = PROTOTYPE.fullmatch(part.strip())
+        if m and text[end : end + 1] == after:
+            yield m.group(1), m.group(2), m.group(3), start + m.start(2)
+
+
+def prototypes(text):
+    """(name, offset) of each function the text declares without defining it."""
+    found = []
+    for before, name, params, i in signatures(text, ";"):
         # void (*D_1[])(int); is a global that holds functions
-        if NOT_A_TYPE & set(words) or "::" in proto.group(1) or proto.group(3).startswith("*"):
-            continue
-        found.append((proto.group(2), start + proto.start(2)))
+        if not NOT_A_TYPE & set(re.findall(r"\w+", before)) and "::" not in before and not params.startswith("*"):
+            found.append((name, i))
     return found
+
+
+def helpers(text):
+    """(name, offset) of each static or inline function the text defines."""
+    return [(n, i) for before, n, _, i in signatures(text, "{") if re.search(r"\b(static|inline)\b", before)]
 
 
 def type_of(words, dims):
@@ -152,7 +167,7 @@ def offsets(text):
 
 def scan(paths, root=ROOT):
     """{kind: {name: [(path, line, detail)]}} for every definition, declaration and offset in the files."""
-    out = {k: collections.defaultdict(list) for k in ("type", "global", "function", "offset")}
+    out = {k: collections.defaultdict(list) for k in KINDS}
     for path in sorted(paths):
         with open(os.path.join(root, path), errors="replace") as f:
             text = blank(f.read())
@@ -166,6 +181,10 @@ def scan(paths, root=ROOT):
             out["global"][m.group(2)].append((path, line(m.start()), type_of(m.group(1), m.group(3))))
         for name, i in prototypes(text):
             out["function"][name].append((path, line(i), ""))
+        for m in MACRO.finditer(text):
+            out["macro"][m.group(1)].append((path, line(m.start()), ""))
+        for name, i in helpers(text):
+            out["helper"][name].append((path, line(i), ""))
         for i in offsets(text):
             out["offset"][path].append((path, line(i), ""))
     return out
@@ -178,10 +197,11 @@ def cases(found):
         n = max(len({p for p, _, _ in v}), len({t for _, _, t in v}))
         if n > 1:
             counts["global", name] = n
-    for name, v in found["function"].items():
-        files = {p for p, _, _ in v}
-        if len(files) > 1:
-            counts["function", name] = len(files)
+    for kind in ("function", "macro", "helper"):
+        for name, v in found[kind].items():
+            files = {p for p, _, _ in v}
+            if len(files) > 1:
+                counts[kind, name] = len(files)
     counts.update({("offset", n): len(v) for n, v in found["offset"].items()})
     return counts
 
@@ -192,11 +212,10 @@ def read(text):
 
 
 def write(path, allowed):
-    order = {"type": 0, "global": 1, "function": 2, "offset": 3}
     with open(path, "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(FIELDS)
-        for (kind, name), (count, why) in sorted(allowed.items(), key=lambda x: (order[x[0][0]], x[0][1])):
+        for (kind, name), (count, why) in sorted(allowed.items(), key=lambda x: (KINDS.index(x[0][0]), x[0][1])):
             w.writerow([kind, name, count, why])
 
 
@@ -207,9 +226,10 @@ def compare(counts, allowed):
     return new, fixed
 
 
-def grown(allowed, base):
-    """The entries of the allowlist that an earlier one does not cover; offsets may move between files."""
-    out = [k for k, (n, _) in allowed.items() if k[0] != "offset" and n > base.get(k, (0, ""))[0]]
+def grown(allowed, base, kinds=KINDS):
+    """The entries of the allowlist that an earlier one does not cover, for the kinds its check counted; offsets may
+    move between files."""
+    out = [k for k, (n, _) in allowed.items() if k[0] in kinds and k[0] != "offset" and n > base.get(k, (0, ""))[0]]
     total = [sum(n for (kind, _), (n, _) in a.items() if kind == "offset") for a in (allowed, base)]
     if total[0] > total[1]:
         out.append(("offset", "%d in all, %d before" % tuple(total)))
@@ -221,7 +241,7 @@ def describe(key, found):
     where = found[kind].get(name, [])
     if kind == "offset":
         return "%s: fixed byte offsets at lines %s" % (name, ", ".join(str(ln) for _, ln, _ in where))
-    if kind == "type":
+    if kind in ("type", "macro", "helper"):
         return "%s is defined %d times: %s" % (name, len(where), ", ".join("%s:%d" % w[:2] for w in where))
     if kind == "function" or len({t for _, _, t in where}) == 1:
         return "%s is declared in %d places: %s" % (name, len(where), ", ".join("%s:%d" % w[:2] for w in where))
@@ -262,24 +282,32 @@ def main():
         "%s %s is fixed or smaller: python3 tools/checks/duplicate_types.py --write" % k for k in sorted(fixed)
     ]
     if args.base:
-        r = subprocess.run(["git", "show", "%s:%s" % (args.base, ALLOWLIST)], cwd=ROOT, capture_output=True, text=True)
-        if r.returncode == 0:
-            problems += ["%s has a new entry: %s %s" % (ALLOWLIST, *k) for k in grown(allowed, read(r.stdout))]
+        old, check = (
+            subprocess.run(["git", "show", "%s:%s" % (args.base, f)], cwd=ROOT, capture_output=True, text=True)
+            for f in (ALLOWLIST, "tools/checks/duplicate_types.py")
+        )
+        if old.returncode == 0:
+            counted = [k for k in KINDS if '"%s"' % k in check.stdout]
+            problems += [
+                "%s has a new entry: %s %s" % (ALLOWLIST, *k) for k in grown(allowed, read(old.stdout), counted)
+            ]
     if problems:
         print("\n".join(problems))
         print(
-            "Define a type once, in the header that owns it; declare a function or global once, in a header; name the "
+            "Define a type, macro or helper once, in the header that owns it; declare a function or global once, in a header; name the "
             "field instead of its offset (docs/STYLE.md)."
         )
         return 1
     kinds = collections.Counter(k for k, _ in allowed)
     print(
-        "duplicate_types: nothing new; the allowlist has %d type name(s), %d global(s), %d function(s) and "
-        "%d byte offset(s) in %d file(s)"
+        "duplicate_types: nothing new; the allowlist has %d type name(s), %d global(s), %d function(s), "
+        "%d macro(s), %d helper(s) and %d byte offset(s) in %d file(s)"
         % (
             kinds["type"],
             kinds["global"],
             kinds["function"],
+            kinds["macro"],
+            kinds["helper"],
             sum(n for (k, _), (n, _) in allowed.items() if k == "offset"),
             kinds["offset"],
         )

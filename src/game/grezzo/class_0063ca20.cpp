@@ -42,8 +42,8 @@ void UiDialogLayout::vfunc_1C(void* arg) {
 
     Unk63C814::vfunc_1C(arg);
     for (i = 0; i < 6; i++) {
-        buttons[i] = (UiDialogButton*)(UiLayout_FindWidget(this, D_006564D8[i]))->layout;
-        buttons[i]->handler = this;
+        buttons[i] = (UiStateLayout*)(UiLayout_FindWidget(this, D_006564D8[i]))->layout;
+        buttons[i]->listener = this;
     }
     for (i = 0; i < 3; i++) {
         players[i] = UiLayout_FindPlayer(this, D_006564F0[i]);
@@ -88,4 +88,22 @@ extern "C" void FUN_005ff5e4(UiDialogLayout* self, s32 toEnd) {
             UiAnimPlayer_SetFrame(player, FUN_001c667c(player));
         }
     }
+}
+
+// Whether nothing is held on the pad or was just let go.
+static inline bool IsPadIdle(PlayState* play) {
+    return play->state.input[0].buttonsHeld == 0 && play->state.input[0].buttonsReleased == 0;
+}
+
+bool UiDialogLayout::vfunc_04(UiStateLayout* button, f32 x, f32 y, bool arg3, UiScreenContext* context) {
+    if (unk_210 > 0.0f || !IsPadIdle(unk_200) || unk_176) {
+        return false;
+    }
+    // Read before arg3 is tested (0x614CB4).
+    UiStateLayout* held = GetHeldButton();
+    if (arg3 && held == button && unk_200 != NULL) {
+        button->SetState(2);
+        return true;
+    }
+    return false;
 }

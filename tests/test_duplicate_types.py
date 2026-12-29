@@ -1,5 +1,5 @@
-"""tools/checks/duplicate_types.py: what it counts as a duplicate type, a repeated global or function and a byte
-offset, and an allowlist that can only shrink."""
+"""tools/checks/duplicate_types.py: what it counts as a duplicate type, macro or helper, a repeated global or
+function and a byte offset, and an allowlist that can only shrink."""
 
 import duplicate_types as dt
 
@@ -49,6 +49,22 @@ def test_definitions_calls_and_members_are_not_declarations(tmp_path):
     assert cases(tmp_path, a="extern void (*D_1[])(int);\n", b="extern void (*D_2)(int);\n") == {}
 
 
+def test_a_macro_defined_in_two_files_is_a_case(tmp_path):
+    a = "#ifndef A_H\n#define A_H\n#define LIMB_MAX 14\n#define SQ(x) ((x) * (x))\n#endif\n"
+    assert cases(tmp_path, a=a, b="#define LIMB_MAX 27\n") == {("macro", "LIMB_MAX"): 2}
+    assert cases(tmp_path, a=a, b="  # define SQ(y) (y * y)\n") == {("macro", "SQ"): 2}
+    assert cases(tmp_path, a=a, b="#define A_H\n// #define LIMB_MAX 14\n") == {}
+    assert cases(tmp_path, a="#define rScale regs[1]\n", b="#define rScale regs[2]\n") == {}
+
+
+def test_a_helper_defined_in_two_files_is_a_case(tmp_path):
+    a = 'extern "C" {\nstatic inline void Set(Foo* self,\n                       int x) {\n    self->x = x;\n}\n}\n'
+    assert cases(tmp_path, a=a, b="static void Set(Foo* self) {\n}\n") == {("helper", "Set"): 2}
+    assert cases(tmp_path, a=a, b="inline int Set() {\n}\n") == {("helper", "Set"): 2}
+    assert cases(tmp_path, a=a, b="static void Set(Foo* self);\nvoid Set(Bar* self) {\n}\n") == {}
+    assert cases(tmp_path, a=a, b="struct Bar {\n    static void Set() {\n    }\n};\n") == {}
+
+
 def test_fixed_byte_offsets_are_cases(tmp_path):
     a = "*(u32*)((char*)self + 0x1C) = 0;\n*(u8*)(&D_1 + 12) = 1;\nx = (u8*)self->unk_4 - 8;\n"
     assert cases(tmp_path, a=a) == {("offset", "a.cpp"): 3}
@@ -68,6 +84,12 @@ def test_the_allowlist_cannot_grow():
     assert dt.grown({("offset", "b.cpp"): (3, "")}, base) == []  # a moved file
     assert dt.grown({**base, ("type", "Bar"): (2, "")}, base) == [("type", "Bar")]
     assert dt.grown({("offset", "a.cpp"): (4, "")}, base) == [("offset", "4 in all, 3 before")]
+
+
+def test_a_kind_the_earlier_check_did_not_count_may_be_listed():
+    allowed = {("macro", "A"): (2, ""), ("type", "Foo"): (2, "")}
+    assert dt.grown(allowed, {}, ["type", "offset"]) == [("type", "Foo")]
+    assert dt.grown(allowed, {}) == [("macro", "A"), ("type", "Foo")]
 
 
 def test_write_only_shrinks(tmp_path):

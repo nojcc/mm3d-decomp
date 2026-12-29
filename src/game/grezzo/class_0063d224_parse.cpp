@@ -4,11 +4,6 @@
  * no zeldaret counterpart, and no assert string names the file. */
 #include "global.h"
 
-// The header's Make uses it, so it comes first.
-inline void* operator new(size_t, void* memory) throw() {
-    return memory;
-}
-
 #include "grezzo/class_0063d224.h"
 
 bool Unk63D224::Parse(u32 id, s32 language, UnkMessageValues* values) {

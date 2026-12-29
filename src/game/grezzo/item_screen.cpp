@@ -4,7 +4,7 @@
 #include "global.h"
 #include "grezzo/class_0063a7fc.h"
 
-void FUN_0059e17c(ItemScreen* self, UiScreenContext* context) {
+void FUN_0059e17c(ItemsScreen* self, UiScreenContext* context) {
     f32 step;
     u32 i;
 
@@ -36,14 +36,14 @@ Vec3f* FUN_0060a570(ItemsScreen* self, s32 column, s32 row) {
 }
 
 u8 FUN_0060a5a8(ItemsScreen* self, s32 column, s32 row) {
-    return ((ItemScreen*)self)->vtable->getGridItem(self, column, row);
+    return self->GetGridItem(column, row);
 }
 
 u8 FUN_00200e48(ItemScreen* self, s32 slot) {
     return Inventory_GetSlotItem(slot);
 }
 
-s32 FUN_0059e30c(ItemScreen* self, UiLayout* layout, s32* column, s32* row) {
+s32 FUN_0059e30c(ItemsScreen* self, UiLayout* layout, s32* column, s32* row) {
     s32 i;
 
     for (i = 0; i < 20; i++) {
@@ -74,7 +74,7 @@ s32 FUN_0059e4d4(ItemScreen* self, s32 item, s32* column, s32* row) {
         for (c = 0; c < 5; c++) {
             s32 slot = gCommonData.save.itemGrid[r][c]; // the grid holds slots, not items
 
-            if (self->vtable->getSlotItem(self, slot) == item) {
+            if (self->GetSlotItem(slot) == item) {
                 *column = c;
                 *row = r;
                 return true;
@@ -100,7 +100,7 @@ void FUN_0059edd8(ItemScreen* self, UiScreenContext* context) {
 void FUN_0059e084(ItemsScreen* self, UiScreenContext* context, u32 state, u32 last, s32 arg4) {
     u32 i;
 
-    FUN_005c0620((ItemScreen*)self, context, state, last, arg4);
+    FUN_005c0620(self, context, state, last, arg4);
     switch (last) {
         case 1:
         case 11:
@@ -109,7 +109,7 @@ void FUN_0059e084(ItemsScreen* self, UiScreenContext* context, u32 state, u32 la
             }
             break;
         case 10:
-            ((ItemScreen*)self)->unk_BC = 1;
+            self->unk_BC = 1;
             break;
         case 0:
         case 2:
@@ -132,18 +132,18 @@ void FUN_0059e084(ItemsScreen* self, UiScreenContext* context, u32 state, u32 la
         case 6:
         case 7:
         case 8:
-            ItemScreen_FillSlots((ItemScreen*)self);
+            ItemScreen_FillSlots(self);
             break;
         case 9:
             break;
         default:
             return;
     }
-    FUN_0059e3a4((ItemScreen*)self);
+    FUN_0059e3a4(self);
 }
 
 // The cell of D_00656010 is drawn over the rest, then the one under the cursor, then the second cell's.
-void ItemScreen_Draw(ItemScreen* self, UiScreenContext* context) {
+void ItemScreen_Draw(ItemsScreen* self, UiScreenContext* context) {
     u32 i;
 
     ItemScreen_DrawBase(self, context);
@@ -159,10 +159,9 @@ void ItemScreen_Draw(ItemScreen* self, UiScreenContext* context) {
 
                 if (cell == D_00656010) {
                     order = 7;
-                } else if ((UiLayout*)self->vtable->getCell(self, self->cursorColumn, self->cursorRow) == cell) {
+                } else if ((UiLayout*)self->GetCell(self->cell[0], self->cell[1]) == cell) {
                     order = 4;
-                } else if (FUN_0060a640(self) &&
-                           (UiLayout*)self->vtable->getCell(self, self->unk_1A, self->unk_1B) == cell) {
+                } else if (FUN_0060a640(self) && (UiLayout*)self->GetCell(self->unk_1A[0], self->unk_1A[1]) == cell) {
                     order = 3;
                 } else {
                     order = 2;
@@ -174,7 +173,7 @@ void ItemScreen_Draw(ItemScreen* self, UiScreenContext* context) {
 }
 
 // Puts each item button's icon at its item's cell, for the items on this screen.
-void FUN_0059e3a4(ItemScreen* self) {
+void FUN_0059e3a4(ItemsScreen* self) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
@@ -196,7 +195,7 @@ void FUN_0059e3a4(ItemScreen* self) {
             }
         }
     end:
-        FUN_005c1ea4(self, i, found, &((ItemsScreen*)self)->cellPos[r][c]);
+        FUN_005c1ea4(self, i, found, &self->cellPos[r][c]);
     }
 }
 
@@ -212,7 +211,7 @@ void ItemsScreen::InitLayouts(UiScreenContext* context) {
         unk_CC = UiLayout_FindPlayer(page, "leftPaneTransition");
         unk_C4 = UiLayout_FindAnim(page, "in_menu_item_anim");
         unk_C8 = UiLayout_FindAnim(page, "out_menu_item_anim");
-        FUN_005c0f74((ItemScreen*)this, page, this);
+        FUN_005c0f74(this, page, this);
     }
     FUN_00159864(page, D_0065696C, spots, 20);
     for (s32 i = 0; i < 20; i++) {
@@ -227,15 +226,15 @@ void ItemsScreen::InitLayouts(UiScreenContext* context) {
         cellPos[(s32)i / 5][(s32)i % 5] = ((PlaceElement*)spots[i]->element)->pos;
     }
     unk_BC = 0;
-    ItemScreen_FillSlots((ItemScreen*)this);
-    FUN_005c2674((ItemScreen*)this, context);
+    ItemScreen_FillSlots(this);
+    FUN_005c2674(this, context);
     if (GetUnk9D()) {
         UiAnimPlayer_Play(unk_CC, unk_C4, 0, 0.0f);
-        FUN_005bfd68((ItemScreen*)this, context, 1, 0);
+        FUN_005bfd68(this, context, 1, 0);
     } else {
         FUN_00191e88(unk_CC, unk_C8, 0.0f);
-        FUN_0059e3a4((ItemScreen*)this);
-        FUN_005bfd68((ItemScreen*)this, context, 2, 0);
+        FUN_0059e3a4(this);
+        FUN_005bfd68(this, context, 2, 0);
     }
 }
 #endif
@@ -243,7 +242,7 @@ void ItemsScreen::InitLayouts(UiScreenContext* context) {
 #ifdef NON_MATCHING
 // About 19 words off. It matches with the call in a helper that reads the touch position through two getters. Nothing
 // shows the game has them, so that is steering (CONTRIBUTING section 6).
-void FUN_0059e1dc(ItemScreen* self, UiScreenContext* context, const TouchInput* touch, f32 step) {
+void FUN_0059e1dc(ItemsScreen* self, UiScreenContext* context, const TouchInput* touch, f32 step) {
     if (self->page != NULL) {
         ((Unk63C814*)self->page)
             ->vfunc_14(step, touch->status.x, touch->status.y, TouchInput_GetPressed(touch) != 0,

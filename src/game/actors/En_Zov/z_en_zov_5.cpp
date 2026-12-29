@@ -4,6 +4,7 @@
  * func_80BD1DB8 is NON_MATCHING: see the comment on it. `this` is `self`. */
 #include "game/actors/En_Zov/z_en_zov.h"
 #include "z3Daudio.h"
+#include "sound/seq_player_mgr.h"
 
 extern "C" {
 

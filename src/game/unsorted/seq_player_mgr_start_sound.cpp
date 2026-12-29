@@ -3,6 +3,7 @@
  * returns whether it started. Written from the game's code. */
 #include "z3Daudio.h"
 #include "unk_165438.h"
+#include "sound/seq_player_mgr.h"
 
 bool SeqPlayerMgr::FUN_00179578(s32 arg) {
     if (unk_968 != -1) {

@@ -49,7 +49,7 @@ static inline PlayState* PlayOf(UiScreenContext* context) {
     return play;
 }
 
-static inline void Step(MainScreen* self, UiScreenContext* context, f32 step) {
+static inline void MainScreen_Step(MainScreen* self, UiScreenContext* context, f32 step) {
     UiOwner* owner = context->owner;
     PlayState* play = PlayOf(context);
 
@@ -91,5 +91,5 @@ void FUN_0059b644(MainScreen* self, UiScreenContext* context) {
         FUN_001d8a2c(0);
     }
     self->unk_1EE = 0;
-    Step(self, context, 0.0f);
+    MainScreen_Step(self, context, 0.0f);
 }

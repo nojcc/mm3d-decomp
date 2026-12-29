@@ -4,6 +4,7 @@
  * (caller Audio_PlaySubBgm). Written from the game's code: no zeldaret counterpart. No assert string names the file,
  * so the name is a placeholder. */
 #include "global.h"
+#include "sound/seq_player_mgr.h"
 
 void SeqPlayerMgr::FUN_001b3ba4(s32 stopped, s32 started, s32 frames, f32 volume) {
     fades[stopped][started][0].volume = volume;

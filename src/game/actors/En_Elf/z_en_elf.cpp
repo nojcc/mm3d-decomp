@@ -6,6 +6,7 @@
  * EnElf_Init makes the skeleton itself, by CMB index, keeps no Bombers' Notebook state, and restarts tatlTimer when
  * FUN_00333d20's text id changes. */
 #include "game/actors/En_Elf/z_en_elf.h"
+#include "placement_new.h"
 
 #ifdef NON_MATCHING
 
@@ -35,10 +36,6 @@ static FairyColorFlags sColorFlags[] = {
     { 0, 0, 0 }, { 1, 0, 0 }, { 1, 2, 0 }, { 1, 0, 2 }, { 0, 1, 0 }, { 2, 1, 0 }, { 0, 1, 2 },
     { 0, 0, 1 }, { 2, 0, 1 }, { 0, 2, 1 }, { 1, 1, 0 }, { 1, 0, 1 }, { 0, 1, 1 },
 };
-
-inline void* operator new(size_t, void* ptr) {
-    return ptr;
-}
 
 static inline void EnElf_InitSkelAnime(Unk63A3B8* skelAnime, PlayState* play, Actor* actor, s32 cmbIndex, s32 animation,
                                        Unk63A9A4Joint* jointTable, Unk63A9A4Joint* morphTable, s32 limbCount) {

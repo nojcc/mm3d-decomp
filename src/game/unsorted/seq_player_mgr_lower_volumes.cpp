@@ -2,6 +2,7 @@
 /* SeqPlayerMgr::FUN_001dbf14 (0x1DBF14): lowers the sequence players' volumes to a fifth over 30 frames, or puts them
  * back; only the fanfare player's while it plays 0x1000053. Written from the game's code. */
 #include "global.h"
+#include "sound/seq_player_mgr.h"
 
 #ifdef NON_MATCHING
 // About 34 words off.

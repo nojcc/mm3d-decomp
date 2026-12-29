@@ -7,6 +7,7 @@
  * more argument (0x1C04A8). There is no SEQ_FLAG_NO_AMBIENCE case (0x1C0480), and the two volume scales are not set
  * (0x1C0498 to 0x1C04B4). */
 #include "global.h"
+#include "sound/seq_player_mgr.h"
 
 void SeqPlayerMgr::FUN_001c0438(s32 seqId) {
     if (D_006A0DEC[seqId & 0xFF] & SEQ_FLAG_FANFARE) {

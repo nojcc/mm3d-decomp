@@ -6,34 +6,27 @@
 #define MM3D_CLASS_0063CA20_H
 
 #include "global.h"
+#include "grezzo/button_listener.h"
 #include "grezzo/class_0063c814.h"
 
-// The second base, which a button's +0x184 points to. Its slots are not read yet.
-struct UiDialogButtonHandler {
-    virtual void vfunc_00();
-};
-
-// A button's layout, as far as slot 7 sets it up.
-struct UiDialogButton {
-    /* 0x000 */ char unk_000[0x184];
-    /* 0x184 */ UiDialogButtonHandler* handler;
-};
-
-struct UiDialogLayout : Unk63C814, UiDialogButtonHandler {
+struct UiDialogLayout : Unk63C814, UiButtonListener {
     virtual ~UiDialogLayout();                                              // [0] 0x600004
     virtual void vfunc_10(void* a, void* b, void* c, f32 speed, s32 extra); // [4] 0x5FFC8C
     virtual void vfunc_1C(void* arg); // [7] 0x5FF6AC: finds its widgets, players and animations by name
     virtual void vfunc_20();          // [8] 0x5FF540: clears them and the fields after them
 
+    // The second base's.
+    virtual bool vfunc_04(UiStateLayout* button, f32 x, f32 y, bool arg3, UiScreenContext* context); // [1] 0x614C70
+
     /* 0x174 */ uint8_t unk_174;
     /* 0x175 */ uint8_t unk_175;
     /* 0x176 */ uint8_t unk_176;
-    /* 0x178 */ void* unk_178;              // FUN_0012cae0's "e_message"
-    /* 0x17C */ UiDialogButton* buttons[6]; // D_006564D8's widgets' layouts
-    /* 0x194 */ UiAnimPlayer* players[3];   // D_006564F0's
-    /* 0x1A0 */ UiAnim* anims[22];          // D_006564FC's
-    /* 0x1F8 */ UiWidget* touchRect;        // window_touch_rect_n
-    /* 0x1FC */ UiWidget* cursor;           // cursor_g, shown while there are two or more buttons (FUN_005ff5e4)
+    /* 0x178 */ void* unk_178;             // FUN_0012cae0's "e_message"
+    /* 0x17C */ UiStateLayout* buttons[6]; // D_006564D8's widgets' layouts
+    /* 0x194 */ UiAnimPlayer* players[3];  // D_006564F0's
+    /* 0x1A0 */ UiAnim* anims[22];         // D_006564FC's
+    /* 0x1F8 */ UiWidget* touchRect;       // window_touch_rect_n
+    /* 0x1FC */ UiWidget* cursor;          // cursor_g, shown while there are two or more buttons (FUN_005ff5e4)
     /* 0x200 */ struct PlayState* unk_200;
     /* 0x204 */ int32_t unk_204; // how many buttons it shows, for the cursor
     /* 0x208 */ int32_t unk_208; // 1: the cursor plays anims[6], else anims[7]

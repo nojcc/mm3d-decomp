@@ -34,7 +34,9 @@ struct Unk198BE8 {
         return (Unk1D1E18*)((u8*)this + table14Offset);
     }
 
-    /* 0x00 */ char unk_00[0xC];
+    /* 0x00 */ char unk_00[0x4];
+    /* 0x04 */ u32 table04Offset; // FUN_00198bdc's
+    /* 0x08 */ char unk_08[0x4];
     /* 0x0C */ u32 table0COffset;
     /* 0x10 */ char unk_10[0x4];
     /* 0x14 */ u32 table14Offset;
@@ -111,6 +113,8 @@ struct Unk1BD4CC {
     /* 0x2C */ u32 table4Offset;
     /* 0x30 */ char unk_30[0x4];
     /* 0x34 */ u32 table2Offset;
+    /* 0x38 */ char unk_38[0x4];
+    /* 0x3C */ u32 table3COffset; // FUN_00199018's
 };
 
 // The archive's reader.
@@ -317,8 +321,8 @@ Unk1D1DE4Ref FUN_001d1de4(Unk1D1DCC* self);                  // 0x1D1DE4: the da
 Unk1D1E18* FUN_001d1dfc(void* p);                            // 0x1D1DFC: the table of type 0x101 that p's +0x10 gives
 Unk1D1E18* FUN_0060c27c(void* p);                            // 0x60C27C: the same at +0x8
 s32 FUN_0060ccc8(Unk1CDC1C* self, Unk1D1DE4Data* out);       // 0x60CCC8: copies the data of type 0x4100
-char* FUN_0060c5a4(char* self);                              // 0x60C5A4: the table of kind 6 of the information
-char* FUN_0060c5b0(char* self);                              // 0x60C5B0: the table of kind 5
+Unk1BD4CCTable* FUN_0060c5a4(Unk1BD4CC* self);               // 0x60C5A4: the table of kind 6 of the information
+Unk1BD4CCTable* FUN_0060c5b0(Unk1BD4CC* self);               // 0x60C5B0: the table of kind 5
 const void* FUN_0060c328(const Unk1BD4CC* self, u32 id);     // 0x60C328: the entry of an id of kind 6
 s32 FUN_0060c364(Unk1BD4CC* self, u32 id);                   // 0x60C364: the index of an id's name, -1 for none
 const char* FUN_0060c60c(struct Unk60C60C* self, s32 index); // 0x60C60C: the name of an index

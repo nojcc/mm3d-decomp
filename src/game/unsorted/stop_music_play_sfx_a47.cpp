@@ -5,6 +5,7 @@
 #include "global.h"
 #include "unk_7ce458.h"
 #include "z3Daudio.h"
+#include "sound/seq_player_mgr.h"
 
 extern "C" {
 

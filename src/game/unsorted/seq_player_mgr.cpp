@@ -3,6 +3,7 @@
  * placeholder. No zeldaret counterpart. They are apart from unsorted/seq_player_mgr_wrappers.cpp, whose wrappers call
  * them out of line. The constructor (0x1E0FE8) is in unsorted/seq_player_mgr_restore_bgm.cpp. */
 #include "global.h"
+#include "sound/seq_player_mgr.h"
 
 #ifdef NON_MATCHING
 // Its bytes match, but config/us/functions.csv has one 216-byte piece at 0x1F5850 that also holds FUN_001f58f0

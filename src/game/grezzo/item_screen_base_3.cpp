@@ -29,7 +29,7 @@ void FUN_005c0f74(ItemScreen* self, UiLayout* page, UiButtonListener* listener) 
 
         Vec3f* pos = &((PlaceElement*)self->buttonSpots[i]->element)->pos;
 
-        self->vtable->setCellPos(self, self->buttonColumn, i, pos);
+        self->SetCellPos(self->buttonColumn, i, pos);
     }
     self->inAnim = UiLayout_FindAnim(page, "in_right_set_anim");
     self->outAnim = UiLayout_FindAnim(page, "out_right_set_anim");

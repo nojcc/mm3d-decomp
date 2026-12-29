@@ -5,6 +5,7 @@
 
 #include "global.h"
 #include "grezzo/gpu_command_buffer.h"
+#include "unk_141b0c.h"
 
 // A resource's +0x4E4. FUN_00610ab0 returns unk_40 / unk_38 while unk_85 is set, else 1.
 struct Unk610AB0 {
@@ -212,7 +213,22 @@ struct Unk5EDC08 {
     /* 0x24 */ MtxF* unk_24; // the model's matrix times each of unk_1C
 };
 
-struct Unk63BBB4 {
+// What Unk63BBB4 starts with: its constructor sets these before Unk63BBB4's vtable is in place (0x1563DC).
+struct Unk63BBB4Base {
+    Unk63BBB4Base(Unk63BCE4Owner* owner) : unk_04(owner), unk_08(NULL), unk_0C(NULL), res(NULL), unk_14(NULL) {
+    }
+    virtual ~Unk63BBB4Base() {
+    }
+
+    /* 0x04 */ Unk63BCE4Owner* unk_04;
+    /* 0x08 */ Unk5EDC08* unk_08;
+    /* 0x0C */ void* unk_0C;
+    /* 0x10 */ Unk63BBB4Resource* res;
+    /* 0x14 */ Unk140E10* unk_14; // what vfunc_58 hands res->unk_68
+};
+
+struct Unk63BBB4 : Unk63BBB4Base {
+    Unk63BBB4(Unk63BCE4Owner* owner);              // 0x1563C0
     virtual ~Unk63BBB4();                          // [0] 0x5E526C, [1] 0 (--vfe removed the deleting one)
     virtual void vfunc_08();                       // [2] 0
     virtual void vfunc_0C();                       // [3] 0x5E4F1C: FUN_005e4f24(this, 0)
@@ -240,25 +256,25 @@ struct Unk63BBB4 {
     virtual void vfunc_64(Unk63BBB4Shape* shape); // [25] 0x5E4EB0: sets flags bits 2 and 3 from the shape's type
     virtual void vfunc_68(Unk63BBB4Shape* shape, s32 index); // [26] 0x5E373C
 
-    /* 0x04 */ Unk63BCE4Owner* unk_04;
-    /* 0x08 */ Unk5EDC08* unk_08;
-    /* 0x0C */ void* unk_0C;
-    /* 0x10 */ Unk63BBB4Resource* res;
-    /* 0x14 */ Unk140E10* unk_14; // what vfunc_58 hands res->unk_68
-    /* 0x18 */ u8 mode;           // FUN_005e4f24's
+    /* 0x18 */ u8 mode; // FUN_005e4f24's
     /* 0x19 */ u8 unk_19;
-    /* 0x1A */ char unk_1A[0x1];
+    /* 0x1A */ u8 unk_1A;
     /* 0x1B */ u8 unk_1B; // slot 20 calls FUN_005e3ab8 while it is set
-    /* 0x1C */ char unk_1C[0x18];
+    /* 0x1C */ s32 unk_1C[6];
     /* 0x34 */ Unk5E373CEntry* unk_34; // by vfunc_68's index
     /* 0x38 */ Unk63BBB4Pose* unk_38;  // one per joint set
     /* 0x3C */ s32 meshCount;
     /* 0x40 */ s32 jointCount;
     /* 0x44 */ s8* jointShown; // jointCount flags
-    /* 0x48 */ char unk_48[0xF8];
+    /* 0x48 */ s32 unk_48;
+    /* 0x4C */ s32 unk_4C;
+    /* 0x50 */ char unk_50[0xF0];
     /* 0x140 */ u32 flags;
-    /* 0x144 */ char unk_144[0x1C];
+    /* 0x144 */ Unk141B0C unk_144;
+    /* 0x154 */ s32 unk_154[3];
     /* 0x160 */ u8 unk_160; // slot 20 reads it, Unk63BE00's sets it
+    /* 0x161 */ char unk_161[0x1B];
+    /* 0x17C */ s32 unk_17C[4];
 };
 
 extern "C" {

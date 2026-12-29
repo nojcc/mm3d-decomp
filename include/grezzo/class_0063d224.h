@@ -4,6 +4,8 @@
 #ifndef MM3D_CLASS_0063D224_H
 #define MM3D_CLASS_0063D224_H
 
+#include <new>
+
 #include "global.h"
 #include "grezzo/class_0063d460.h"
 #include "grezzo/message_element_list.h"

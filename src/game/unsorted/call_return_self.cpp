@@ -1,11 +1,6 @@
 /* armcc 5.04 b82 matched TU. */
-/* Calls a function with self and returns self; ~SeqPlayerHandle (0x130A2C) does as a destructor. No assert string names
- * the file. */
+/* Calls a function with self and returns self. No assert string names the file. */
 #include "global.h"
-
-SeqPlayerHandle::~SeqPlayerHandle() {
-    sound.FUN_00155014();
-}
 
 extern "C" {
 

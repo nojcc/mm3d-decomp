@@ -4,11 +4,6 @@
  * the name is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
 #include "global.h"
 
-// The header's Make uses it, so it comes first.
-inline void* operator new(size_t, void* memory) throw() {
-    return memory;
-}
-
 #include "grezzo/class_0063d224.h"
 
 #ifdef NON_MATCHING

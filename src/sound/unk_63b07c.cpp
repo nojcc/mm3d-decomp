@@ -7,21 +7,21 @@
 #ifdef NON_MATCHING
 // 3 words off, their order: the game stores the byte before it takes its address, RVCT after. The same with a signed
 // parameter, with a local s8 and with a word parameter.
-u8 Unk63B07C::vfunc_08(void* arg1, void* arg2, u8 arg3, s32 arg4) {
-    return vfunc_10(arg1, arg2, arg4, arg3);
+u8 Unk63B07C::vfunc_08(SeqPlayerHandle* handle, s32 id, u8 arg3, Unk165438Info* info) {
+    return vfunc_10(handle, id, info, arg3);
 }
 #endif
 
-s32 Unk63B07C::vfunc_10(void* arg1, void* arg2, s32 arg3, const s8& arg4) {
+s32 Unk63B07C::vfunc_10(SeqPlayerHandle* handle, s32 id, Unk165438Info* info, const s8& arg4) {
     if (!unk_54) {
         return 16;
     }
-    return (u8)unk_04->FUN_005d20cc(arg1, arg2, NULL, this, arg4, arg3);
+    return (u8)unk_04->FUN_005d20cc(handle, id, NULL, this, arg4, info);
 }
 
-u8 Unk63B07C::vfunc_14(void* arg1, void* arg2, s32 arg3, void* arg4, const s8& arg5) {
+u8 Unk63B07C::vfunc_14(SeqPlayerHandle* handle, s32 id, Unk165438Info* info, void* arg4, const s8& arg5) {
     if (!unk_54) {
         return 16;
     }
-    return unk_04->FUN_005d20cc(arg1, arg2, arg4, this, arg5, arg3);
+    return unk_04->FUN_005d20cc(handle, id, arg4, this, arg5, info);
 }

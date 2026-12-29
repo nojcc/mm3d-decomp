@@ -7,6 +7,7 @@
  * further along z (0x3552C4). */
 #include "game/actors/En_Dt/z_en_dt.h"
 #include "z3Daudio.h"
+#include "sound/seq_player_mgr.h"
 
 extern "C" {
 

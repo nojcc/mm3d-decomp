@@ -7,6 +7,7 @@
 #include "global.h"
 
 struct PlayerSkelAnime : SkelAnime {
+    PlayerSkelAnime();                                                        // 0x223D74
     virtual void vfunc_14();                                                  // [5] 0x1FD144
     virtual struct CsabResource* vfunc_18(struct AnimationHeader* animation); // [6] 0x21B430
     virtual void vfunc_1C(struct PlayState* play, struct AnimationHeader* animation, uint8_t mode, float playSpeed,
@@ -15,9 +16,10 @@ struct PlayerSkelAnime : SkelAnime {
     virtual void vfunc_30(struct AnimationHeader* animation, uint8_t limbCount, SkelJoint* table); // [12] 0x223A44
 
     /* 0x8C */ Player* player;
-    /* 0x90 */ char unk_90[0x4];
-    /* 0x94 */ u32 unk_94; // what FUN_0022dd70 gives for the animation last started; the top bit is tested
-    /* 0x98 */ u8 unk_98;  // 1 when a morph goes from an animation with that bit to one without
+    /* 0x90 */ SkelJoint* unk_90; // slot 10 (0x5B62B4) returns it
+    /* 0x94 */ u32 unk_94;        // what FUN_0022dd70 gives for the animation last started; the top bit is tested
+    /* 0x98 */ u8 unk_98;         // 1 when a morph goes from an animation with that bit to one without
+    /* 0x9C */ u32 unk_9C;
 };
 
 // The player's animation tables, indexed by animation id: the default, one for each Player.unk_12051 from 1 to 5, and

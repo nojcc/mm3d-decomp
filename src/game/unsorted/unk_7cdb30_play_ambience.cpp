@@ -8,6 +8,7 @@
 #include "unk_7cdb30.h"
 #include "global.h"
 #include "unk_weak_ref.h"
+#include "sound/seq_player_mgr.h"
 
 #ifdef NON_MATCHING
 // 26 words off: registers.

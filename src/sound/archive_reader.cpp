@@ -250,10 +250,10 @@ bool FUN_0060ccf8(Unk1CDC1C* self, Unk60CCF8Out* out, s32 index) {
 }
 
 u32 FUN_0060ce50(Unk1BD798* self) {
-    return *(u32*)FUN_0060c5a4((char*)self->info);
+    return FUN_0060c5a4(self->info)->count;
 }
 
 u32 FUN_0060cf44(Unk1BD798* self) {
-    return *(u32*)FUN_0060c5b0((char*)self->info);
+    return FUN_0060c5b0(self->info)->count;
 }
 }

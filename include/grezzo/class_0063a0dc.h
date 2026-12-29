@@ -77,21 +77,21 @@ u8 FUN_00200e48(ItemScreen* self, s32 slot);                 // 0x200E48: Items'
 u8 FUN_0060a5a8(ItemsScreen* self, s32 column, s32 row);     // 0x60A5A8: Items' slot 30, the item in a cell
 void FUN_0060a5b4(ItemScreen* self, s32 column, s32 row, f32* width, f32* height); // 0x60A5B4: Masks' slot 28
 u8 FUN_0060a5fc(ItemScreen* self, s32 column, s32 row);                            // 0x60A5FC: Masks' slot 29
-Vec3f* FUN_0060a5e0(MasksScreen* self, s32 column, s32 row);   // 0x60A5E0: Masks' slot 19, a cell's place
-u8 FUN_0023d77c(ItemScreen* self, s32 slot);                   // 0x23D77C: Masks' slot 32, FUN_0023d784
-u8 FUN_0060a61c(MasksScreen* self, s32 column, s32 row);       // 0x60A61C: Masks' slot 30, the item in a cell
-UiLayout* FUN_005bfda0(ItemScreen* self, s32 column, s32 row); // 0x5BFDA0: Items' slot 34
-UiLayout* FUN_0059f6ac(ItemScreen* self, s32 column, s32 row); // 0x59F6AC: Masks' slot 34
-UiLayout* FUN_005bfdc4(ItemScreen* self, s32 row);             // 0x5BFDC4: the item buttons' column's icon in a row
+Vec3f* FUN_0060a5e0(MasksScreen* self, s32 column, s32 row);    // 0x60A5E0: Masks' slot 19, a cell's place
+u8 FUN_0023d77c(ItemScreen* self, s32 slot);                    // 0x23D77C: Masks' slot 32, FUN_0023d784
+u8 FUN_0060a61c(MasksScreen* self, s32 column, s32 row);        // 0x60A61C: Masks' slot 30, the item in a cell
+UiLayout* FUN_005bfda0(ItemsScreen* self, s32 column, s32 row); // 0x5BFDA0: Items' slot 34
+UiLayout* FUN_0059f6ac(MasksScreen* self, s32 column, s32 row); // 0x59F6AC: Masks' slot 34
+UiLayout* FUN_005bfdc4(ItemScreen* self, s32 row);              // 0x5BFDC4: the item buttons' column's icon in a row
 ItemIcon* FUN_005c0f5c(ItemScreen* self, s32 column,
                        s32 row); // 0x5C0F5C: the Items screens' base's slot 33, a cell's icon
 // 0x5C2250: whether a layout is one of buttonIcons, and its row
 s32 FUN_005c2250(ItemScreen* self, UiLayout* layout, s32* row);
 // Slot 35 finds a layout's cell (column and row; the item buttons' column through FUN_005c2250), slot 36 an item's.
-s32 FUN_0059e30c(ItemScreen* self, UiLayout* layout, s32* column, s32* row); // 0x59E30C: Items' slot 35
-s32 FUN_0059e4d4(ItemScreen* self, s32 item, s32* column, s32* row);         // 0x59E4D4: Items' slot 36
-s32 FUN_0059f410(ItemScreen* self, UiLayout* layout, s32* column, s32* row); // 0x59F410: Masks' slot 35
-s32 FUN_0059f6d0(ItemScreen* self, s32 item, s32* column, s32* row);         // 0x59F6D0: Masks' slot 36
+s32 FUN_0059e30c(ItemsScreen* self, UiLayout* layout, s32* column, s32* row); // 0x59E30C: Items' slot 35
+s32 FUN_0059e4d4(ItemScreen* self, s32 item, s32* column, s32* row);          // 0x59E4D4: Items' slot 36
+s32 FUN_0059f410(MasksScreen* self, UiLayout* layout, s32* column, s32* row); // 0x59F410: Masks' slot 35
+s32 FUN_0059f6d0(ItemScreen* self, s32 item, s32* column, s32* row);          // 0x59F6D0: Masks' slot 36
 // The Items screens' base calls Unk63A0DC's slot 17 as FUN_005a15a8 (include/functions.h). Its slot 16 starts with a
 // call the linker removed, probably to Unk63A0DC's own empty slot 16, FUN_005a1410 (symbols/removed.csv, RemovedCall).
 // 0x5C280C: the Items screens' base's slot 6, whether the play state's archive at +0x11010 is loaded
@@ -104,8 +104,8 @@ void FUN_005c13cc(ItemScreen* self); // 0x5C13CC: the Items screens' base's slot
 void FUN_005c0f74(ItemScreen* self, UiLayout* page, UiButtonListener* listener);
 void FUN_005c2674(ItemScreen* self, UiScreenContext* context);
 void FUN_005bfd68(ItemScreen* self, UiScreenContext* context, u8 state, s32 arg3); // 0x5BFD68: changes the state
-void FUN_0059e1dc(ItemScreen* self, UiScreenContext* context, const TouchInput* touch, f32 step); // 0x59E1DC: Items'
-void FUN_0059f2dc(ItemScreen* self, UiScreenContext* context, const TouchInput* touch, f32 step); // 0x59F2DC: Masks'
+void FUN_0059e1dc(ItemsScreen* self, UiScreenContext* context, const TouchInput* touch, f32 step); // 0x59E1DC: Items'
+void FUN_0059f2dc(MasksScreen* self, UiScreenContext* context, const TouchInput* touch, f32 step); // 0x59F2DC: Masks'
 void FUN_00133af4(ItemScreen* self); // 0x133AF4: the Items screens' base's slot 17, closing it
 }
 

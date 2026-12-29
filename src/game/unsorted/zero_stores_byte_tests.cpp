@@ -2,9 +2,12 @@
 /* Zeroing stores and byte equality tests. No assert string names the file.
  * Unk17E3C4's constructor is 0x17E4A4, which FUN_00168400 calls on a new one (0x1684A8). */
 #include "global.h"
+#include "grezzo/class_0063b1dc.h"
 #include "grezzo/class_0063c128.h"
+#include "grezzo/class_0063c7e4.h"
 #include "grezzo/class_0063d460.h"
 #include "tha.h"
+#include "unk_158448.h"
 #include "unk_168600.h"
 
 // An object the class at 0x63BDA0 keeps at +0x2B4, and the object 0x1320C4 sets up at +0x60.
@@ -53,8 +56,8 @@ void FUN_0014554c(Unk63D460* self) {
     self->unk_10 = 0;
 }
 
-uint32_t FUN_00146384(char* self) {
-    return *(uint8_t*)(self + 12) == 5;
+u32 FUN_00146384(Unk63C7E4* self) {
+    return self->movie.state == 5;
 }
 
 void FUN_00155d54(char* self) {
@@ -81,8 +84,8 @@ uint32_t FUN_0015a3dc(SfxPlayMgr* self) {
     return self->unk_6D4 == 0;
 }
 
-uint32_t FUN_0015ac18(char* self) {
-    return *(uint8_t*)(self + 12) == 4;
+u32 FUN_0015ac18(Unk63C7E4* self) {
+    return self->movie.state == 4;
 }
 
 Unk168600* FUN_00168600(Unk168600* self) {
@@ -123,8 +126,9 @@ void FUN_001cc1e0(char* self) {
     *(uint32_t*)(self + 8) = 0;
 }
 
-uint32_t FUN_0021b868(char* self) {
-    return *(uint8_t*)(self + 507) == 13;
+// mm's Player_IsHoldingHookshot.
+u32 FUN_0021b868(Player* self) {
+    return self->heldItemAction == PLAYER_IA_HOOKSHOT;
 }
 
 void FUN_003b8420(char* self) {
@@ -176,10 +180,10 @@ void FUN_005b5160(char* self) {
     *(uint32_t*)(self + 16) = 0;
 }
 
-void FUN_005d1df4(char* self) {
-    *(uint32_t*)(self + 20) = 0;
-    *(uint32_t*)(self + 24) = 0;
-    *(uint32_t*)(self + 28) = 0;
+void FUN_005d1df4(Unk63B1DC* self) {
+    self->buffer = NULL;
+    self->size = 0;
+    self->pos = 0;
 }
 
 void FUN_00607748(char* self) {

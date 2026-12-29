@@ -4,6 +4,7 @@
  * Written from the game's code. */
 #include "global.h"
 #include "unk_1b38e8.h"
+#include "sound/seq_player_mgr.h"
 
 #ifdef NON_MATCHING
 // About 35 words off.

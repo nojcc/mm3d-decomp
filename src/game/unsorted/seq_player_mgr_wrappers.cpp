@@ -3,6 +3,7 @@
  * (include/z3Daudio.h). No assert string names the file. */
 #include "global.h"
 #include "unk_7cd980.h"
+#include "sound/seq_player_mgr.h"
 
 extern "C" {
 

@@ -39,7 +39,9 @@ typedef enum SequencePlayerId {
 // A sound handle: 0x193E1C stops what it holds, 0x193EE8 fades it.
 // SeqPlayerMgr's constructor builds each with 0x130A20 (sound = NULL) through __aeabi_vec_ctor_nocookie_nodtor.
 struct SeqPlayerHandle {
-    SeqPlayerHandle();  // 0x130A20
+    SeqPlayerHandle() { // 0x130A20
+        sound.owner = NULL;
+    }
     ~SeqPlayerHandle(); // 0x130A2C
 
     void Stop(s32 frames) {
@@ -116,155 +118,6 @@ struct SeqPlayerMgrUnk194 {
 // again in FUN_00165438 (0x165450) and in its caller (0x179640), which it does not do with a plain u8.
 struct Unk165438Result {
     u8 unk_0;
-};
-
-// Unk63B238 (include/sound/unk_63b238.h), as this side uses it.
-struct SeqPlayerMgrUnk3B4 {
-    SeqPlayerMgrUnk3B4();  // 0x130D5C
-    ~SeqPlayerMgrUnk3B4(); // 0x130EC0
-
-    virtual void vfunc_00(); // [0] 0x130EC0
-    virtual void vfunc_04(); // [1] 0
-    // [2] 0x5D1E38: starts sound id into the handle
-    virtual Unk165438Result vfunc_08(SeqPlayerHandle* handle, s32 id, s32 arg2, struct Unk165438Info* info);
-
-    /* 0x004 */ char unk_004[0x114];
-};
-
-// What the manager keeps for each sequence player. Evidence: StopSequence (0x1DC0E0), FUN_001f5850 and FUN_001dbf14.
-struct SeqPlayerState {
-    /* 0x00 */ s32 unk_00; // 0 once stopped; a fade starts only if it is not
-    /* 0x04 */ s32 unk_04; // what unk_00 was when the fade started
-    /* 0x08 */ s32 seqId;  // -1 once stopped
-    /* 0x0C */ f32 volumeStep;
-    /* 0x10 */ f32 volume;
-    /* 0x14 */ f32 savedVolume; // what FUN_001dbf14 goes back to
-    /* 0x18 */ char unk_18[0x4];
-    /* 0x1C */ s32 volumeFrames; // the frames the fade takes
-    /* 0x20 */ char unk_20[0xC];
-    /* 0x2C */ u8 unk_2C; // 1 when FUN_001f5850 starts a fade, 0 when FUN_001dbf14 does
-}; // size = 0x30
-
-// A volume fade to start on a player when another stops (StopSequence).
-struct SeqPlayerFade {
-    /* 0x0 */ u8 active;
-    /* 0x1 */ char unk_1[0x3];
-    /* 0x4 */ s32 frames;
-    /* 0x8 */ f32 volume;
-}; // size = 0xC
-
-// Lets go of its sound when the manager is destroyed.
-struct SeqPlayerMgrUnk4E0 {
-    SeqPlayerMgrUnk4E0() {
-        sound.owner = NULL;
-    }
-    ~SeqPlayerMgrUnk4E0() {
-        sound.FUN_00155014();
-    }
-
-    /* 0x0 */ OcarinaMgrUnk00 sound;
-};
-
-struct SeqPlayerMgrUnk974 {
-    /* 0x000 */ char unk_000[0xAAC];
-    /* 0xAAC */ u8 unk_AAC; // no fade starts while bit 0 is set
-};
-
-class SeqPlayerMgr {
-  public:
-    // The getter: the static is built on first use and destroyed at exit.
-    static SeqPlayerMgr& Get() {
-        static SeqPlayerMgr sInstance;
-        return sInstance;
-    }
-    SeqPlayerMgr();  // 0x1E0FE8
-    ~SeqPlayerMgr(); // 0x1E1030
-    // Where mm issues SEQCMD_STOP_SEQUENCE(seqPlayerIndex, fadeOutDuration); the frames are MM3D's (30 a second).
-    void StopSequence(s32 seqPlayerIndex, s32 fadeOutFrames, s32 arg3); // 0x1DC0E0
-    // The methods the wrappers in unsorted/seq_player_mgr_wrappers.cpp call; what they do is not known.
-    bool FUN_00179578(s32 arg);                                  // 0x179578
-    void FUN_001796e4(void);                                     // 0x1796E4
-    void FUN_001796a4(s32 arg0, s32 arg1);                       // 0x1796A4
-    void FUN_0019189c(void);                                     // 0x19189C
-    void FUN_001b3a28(s32 arg0, Vec3f* pos, s32 arg2, f32 arg3); // 0x1B3A28
-    // Sets the fade [stopped][started][0] of fades.
-    void FUN_001b3ba4(s32 stopped, s32 started, s32 frames, f32 volume); // 0x1B3BA4
-    void FUN_001c03a4(s32 arg);                                          // 0x1C03A4
-    void FUN_00191a18(s32 index, f32 volume);                            // 0x191A18
-    void FUN_001c0438(s32 seqId);                                        // 0x1C0438
-    void FUN_001c04bc(s32 arg0, s32 arg1, s32 arg2);                     // 0x1C04BC
-    void FUN_001dbf14(s32 arg0, s32 arg1);                               // 0x1DBF14
-    void FUN_001dc1c0(s32 arg0, u32 arg1, s32 arg2, s32 arg3);           // 0x1DC1C0
-    s32 FUN_001e0f84(s32 arg);                                           // 0x1E0F84
-    void FUN_001f581c(s32 arg);                                          // 0x1F581C
-    void FUN_001f5850(s32 playerIndex, f32 volume, s32 frames);          // 0x1F5850
-    s32 FUN_001f58f0(u32 seqId);                                         // 0x1F58F0
-    void FUN_00223588(s32 arg);                                          // 0x223588
-    void FUN_00223790(f32 arg);                                          // 0x223790
-    void FUN_00239034(u32 seqId, s32 arg1, s32 arg2);                    // 0x239034
-    void FUN_005a9500(s32 arg0, s32 arg1, s32 arg2);                     // 0x5A9500
-    void FUN_005a9558(s32 arg0, s32 arg1, s32 arg2);                     // 0x5A9558
-    void FUN_005a95c8(s32 index, s32 frames);                            // 0x5A95C8: stops a handle's sound
-    void FUN_005a9650(s32 arg0, u32 seqId, Vec3f* pos);                  // 0x5A9650
-    void FUN_005a98b0(s32 arg0, s32 arg1);                               // 0x5A98B0
-    void FUN_005a9990(void);                                             // 0x5A9990
-    void FUN_005a9b18(Vec3f* pos, s32 arg1, f32 arg2);                   // 0x5A9B18
-    void FUN_005a9b54(s32 arg);                                          // 0x5A9B54
-    void FUN_005a9bc4(Vec3f* pos, s32 arg1);                             // 0x5A9BC4
-    void FUN_005a9c80(s32 stopped, s32 started); // 0x5A9C80: turns on fades [stopped][started][1]
-    s32 FUN_005a9954(s32 index);                 // 0x5A9954: the position of a handle's sound, or -1
-    s32 FUN_005a9c9c(void);                      // 0x5A9C9C
-    void FUN_005a9d4c(s32 arg0, f32 arg1);       // 0x5A9D4C
-
-    // The constructor makes the three members in unk_000, unk_194 and unk_3B4 (0x130C80, 0x130C9C, 0x130D5C), then the
-    // handles. Its size is not known: at most 0x980 (the next static).
-    /* 0x000 */ Unk63B148 unk_000;
-    /* 0x194 */ SeqPlayerMgrUnk194 unk_194;
-    /* 0x3B4 */ SeqPlayerMgrUnk3B4 unk_3B4;
-    /* 0x4CC */ SeqPlayerHandle handles[SEQ_PLAYER_COUNT];
-    /* 0x4E0 */ SeqPlayerMgrUnk4E0 unk_4E0; // 0 from the constructor
-    /* 0x4E4 */ char unk_4E4[0x4];
-    /* 0x4E8 */ s32 unk_4E8; // FUN_00179578 passes it on
-    /* 0x4EC */ char unk_4EC[0x10];
-    /* 0x4FC */ SeqPlayerState players[SEQ_PLAYER_COUNT];
-    /* 0x5EC */ SeqPlayerFade fades[SEQ_PLAYER_COUNT][SEQ_PLAYER_COUNT][2]; // StopSequence starts the stopped player's
-    /* 0x844 */ char unk_844[0x98];
-    /* 0x8DC */ u8 unk_8DC; // mm's sPrevSeqMode, for FUN_00223588
-    /* 0x8DD */ char unk_8DD[0x3];
-    /* 0x8E0 */ u32 unk_8E0; // mm's sNumFramesStill
-    /* 0x8E4 */ u32 unk_8E4; // mm's sNumFramesMoving
-    /* 0x8E8 */ s32 unk_8E8; // whether FUN_001dbf14 has the volumes lowered
-    /* 0x8EC */ char unk_8EC[0xC];
-    /* 0x8F8 */ s32 unk_8F8; // FUN_00223588 takes mode 3 while it is 1
-    /* 0x8FC */ char unk_8FC[0x4];
-    /* 0x900 */ s32 unk_900; // FUN_001ea718 sets it to 1 before it calls FUN_001f581c
-    /* 0x904 */ u8 unk_904;  // FUN_00223588 takes mode 3 while it is set (0x2235A8)
-    /* 0x905 */ bool unk_905;
-    /* 0x906 */ u8 unk_906;  // 0 from the constructor
-    /* 0x907 */ u8 unk_907;  // StopSequence leaves sequence 0x3A alone while it is set
-    /* 0x908 */ u32 unk_908; // mm's sObjSoundMainBgmSeqId, 0 for none (FUN_005a9650)
-    /* 0x90C */ u8 unk_90C;  // mm's sIsFinalHoursOrSoaring
-    /* 0x90D */ char unk_90D[0x3];
-    /* 0x910 */ s32 unk_910;   // the object sound's player
-    /* 0x914 */ Vec3f unk_914; // its position
-    /* 0x920 */ s16 unk_920;   // its flags
-    /* 0x922 */ char unk_922[0x2];
-    /* 0x924 */ f32 unk_924; // its least distance
-    /* 0x928 */ f32 unk_928; // its greatest distance
-    /* 0x92C */ f32 unk_92C; // its greatest volume
-    /* 0x930 */ f32 unk_930; // its least volume
-    /* 0x934 */ char unk_934[0x18];
-    /* 0x94C */ s32 unk_94C; // FUN_001796a4 keeps its id here
-    /* 0x950 */ s32 unk_950;
-    /* 0x954 */ char unk_954[0x4];
-    /* 0x958 */ f32 unk_958; // mm's sBgmEnemyVolume
-    /* 0x95C */ char unk_95C[0xC];
-    /* 0x968 */ s32 unk_968; // -1 for none; FUN_00179578 sets it once
-    /* 0x96C */ char unk_96C[0x4];
-    /* 0x970 */ u8 unk_970;
-    /* 0x971 */ char unk_971[0x3];
-    /* 0x974 */ struct SeqPlayerMgrUnk974* unk_974;
-    /* 0x978 */ s8 unk_978; // FUN_001dbf14's argument; no fade starts while it is 1
 };
 
 struct PlayState;

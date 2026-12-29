@@ -2,6 +2,8 @@
 /* Constant returns, byte and word loads, and empty functions. No assert string names the file,
  * so the name is a placeholder. Each is FUN_ because these shapes are shared. */
 #include "global.h"
+#include "grezzo/class_0063a7fc.h"
+#include "grezzo/player_skel_anime.h"
 #include "sdk/sound.h"
 
 extern "C" {
@@ -1656,16 +1658,16 @@ uint32_t FUN_005a4530(void) {
 void FUN_005a4584(void) {
 }
 
-uint32_t FUN_005a4754(char* self) {
-    return *(uint32_t*)(self + 128);
+SkelJoint* FUN_005a4754(SkelAnime* self) {
+    return self->jointTable;
 }
 
-uint32_t FUN_005a475c(char* self) {
-    return *(uint32_t*)(self + 128);
+SkelJoint* FUN_005a475c(SkelAnime* self) {
+    return self->jointTable;
 }
 
-uint32_t FUN_005a4764(char* self) {
-    return *(uint32_t*)(self + 132);
+SkelJoint* FUN_005a4764(SkelAnime* self) {
+    return self->morphTable;
 }
 
 void FUN_005a4800(void) {
@@ -1715,8 +1717,8 @@ void FUN_005b62ac(void) {
 void FUN_005b62b0(void) {
 }
 
-uint32_t FUN_005b62b4(char* self) {
-    return *(uint32_t*)(self + 144);
+SkelJoint* FUN_005b62b4(PlayerSkelAnime* self) {
+    return self->unk_90;
 }
 
 void FUN_005b63f0(void) {

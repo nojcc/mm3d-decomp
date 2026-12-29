@@ -3,10 +3,7 @@
  * (0x5D571C) and 5 (0x60C824), which build streams in the caller's memory. Slot 0 is not defined here, so this file
  * does not emit the vtables. No assert string names the file. Written from the game's code. */
 #include "sound/archive_stream.h"
-
-inline void* operator new(size_t, void* p) throw() {
-    return p;
-}
+#include "sound/placement_new.h"
 
 void* Unk63B444::vfunc_14(void* mem, u32 size, const char* path, s32 arg3, s32 arg4, s32 kind) {
     if (unk_190 && size >= sizeof(Unk63B148Child) + sizeof(Unk63B3D0)) {

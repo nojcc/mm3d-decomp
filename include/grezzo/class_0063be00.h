@@ -17,13 +17,13 @@ struct Unk167970 {
 }; // size = 0x14
 
 struct Unk63BE00 : Unk63BBB4 {
+    Unk63BE00(Unk63BCE4Owner* owner);                        // 0x141408
     virtual ~Unk63BE00();                                    // [0] 0x5E5268, [1] 0 (--vfe removed the deleting one)
     virtual void vfunc_50();                                 // [20] 0x5EBE74
     virtual void vfunc_54(Unk63BBB4Shape* shape, s32 index); // [21] 0x5EBA58
     virtual void vfunc_64(Unk63BBB4Shape* shape);            // [25] 0x5EBE04: the same code as Unk63BBB4's
     virtual void vfunc_6C(Unk63BBB4Shape* shape);            // [27] 0x5EBB78
 
-    /* 0x161 */ char unk_161[0x2B];
     /* 0x18C */ u8 unk_18C; // vfunc_50 clears it, vfunc_54 sets it
 };
 

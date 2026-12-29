@@ -5,8 +5,11 @@
  * is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
 #include "sound/unk_63b238.h"
 
-u8 Unk63B238::vfunc_08(void* arg1, void* arg2, s32 arg3, s32 arg4) {
-    return FUN_005d20cc(arg1, arg2, NULL, NULL, arg3, arg4);
+Unk165438Result Unk63B238::vfunc_08(SeqPlayerHandle* handle, s32 id, s32 arg3, Unk165438Info* info) {
+    Unk165438Result result;
+
+    result.unk_0 = FUN_005d20cc(handle, id, NULL, NULL, arg3, info);
+    return result;
 }
 
 typedef SoundList<Unk193F34, 0xF4> PlayerList;

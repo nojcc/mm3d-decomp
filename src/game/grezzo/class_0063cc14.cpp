@@ -8,11 +8,7 @@
 #include "grezzo/class_0063ceb8.h"
 #include "grezzo/class_0063cf28.h"
 #include "grezzo/class_0063cf78.h"
-#include "stddef.h"
-
-inline void* operator new(size_t, void* ptr) {
-    return ptr;
-}
+#include "placement_new.h"
 
 static inline Unk63CEB8* CreatePicture4(void* mem, const void* data) {
     Unk63CEB8* picture = new (mem) Unk63CEB8;

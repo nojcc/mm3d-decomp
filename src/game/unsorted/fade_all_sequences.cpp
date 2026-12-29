@@ -4,6 +4,7 @@
  * assert string names the file, so the name is a placeholder. */
 #include "global.h"
 #include "unk_7cdb30.h"
+#include "sound/seq_player_mgr.h"
 
 extern "C" {
 

@@ -18,8 +18,8 @@ void FUN_001584f8(Unk158448* self) {
     bool closed = !FUN_0014649c(FUN_00169074(), self->id);
 
     if (closed) {
-        if (FUN_0015ac18((char*)books)) {
-            FUN_00144b40((Unk63C7E4*)books);
+        if (FUN_0015ac18(books)) {
+            FUN_00144b40(books);
         }
         self->state = 0;
         return;

@@ -168,60 +168,7 @@ static inline void ChangeScreen(UiScreenContext* context, void* screen) {
 // The Items and Masks screens (gUiScreens[UI_SCREEN_ITEMS] and [UI_SCREEN_MASKS], docs/items.md).
 // ItemScreen_DrawBase queues the parts both share, ItemScreen_Draw and MaskScreen_Draw the page and
 // its cells.
-// Their vtables as the C reads them: slot 29 gives the save's grid byte under a cell, slot 32 the item in an
-// inventory slot, slot 34 the cell.
-typedef struct ItemScreenVtable {
-    /* 0x00 */ void* unk_00[27];
-    /* 0x6C */ void (*setCellPos)(void* self, int32_t column, int32_t row, struct Vec3f* pos); // where a cell goes
-    /* 0x70 */ void* unk_70;
-    /* 0x74 */ uint8_t (*getGridItem)(void* self, int32_t column, int32_t row);
-    /* 0x78 */ void* unk_78[2];
-    /* 0x80 */ uint8_t (*getSlotItem)(void* self, int32_t slot); // the item in an inventory slot
-    /* 0x84 */ void* unk_84;
-    /* 0x88 */ struct ItemIconButton* (*getCell)(void* self, int32_t column, int32_t row);
-} ItemScreenVtable;
-
-typedef struct ItemScreen {
-    /* 0x00 */ const ItemScreenVtable* vtable;
-    /* 0x04 */ struct UiLayout* touchBackground; // queue 4
-    /* 0x08 */ struct UiLayout* cursors[2];      // the frames on the cell under the cursor, queue 5
-    /* 0x10 */ char unk_10[0x8];
-    /* 0x18 */ int8_t cursorColumn; // buttonColumn on the item buttons' column
-    /* 0x19 */ int8_t cursorRow;
-    /* 0x1A */ int8_t unk_1A; // a second cell's column and row (Unk63A0DC's unk_1A)
-    /* 0x1B */ int8_t unk_1B;
-    /* 0x1C */ uint8_t cursorsShown; // bit n draws cursors[n]
-    /* 0x1D */ char unk_1D[0x3];
-    /* 0x20 */ void* unk_20;                    // the second base's vtable (UiButtonListener)
-    /* 0x24 */ struct UiLayout* titleBar;       // the top screen's title and clock, queue 3
-    /* 0x28 */ struct UiLayout* topDim;         // over play on the top screen, queue 0
-    /* 0x2C */ struct UiLayout* buttonIcons[4]; // in the item buttons' column, queue 5
-    /* 0x3C */ struct UiWidget* buttonSpots[4]; // where they go in the page
-    /* 0x4C */ struct UiLayout* buttonSlots[4]; // what those hold in the page's own layout
-    /* 0x5C */ UiAnim* inAnim;                  // the base's slot 16 plays it on player
-    /* 0x60 */ UiAnim* outAnim;                 // the base's slot 15 sets it on player, stopped
-    /* 0x64 */ UiAnimPlayer* player;            // the base's slot 18 says whether it is playing
-    /* 0x68 */ struct UiLayout* unk_68;         // Joker.Main.Play.SubMenu.DropSpot, queue 5
-    /* 0x6C */ struct UiLayout* unk_6C;         // an ItemIcon, as unk_70 is
-    /* 0x70 */ struct UiLayout* unk_70;         // queue 5 while unk_9E is set
-    /* 0x74 */ struct UiWidget* buttonFrames[4];
-    /* 0x84 */ char unk_84[0x19];
-    /* 0x9D */ int8_t unk_9D; // the Items and Masks builds open the page with it, else show it open
-    /* 0x9E */ uint8_t unk_9E;
-    /* 0x9F */ uint8_t state; // 2 while browsing
-    /* 0xA0 */ char unk_A0[0x3];
-    /* 0xA3 */ uint8_t buttonColumn; // 5 on Items, 6 on Masks
-    /* 0xA4 */ char unk_A4[0x4];
-    /* 0xA8 */ struct UiLayout* tabs[3]; // Return, Items and Masks
-    /* 0xB4 */ struct UiLayout* held[2]; // cells or icons being moved, drawn over the rest
-    /* 0xBC */ uint16_t unk_BC;          // each screen's slot 26 sets it to 1 as state 10 ends
-    /* 0xBE */ char unk_BE[0x2];
-    /* 0xC0 */ struct UiLayout* page;     // grid, tabs, item buttons' column and Return, queue 5
-    /* 0xC4 */ UiAnim* unk_C4;            // the one the builds play on it
-    /* 0xC8 */ UiAnim* unk_C8;            // the animation the Items screen's slot 10 plays on unk_CC
-    /* 0xCC */ UiAnimPlayer* unk_CC;      // the Items and Masks screens' slot 11 waits for it to stop
-    /* 0xD0 */ struct UiLayout* cells[1]; // 20 on Items, 24 on Masks, queue 5 (the array runs on)
-} ItemScreen;                             // size = 0xD0 (at least)
+typedef struct ItemScreen ItemScreen; // include/grezzo/class_0063a7fc.h
 // The calls of LayoutDrawManager_Draw, from each function's start: ItemScreen_DrawCursor's of the
 // cursors, ItemScreen_DrawBase's of unk_68, unk_70, the column's icons and the held ones, and each
 // screen draw's of its page and its cells.
@@ -270,31 +217,7 @@ typedef struct GearScreen {
 
 // The Map screen (gUiScreens[UI_SCREEN_MAP], docs/ui.md "Map screen"). MapScreen_Draw queues the
 // touch backdrops on 4, page on 5 and info on 2, and draws the maps itself.
-typedef struct MapScreen {
-    /* 0x000 */ void* vtable;
-    /* 0x004 */ char unk_004[0x10];
-    /* 0x014 */ struct UiLayout* unk_014;
-    /* 0x018 */ struct UiLayout* page;    // the loupe or the arrows, A's button, the place name, Return
-    /* 0x01C */ struct UiLayout* info;    // the top screen's place name and X's prompt
-    /* 0x020 */ struct UiLayout* unk_020; // a title bar's kind (FUN_005f8934)
-    /* 0x024 */ char unk_024[0x10];
-    /* 0x034 */ struct UiWidget* unk_034; // the four FUN_00595f38 shows while the map goes on past the screen
-    /* 0x038 */ struct UiWidget* unk_038;
-    /* 0x03C */ struct UiWidget* unk_03C;
-    /* 0x040 */ struct UiWidget* unk_040;
-    /* 0x044 */ char unk_044[0x28];
-    /* 0x06C */ void* model; // slot 2 makes it (Unk1D7194, include/unk_17f1f4.h)
-    /* 0x070 */ char unk_070[0x6E0];
-    /* 0x750 */ int32_t unk_750; // its slot 11 counts it down to 0
-    /* 0x754 */ int32_t unk_754; // the frames its slot 11 has found it done
-    /* 0x758 */ char unk_758[0x4];
-    /* 0x75C */ float loupeX; // the touch point, x clamped to 244
-    /* 0x760 */ float loupeY;
-    /* 0x764 */ char unk_764[0x2A];
-    /* 0x78E */ uint8_t unk_78E;
-    /* 0x78F */ char unk_78F[0x2];
-    /* 0x791 */ uint8_t unk_791; // FUN_00593360 sets it
-} MapScreen;                     // size = 0x792 (at least)
+typedef struct MapScreen MapScreen; // include/grezzo/class_00639e04.h
 // MapScreen_Draw's calls of LayoutDrawManager_Draw for page and info, from its start.
 #define MAP_SCREEN_DRAW_PAGE_CALL 0x74
 #define MAP_SCREEN_DRAW_INFO_CALL 0xE8
@@ -357,33 +280,33 @@ extern const u16 D_00620D48[OCARINA_LIST_SONGS];                 // 0x00620D48: 
 extern "C" UiScreenContext* UiScreenContext_Get(void); // 0x1B01B4: &gUiScreenContext
 // The screens' slots: 2 finds the archive, 4 loads it, 6 says whether it is loaded, and the title's 12 lets it go.
 extern "C" {
-void FUN_005c0a7c(ItemScreen* self, UiScreenContext* context);          // 0x5C0A7C: the Items screens' base's slot 14
-s32 FUN_005c2620(ItemScreen* self, UiScreenContext* context);           // 0x5C2620: the Items screens' base's slot 11
-void FUN_005c2858(ItemScreen* self, UiScreenContext* context);          // 0x5C2858: the Items screens' base's slot 4
-void FUN_005c2944(ItemScreen* self, UiScreenContext* context);          // 0x5C2944: the Items screens' base's slot 10
-void FUN_005c2248(ItemScreen* self, s32 arg1);                          // 0x5C2248
-void FUN_005bfcbc(ItemScreen* self);                                    // 0x5BFCBC: the Items screens' base's slot 2
-void FUN_0059fffc(ItemScreen* self, UiScreenContext* context);          // 0x59FFFC: Masks' slot 10
-void FUN_005c21a0(ItemScreen* self);                                    // 0x5C21A0
-u32 FUN_0060a640(ItemScreen* self);                                     // 0x60A640
-void ItemScreen_DrawBase(ItemScreen* self, UiScreenContext* context);   // 0x5C22CC
-void ItemScreen_Draw(ItemScreen* self, UiScreenContext* context);       // 0x59E554: Items' slot 9
-void MaskScreen_Draw(ItemScreen* self, UiScreenContext* context);       // 0x59F750: Masks' slot 9
-void OptionsScreen_Draw(OptionsScreen* self, UiScreenContext* context); // 0x5A332C: Options' slot 9
-void ItemScreen_FillSlots(ItemScreen* self);                            // 0x59EE68
-void FUN_0059e3a4(ItemScreen* self);                                    // 0x59E3A4
-void FUN_0059f49c(ItemScreen* self);                                    // 0x59F49C
-void FUN_005a008c(ItemScreen* self);                                    // 0x5A008C
-void FUN_005c1ea4(ItemScreen* self, s32 row, bool found, Vec3f* place); // 0x5C1EA4: an item button's icon
+void FUN_005c0a7c(ItemScreen* self, UiScreenContext* context);            // 0x5C0A7C: the Items screens' base's slot 14
+s32 FUN_005c2620(ItemScreen* self, UiScreenContext* context);             // 0x5C2620: the Items screens' base's slot 11
+void FUN_005c2858(ItemScreen* self, UiScreenContext* context);            // 0x5C2858: the Items screens' base's slot 4
+void FUN_005c2944(ItemScreen* self, UiScreenContext* context);            // 0x5C2944: the Items screens' base's slot 10
+void FUN_005c2248(ItemScreen* self, s32 arg1);                            // 0x5C2248
+void FUN_005bfcbc(ItemScreen* self);                                      // 0x5BFCBC: the Items screens' base's slot 2
+void FUN_0059fffc(ItemScreen* self, UiScreenContext* context);            // 0x59FFFC: Masks' slot 10
+void FUN_005c21a0(ItemScreen* self);                                      // 0x5C21A0
+u32 FUN_0060a640(ItemScreen* self);                                       // 0x60A640
+void ItemScreen_DrawBase(ItemScreen* self, UiScreenContext* context);     // 0x5C22CC
+void ItemScreen_Draw(struct ItemsScreen* self, UiScreenContext* context); // 0x59E554: Items' slot 9
+void MaskScreen_Draw(struct MasksScreen* self, UiScreenContext* context); // 0x59F750: Masks' slot 9
+void OptionsScreen_Draw(OptionsScreen* self, UiScreenContext* context);   // 0x5A332C: Options' slot 9
+void ItemScreen_FillSlots(ItemScreen* self);                              // 0x59EE68
+void FUN_0059e3a4(struct ItemsScreen* self);                              // 0x59E3A4
+void FUN_0059f49c(struct MasksScreen* self);                              // 0x59F49C
+void FUN_005a008c(ItemScreen* self);                                      // 0x5A008C
+void FUN_005c1ea4(ItemScreen* self, s32 row, bool found, Vec3f* place);   // 0x5C1EA4: an item button's icon
 // Slot 26, a change of state from last: the base's, Items' and Masks'.
 void FUN_005c0620(ItemScreen* self, UiScreenContext* context, u32 state, u32 last, s32 arg4);         // 0x5C0620
 void FUN_0059e084(struct ItemsScreen* self, UiScreenContext* context, u32 state, u32 last, s32 arg4); // 0x59E084
 void FUN_0059f184(struct MasksScreen* self, UiScreenContext* context, u32 state, u32 last, s32 arg4); // 0x59F184
-void FUN_0059e17c(ItemScreen* self, UiScreenContext* context);              // 0x59E17C: Items' slot 14
+void FUN_0059e17c(struct ItemsScreen* self, UiScreenContext* context);      // 0x59E17C: Items' slot 14
 s32 FUN_0059e704(ItemScreen* self, UiScreenContext* context);               // 0x59E704: Items' slot 11
 void FUN_0059ed58(ItemScreen* self, UiScreenContext* context);              // 0x59ED58: Items' slot 4
 void FUN_0059edd8(ItemScreen* self, UiScreenContext* context);              // 0x59EDD8: Items' slot 10
-void FUN_0059f27c(ItemScreen* self, UiScreenContext* context);              // 0x59F27C: Masks' slot 14
+void FUN_0059f27c(struct MasksScreen* self, UiScreenContext* context);      // 0x59F27C: Masks' slot 14
 s32 FUN_0059f904(ItemScreen* self, UiScreenContext* context);               // 0x59F904: Masks' slot 11
 void FUN_005a1ef0(OptionsScreen* self);                                     // 0x5A1EF0: slot 2
 void FUN_005a43dc(OptionsScreen* self);                                     // 0x5A43DC: slot 4

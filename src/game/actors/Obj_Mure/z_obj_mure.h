@@ -49,6 +49,7 @@ extern f32 sObjMureZClip[OBJMURE_TYPE_MAX];                               // 0x0
 extern s32 sObjMureMaxChildSpawns[];                                      // 0x0068B80C
 extern ObjMureActionFunc sObjMureTypeGroupBehaviorFunc[OBJMURE_TYPE_MAX]; // 0x0068B83C
 
+void FUN_002d296c(ObjMure* self, PlayState* play);            // 0x2D296C, mm's ObjMure_InitialAction (z_obj_mure.c)
 void ObjMure_CulledState(ObjMure* self, PlayState* play);     // 0x526678
 void ObjMure_SetFollowTargets(ObjMure* self, f32 randMax);    // 0x592414
 void ObjMure_SetChildToFollowPlayer(ObjMure* self, s32 idx1); // 0x529FB0

@@ -3,6 +3,7 @@
  * src/audio/code_8019AF00.c: Audio_PlaySubBgm. MM3D calls the sequence manager where mm queues sequence commands: the
  * main music fades out over 8 frames and comes back over 15 when the sub music stops. */
 #include "global.h"
+#include "sound/seq_player_mgr.h"
 
 extern "C" {
 

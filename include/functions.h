@@ -1436,7 +1436,6 @@ s32 FUN_0011e720(void);
 s32 FUN_0011e88c(void);
 u16 FUN_00233274(s32 a, s32 b, s32 c); // 0x233274: packs three numbers of 7, 5 and 4 bits
 void FUN_0046bfb8(void);
-void FUN_002d296c(char* self);
 void EffectSsSolderSrchBall_Update(struct PlayState* play, u32 index, struct EffectSs* self);
 void FUN_00500e44(void);
 void FUN_0052dea0(void);
@@ -1783,7 +1782,6 @@ void func_800BC620(Vec3f* pos, Vec3f* scale, u8 alpha, struct PlayState* play);
 s32 FUN_004d1784(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 struct BgF40Switch;
 void FUN_0058da2c(struct BgF40Switch* self, struct PlayState* play);
-void FUN_00571060(char* self);
 s32 Actor_TrackNone(Vec3s* headRot, Vec3s* torsoRot);
 struct Unk4AEF90;
 void FUN_003e973c(struct Unk4AEF90* self, struct PlayState* play);
@@ -2170,7 +2168,6 @@ void* FUN_001efc7c(LightContext* lightCtx, struct PlayUnk100* arg1, s32 arg2);  
 struct Unk168600* FUN_00168600(struct Unk168600* self);                              // 0x168600
 void FUN_001682a8(struct Unk168600* self, struct PlayState* play);                   // 0x1682A8
 void FUN_00168400(struct Unk168600* self, s32 id);                                   // 0x168400: adds an entry for id
-void* FUN_00168284(struct Unk168284* self);                                          // 0x168284
 void FUN_00168050(struct Unk168050* self, struct PlayState* play);                   // 0x168050
 const char* FUN_001d1eb8(const void* file);                                          // 0x1D1EB8
 struct Unk182288Entry* FUN_00199ec8(void* self, u32 index);                          // 0x199EC8
@@ -2395,7 +2392,6 @@ void FUN_0013470c(struct Unk63C7D4* self, u32 a, u32 b, struct Unk63C7E4* arg, u
 void FUN_0013653c(u32* out);                                                           // 0x13653C: stores 1
 void FUN_0013c774(void* self);                                                         // 0x13C774
 u32 FUN_0013f438(void);                                                                // 0x13F438
-void* FUN_001563c0(void);                                                              // 0x1563C0
 void FUN_00156b38(struct Unk156B38* self, u32 arg1, u32 arg2, u32 arg3, u32 arg4);     // 0x156B38
 void FUN_001637f4(bool enable);                                                        // 0x1637F4
 s32 FUN_00166c7c(struct Unk166C7C* self);                                              // 0x166C7C
@@ -2408,7 +2404,7 @@ void FUN_0046f518(void);                                                        
 void FUN_0056eddc(struct Unk4A5810* self, struct PlayState* play);                     // 0x56EDDC
 void FUN_005a08c8(void);                                                               // 0x5A08C8
 void* FUN_005a1bfc(void);                                                              // 0x5A1BFC
-void FUN_005a9430(char* arg);                                                          // 0x5A9430
+void FUN_005a9430(struct Unk63A3B8* skelAnime);                                        // 0x5A9430
 void FUN_005d5eac(char* self);                                                         // 0x5D5EAC
 void* FUN_005d811c(void* block);                                                       // 0x5D811C
 void FUN_005eaec0(void);                                                               // 0x5EAEC0

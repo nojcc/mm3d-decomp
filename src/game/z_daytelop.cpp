@@ -10,6 +10,7 @@
 #include "unk_7ce458.h"
 #include "grezzo/class_00639d78.h"
 #include "source_locations.h"
+#include "sound/seq_player_mgr.h"
 
 extern "C" {
 

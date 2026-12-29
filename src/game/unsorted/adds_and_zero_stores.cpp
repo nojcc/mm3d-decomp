@@ -58,8 +58,8 @@ u32 FUN_005d41dc(Unk193F34* self) {
     return self->unk_08.handle != NULL;
 }
 
-char* FUN_005d4880(char* self) {
-    return self + 276;
+Unk63B5F4* FUN_005d4880(Unk17C7AC* self) {
+    return &self->unk_0114;
 }
 
 void FUN_005d4ad4(Unk6A40B0* self) {
@@ -67,20 +67,20 @@ void FUN_005d4ad4(Unk6A40B0* self) {
     self->size = 0;
 }
 
-char* FUN_005d51fc(char* self) {
-    return self + 292;
+Unk1B5E04* FUN_005d51fc(Unk19416C* self) {
+    return &self->unk_124;
 }
 
-uint32_t FUN_005d5204(char* self) {
-    return *(uint32_t*)(self + 276) != 0;
+u32 FUN_005d5204(Unk19416C* self) {
+    return self->unk_114 != NULL;
 }
 
-char* FUN_005db05c(char* self) {
-    return self + 288;
+Unk1B5CD8* FUN_005db05c(Unk194B14* self) {
+    return &self->unk_120;
 }
 
-uint32_t FUN_005db064(char* self) {
-    return *(uint32_t*)(self + 276) != 0;
+u32 FUN_005db064(Unk194B14* self) {
+    return self->unk_114 != NULL;
 }
 
 void FUN_005f23d8(char* self, uint32_t value) {

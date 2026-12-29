@@ -2,6 +2,7 @@
 /* FUN_005a9b54 (0x5A9B54): plays the sequence on player 0 unless it is the one playing, keeping that one's id by its
  * flags. Written from the game's code. */
 #include "global.h"
+#include "sound/seq_player_mgr.h"
 
 extern "C" {
 

@@ -5,6 +5,7 @@
  * leaves the actor alive. func_80983634 is static (MM3D inlines it): AudioSeq_GetActiveSeqId is FUN_0018eab8 and
  * SEQCMD_STOP_SEQUENCE is SeqPlayerMgr's StopSequence with 1 frame. SEQCMD_PLAY_SEQUENCE is FUN_0015d050. */
 #include "game/actors/Obj_Demo/z_obj_demo.h"
+#include "sound/seq_player_mgr.h"
 
 extern "C" {
 

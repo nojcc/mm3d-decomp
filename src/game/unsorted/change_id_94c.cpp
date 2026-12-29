@@ -2,6 +2,7 @@
 /* SeqPlayerMgr::FUN_001796a4 (0x1796A4): when the id at +0x94C changes, calls FUN_00188294 with 8 for id 0x1000001,
  * hands the id to FUN_001918dc and stores it. Written from the game's code. */
 #include "global.h"
+#include "sound/seq_player_mgr.h"
 
 extern "C" {
 void FUN_00188294(s32 arg);                            // 0x188294

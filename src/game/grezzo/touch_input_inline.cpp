@@ -16,6 +16,6 @@ extern "C" uint16_t TouchInput_GetReleased(const TouchInput* self) {
     return self->released;
 }
 
-s8 Unk63A7FC::GetUnk9D() const {
+s8 ItemScreen::GetUnk9D() const {
     return unk_9D;
 }

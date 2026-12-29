@@ -47,8 +47,8 @@ void FUN_00133c68(Unk158448* self); // 0x133C68: draws it
 void FUN_00125db4(Unk158448* self); // 0x125DB4: FUN_0010fe30 calls it on a new one
 
 // FUN_00169074's object, by book.
-bool FUN_0014649c(void* books, s32 id); // 0x14649C: whether a book's halfword at +0x32 is 1 or 2
-u32 FUN_0015ac18(char* self);
+bool FUN_0014649c(void* books, s32 id);   // 0x14649C: whether a book's halfword at +0x32 is 1 or 2
+u32 FUN_0015ac18(struct Unk63C7E4* self); // 0x15AC18: whether the movie's state is 4
 }
 
 struct Unk158448 {

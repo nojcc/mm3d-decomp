@@ -15,6 +15,7 @@
  * CopyVec3f copies the position through core registers, as the game does (0x5A9714 to 0x5A9730). */
 #include "global.h"
 #include "copy_vec3f.h"
+#include "sound/seq_player_mgr.h"
 
 extern "C" {
 

@@ -6,11 +6,6 @@
  * The constructor (0x135374) empties the element pool and has FUN_001454b8 clear the rest. */
 #include "global.h"
 
-// The header's Make uses it, so it comes first.
-inline void* operator new(size_t, void* memory) throw() {
-    return memory;
-}
-
 #include "grezzo/class_0063d224.h"
 
 Unk63D224::Unk63D224() {

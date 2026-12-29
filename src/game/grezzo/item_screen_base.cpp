@@ -4,9 +4,9 @@
  * base's slots 16 and 17, which open and close the title bar.
  * No assert string names the file, so the name is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
 #include "global.h"
-#include "grezzo/class_0063a0dc.h"
+#include "grezzo/class_0063a7fc.h"
 
-UiLayout* FUN_005bfda0(ItemScreen* self, s32 column, s32 row) {
+UiLayout* FUN_005bfda0(ItemsScreen* self, s32 column, s32 row) {
     if (column == 5) {
         return FUN_005bfdc4(self, row);
     }
@@ -25,7 +25,7 @@ void FUN_00133af4(ItemScreen* self) {
 }
 
 ItemIcon* FUN_005c0f5c(ItemScreen* self, s32 column, s32 row) {
-    return self->vtable->getCell(self, column, row)->icon;
+    return self->GetCell(column, row)->icon;
 }
 
 s32 FUN_005c2250(ItemScreen* self, UiLayout* layout, s32* row) {
@@ -43,17 +43,17 @@ s32 FUN_005c2250(ItemScreen* self, UiLayout* layout, s32* row) {
 }
 
 void FUN_005bfcbc(ItemScreen* self) {
-    ((Unk63A0DC*)self)->Unk63A0DC::vfunc_08();
+    self->Unk63A0DC::vfunc_08();
     self->titleBar = UiCommonLayouts::Get().GetLayout(6);
     self->topDim = UiCommonLayouts::Get().GetLayout(5);
 }
 
 // Slot 10: on the way to the main screen, closes the title bar and plays the way out.
 void FUN_005c2944(ItemScreen* self, UiScreenContext* context) {
-    ((Unk63A0DC*)self)->Unk63A0DC::vfunc_28(context);
+    self->Unk63A0DC::vfunc_28(context);
     FUN_005c21a0(self);
     if (UiScreenMgr::IsSame(context->nextScreen, UiScreenMgr::Get().GetScreen(UI_SCREEN_MAIN))) {
-        ((Unk63A0DC*)self)->vfunc_44();
+        self->vfunc_44();
         UiAnimPlayer_Play(self->player, self->outAnim, 0, 0.0f);
         Audio_PlaySfx(0x100076D);
     }
@@ -61,7 +61,7 @@ void FUN_005c2944(ItemScreen* self, UiScreenContext* context) {
 }
 
 void ItemScreen_DrawBase(ItemScreen* self, UiScreenContext* context) {
-    ((Unk63A0DC*)self)->Unk63A0DC::DrawCursor();
+    self->Unk63A0DC::DrawCursor();
     LayoutDrawManager* manager = LayoutDrawManager_Get();
 
     LayoutDrawManager_Draw(manager, self->titleBar, 3, 1);
@@ -80,10 +80,9 @@ void ItemScreen_DrawBase(ItemScreen* self, UiScreenContext* context) {
             }
             if (icon == D_00656010) {
                 order = 7;
-            } else if ((UiLayout*)self->vtable->getCell(self, self->cursorColumn, self->cursorRow) == icon) {
+            } else if ((UiLayout*)self->GetCell(self->cell[0], self->cell[1]) == icon) {
                 order = 4;
-            } else if (FUN_0060a640(self) &&
-                       (UiLayout*)self->vtable->getCell(self, self->unk_1A, self->unk_1B) == icon) {
+            } else if (FUN_0060a640(self) && (UiLayout*)self->GetCell(self->unk_1A[0], self->unk_1A[1]) == icon) {
                 order = 3;
             } else {
                 order = 2;

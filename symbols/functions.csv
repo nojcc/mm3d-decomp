@@ -417,8 +417,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00130c80,Unk63B148_Ctor,_ZN9Unk63B148C1Ev,,
 00130c9c,SeqPlayerMgrUnk194_Ctor,_ZN18SeqPlayerMgrUnk194C1Ev,,
 00130cdc,FUN_00130cdc,_ZN18SeqPlayerMgrUnk194D1Ev,,
-00130d5c,SeqPlayerMgrUnk3B4_Ctor,_ZN18SeqPlayerMgrUnk3B4C1Ev,,
-00130ec0,FUN_00130ec0,_ZN18SeqPlayerMgrUnk3B4D1Ev,,
+00130d5c,Unk63B238_Ctor,_ZN9Unk63B238C1Ev,,
+00130ec0,FUN_00130ec0,_ZN9Unk63B238D1Ev,,
 00130ee8,FUN_00130ee8,_ZN9Unk193F3412FUN_00130ee8Ev,,
 001313d0,FUN_001313d0,,,
 001314c0,FUN_001314c0,,,
@@ -630,7 +630,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001410bc,FUN_001410bc,_ZN9Unk1410BCC1EPv,,
 001413e0,FUN_001413e0,,,
 001413f4,FUN_001413f4,,,
-00141408,FUN_00141408,,,
+00141408,FUN_00141408,_ZN9Unk63BE00C1EP14Unk63BCE4Owner,,
 0014169c,FUN_0014169c,,,
 001419ec,FUN_001419ec,,,
 00141a20,FUN_00141a20,,,
@@ -826,7 +826,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001562c0,FUN_001562c0,,,
 001562f0,FUN_001562f0,,,
 0015631c,FUN_0015631c,,,
-001563c0,FUN_001563c0,_ZN9Unk1563C0C1EPv,,
+001563c0,FUN_001563c0,_ZN9Unk63BBB4C1EP14Unk63BCE4Owner,,
 00156568,FUN_00156568,,,
 001565ac,FUN_001565ac,,,
 001565c0,FUN_001565c0,,,
@@ -1038,7 +1038,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00167c8c,FUN_00167c8c,,,
 00168050,FUN_00168050,,,
 001681d0,FUN_001681d0,,,
-00168284,FUN_00168284,,,
+00168284,FUN_00168284,_ZN9Unk168050C1Ev,,
 001682a8,FUN_001682a8,,,
 00168400,FUN_00168400,,,
 00168520,FUN_00168520,,,
@@ -2273,7 +2273,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00223588,FUN_00223588,_ZN12SeqPlayerMgr12FUN_00223588Ei,,
 00223790,FUN_00223790,_ZN12SeqPlayerMgr12FUN_00223790Ef,,
 0022398c,FUN_0022398c,_ZN10SfxStopMgr12FUN_0022398cEjf,,
-00223d74,FUN_00223d74,,,
+00223d74,FUN_00223d74,_ZN15PlayerSkelAnimeC1Ev,,
 00223edc,Model_Update,,,
 00223f8c,AnimPlayer_Update,_ZN10AnimPlayer6UpdateEv,,
 0022401c,FUN_0022401c,_ZN10AnimPlayer8vfunc_3CEf,,
@@ -8403,7 +8403,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0059dc8c,FUN_0059dc8c,,,
 0059dcb8,FUN_0059dcb8,,,
 0059de18,FUN_0059de18,,,
-0059de40,FUN_0059de40,_ZN9Unk59DE40C1Ev,,
+0059de40,FUN_0059de40,_ZN9Unk60A214C1Ev,,
 0059deb4,FUN_0059deb4,,,
 0059deb8,FUN_0059deb8,,,
 0059debc,FUN_0059debc,,,
@@ -8483,7 +8483,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005a1ba8,FUN_005a1ba8,_ZN9Unk63A8AC8vfunc_2CEP15UiScreenContext,,
 005a1bb4,FUN_005a1bb4,_ZN9Unk63A0DC4InitEP15UiScreenContext,,
 005a1bc0,FUN_005a1bc0,_ZN9Unk63A0DC8vfunc_18EP15UiScreenContext,,
-005a1bc8,FUN_005a1bc8,_ZN9Unk63A7FC6UpdateEP15UiScreenContext,,
+005a1bc8,FUN_005a1bc8,_ZN10ItemScreen6UpdateEP15UiScreenContext,,
 005a1bcc,FUN_005a1bcc,_ZN9Unk63A0DC6UpdateEP15UiScreenContext,,
 005a1bd0,FUN_005a1bd0,_ZN9Unk63A0DC8vfunc_10Ev,,
 005a1bd4,FUN_005a1bd4,_ZN9Unk63A0DC8vfunc_28EP15UiScreenContext,,
@@ -8722,7 +8722,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005c280c,FUN_005c280c,,,
 005c2858,FUN_005c2858,,,
 005c2944,FUN_005c2944,,,
-005c2a00,FUN_005c2a00,_ZN9Unk63A7FCC2Ev,,
+005c2a00,FUN_005c2a00,_ZN10ItemScreenC2Ev,,
 005c2a44,FUN_005c2a44,_ZN9Unk63A5D08vfunc_08Ev,,
 005c2a48,FUN_005c2a48,_ZN9Unk63A8AC8vfunc_08Ev,,
 005c2a4c,FUN_005c2a4c,_ZN9Unk63A8AC8vfunc_30EP15UiScreenContext,,
@@ -8859,9 +8859,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 005d0e34,FUN_005d0e34,,,
 005d0e64,FUN_005d0e64,_ZN9Unk5D0E6412FUN_005d0e64Eii,,
 005d0ec4,FUN_005d0ec4,_ZN9Unk5D0E6412FUN_005d0ec4Ei,,
-005d0f08,FUN_005d0f08,_ZN9Unk63B07C8vfunc_10EPvS0_iRKa,,
-005d0f48,FUN_005d0f48,_ZN9Unk63B07C8vfunc_08EPvS0_hi,,
-005d0f7c,FUN_005d0f7c,_ZN9Unk63B07C8vfunc_14EPvS0_iS0_RKa,,
+005d0f08,FUN_005d0f08,_ZN9Unk63B07C8vfunc_10EP15SeqPlayerHandleiP13Unk165438InfoRKa,,
+005d0f48,FUN_005d0f48,_ZN9Unk63B07C8vfunc_08EP15SeqPlayerHandleihP13Unk165438Info,,
+005d0f7c,FUN_005d0f7c,_ZN9Unk63B07C8vfunc_14EP15SeqPlayerHandleiP13Unk165438InfoPvRKa,,
 005d0fc0,FUN_005d0fc0,,,
 005d10ac,FUN_005d10ac,_ZN9Unk5D413812FUN_005d10acEi,,
 005d1148,FUN_005d1148,,,
@@ -8878,8 +8878,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 005d1dc4,Unk63B1DC_Seek,_ZN9Unk63B1DC4SeekEii,,
 005d1df4,FUN_005d1df4,,,
 005d1e08,FUN_005d1e08,,,
-005d1e38,FUN_005d1e38,_ZN9Unk63B2388vfunc_08EPvS0_ii,,
-005d20cc,FUN_005d20cc,_ZN9Unk63B23812FUN_005d20ccEPvS0_S0_P9Unk63B07Cii,,
+005d1e38,FUN_005d1e38,_ZN9Unk63B2388vfunc_08EP15SeqPlayerHandleiiP13Unk165438Info,,
+005d20cc,FUN_005d20cc,_ZN9Unk63B23812FUN_005d20ccEP15SeqPlayerHandleiPvP9Unk63B07CiP13Unk165438Info,,
 005d35e4,FUN_005d35e4,_ZN9Unk63B2248vfunc_08EP9Unk1B5E04iPv,,
 005d3c1c,FUN_005d3c1c,_ZN9Unk193F348vfunc_0CEv,,
 005d3dc0,FUN_005d3dc0,_ZN9Unk193F3412FUN_005d3dc0Eb,,
@@ -10181,9 +10181,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 006144d8,FUN_006144d8,,,
 0061468c,FUN_0061468c,,,
 006146f0,FUN_006146f0,_ZThn12_N9Unk63B4A815Lookup_vfunc_10Ej,,slot 4 of the vtable at 0x63B4C8
-006146fc,FUN_006146fc,_ZThn32_N9Unk63A7FC8vfunc_04EP13UiStateLayoutffbP15UiScreenContext,,slot 1 of the vtable at 0x63A898
-00614724,FUN_00614724,_ZThn32_N9Unk63A7FC8OnButtonEP13UiStateLayoutffbbP15UiScreenContext,,slot 2 of the vtable at 0x63A898
-00614c70,FUN_00614c70,,,
+006146fc,FUN_006146fc,_ZThn32_N10ItemScreen8vfunc_04EP13UiStateLayoutffbP15UiScreenContext,,slot 1 of the vtable at 0x63A898
+00614724,FUN_00614724,_ZThn32_N10ItemScreen8OnButtonEP13UiStateLayoutffbbP15UiScreenContext,,slot 2 of the vtable at 0x63A898
+00614c70,FUN_00614c70,_ZThn368_N14UiDialogLayout8vfunc_04EP13UiStateLayoutffbP15UiScreenContext,,slot 1 of the vtable at 0x63CA5C
 00614f9c,FUN_00614f9c,,,
 00615018,FUN_00615018,_ZThn368_N13MessageWindow8vfunc_00Ev,,slot 0 of the vtable at 0x63D14C
 006150a8,FUN_006150a8,,,
@@ -10195,8 +10195,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 006154b4,FUN_006154b4,,,
 006154b8,FUN_006154b8,,,
 00615574,FUN_00615574,,,
-006155d8,FUN_006155d8,_ZThn4_N9Unk639E048vfunc_04EP13UiStateLayoutffbP15UiScreenContext,,slot 1 of the vtable at 0x639E50
-00615728,FUN_00615728,,,
+006155d8,FUN_006155d8,_ZThn4_N9MapScreen8vfunc_04EP13UiStateLayoutffbP15UiScreenContext,,slot 1 of the vtable at 0x639E50
+00615728,FUN_00615728,_ZThn4_N9MapScreen8vfunc_00EP13UiStateLayoutffP15UiScreenContext,,slot 0 of the vtable at 0x639E50
 006157ac,FUN_006157ac,_ZThn4_N9Unk639E648vfunc_04EP13UiStateLayoutffbP15UiScreenContext,,slot 1 of the vtable at 0x639EB0
 00615894,FUN_00615894,_ZThn4_N9Unk639E648OnButtonEP13UiStateLayoutffbbP15UiScreenContext,,slot 2 of the vtable at 0x639EB0
 006158ac,FUN_006158ac,_ZThn4_N9Unk639E648vfunc_00EP13UiStateLayoutffP15UiScreenContext,,slot 0 of the vtable at 0x639EB0

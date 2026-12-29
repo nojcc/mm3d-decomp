@@ -3,6 +3,7 @@
  * the game's code. */
 #include "global.h"
 #include "unk_1b38e8.h"
+#include "sound/seq_player_mgr.h"
 
 extern "C" {
 

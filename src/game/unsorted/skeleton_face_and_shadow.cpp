@@ -1,5 +1,6 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_0049cabc (0x49CABC): sets up its skeleton, face and shadow. Written from the game's code. */
+/* FUN_0049cabc (0x49CABC): sets up its skeleton, face and shadow.
+ * FUN_00571060 (0x571060): its action: steps the animation. Written from the game's code. */
 #include "global.h"
 
 typedef void (*Unk49CABCActionFunc)(struct Unk49CABC* self, PlayState* play);
@@ -17,6 +18,8 @@ typedef struct Unk49CABC {
 
 extern "C" {
 
+void FUN_00571060(Unk49CABC* self, PlayState* play);
+
 void FUN_0049cabc(Unk49CABC* self, PlayState* play) {
     self->actor.colChkInfo.mass = 255;
     Actor_SetScale(&self->actor, 0.01f);
@@ -26,6 +29,10 @@ void FUN_0049cabc(Unk49CABC* self, PlayState* play) {
     SkelAnime_SetFaceAnimations(&self->faceAnims, &self->skelAnime, 0, 1, -1);
     ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 25.0f);
     self->unk_A2C = 1;
-    self->actionFunc = (Unk49CABCActionFunc)FUN_00571060;
+    self->actionFunc = FUN_00571060;
+}
+
+void FUN_00571060(Unk49CABC* self, PlayState* play) {
+    FUN_004cfab0(&self->skelAnime);
 }
 }

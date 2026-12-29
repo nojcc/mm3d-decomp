@@ -10,6 +10,7 @@
 #include "global.h"
 #include "unk_7cdb30.h"
 #include "z3Daudio.h"
+#include "sound/seq_player_mgr.h"
 
 SeqPlayerMgr::SeqPlayerMgr() {
     unk_906 = 0;

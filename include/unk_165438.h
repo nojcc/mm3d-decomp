@@ -74,7 +74,8 @@ struct Unk165438Info {
 }; // size = 0x90
 
 // Starts sound id into the handle.
-extern "C" Unk165438Result FUN_00165438(SeqPlayerMgrUnk3B4* player, SeqPlayerHandle* handle, s32 id,
+struct Unk63B238;
+extern "C" Unk165438Result FUN_00165438(Unk63B238* player, SeqPlayerHandle* handle, s32 id,
                                         Unk165438Info* info); // 0x165438
 
 #endif

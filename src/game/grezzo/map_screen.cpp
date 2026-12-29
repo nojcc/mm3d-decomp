@@ -1,8 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
-/* The Map screen (MapScreen, include/z3Dui.h; MapScreen_Draw, 0x596D90, is its slot 9, and its vtable's slots 7 on
- * are at 0x639E20). No assert string names the file, so the name is a placeholder (docs/grezzo_classes.md). No
- * zeldaret counterpart. */
+/* The Map screen (MapScreen, include/grezzo/class_00639e04.h; MapScreen_Draw, 0x596D90, is its slot 9, and its vtable's
+ * slots 7 on are at 0x639E20). No assert string names the file, so the name is a placeholder (docs/grezzo_classes.md).
+ * No zeldaret counterpart. */
 #include "global.h"
+#include "grezzo/class_00639e04.h"
 #include "grezzo/class_0063a0dc.h"
 #include "grezzo/class_0063c258.h"
 #include "grezzo/ui_layouts.h"

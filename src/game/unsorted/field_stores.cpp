@@ -2,16 +2,19 @@
 /* Field stores and increments. No assert string names the file, so the name is a placeholder.
  * Each is FUN_ because an 8- to 16-byte store is shared. */
 #include "global.h"
+#include "grezzo/class_0063a7fc.h"
 #include "unk_79cec0.h"
 #include "sound/player.h"
+#include "sound/track.h"
+#include "grezzo/class_0063aa4c.h"
 #include "grezzo/class_0063be00.h"
 #include "grezzo/class_0063c030.h"
 #include "grezzo/class_0063c0c8.h"
 
 extern "C" {
 
-void FUN_00106740(char* self) {
-    *(uint32_t*)(self + 312) += 1;
+void FUN_00106740(PlayState* self) {
+    self->frames++;
 }
 
 void FUN_00109340(char* self) {
@@ -58,12 +61,12 @@ void FUN_0017bbbc(char* self) {
     *(uint32_t*)(self + 0) = 0;
 }
 
-void FUN_00193dbc(char* self) {
-    *(uint8_t*)(self + 148) = 1;
+void FUN_00193dbc(Unk193F34* self) {
+    self->unk_94 = 1;
 }
 
-void FUN_00193dc8(char* self) {
-    *(uint32_t*)(self + 20) = 0;
+void FUN_00193dc8(Unk193F34* self) {
+    self->unk_14 = NULL;
 }
 
 void FUN_00193e10(Unk193F34* self, void* arg1) {
@@ -122,28 +125,28 @@ void FUN_005a15a8(ItemScreen* self) {
     self->cursorsShown = 0;
 }
 
-void FUN_005c3dfc(char* self) {
-    *(uint8_t*)(self + 103) = 1;
+void FUN_005c3dfc(Unk63AA4C* self) {
+    self->unk_67 = 1;
 }
 
-void FUN_005c3e08(char* self) {
-    *(uint8_t*)(self + 101) = 1;
+void FUN_005c3e08(Unk63AA4C* self) {
+    self->unk_65 = 1;
 }
 
 void FUN_005c7130(char* self) {
     *(uint32_t*)(self + 0) = 0;
 }
 
-void FUN_005d787c(char* self, uint8_t value) {
-    *(uint8_t*)(self + 131) = value;
+void FUN_005d787c(Unk63B520* self, u8 value) {
+    self->state.unk_67 = value;
 }
 
-void FUN_005d7884(char* self, uint8_t value) {
-    *(uint8_t*)(self + 244) = value;
+void FUN_005d7884(Unk63B520* self, s8 value) {
+    self->state.unk_D8 = value;
 }
 
-void FUN_005d7a6c(char* self, uint8_t value) {
-    *(uint8_t*)(self + 240) = value;
+void FUN_005d7a6c(Unk63B520* self, u8 value) {
+    self->state.unk_D4 = value;
 }
 
 void FUN_005e5c64(Unk63C030Child* self) {

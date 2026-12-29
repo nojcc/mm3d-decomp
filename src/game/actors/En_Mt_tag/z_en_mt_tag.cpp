@@ -5,6 +5,7 @@
  * EnMttag_PotentiallyRestartRace, which clears the transition's unk_C535 as MM3D's other transitions do and does
  * not refill magic (mm's Magic_Add). */
 #include "game/actors/En_Mt_tag/z_en_mt_tag.h"
+#include "sound/seq_player_mgr.h"
 
 extern "C" {
 

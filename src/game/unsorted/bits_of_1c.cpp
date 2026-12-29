@@ -2,6 +2,7 @@
 /* FUN_0060a640 (0x60A640): whether a screen draws its second cursor, bit 1 of cursorsShown. FUN_0060a9a8 (0x60A9A8):
  * bit 9 of the halfword at +0x1C. Written from the game's code. */
 #include "global.h"
+#include "grezzo/class_0063a7fc.h"
 
 typedef struct Unk60A9A8 {
     /* 0x00 */ char unk_00[0x1C];

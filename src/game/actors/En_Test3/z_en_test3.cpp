@@ -29,6 +29,7 @@
  * to -59 when Kafei turns back (mm's -40) and starts PLAYER_CSACTION_21 at 135 (mm's 90).
  */
 #include "game/actors/En_Test3/z_en_test3.h"
+#include "sound/seq_player_mgr.h"
 
 extern "C" {
 

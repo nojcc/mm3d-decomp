@@ -3,11 +3,6 @@
  * manager is also the object that gives the messages' values. Written from the game's code; no zeldaret counterpart. */
 #include "global.h"
 
-// The header's Make uses it, so it comes first.
-inline void* operator new(size_t, void* memory) throw() {
-    return memory;
-}
-
 #include "grezzo/class_0063d224.h"
 #include "z3Dlayout.h"
 

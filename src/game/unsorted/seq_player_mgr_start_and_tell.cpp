@@ -3,6 +3,7 @@
  * from the game's code. */
 #include "global.h"
 #include "unk_weak_ref.h"
+#include "sound/seq_player_mgr.h"
 
 #ifdef NON_MATCHING
 // 14 words off: the game loads SfxStopMgr's unk_A8 before the arguments (0x5A9900), and doesn't branch round the call
@@ -10,7 +11,7 @@
 void SeqPlayerMgr::FUN_005a98b0(s32 arg0, s32 arg1) {
     FUN_0017bf64(SfxStopMgr::Get().unk_A8, &unk_4E0.sound.owner, arg0, 0);
 
-    UnkWeakRef ref((SeqPlayerHandle*)&unk_4E0);
+    UnkWeakRef ref(&unk_4E0);
 
     if (ref.obj != NULL) {
         ref.obj->FUN_0017d170(7, arg1);

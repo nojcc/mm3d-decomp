@@ -16,6 +16,7 @@
  *   removed (RemovedCall in symbols/removed.csv). The word reads as mm's command: player 3, 30 frames, sequence 0x1A.
  */
 #include "global.h"
+#include "sound/seq_player_mgr.h"
 
 extern "C" {
 

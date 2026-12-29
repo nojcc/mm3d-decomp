@@ -1,6 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_0014ed64 (0x14ED64): makes the two loaders and gives them their files. Written from the game's code. */
 #include "global.h"
+#include "unk_168050.h"
+#include <new>
 
 extern "C" {
 
@@ -11,9 +13,12 @@ void FUN_0014ed64(struct PlayState* play) {
     FUN_001682a8(D_0066AB3C.unk_4, play);
     FUN_00168400(D_0066AB3C.unk_4, 37);
     FUN_00168400(D_0066AB3C.unk_4, 38);
-    struct Unk168050* q = (struct Unk168050*)FUN_001df978(D_0072F7F0, 28, D_006442EC);
+    void* q = FUN_001df978(D_0072F7F0, sizeof(Unk168050), D_006442EC);
 
-    D_0066AB3C.unk_8 = q != NULL ? (struct Unk168050*)FUN_00168284((struct Unk168284*)q) : q;
+    if (q != NULL) {
+        q = new (q) Unk168050();
+    }
+    D_0066AB3C.unk_8 = (Unk168050*)q;
     FUN_00168050(D_0066AB3C.unk_8, play);
 }
 }

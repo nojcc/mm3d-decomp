@@ -8,6 +8,7 @@
 #include "z3Daudio.h"
 #include "sdk/sound.h"
 #include "sound/command.h"
+#include "sound/seq_player_mgr.h"
 
 Unk7CD980::Unk7CD980() {
     unk_1AC = 0;

@@ -6,12 +6,14 @@
 typedef struct Unk149508 {
     /* 0x0 */ char unk_0[0x2C];
     /* 0x2C */ OsCriticalSection cs;
+    /* 0x38 */ u8 unk_38[0x34];
+    /* 0x6C */ u8 unk_6C[0x20];
 } Unk149508;
 
 extern "C" {
 
 void FUN_00149508(Unk149508* self) {
     FUN_0013c6ac(&self->cs);
-    FUN_0014952c((u8*)self + 0x38, (u8*)self + 0x6C, 32);
+    FUN_0014952c(self->unk_38, self->unk_6C, 32);
 }
 }

@@ -1,7 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_005c0a7c (0x5C0A7C): steps its layouts. Written from the game's code. */
 #include "global.h"
-#include "grezzo/class_0063a0dc.h"
+#include "grezzo/class_0063a7fc.h"
 
 extern "C" {
 
