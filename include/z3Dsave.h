@@ -613,6 +613,7 @@ typedef enum WeekEventRegHorseRaceState {
     (void)0
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h.
 #define CHECK_QUEST_ITEM(item) (gCommonData.save.questItems & gBitFlags[item])
+#define REMOVE_QUEST_ITEM(item) (gCommonData.save.questItems = (gCommonData.save.questItems & (-1 - gBitFlags[item])))
 #define QUEST_HEART_PIECE_COUNT 0x1C
 #define EQ_MAX_QUEST_HEART_PIECE_COUNT ((gCommonData.save.questItems & 0xF0000000) == (4 << QUEST_HEART_PIECE_COUNT))
 #define INV_CONTENT(item) (gCommonData.save.items[gItemSlots[item]]) // mm's; MM3D calls func_001F3D5C

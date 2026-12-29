@@ -24,7 +24,8 @@ typedef struct EnShn {
     /* 0xAF4 */ Player* shnPlayerRef;
     /* 0xAF8 */ char unk_AF8[0x16];
     /* 0xB0E */ s16 unk_2BE;
-    /* 0xB10 */ char unk_B10[0x8];
+    /* 0xB10 */ char unk_B10[0x6];
+    /* 0xB16 */ s16 unk_2C6; // mm's name: the step of the pictograph check, sPictographFlags' index
     /* 0xB18 */ s16 unk_2C8;
     /* 0xB1A */ char unk_B1A[0x6];
     /* 0xB20 */ f32 unk_2D0;

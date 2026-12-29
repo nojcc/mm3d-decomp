@@ -62,7 +62,8 @@ typedef struct EnSellnuts {
     /* 0xDFA */ s16 unk_34A; // mm's name
     /* 0xDFC */ s16 animIndex;
     /* 0xDFE */ s16 unk_DFE; // mm's unk_34E: the wait before the next animation
-    /* 0xE00 */ char unk_E00[0x10];
+    /* 0xE00 */ s16 unk_350; // mm's name, after its offset there
+    /* 0xE02 */ char unk_E02[0xE];
     /* 0xE10 */ f32 unk_360; // mm's name
     /* 0xE14 */ s16 unk_364;
     /* 0xE16 */ s16 unk_366;
@@ -88,6 +89,8 @@ void func_80ADB0D8(EnSellnuts* self, PlayState* play); // 0x4692A4
 void func_80ADBFA0(EnSellnuts* self, PlayState* play); // 0x32FBCC
 void func_80ADBCE4(EnSellnuts* self, PlayState* play); // 0x40CBE8
 void FUN_00431f90(Actor* thisx, PlayState* play);      // 0x431F90, mm's EnSellnuts_Destroy
+void EnSellnuts_Draw(Actor* thisx, PlayState* play);   // 0x482784, the draw slot of the profile at 0x682F20
+void FUN_00493f90(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x493F90, the draw's limb callback
 
 void FUN_002ecfb0(EnSellnuts* self, PlayState* play); // 0x2ECFB0, where mm sets func_80ADC034
 
