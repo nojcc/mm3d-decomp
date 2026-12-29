@@ -4,6 +4,7 @@
 #define MM3D_Z_EN_BOMJIMA_H
 
 #include "global.h"
+#include "game/actors/En_Bombal/z_en_bombal.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -81,10 +82,10 @@ typedef struct EnBomjima {
     /* 0xBC4 */ s16 unk_2E8; // mm's names, after their offsets there
     /* 0xBC6 */ s16 unk_2EA;
     /* 0xBC8 */ s32 animIndex; // ENBOMJIMA_ANIM_*
-    /* 0xBCC */ char unk_BCC[0x4];
-    /* 0xBD0 */ s16 unk_BD0;
-    /* 0xBD2 */ u8 unk_BD2; // MM3D's: set, the update gives the actor a gravity of -3 when off the ground
-    /* 0xBD3 */ u8 unk_BD3; // MM3D's: set once the update has checked the ground
+    /* 0xBCC */ struct EnBombal* bombal;
+    /* 0xBD0 */ s16 unk_BD0; // mm's bombalCsId
+    /* 0xBD2 */ u8 unk_BD2;  // MM3D's: set, the update gives the actor a gravity of -3 when off the ground
+    /* 0xBD3 */ u8 unk_BD3;  // MM3D's: set once the update has checked the ground
     /* 0xBD4 */ ColliderCylinder collider;
 } EnBomjima;
 

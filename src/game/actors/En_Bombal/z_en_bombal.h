@@ -9,6 +9,8 @@
 extern "C" {
 #endif
 
+#define ACTOR_EN_BOMBAL 0x211
+
 struct EnBombal;
 
 typedef void (*EnBombalActionFunc)(struct EnBombal*, PlayState*);

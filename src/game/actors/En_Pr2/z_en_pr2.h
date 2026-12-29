@@ -28,7 +28,10 @@ typedef struct EnPr2 {
     /* 0x43C */ s16 targetingTimer;
     /* 0x43E */ s16 returnHomeTimer;
     /* 0x440 */ s16 type;
-    /* 0x442 */ char unk_442[0xA];
+    /* 0x442 */ char unk_442[0x2];
+    /* 0x444 */ s16 targetZRot;
+    /* 0x446 */ s16 targetYRot;
+    /* 0x448 */ char unk_448[0x4];
     /* 0x44C */ s16 primColor;
     /* 0x44E */ s16 yawTowardsWaypoint;
     /* 0x450 */ s16 wallCollisionAngleAdjustment;
@@ -46,7 +49,8 @@ typedef struct EnPr2 {
     /* 0x478 */ s32 dropID;
     /* 0x47C */ Vec3f waypointPos;
     /* 0x488 */ Vec3f newHome;
-    /* 0x494 */ char unk_494[0x4D0 - 0x494];
+    /* 0x494 */ char unk_494[0x4C4 - 0x494];
+    /* 0x4C4 */ Vec3f limbJawPos;
     /* 0x4D0 */ ColliderCylinder collider;
 } EnPr2;
 
@@ -57,14 +61,29 @@ typedef struct EnPr2 {
 #define PR2_TYPE_BROKEN 10
 #define PR2_STATE_PATHING 0
 #define PR2_STATE_IDLE 1
+#define PR2_STATE_DEAD 3
+
+#define PR2_ANIM_SWIM 0
+#define PR2_ANIM_DIE 2
+
+// The N64 game's 0x39F5 + 0xFFCC68.
+#define NA_SE_EN_PIRANHA_DEAD 0x100065D
 
 void EnPr2_Idle(EnPr2* self, PlayState* play);       // the action EnPr2_SetupIdle sets
 void EnPr2_FollowPath(EnPr2* self, PlayState* play); // 0x304C00
 void EnPr2_SetupDie(EnPr2* self);                    // 0x2F980C
-void EnPr2_Destroy(Actor* thisx, PlayState* play);   // 0x327C30
-void EnPr2_SetupIdle(EnPr2* self);                   // 0x3045CC
-void EnPr2_HandleYaw(EnPr2* self, s16 yaw);          // 0x542414
-void EnPr2_Attack(EnPr2* self, PlayState* play);     // 0x275A0C
+void EnPr2_Die(EnPr2* self, PlayState* play);        // 0x5515E4
+// The game has no copy of these three (symbols/removed.csv).
+void EnPr2_ChangeAnim(EnPr2* self, s32 animIndex);
+void EnPr2_SetupFollowPath(EnPr2* self);
+void EnPr2_ApplyDamage(EnPr2* self, PlayState* play);
+
+void EnPr2_Init(Actor* thisx, PlayState* play);    // 0x327890
+void EnPr2_Update(Actor* thisx, PlayState* play);  // 0x268674
+void EnPr2_Destroy(Actor* thisx, PlayState* play); // 0x327C30
+void EnPr2_SetupIdle(EnPr2* self);                 // 0x3045CC
+void EnPr2_HandleYaw(EnPr2* self, s16 yaw);        // 0x542414
+void EnPr2_Attack(EnPr2* self, PlayState* play);   // 0x275A0C
 
 #define ENPR2_GET_TYPE(thisx) ((thisx)->params & 0xF)
 #define ENPR2_GET_AGRO_DISTANCE(thisx) (((thisx)->params >> 4) & 0xFF)
@@ -72,11 +91,6 @@ void EnPr2_Attack(EnPr2* self, PlayState* play);     // 0x275A0C
 #define ENPR2_GETY_PARENT_DROP_ID(parent) ((parent)->world.rot.y)
 #define ENPR2_GETZ_PARENT_AGRO_DISTANCE(parent) ((parent)->world.rot.z)
 #define ENPR2_PATH_INDEX_NONE 0x3F
-
-// mm's sDropTables, which EnPr2_Die reads, is between sCylinderInit and these three.
-extern struct AnimationHeader* D_006817D0[3]; // mm's sAnimations
-extern f32 D_006817DC[3];                     // the play speeds
-extern f32 D_006817E8[3];                     // the morph frames
 
 #ifdef __cplusplus
 }
