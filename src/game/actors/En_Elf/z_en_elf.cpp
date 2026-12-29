@@ -4,7 +4,7 @@
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's: func_8088F5F4's
  * velocity and acceleration are built at run time on first use, and the sparkle has one color (FUN_00509054);
  * EnElf_Init makes the skeleton itself, by CMB index, keeps no Bombers' Notebook state, and restarts tatlTimer when
- * FUN_00333d20's text id changes. */
+ * QuestHint_GetTatlTextId's text id changes. */
 #include "game/actors/En_Elf/z_en_elf.h"
 #include "placement_new.h"
 
@@ -128,9 +128,9 @@ void EnElf_Init(Actor* thisx, PlayState* play2) {
             self->unk_234 = NULL;
             self->unk_269 = 20;
             if ((gCommonData.save.tatlTimer >= 38700) || (gCommonData.save.tatlTimer < 4500) ||
-                (FUN_00333d20(play) != D_007891D8.textId)) {
+                (QuestHint_GetTatlTextId(play) != D_007891D8.textId)) {
                 gCommonData.save.tatlTimer = 0;
-                D_007891D8.textId = FUN_00333d20(play);
+                D_007891D8.textId = QuestHint_GetTatlTextId(play);
             }
             break;
 

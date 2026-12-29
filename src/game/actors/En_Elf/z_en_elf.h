@@ -83,7 +83,7 @@ typedef struct EnElf {
 // The object at 0x7891D8, as far as EnElf_Init uses it.
 typedef struct Unk7891D8 {
     /* 0x00 */ char unk_00[0xEA];
-    /* 0xEA */ u16 textId; // what FUN_00333d20 last gave: another value restarts tatlTimer
+    /* 0xEA */ u16 textId; // what QuestHint_GetTatlTextId last gave: another value restarts tatlTimer
 } Unk7891D8;
 
 extern Unk7891D8 D_007891D8;
@@ -93,7 +93,6 @@ void FUN_00285840(EnElf* self, PlayState* play);                   // 0x285840: 
 void FUN_002864f4(EnElf* self, PlayState* play);                   // 0x2864F4: an action, type 3's
 void FUN_002ac780(EnElf* self, PlayState* play);                   // 0x2AC780: an action, type 1's
 void FUN_003337f8(EnElf* self, PlayState* play);                   // 0x3337F8: mm's func_8088CC48 at EnElf_Init's calls
-u16 FUN_00333d20(PlayState* play);                                 // 0x333D20: a text id
 void FUN_00343714(EnElf* self, PlayState* play);                   // 0x343714: an action, type 5's
 void FUN_003de148(EnElf* self, PlayState* play);                   // 0x3DE148: mm's func_8088D504
 void FUN_0040e4cc(EnElf* self, PlayState* play);                   // 0x40E4CC: mm's func_8088D3EC

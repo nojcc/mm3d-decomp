@@ -30,16 +30,39 @@ typedef void (*Boss07ActionFunc)(struct Boss07*, PlayState*);
 
 #define gMajorasWrathIdleAnim ((struct AnimationHeader*)23)
 #define gMajorasIncarnationFallOverLoopAnim ((struct AnimationHeader*)40)
+// mm's animations of Boss07_Wrath_SetupAttack, by index.
+#define gMajorasWrathKickAnim ((struct AnimationHeader*)10)
+#define gMajorasWrathShortSingleWhipAttackAnim ((struct AnimationHeader*)15)
+#define gMajorasWrathWhipFlurryAttackAnim ((struct AnimationHeader*)16)
+#define gMajorasWrathDoubleWhipAttackAnim ((struct AnimationHeader*)17)
+#define gMajorasWrathLongSingleWhipAttackAnim ((struct AnimationHeader*)18)
+#define gMajorasWrathTauntAnim ((struct AnimationHeader*)19)
+#define gMajorasWrathThreeAttackComboAnim ((struct AnimationHeader*)20)
+#define gMajorasWrathSpinAttackAnim ((struct AnimationHeader*)22)
+// mm's sub-actions of Boss07_Wrath_Attack (z_boss_07.c).
+typedef enum MajorasWrathAttackSubAction {
+    /* 0 */ MAJORAS_WRATH_ATTACK_SUB_ACTION_QUICK_WHIP,
+    /* 1 */ MAJORAS_WRATH_ATTACK_SUB_ACTION_FLURRY,
+    /* 2 */ MAJORAS_WRATH_ATTACK_SUB_ACTION_DOUBLE_WHIP,
+    /* 3 */ MAJORAS_WRATH_ATTACK_SUB_ACTION_LONG_WHIP,
+    /* 4 */ MAJORAS_WRATH_ATTACK_SUB_ACTION_SPIN_ATTACK,
+    /* 5 */ MAJORAS_WRATH_ATTACK_SUB_ACTION_TAUNT,
+    /* 6 */ MAJORAS_WRATH_ATTACK_SUB_ACTION_THREE_HIT,
+    /* 7 */ MAJORAS_WRATH_ATTACK_SUB_ACTION_WHIP_ATTACK_MAX,
+    /* 7 */ MAJORAS_WRATH_ATTACK_SUB_ACTION_KICK = 7
+} MajorasWrathAttackSubAction;
 
 typedef struct Boss07 {
     /* 0x0000 */ Actor actor;
     /* 0x01F8 */ Boss07ActionFunc actionFunc;
     /* 0x01FC */ char unk_01FC[0x4];
     /* 0x0200 */ s16 frameCounter;
-    /* 0x0202 */ u8 animIndex; // MM3D's: FUN_003794b0 draws it at random
+    /* 0x0202 */ u8 subAction; // mm's; FUN_003794b0 draws it at random
     /* 0x0203 */ char unk_0203[0x1];
     /* 0x0204 */ s16 timers[3];
-    /* 0x020A */ char unk_020A[0x1E];
+    /* 0x020A */ char unk_020A[0xE];
+    /* 0x0218 */ Vec3f targetPos;
+    /* 0x0224 */ f32 speedToTarget;
     /* 0x0228 */ u8 canEvade;
     /* 0x0229 */ char unk_0229[0xB];
     /* 0x0234 */ s16 topPrecessionVelocity; // mm's: also Incarnation's target rotation while it dances
@@ -67,9 +90,10 @@ void Boss07_Wrath_Idle(Boss07* self, PlayState* play); // 0x5733B4
 void Boss07_Wrath_SetupIdle(Boss07* self, PlayState* play, s16 idleTimer);                            // 0x30C654
 void Boss07_Incarnation_SpawnDust(Boss07* self, PlayState* play, u8 dustSpawnFrameMask, u8 spawnPos); // 0x2BF7B4
 
-void FUN_00251d2c(Boss07* self, PlayState* play);           // 0x251D2C, the action mm's Boss07_Wrath_SetupThrowTop sets
-void FUN_0055d5d8(Boss07* self, PlayState* play);           // 0x55D5D8, the action mm's Boss07_Wrath_SetupTryGrab sets
-void FUN_003046e8(Boss07* self, PlayState* play, s32 arg2); // 0x3046E8, where mm calls Boss07_Wrath_SetupAttack
+void FUN_00251d2c(Boss07* self, PlayState* play); // 0x251D2C, the action mm's Boss07_Wrath_SetupThrowTop sets
+void FUN_00562158(Boss07* self, PlayState* play); // 0x562158, where mm sets Boss07_Wrath_Attack
+void FUN_0055d5d8(Boss07* self, PlayState* play); // 0x55D5D8, the action mm's Boss07_Wrath_SetupTryGrab sets
+void Boss07_Wrath_SetupAttack(Boss07* self, PlayState* play, s32 arg2); // 0x3046E8
 
 static inline void Boss07_SmoothStop(Boss07* self, f32 maxStep) {
     Math_ApproachZeroF(&self->actor.speed, 1.0f, maxStep);

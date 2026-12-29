@@ -1952,6 +1952,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001e806c,Player_GetEnvironmentalHazard,,,
 001e81c0,FUN_001e81c0,,SurfaceType_CheckWallFlag1,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 001e81ec,SurfaceType_GetConveyorDirection,,,
+001e821c,FUN_001e821c,,,
 001e857c,SurfaceType_CheckWallFlag0,,,
 001e8688,BgCheck_EntityCheckCeiling,,,
 001e86c0,FUN_001e86c0,,,
@@ -2241,6 +2242,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0021e0fc,Actor_SetScale,,,
 0021e10c,Audio_PlayFanfare,,,
 0021e17c,ActorShape_Init,,,
+0021e2bc,Player_ItemIsInUse,,,
 0021e314,FUN_0021e314,,,
 0021e8ec,CutsceneManager_IsNext,,,
 0021e974,FUN_0021e974,,Matrix_RotateXF,"mm's Matrix_RotateXF on a matrix of the caller's"
@@ -3796,7 +3798,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00303c60,func_808D0CE4,,,
 003045cc,EnPr2_SetupIdle,
 00304698,FUN_00304698,,,
-003046e8,FUN_003046e8,,,
+003046e8,Boss07_Wrath_SetupAttack,,,
 00304a74,BgCtowerRot_DoorIdle,,,
 00304adc,ObjWturn_FallingCs,,,
 00304c00,EnPr2_FollowPath,,,
@@ -4160,6 +4162,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00333bdc,SubS_FillCutscenesList,,,
 00333c4c,FUN_00333c4c,,,
 00333d10,FUN_00333d10,,,
+00333d20,QuestHint_GetTatlTextId,,,
 00333eb4,FUN_00333eb4,,Path_GetByIndex,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 1 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00333ecc,Actor_SetDropFlagJntSph,,,
 00333f3c,FUN_00333f3c,,EnIk_ChooseAttack,mm's EnIk_CheckActions calls it there
@@ -4909,6 +4912,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003b8cb8,func_80B9C5E8,,,
 003b9058,CutsceneManager_GetCutsceneCustomValue,,,
 003b9094,EnTest3_MoveTowardNextPoint,,,
+003b93f4,FUN_003b93f4,,,
 003b9678,FUN_003b9678,,func_808F3AD4,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 003b96d0,FUN_003b96d0,,,
 003b9728,FUN_003b9728,,func_808F3AD4,"byte match with this counterpart; ambiguous: the same body as FUN_003b9678, and other game copies share its code shape"
@@ -5881,6 +5885,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0043c2d8,FUN_0043c2d8,,,
 0043c2e0,EnBigokuta_UpdateOrSetupCam,,,
 0043c44c,func_80A292A8,,,
+0043cb90,EnBigslime_UpdateEffects,,,
 0043d58c,Camera_ClampDist2,,,
 0043d6e4,FUN_0043d6e4,,,
 0043e1d0,FUN_0043e1d0,,,

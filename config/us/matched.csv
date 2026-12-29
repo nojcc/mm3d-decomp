@@ -1442,6 +1442,7 @@ address,name,unit
 001e806c,Player_GetEnvironmentalHazard,src/game/z_player_lib
 001e81c0,FUN_001e81c0,src/game/z_bgcheck_2
 001e81ec,SurfaceType_GetConveyorDirection,src/game/z_bgcheck_2
+001e821c,FUN_001e821c,src/game/z_player_17
 001e857c,SurfaceType_CheckWallFlag0,src/game/z_bgcheck_2
 001e8688,BgCheck_EntityCheckCeiling,src/game/z_bgcheck
 001e86c0,FUN_001e86c0,src/game/z_bgcheck_2
@@ -1660,6 +1661,7 @@ address,name,unit
 0021e0fc,Actor_SetScale,src/game/z_actor
 0021e10c,Audio_PlayFanfare,src/game/unsorted/seq_player_mgr_wrappers
 0021e17c,ActorShape_Init,src/game/z_actor
+0021e2bc,Player_ItemIsInUse,src/game/z_player_17
 0021e314,FUN_0021e314,src/game/unsorted/change_health
 0021e974,FUN_0021e974,src/game/unsorted/mtxf_rotate
 0021eff4,Collider_ResetQuadAT,src/game/z_collision_check
@@ -2735,6 +2737,7 @@ address,name,unit
 00303c60,func_808D0CE4,src/game/actors/En_Floormas/z_en_floormas_6
 003045cc,EnPr2_SetupIdle,src/game/actors/En_Pr2/z_en_pr2_3
 00304698,FUN_00304698,src/game/actors/En_Prz/z_en_prz_2
+003046e8,Boss07_Wrath_SetupAttack,src/game/actors/Boss_07/z_boss_07_5
 00304a74,BgCtowerRot_DoorIdle,src/game/actors/Bg_Ctower_Rot/z_bg_ctower_rot
 00304adc,ObjWturn_FallingCs,src/game/actors/Obj_Wturn/z_obj_wturn_3
 00305258,EnPametfrog_RearOnSnapperRise,src/game/actors/En_Pametfrog/z_en_pametfrog
@@ -3008,6 +3011,7 @@ address,name,unit
 00333bdc,SubS_FillCutscenesList,src/game/z_sub_s
 00333c4c,FUN_00333c4c,src/game/unsorted/twinmold_floor
 00333d10,FUN_00333d10,src/game/unsorted/table_word_returns
+00333d20,QuestHint_GetTatlTextId,src/game/z_elf_message
 00333eb4,FUN_00333eb4,src/game/z_path
 00333ecc,Actor_SetDropFlagJntSph,src/game/z_actor
 00334154,FUN_00334154,src/game/unsorted/cylinder_and_object_slot
@@ -3554,6 +3558,7 @@ address,name,unit
 003b8ac4,FUN_003b8ac4,src/game/unsorted/body_parts_and_limb_10_ends
 003b8b84,FUN_003b8b84,src/game/unsorted/wait_unless_talked_to
 003b9094,EnTest3_MoveTowardNextPoint,src/game/actors/En_Test3/z_en_test3
+003b93f4,FUN_003b93f4,src/game/actors/En_Gk/z_en_gk_5
 003b9678,FUN_003b9678,src/game/actors/En_In/z_en_in
 003b96d0,FUN_003b96d0,src/game/actors/En_In/z_en_in_3
 003b9728,FUN_003b9728,src/game/actors/En_In/z_en_in_6
@@ -4273,6 +4278,7 @@ address,name,unit
 0043c2d8,FUN_0043c2d8,src/game/unsorted/empty_and_const
 0043c2e0,EnBigokuta_UpdateOrSetupCam,src/game/actors/En_Bigokuta/z_en_bigokuta
 0043c44c,func_80A292A8,src/game/actors/En_Bigpamet/z_en_bigpamet_12
+0043cb90,EnBigslime_UpdateEffects,src/game/actors/En_Bigslime/z_en_bigslime_5
 0043d58c,Camera_ClampDist2,src/game/z_camera_10
 0043d6e4,FUN_0043d6e4,src/game/unsorted/offset_turns_by_angles
 0043e1d0,FUN_0043e1d0,src/game/unsorted/second_base_vcall_20

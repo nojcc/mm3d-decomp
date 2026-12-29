@@ -6,9 +6,10 @@
 #include "global.h"
 
 #define BIGSLIME_NUM_RING_FACES 12
-#include "game/actors/En_Pametfrog/z_en_pametfrog.h" // GEKKO_BODYPART_MAX, as mm's
-#define BIGSLIME_NUM_VTX 162                         // Number of vertices
-#define BIGSLIME_RADIUS_F 1000.0f                    // Radius of reference sphere float
+#include "game/actors/En_Pametfrog/z_en_pametfrog.h"    // GEKKO_BODYPART_MAX, as mm's
+#define BIGSLIME_NUM_VTX 162                            // Number of vertices
+#define BIGSLIME_RADIUS_F 1000.0f                       // Radius of reference sphere float
+#define BIGSLIME_NUM_ICE_SHARD (BIGSLIME_NUM_VTX + 150) // mm's: 10 for each of the 15 minislimes on top
 
 #define GBT_ROOM_5_CENTER_X 1338.0f
 #define GBT_ROOM_5_CENTER_Y -390.0f
@@ -67,7 +68,9 @@ typedef struct EnBigslime {
     /* 0x0B50 */ Vec3f frozenPos;
     /* 0x0B5C */ Vec3f gekkoBodyPartsPos[GEKKO_BODYPART_MAX];
     /* 0x0BEC */ f32 gekkoDrawDmgEffAlpha;
-    /* 0x0BF0 */ char unk_0BF0[0xC];
+    /* 0x0BF0 */ f32 gekkoDrawDmgEffScale;
+    /* 0x0BF4 */ f32 gekkoDrawDmgEffFrozenSteamScale;
+    /* 0x0BF8 */ char unk_0BF8[0x4];
     /* 0x0BFC */ f32 vtxSurfacePerturbation[BIGSLIME_NUM_VTX];
     /* 0x0E84 */ char unk_0E84[0x8];
     /* 0x0E8C */ f32 shockwaveScale;
@@ -75,7 +78,7 @@ typedef struct EnBigslime {
     /* 0x0EE8 */ ColliderCylinder bigslimeCollider[BIGSLIME_NUM_RING_FACES];
     /* 0x1308 */ char unk_1308[0x3C];
     /* 0x1344 */ struct EnMinislime* minislimeToThrow;
-    /* 0x1348 */ EnBigslimeIceShardEffect iceShardEffect[BIGSLIME_NUM_VTX + 150];
+    /* 0x1348 */ EnBigslimeIceShardEffect iceShardEffect[BIGSLIME_NUM_ICE_SHARD];
     /* 0x3F28 */ u8 unk_3F28; // the step of FUN_0033bdf8's camera, up to 14
     /* 0x3F29 */ char unk_3F29[0x633];
     /* 0x455C */ u8 vtxIndex[BIGSLIME_NUM_VTX]; // MM3D's: which model vertex each of mm's vertices is
@@ -103,6 +106,7 @@ void FUN_00280734(EnBigslime* self, PlayState* play);           // 0x280734, mm'
 void FUN_0033bdf8(EnBigslime* self, PlayState* play);           // 0x33BDF8: the intro cutscene's camera
 void FUN_004ae710(EnBigslime* self);                            // 0x4AE710, mm's EnBigslime_SetupCutscene
 void EnBigslime_DamageGekko(EnBigslime* self, PlayState* play); // 0x2798D8
+void EnBigslime_UpdateEffects(EnBigslime* self);                // 0x43CB90
 void EnBigslime_UpdateCameraGrabPlayer(EnBigslime* self, PlayState* play); // 0x4CFBF4
 }
 

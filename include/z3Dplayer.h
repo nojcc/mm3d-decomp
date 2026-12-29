@@ -88,9 +88,12 @@ typedef enum PlayerMask {
 // commit c632c7afa7c1, include/z64player.h, as far as it is used.
 #define PLAYER_IA_MINUS1 -1
 #define PLAYER_IA_NONE 0
+#define PLAYER_IA_LAST_USED 1   // mm's
+#define PLAYER_IA_FISHING_ROD 2 // mm's
 #define PLAYER_IA_SWORD_RAZOR 4 // mm's; its sword wears (0x2355EC)
 #define PLAYER_IA_SWORD_TWO_HANDED 6
 #define PLAYER_IA_DEKU_STICK 7
+#define PLAYER_IA_ZORA_BOOMERANG 8 // mm's
 #define PLAYER_IA_HOOKSHOT 13
 // mm's PLAYER_IA_LETTER_TO_KAFEI (0x2D) and PLAYER_IA_LETTER_MAMA (0x33), two higher.
 #define PLAYER_IA_LETTER_TO_KAFEI 0x2F
@@ -572,6 +575,7 @@ static inline void Player_StopHorizontalMovement(Player* self) {
 }
 
 extern PlayerStatics D_0068D59C;
+extern s8 D_0068F800[];                  // mm's sItemItemActions
 extern s8 D_0068DFEA[];                  // mm's sActionHandlerList4
 extern s8 D_0068DFFD[];                  // mm's sActionHandlerListIdle
 extern BlureColors D_006908D1[];         // mm's D_8085CF88

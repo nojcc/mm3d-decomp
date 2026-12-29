@@ -511,7 +511,11 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_40_02 PACK_WEEKEVENTREG_FLAG(40, 0x02)
 #define WEEKEVENTREG_40_04 PACK_WEEKEVENTREG_FLAG(40, 0x04)
 #define WEEKEVENTREG_40_40 PACK_WEEKEVENTREG_FLAG(40, 0x40)
+#define WEEKEVENTREG_40_80 PACK_WEEKEVENTREG_FLAG(40, 0x80)
+#define WEEKEVENTREG_41_01 PACK_WEEKEVENTREG_FLAG(41, 0x01)
+#define WEEKEVENTREG_41_02 PACK_WEEKEVENTREG_FLAG(41, 0x02)
 #define WEEKEVENTREG_41_04 PACK_WEEKEVENTREG_FLAG(41, 0x04)
+#define WEEKEVENTREG_RECEIVED_GORON_RACE_BOTTLE PACK_WEEKEVENTREG_FLAG(41, 0x08)
 #define WEEKEVENTREG_62_02 PACK_WEEKEVENTREG_FLAG(62, 0x02)
 #define WEEKEVENTREG_75_40 PACK_WEEKEVENTREG_FLAG(75, 0x40)
 #define WEEKEVENTREG_TALKED_MAYOR_NIGHT_3 PACK_WEEKEVENTREG_FLAG(60, 0x40)
@@ -602,6 +606,10 @@ typedef enum WeekEventRegHorseRaceState {
 #define GET_CUR_FORM_BTN_ITEM(btn) \
     ((u8)((btn) == EQUIP_BUTTON_B ? BUTTON_ITEM_EQUIP(CUR_FORM, btn) : BUTTON_ITEM_EQUIP(0, btn)))
 #define GET_CUR_FORM_BTN_SLOT(btn) ((u8)((btn) == EQUIP_BUTTON_B ? C_SLOT_EQUIP(CUR_FORM, btn) : C_SLOT_EQUIP(0, btn)))
+#define C_BTN_ITEM(btn)                                   \
+    ((gCommonData.buttonStatus[(btn)] != BUTTON_DISABLED) \
+         ? BUTTON_ITEM_EQUIP(0, (btn))                    \
+         : ((gCommonData.hudVisibility == HUD_VISIBILITY_A_B_C) ? BUTTON_ITEM_EQUIP(0, (btn)) : ITEM_NONE))
 #define SET_CUR_FORM_BTN_ITEM(btn, item)             \
     if ((btn) == EQUIP_BUTTON_B) {                   \
         BUTTON_ITEM_EQUIP(CUR_FORM, (btn)) = (item); \

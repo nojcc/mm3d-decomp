@@ -7,8 +7,8 @@ extern "C" {
 
 void FUN_003794b0(Boss07* self, PlayState* play) {
     self->actionFunc = FUN_0026fa2c;
-    self->animIndex = Rand_ZeroFloat(2.999f);
-    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)D_006600A2[self->animIndex], -10.0f);
+    self->subAction = Rand_ZeroFloat(2.999f);
+    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)D_006600A2[self->subAction], -10.0f);
     self->actor.flags |= 1;
     self->timers[0] = (Rand_ZeroFloat(50.0f) + 50.0f) * 3.0f * 0.5f + 0.5f;
 }

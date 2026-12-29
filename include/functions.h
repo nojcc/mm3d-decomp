@@ -162,7 +162,8 @@ void FUN_001b2574(s32 flag); // 0x1B2574
 s16 Math_SmoothStepToS(s16* pValue, s16 target, s16 scale, s16 step, s16 minStep); // 0x2303C0
 void Math_ApproachS(s16* pValue, s16 target, s16 scale, s16 maxStep);              // 0x237E98
 VecGeo OLib_Vec3fToVecGeo(Vec3f* vec);
-s16 CutsceneManager_GetAdditionalCsId(s16 csId); // 0x43ECA8
+s16 CutsceneManager_GetAdditionalCsId(s16 csId);     // 0x43ECA8
+u16 QuestHint_GetTatlTextId(struct PlayState* play); // 0x333D20: the text id of Tatl's hint
 // mm's SubS_GetPathByIndex or Path_GetByIndex (the two share its code, z_path.cpp).
 struct Path* FUN_00333eb4(struct PlayState* play, s16 index, s16 indexNone); // 0x333EB4
 s16 CutsceneManager_GetCurrentCsId(void);                                    // 0x1F3B68
@@ -1988,6 +1989,8 @@ void Player_Action_95(struct Player* self, struct PlayState* play); // 0x200764
 void FUN_001e9e2c(struct Player* self, struct PlayState* play);     // 0x1E9E2C, where mm sets Player_Action_93
 s32 FUN_001f54f0(struct CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x1F54F0
 void FUN_001dd828(void);                                                          // 0x1DD828
+void FUN_001e821c(struct Player* self, struct PlayState* play);                   // 0x1E821C: mm's func_80839E74
+bool Player_ItemIsInUse(struct Player* self, s32 item);                           // 0x21E2BC
 void FUN_001fc924(void);                                                          // 0x1FC924
 void FUN_00203500(void);                                                          // 0x203500
 void FUN_0012a3b4(struct Model* model, s16 value);                                // 0x12A3B4

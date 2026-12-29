@@ -12,6 +12,7 @@
 #define HUD_VISIBILITY_IDLE 0
 #define HUD_VISIBILITY_NONE 1
 #define HUD_VISIBILITY_NONE_ALT 2
+#define HUD_VISIBILITY_A_B_C 16
 #define HUD_VISIBILITY_ALL 50
 
 // The touch screen's screens (docs/ui.md); the values index gUiScreens.
