@@ -12,7 +12,10 @@ extern "C" {
 #define SG_GAME_STATE_NONE 0
 #define SG_GAME_STATE_RUNNING 1 // the shooting game is in progress
 #define SG_GAME_STATE_ONE_MORE_GAME 4
+#define SG_GAME_STATE_GIVING_BONUS 5
 #define SG_GAME_STATE_ENDED 6
+
+#define SG_SWAMP_PERFECT_SCORE_WITHOUT_BONUS 2120
 
 #define SG_PATH_TYPE_GUAY 0
 
@@ -34,7 +37,7 @@ typedef struct EnSyatekiMan {
     };
     /* 0xAB6 */ char unk_AB6[0x2];
     /* 0xAB8 */ s16 talkWaitTimer;
-    /* 0xABA */ char unk_ABA[0x2];
+    /* 0xABA */ s16 dekuScrubFlags;
     /* 0xABC */ s16 guayFlags;
     /* 0xABE */ s16 wolfosFlags;
     /* 0xAC0 */ char unk_AC0[0x8];

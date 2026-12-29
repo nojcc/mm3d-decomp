@@ -10,14 +10,6 @@
 
 #define NA_SE_EV_KID_HORSE_LAND2 0x1000281
 
-// The cutscene turn rate is the halfword at 0x679120 + 8 (0x215). The rest of this block is not read here.
-typedef struct EnHorseCsParams {
-    /* 0x00 */ char unk_00[0x8];
-    /* 0x08 */ u16 turnYaw;
-} EnHorseCsParams;
-
-extern EnHorseCsParams sEnHorseCsParams; // 0x00679120
-
 extern "C" {
 
 void FUN_00246040(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {

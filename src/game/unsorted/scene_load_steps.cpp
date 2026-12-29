@@ -2,7 +2,7 @@
 /* FUN_001380f4 (0x1380F4): once the sound manager is done, asks for the scene's info file and its archive.
  * FUN_00138420 (0x138420): once those are read, sets the environment up. Written from the game's code.
  * Play_InitEnvironment is mm's (zeldaret/mm, CC0-1.0, commit c632c7afa7c1, src/code/z_play.c), inlined: the skybox's
- * number is read before the first call (0x138450). MM3D asks for the environment's file before the skybox's (0x138464,
+ * number is read before its first call (0x138450). MM3D asks for the environment's file before the skybox's (0x138464,
  * 0x138488), the skybox's call gets whether the scene is upside down and not the number (0x13846C), and FUN_0017e63c is
  * called unless the number is 1 (0x13848C). */
 #include "global.h"

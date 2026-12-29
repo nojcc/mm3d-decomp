@@ -41,7 +41,7 @@ typedef struct EnRr {
     /* 0x1FC */ ColliderCylinder collider1;
     /* 0x254 */ ColliderCylinder collider2;
     /* 0x2AC */ u8 drawDmgEffType;
-    /* 0x2AD */ u8 unk_1E1;
+    /* 0x2AD */ s8 unk_1E1;
     /* 0x2AE */ u8 unk_1E2;
     /* 0x2B0 */ s16 unk_1E4;
     /* 0x2B2 */ s16 unk_1E6;
@@ -72,6 +72,8 @@ typedef struct EnRr {
 } EnRr;
 
 void func_808FA4F4(EnRr* self, PlayState* play); // 0x32F0B8
+void FUN_003704d4(EnRr* self);                   // 0x3704D4, where mm calls func_808FA344
+void func_808FB088(EnRr* self, PlayState* play); // 0x548128
 void func_808FAF94(EnRr* self, PlayState* play); // 0x547F58
 void func_808FB680(EnRr* self, PlayState* play); // 0x547ECC
 void FUN_0051df80(EnRr* self, PlayState* play);  // 0x51DF80, mm's func_808FB710

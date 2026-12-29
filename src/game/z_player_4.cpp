@@ -8,12 +8,12 @@
  *   FUN_001e62f0 is called where mm calls func_8085B384 (0x1E9E08).
  * - FUN_00203880: MM3D's limb callback; it calls FUN_00209614 and returns false. Written from the game's code.
  * - FUN_002082ec (mm's func_8085B170): it also clears unk_11EF2 and calls FUN_00224404 and FUN_002229bc.
- * - Player_CsAction_End: func_801242B4 is written out as its flag test (0x20CC00).
+ * - Player_CsAction_End: where mm calls func_801242B4, only the flag is tested, not the boots (0x20CC00).
  * - FUN_0020d75c (mm's Player_Action_CsAction): unchanged.
  * - FUN_002302b4 (mm's Player_Action_23): func_808345A8's time is 30 (mm's 20); the interrupt's result is compared with
  *   0 (0x230348); the sound list depends on the animation (0x23035C).
  * - FUN_0023121c (mm's Player_UpperAction_15): the catch also plays when no boomerang is thrown (0x231250), and
- *   holding the item sets two look flags (0x23125C).
+ *   using the held item sets two look flags (0x23125C).
  * - FUN_00231adc (mm's func_8083B23C): the morph frames are a parameter; when FUN_0022db94 holds, the animation is
  *   the Giant's Mask's 0x26 or row 49's, and three animations go straight to actionVar2 = 2 (0x231B20-0x231B60); -1
  *   plays nothing (0x231B70).

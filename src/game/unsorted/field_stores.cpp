@@ -2,6 +2,7 @@
 /* Field stores and increments. No assert string names the file, so the name is a placeholder.
  * Each is FUN_ because an 8- to 16-byte store is shared. */
 #include "global.h"
+#include "unk_79cec0.h"
 #include "sound/player.h"
 #include "grezzo/class_0063be00.h"
 #include "grezzo/class_0063c030.h"
@@ -229,8 +230,8 @@ void FUN_006185b8(char* self) {
     *(uint8_t*)(self + 16) = 1;
 }
 
-// Stores slot index of the word array at +0x1E0 (82 calls, the HOME sign's quads among them).
-void FUN_001f1e90(char* self, s32 index, uint32_t value) {
-    ((uint32_t*)(self + 480))[index] = value;
+// Stores one of the four words at +0x1E0 (82 calls, the HOME sign's quads among them).
+void FUN_001f1e90(Unk79CEC0* self, s32 index, u32 value) {
+    self->unk_1E0[index] = value;
 }
 }

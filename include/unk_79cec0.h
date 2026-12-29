@@ -53,17 +53,15 @@ typedef struct Unk79CEC0Desc {
 
 class Unk79CEC0 {
   public:
-    Unk79CEC0();  // 0x1407C0
-    ~Unk79CEC0(); // 0x1C4514
+    Unk79CEC0();                          // 0x1407C0
+    Unk79CEC0(const Unk79CEC0Desc* desc); // 0x20AE8C
+    ~Unk79CEC0();                         // 0x1C4514
     void FUN_001c449c();
 
     /* 0x000 */ Unk79CEC0Desc* unk_000; // the description in use: its own copy
     /* 0x004 */ Unk79CEC0Desc unk_004;
     /* 0x1D0 */ char unk_1D0[0x10];
-    /* 0x1E0 */ void* unk_1E0;
-    /* 0x1E4 */ void* unk_1E4;
-    /* 0x1E8 */ void* unk_1E8;
-    /* 0x1EC */ void* unk_1EC;
+    /* 0x1E0 */ u32 unk_1E0[4]; // FUN_001f1e90 stores one by its index
     /* 0x1F0 */ void* unk_1F0;
     /* 0x1F4 */ void* unk_1F4;
     /* 0x1F8 */ void* unk_1F8;
@@ -72,6 +70,7 @@ class Unk79CEC0 {
 }; // size = 0x204
 
 extern "C" {
+void FUN_001f1e90(Unk79CEC0* self, s32 index, u32 value);       // 0x1F1E90
 void FUN_003002fc(Unk79CEC0Desc* self);                         // 0x3002FC: clears it
 void FUN_005e1a14(Unk79CEC0Desc* self, s32 index, void* value); // 0x5E1A14
 void FUN_005e1ad8(Unk79CEC0Desc* self, u16 value);              // 0x5E1AD8

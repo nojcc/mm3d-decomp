@@ -1,6 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* Unk7CD980_Ctor (0x179C74): builds its members and clears its last three bytes.
- * FUN_00179b9c (0x179B9C): starts record arg and keeps its number; a negative one only clears unk_1AC. Written from the
+ * FUN_00179b9c (0x179B9C): starts record arg and keeps its number; a negative one only clears unk_1AC,
+ * after the call to FUN_001666bc. Written from the
  * game's code. */
 #include "global.h"
 #include "unk_7cd980.h"

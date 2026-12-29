@@ -48,6 +48,7 @@ vaddr,name,unit
 006232a8,D_006232A8,
 00623fc4,D_00623FC4,
 00624048,D_00624048,
+00624050,.constdata,src/game/actors/En_And/z_en_and_2
 00624068,D_00624068,
 0062413c,sEnBombersAnimations,src/game/actors/En_Bombers/z_en_bombers_3
 0062414e,sEnBombersAnimationModes,src/game/actors/En_Bombers/z_en_bombers_3
@@ -642,6 +643,8 @@ vaddr,name,unit
 0066c0fc,D_0066C0FC,
 0066c100,D_0066C100,
 0066c26c,D_8097EAE4,src/game/effects/Effect_Ss_Kakera/z_eff_ss_kakera
+0066c34c,D_0066C34C,
+0066c350,D_0066C350,
 0066c584,D_0066C584,
 0066c6bc,D_0066C6BC,
 0066c808,sLists,src/game/unsorted/free_lists_and_models_49a188
@@ -693,6 +696,7 @@ vaddr,name,unit
 0066f4bc,D_80BF3318,
 0066f972,D_0066F972,
 0066fa84,sEnAnAnimationInfo,
+0066fd64,sEnAndAnimationInfo,
 0066fe04,sEnAniInitChain,
 0066fe0c,sEnAniCylinderInit,
 00670300,sEnAttackNiwInitChain,
@@ -1074,7 +1078,10 @@ vaddr,name,unit
 00682a66,D_8091FAD4,src/game/actors/En_Fish/z_en_fish
 00682c9c,sRupeeInfo,
 00682d4c,sEnSellnutsTextIds,
+00682d58,D_00682D58,
+00682d5e,D_00682D5E,
 00682d64,sEnSellnutsExchangeTextIds,
+00682d6a,D_00682D6A,
 00682db0,sEnAkindonutsAnimationInfo,
 006832b4,sSphereInit,src/game/actors/En_Si/z_en_si
 006832ec,sColChkInfoInit,src/game/actors/En_Si/z_en_si
@@ -1214,6 +1221,7 @@ vaddr,name,unit
 006885a4,sInitChain,src/game/actors/Item_B_Heart/z_item_b_heart
 00688648,sKankyoData,
 00688659,D_801F4E30,
+0068866c,D_0068866C,
 006886a4,D_801F4E74,
 006890a0,sIChainHandlers,
 006890cc,D_006890CC,

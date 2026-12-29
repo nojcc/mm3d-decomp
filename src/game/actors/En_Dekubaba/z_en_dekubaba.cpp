@@ -5,6 +5,8 @@
  * filter and its spark alpha (3.0f, mm's 2.0f) are MM3D's own.
  * EnDekubaba_ShrinkDie turns by 0x12F5 a frame (mm's 0x1C70 scaled by 2/3) and passes -1 for
  * EffectSsHahen_SpawnBurst's display list (mm's NULL).
+ * EnDekubaba_StunnedVertical inlines two setups with MM3D's timers, 12 and 14 (0x2A67CC, 0x2A67F8; mm 8 and 9), and the
+ * second sets the play speed first (0x2A67F4).
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  */
 #include "game/actors/En_Dekubaba/z_en_dekubaba.h"
@@ -405,4 +407,30 @@ void EnDekubaba_Wait(EnDekubaba* self, PlayState* play) {
     }
 }
 #endif
+
+static void EnDekubaba_DisableHitboxes(EnDekubaba* self) {
+    s32 i;
+
+    for (i = 1; i < 7; i++) {
+        self->collider.elements[i].base.acElemFlags &= ~ACELEM_ON;
+    }
+}
+
+void EnDekubaba_StunnedVertical(EnDekubaba* self, PlayState* play) {
+    FUN_004cfab0(&self->skelAnime);
+
+    if (self->timer != 0) {
+        self->timer--;
+    }
+
+    if (self->timer == 0) {
+        EnDekubaba_DisableHitboxes(self);
+
+        if (self->actor.xzDistToPlayer < (80.0f * self->size)) {
+            EnDekubaba_SetupPrepareLunge(self);
+        } else {
+            EnDekubaba_SetupRecover(self);
+        }
+    }
+}
 }

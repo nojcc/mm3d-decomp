@@ -12,18 +12,18 @@ Unk79CEC0::Unk79CEC0() {
     unk_1F4 = NULL;
     unk_1F8 = NULL;
     unk_1FC = NULL;
-    unk_1E0 = NULL;
-    unk_1E4 = NULL;
-    unk_1E8 = NULL;
-    unk_1EC = NULL;
+    unk_1E0[0] = 0;
+    unk_1E0[1] = 0;
+    unk_1E0[2] = 0;
+    unk_1E0[3] = 0;
     memset(&unk_004, 0, sizeof(unk_004));
 }
 
 Unk79CEC0::~Unk79CEC0() {
     unk_000 = NULL;
-    unk_1E0 = NULL;
-    unk_1E4 = NULL;
-    unk_1E8 = NULL;
-    unk_1EC = NULL;
+    unk_1E0[0] = 0;
+    unk_1E0[1] = 0;
+    unk_1E0[2] = 0;
+    unk_1E0[3] = 0;
     FUN_001c449c();
 }

@@ -1,27 +1,11 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_002e7fa8 (0x2E7FA8): blinks and waits for its message. Written from the game's code. */
+/* FUN_002e7fa8 (0x2E7FA8): the Stalchild blinks and waits for its message. Written from the game's code. */
 #include "global.h"
 #include "game/actors/En_Skb/z_en_skb.h"
 
-struct Unk2E7FA8;
-
-typedef void (*Unk2E7FA8ActionFunc)(Unk2E7FA8* self, PlayState* play);
-
-struct Unk2E7FA8 {
-    /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x4];
-    /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0xC0];
-    /* 0x348 */ Unk2E7FA8ActionFunc actionFunc;
-    /* 0x34C */ char unk_34C[0xC8A];
-    /* 0xFD6 */ u16 state;
-    /* 0xFD8 */ char unk_FD8[0x7];
-    /* 0xFDF */ u8 blinkTimer;
-};
-
 extern "C" {
 
-void FUN_002e7fa8(Unk2E7FA8* self, PlayState* play) {
+void FUN_002e7fa8(EnSkb* self, PlayState* play) {
     if (self->blinkTimer != 0) {
         self->blinkTimer--;
     }
@@ -39,14 +23,14 @@ void FUN_002e7fa8(Unk2E7FA8* self, PlayState* play) {
         case 5:
             if (Message_ShouldAdvance(play)) {
                 Message_StartTextbox(play, 0x13F7, &self->actor);
-                if (self->state == 2) {
+                if (self->unk_FD6 == 2) {
                     ChangeAnimationByInfoInline(&self->skelAnime, D_00683330, 11);
                 }
             }
             break;
         case 6:
             if (Message_ShouldAdvance(play)) {
-                self->actionFunc = (Unk2E7FA8ActionFunc)func_80995244;
+                self->actionFunc = func_80995244;
             }
             break;
     }

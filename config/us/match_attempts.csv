@@ -14695,7 +14695,7 @@ run,address,name,outcome,words_off,reason
 56,001e9da8,FUN_001e9da8,match,0,"mm's Player_Action_88 with the pad stored first, times of 15 and 135, and any of A, B, X and Y ending it early (0x1E9DDC)"
 56,00203880,FUN_00203880,match,0,calls FUN_00209614 with its arguments and returns false
 56,002082ec,FUN_002082ec,match,0,"mm's func_8085B170, which also clears unk_11EF2 and calls FUN_00224404 and FUN_002229bc"
-56,0020cbec,Player_CsAction_End,match,0,mm's Player_CsAction_End with the flag test written out (0x20CC00)
+56,0020cbec,Player_CsAction_End,match,0,mm's Player_CsAction_End, but only the flag of func_801242B4 is tested, not the boots (0x20CC00)
 56,0020d75c,FUN_0020d75c,match,0,"mm's Player_Action_CsAction, unchanged"
 56,0020d7fc,FUN_0020d7fc,match,0,"mm's Player_Action_55, unchanged"
 56,0020ec38,FUN_0020ec38,match,0,"mm's func_80835324 with a fifth argument stored in unk_11E8E and the distance first in the two products (0x20ECA0, 0x20ECB4)"
@@ -14706,7 +14706,7 @@ run,address,name,outcome,words_off,reason
 56,00226238,FUN_00226238,match,0,mm's Player_Action_61 with a speed step of 1.6f and the play speed set to 1.0f (0x226264)
 56,0022ff68,Player_Action_27,match,0,mm's Player_Action_27 with a time of 30 and one more argument in both landings
 56,002302b4,FUN_002302b4,match,0,mm's Player_Action_23 with a time of 30 and a sound list chosen by the animation (0x23035C)
-56,0023121c,FUN_0023121c,match,0,"mm's Player_UpperAction_15, which also catches when no boomerang is thrown and sets two look flags while the item is held (0x231250, 0x23125C)"
+56,0023121c,FUN_0023121c,match,0,"mm's Player_UpperAction_15, which also catches when no boomerang is thrown and sets two look flags while the held item is used (0x231250, 0x23125C)"
 56,00231adc,FUN_00231adc,match,0,mm's func_8083B23C with the morph frames as a parameter and the animation chosen by mask and FUN_0022db94 (0x231B08 to 0x231B70)
 56,002327e4,FUN_002327e4,match,0,draws an effect's model turned to the camera; its animation stops while the game is paused or the actors are halted
 56,00233288,Inventory_UpdateBottleItem,match,0,"mm's Inventory_UpdateBottleItem, where a negative button is a slot and item 0x26 starts a timer too (0x23329C, 0x2332FC)"
@@ -14786,3 +14786,26 @@ run,address,name,outcome,words_off,reason
 59,002df1fc,EnGo_Init,near_miss,8,"mm's EnGo_Init, which also clears the models; the registers of play and 0 differ (0x2DF204)"
 59,0025fdd0,ObjSwitch_EyeSwitchClosed,near_miss,7,"mm's ObjSwitch_EyeSwitchClosed, which also reports the hit; the order in which params and the action are stored differs (0x25FE18)"
 59,00288e50,ObjSwitch_EyeSwitchOpen,near_miss,8,"mm's ObjSwitch_EyeSwitchOpen, which also reports the hit; 3 forms. The register of the actor differs (0x288E5C)"
+60,00278fcc,EnFirefly_Fall,match,0,"mm's EnFirefly_Fall, which also updates the skeleton (0x278FF8) and steps rot.x to 0"
+60,002c1848,FUN_002c1848,match,0,"an action that Boss01_Wait sets: mm's Boss01_Run, but at the player and faster"
+60,002b3b18,func_80BDE7FC,match,0,mm's func_80BDE7FC with its two helpers inlined
+60,00259530,func_80BD1C38,match,0,mm's func_80BD1C38 with func_80BD1AE0 inlined
+60,00288064,func_80B990A4,match,0,mm's func_80B990A4 with func_80B98E10 inlined
+60,002a671c,EnDekubaba_StunnedVertical,match,0,"mm's EnDekubaba_StunnedVertical; EnDekubaba_SetupPrepareLunge, DisableHitboxes and SetupRecover are inlined from the same file"
+60,0050c168,func_80977E6C,match,0,"mm's func_80977E6C; the two steps are scaled by 2/3 and rounded, and the drag is 29/30 (0x50C25C)"
+60,004f4a44,EnHorse_Frozen,match,0,"mm's EnHorse_Frozen, equal arms included; params 11 waits first (0x4F4B30), and the gallop after a trot is animation 8 (0x4F4B90)"
+60,0043594c,FUN_0043594c,match,0,"cue 11, which mm's table does not have: a gallop at 4.0 that also rewinds the player's animations 362 and 452"
+60,00548128,func_808FB088,match,0,"mm's func_808FB088; the waits are 8, 3 and 30 frames (0x5481BC, 0x5481E0, 0x548204)"
+60,00268ef8,FUN_00268ef8,match,0,"mm's func_8099544C, a function of its own there too; the hint and the text id are cleared first, and the mask is tested again"
+60,00268d9c,FUN_00268d9c,match,0,"mm's func_8099533C; the hint and the text id are cleared first (0x268DFC), and the mask is tested again (0x268E24)"
+60,00415334,EnSyatekiMan_Swamp_EndGame,match,0,"mm's EnSyatekiMan_Swamp_EndGame; the waits are for 30 frames a second, and a low score queues notebook events (0x415454)"
+60,00282c48,func_80BD1DB8,near_miss,11,mm's func_80BD1DB8; the message's pause and the music's stop; 3 forms. The registers of the exit's fields differ (0x282D10)
+60,0052a9b0,EnAnd_HandleCutscene,near_miss,12,"mm's EnAnd_HandleCutscene, which also sets unk_CE8; 3 forms. The registers of the array's copy differ (0x52A9BC)"
+60,004997c4,EffectShieldParticle_Init,near_miss,17,mm's EffectShieldParticle_Init with a drawing list; 3 forms. The registers differ from the copies of the three floats on (0x49983C); plain assignments are 8 off, but the game copies through core registers
+60,004c9744,EffectShieldParticle_Update,near_miss,22,mm's EffectShieldParticle_Update at 30 frames a second; 3 forms. The registers of the element's floats differ (0x4C9764)
+60,004c9ff0,EffectSsDust_UpdateFire,near_miss,11,"mm's EffectSsDust_UpdateFire with the texture from the life left; 3 forms, the step as a macro and as a function (10 off). The order of the last loads differs (0x4CA0F0)"
+60,0016fbf0,Environment_DrawSunLensFlare,near_miss,24,mm's Environment_DrawSunLensFlare with MM3D's longer call; 3 forms. The order in which the arguments are stored differs (0x16FC6C)
+60,003f3230,EffectTireMark_Update,near_miss,5,mm's EffectTireMark_Update; 3 forms. The registers saved and those of the element's copy differ (0x3F3230)
+60,0051044c,EnHorse_MountedRearing,near_miss,24,mm's EnHorse_MountedRearing; 4 forms. The registers of the flags' tests differ (0x5104E0)
+60,00346960,func_8093F34C,near_miss,37,mm's func_8093F34C; 3 forms. The order of the float loads differs
+60,0040cc58,FUN_0040cc58,near_miss,25,"mm's func_80ADB924 with a notebook event; 3 forms, 4 instructions short. The game keeps a float of the screen's in s16 (0x40CC68)"

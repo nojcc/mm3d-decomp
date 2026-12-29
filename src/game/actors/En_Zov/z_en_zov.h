@@ -33,6 +33,8 @@ typedef enum LuluAnimation {
     /* 0xE */ LULU_ANIM_MAX
 } LuluAnimation;
 
+#define ENZOV_GET_FE00(thisx) (((thisx)->params & 0xFE00) >> 9)
+
 typedef struct EnZov {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x8];
@@ -63,6 +65,10 @@ void EnZov_ChangeAnim(EnZov* self, s16 animIndex, u8 animMode, f32 morphFrames);
 void func_80BD1BF0(EnZov* self, PlayState* play);                                // 0x576B30
 void func_80BD187C(EnZov* self, PlayState* play);                                // 0x585834
 void func_80BD1C84(EnZov* self, PlayState* play);                                // 0x5897F0
+void func_80BD1C38(EnZov* self, PlayState* play);                                // 0x259530
+void func_80BD1D94(EnZov* self, PlayState* play);                                // 0x247EFC
+void func_80BD1DB8(EnZov* self, PlayState* play);                                // 0x282C48
+void func_80BD1F1C(EnZov* self, PlayState* play);                                // 0x2830E0
 void EnZov_Update(Actor* thisx, PlayState* play);                                // 0x3ADC50
 
 #ifdef __cplusplus

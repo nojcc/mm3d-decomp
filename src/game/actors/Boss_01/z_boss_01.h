@@ -59,6 +59,7 @@ typedef struct Boss01 {
 } Boss01;
 
 // From mm's z_boss_01.c.
+#define ODOLWA_SWORD_STATE_ACTIVE 1 // Boss01.swordState
 #define TIMER_AFTERIMAGE_DESPAWN 0
 
 #define ODOLWA_EFFECT_COUNT 100

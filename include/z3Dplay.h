@@ -27,6 +27,7 @@
 #define TRANS_MODE_OFF 0 // PlayState.transitionMode
 #define TRANS_TYPE_FADE_BLACK 2
 #define TRANS_TYPE_FADE_WHITE 3
+#define TRANS_TYPE_FADE_WHITE_FAST 5
 #define TRANS_TYPE_FADE_BLACK_SLOW 6
 #define TRANS_TYPE_38 38
 #define LENS_MODE_SHOW_ACTORS 0 // PlayState.lensMode: the room's lens-hidden actors show without the Lens

@@ -149,4 +149,10 @@ void func_80BD1BF0(EnZov* self, PlayState* play) {
         self->actionFunc = func_80BD1C84;
     }
 }
+
+void func_80BD1C38(EnZov* self, PlayState* play) {
+    if (func_80BD1AE0(self, play)) {
+        Cutscene_ActorTranslateAndYaw(&self->actor, play, Cutscene_GetCueChannel(play, CS_CMD_ACTOR_CUE_504));
+    }
+}
 }

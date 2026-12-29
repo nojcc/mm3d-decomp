@@ -120,6 +120,7 @@ typedef struct {
 #define CAM_STATE_3 (1 << 3)
 #define CAM_STATE_4 (1 << 4)
 #define CAM_STATE_DISABLE_MODE_CHANGE (1 << 5)
+#define CAM_STATE_UNDERWATER (1 << 8)
 #define CAM_STATE_10 (1 << 10) // the bg surface does not change the setting
 #define CAM_STATE_12 (1 << 12)
 

@@ -13,6 +13,8 @@ struct EnZot;
 
 typedef void (*EnZotActionFunc)(struct EnZot*, PlayState*);
 
+#define ENZOT_GET_SWITCH_FLAG(thisx) (((thisx)->home.rot.z) & 0x7F)
+
 typedef struct EnZot {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
@@ -34,6 +36,8 @@ typedef struct EnZot {
     /* 0xD88 */ EnZotActionFunc actionFunc;
 } EnZot;
 
+void func_80B98F94(EnZot* self, PlayState* play); // 0x3856C0
+void func_80B990A4(EnZot* self, PlayState* play); // 0x288064
 void func_80B97D6C(EnZot* self, PlayState* play); // 0x385114
 void func_80B97194(EnZot* self, PlayState* play); // 0x282694
 void func_80B97240(EnZot* self, PlayState* play); // 0x28273C

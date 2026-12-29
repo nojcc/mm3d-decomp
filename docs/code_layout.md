@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | `.text` | `0x00100000`-`0x0061d000` (5361664 bytes) |
-| Functions | 17618 (17352 ARM, 266 Thumb), 5361644 bytes |
+| Functions | 17619 (17353 ARM, 266 Thumb), 5361644 bytes |
 | Source files named by location strings | 106 |
 | Files with an anchored function | 106 |
 
@@ -30,7 +30,7 @@ end buckets addresses only to help plan where to look.
 |---|---|---|---|---|
 | anchored | loads a location string naming the file | 155 | 0.88% | 108652 |
 | helper | called by anchored functions of exactly one file (ARM calls only) | 437 | 2.48% | 86952 |
-| unknown | no evidence | 17026 | 96.64% | 5166040 |
+| unknown | no evidence | 17027 | 96.64% | 5166040 |
 
 Callers of anchored functions are not counted: shared code such as the archive reader is
 called from everywhere, and would be credited to whichever file happened to call it.
@@ -95,7 +95,7 @@ called from everywhere, and would be credited to whichever file happened to call
 | `0x00340000`-`0x00350000` | 161 | 2 | `z_boss_01.cpp` (1), `z_boss_06.cpp` (1) |
 | `0x00350000`-`0x00360000` | 94 | 0 | none |
 | `0x00360000`-`0x00370000` | 126 | 2 | `z_en_jso2.cpp` (1), `z_en_part.cpp` (1) |
-| `0x00370000`-`0x00380000` | 172 | 0 | none |
+| `0x00370000`-`0x00380000` | 173 | 0 | none |
 | `0x00380000`-`0x00390000` | 226 | 1 | `z_eff_tire_mark.cpp` (1) |
 | `0x00390000`-`0x003a0000` | 122 | 3 | `z_en_bigpo.cpp` (1), `z_en_light.cpp` (1), `z_en_mag.cpp` (1) |
 | `0x003a0000`-`0x003b0000` | 109 | 1 | `z_en_test3.cpp` (1) |

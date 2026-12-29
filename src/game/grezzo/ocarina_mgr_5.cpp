@@ -36,8 +36,8 @@ extern "C" {
 void FUN_001ca3e4(OcarinaMgr* self) {
     self->unk_10 = 0;
     self->unk_14 = 0;
-    self->unk_48 = 0xFFFF;
     self->unk_4C = 0;
+    self->unk_48 = 0xFFFF;
     FUN_0012b8c8(self, 0);
     FUN_001e11e8(0x10007E5);
     FUN_0018a728(0);

@@ -18,13 +18,35 @@ typedef struct EnAnd {
     /* 0x1F8 */ SkelAnime skelAnime;
     /* 0x284 */ char unk_284[0xA10];
     /* 0xC94 */ EnAndActionFunc actionFunc;
-    /* 0xC98 */ char unk_C98[0x3C];
+    /* 0xC98 */ u8 cueId;
+    /* 0xC99 */ char unk_C99[0x3B];
     /* 0xCD4 */ s16 blinkTimer;
     /* 0xCD6 */ s16 eyeTexIndex;
-    /* 0xCD8 */ char unk_CD8[0x14];
+    /* 0xCD8 */ s32 animIndex;
+    /* 0xCDC */ s32 prevAnimIndex;
+    /* 0xCE0 */ s32 isCutscenePlaying;
+    /* 0xCE4 */ char unk_CE4[0x4];
+    /* 0xCE8 */ s16 unk_CE8; // MM3D's own: set when the cue's animation is 5 or later
+    /* 0xCEA */ char unk_CEA[0x2];
 } EnAnd; // size = 0xCEC
 
-void EnAnd_Update(Actor* thisx, PlayState* play); // 0x38F2D0
+typedef enum {
+    /* -1 */ ENAND_ANIM_NONE = -1,
+    /*  0 */ ENAND_ANIM_0,
+    /*  1 */ ENAND_ANIM_1,
+    /*  2 */ ENAND_ANIM_2,
+    /*  3 */ ENAND_ANIM_3,
+    /*  4 */ ENAND_ANIM_4,
+    /*  5 */ ENAND_ANIM_5,
+    /*  6 */ ENAND_ANIM_6,
+    /*  7 */ ENAND_ANIM_7,
+    /*  8 */ ENAND_ANIM_MAX
+} EnAndAnimation;
+
+extern AnimationInfoS sEnAndAnimationInfo[]; // 0x0066FD64, mm's sAnimationInfo
+
+void EnAnd_Update(Actor* thisx, PlayState* play);        // 0x38F2D0
+void EnAnd_HandleCutscene(EnAnd* self, PlayState* play); // 0x52A9B0
 
 #ifdef __cplusplus
 }

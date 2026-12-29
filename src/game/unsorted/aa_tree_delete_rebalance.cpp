@@ -1,6 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_001c608c (0x1C608C): lowers a node's level when a child's is more than one below it, then does the skews and
- * splits that follow in an AA tree. Written from the game's code. */
+ * splits that follow in an AA tree. The link is read again once the level is stored (0x1C60C8). Written from the game's
+ * code. */
 #include "global.h"
 #include "unk_1c608c.h"
 

@@ -8,7 +8,6 @@
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/Boss_01/z_boss_01.h"
 
-#define ODOLWA_SWORD_STATE_ACTIVE 1
 #define ODOLWA_ANIM_FALLING_SLASH 17
 #define ODOLWA_ANIM_CROUCH 15
 #define NA_SE_EN_MIBOSS_JUMP2 0x100047C

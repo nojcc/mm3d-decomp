@@ -32,7 +32,8 @@ typedef struct EnAl {
     /* 0xF1C */ f32 animPlaySpeed;
     /* 0xF20 */ char unk_F20[0x18];
     /* 0xF38 */ s16 unk_4E4; // mm's unk_4E4
-    /* 0xF3A */ char unk_F3A[0x12];
+    /* 0xF3A */ s16 unk_4E6; // mm's unk_4E6
+    /* 0xF3C */ char unk_F3C[0x10];
     /* 0xF4C */ s32 animIndex;
     /* 0xF50 */ char unk_F50[0x4];
 } EnAl; // size = 0xF54

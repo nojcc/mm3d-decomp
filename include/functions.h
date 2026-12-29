@@ -500,17 +500,18 @@ s32 FUN_002130a4(struct PlayState* play, CollisionCheckContext* colChkCtx,
 s32 CollisionCheck_SetAT(struct PlayState* play, CollisionCheckContext* colChkCtx, Collider* collider); // 0x2201E8
 void CollisionCheck_SetOCvsOC(struct PlayState* play, Collider* leftCol, ColliderElement* leftElem, Vec3f* leftPos,
                               Collider* rightCol, ColliderElement* rightElem, Vec3f* rightPos,
-                              f32 overlapSize);                                                     // 0x4E91AC
-s32 BgCheck_SphVsFirstWall(CollisionContext* colCtx, Vec3f* center, f32 radius);                    // 0x4DE290
-s32 BgCheck_SphVsFirstPoly(CollisionContext* colCtx, Vec3f* center, f32 radius);                    // 0x230394
-void Actor_UpdatePos(struct Actor* actor);                                                          // 0x1FBCC8
-void Math_ApproachF(f32* pValue, f32 target, f32 scale, f32 maxStep);                               // 0x548B70
-void Inventory_ChangeAmmo(s16 item, s16 ammoChange);                                                // 0x20E684
-void Rupees_ChangeBy(s16 rupeeChange);                                                              // 0x2C157C
-void AudioSfx_StopByPosAndId(Vec3f* pos, u32 sfxId);                                                // 0x3B11A0
-s32 Inventory_HasEmptyBottle(void);                                                                 // 0x3335F4
-s32 Math_ScaledStepToS(s16* pValue, s16 target, s16 step);                                          // 0x22E13C
-s32 FUN_0023d64c(s16* pValue, s16 target, s16 step, s32 divisor);                                   // 0x23D64C
+                              f32 overlapSize);                                  // 0x4E91AC
+s32 BgCheck_SphVsFirstWall(CollisionContext* colCtx, Vec3f* center, f32 radius); // 0x4DE290
+s32 BgCheck_SphVsFirstPoly(CollisionContext* colCtx, Vec3f* center, f32 radius); // 0x230394
+void FUN_001fc0ec(struct Actor* actor);                               // 0x1FC0EC, mm's Actor_UpdateVelocityWithGravity
+void Actor_UpdatePos(struct Actor* actor);                            // 0x1FBCC8
+void Math_ApproachF(f32* pValue, f32 target, f32 scale, f32 maxStep); // 0x548B70
+void Inventory_ChangeAmmo(s16 item, s16 ammoChange);                  // 0x20E684
+void Rupees_ChangeBy(s16 rupeeChange);                                // 0x2C157C
+void AudioSfx_StopByPosAndId(Vec3f* pos, u32 sfxId);                  // 0x3B11A0
+s32 Inventory_HasEmptyBottle(void);                                   // 0x3335F4
+s32 Math_ScaledStepToS(s16* pValue, s16 target, s16 step);            // 0x22E13C
+s32 FUN_0023d64c(s16* pValue, s16 target, s16 step, s32 divisor);     // 0x23D64C
 s32 Player_IsFacingActor(struct Actor* actor, s16 maxAngleDiff, struct PlayState* play);            // 0x5085D4
 void Play_SetupRespawnPoint(struct PlayState* play, s32 respawnMode, s32 playerParams);             // 0x226C98
 bool Play_InCsMode(struct PlayState* play);                                                         // 0x1E0EF8

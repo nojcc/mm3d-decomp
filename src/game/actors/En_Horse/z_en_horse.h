@@ -39,6 +39,13 @@
 
 #define ENHORSE_ANIM_LINK_CHILD_00BDE0 ((struct AnimationHeader*)21) // mm's object_horse_link_child_Anim_00BDE0
 
+// The block at 0x679120: EnHorse_Frozen counts the first byte (0x4F4B30), and the cutscene turn rate is 0x215.
+typedef struct EnHorseCsParams {
+    /* 0x00 */ s8 unk_00;
+    /* 0x01 */ char unk_01[0x7];
+    /* 0x08 */ u16 turnYaw;
+} EnHorseCsParams;
+
 typedef struct EnHorse {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ u8 action; // ENHORSE_ACTION_*: a byte here, where mm's is an s32
@@ -54,19 +61,25 @@ typedef struct EnHorse {
     /* 0x7F0 */ char morphTable[0x548];
     /* 0xD38 */ char unk_D38[0x200];
     /* 0xF38 */ u32 stateFlags; // ENHORSE_*
-    /* 0xF3C */ u8 unk_1EC;     // mm's name; bit 0x10 keeps the horse camera off
-    /* 0xF3D */ char unk_F3D[0x1F];
+    /* 0xF3C */ u32 unk_1EC;    // mm's name; bit 0x10 keeps the horse camera off
+    /* 0xF40 */ char unk_F40[0x18];
+    /* 0xF58 */ s32 playerControlled;
     /* 0xF5C */ u8 animIndex; // ENHORSE_ANIM_*
     /* 0xF5D */ char unk_F5D[0x3];
     /* 0xF60 */ f32 curFrame;
     /* 0xF64 */ s32 unk_F64;
     /* 0xF68 */ Vec3f unk_21C; // mm's names, after their offsets there
     /* 0xF74 */ Vec3f unk_228;
-    /* 0xF80 */ char unk_F80[0x20];
+    /* 0xF80 */ s32 unk_230; // mm's name
+    /* 0xF84 */ char unk_F84[0x1C];
     /* 0xFA0 */ s16 followTimer;
-    /* 0xFA2 */ char unk_FA2[0x12];
+    /* 0xFA2 */ char unk_FA2[0x2];
+    /* 0xFA4 */ u8 prevAction;
+    /* 0xFA5 */ char unk_FA5[0xF];
     /* 0xFB4 */ u8 unk_FB4; // MM3D's; cleared by EnHorse_StartMountedIdle
-    /* 0xFB5 */ char unk_FB5[0x17];
+    /* 0xFB5 */ char unk_FB5[0x3];
+    /* 0xFB8 */ Vec2f curStick;
+    /* 0xFC0 */ char unk_FC0[0xC];
     /* 0xFCC */ ColliderCylinder collider1;
     /* 0x1024 */ ColliderCylinder collider2;
     /* 0x107C */ ColliderJntSph colliderJntSph;
@@ -91,6 +104,7 @@ typedef struct EnHorse {
 extern "C" {
 #endif
 
+extern EnHorseCsParams sEnHorseCsParams;             // 0x00679120
 extern struct AnimationHeader* sEponaAnimations[];   // 0x006793E4, by ENHORSE_ANIM_*
 extern struct AnimationHeader* sHniAnimations[];     // 0x00679434, by ENHORSE_ANIM_*
 extern struct AnimationHeader** sAnimationHeaders[]; // 0x00679174, by type then ENHORSE_ANIM_*
@@ -98,6 +112,11 @@ extern f32 sPlaybackSpeeds[];                        // 0x00679188, by ENHORSE_A
 extern u8 sIdleAnimIndices[];                        // 0x0067914C, ENHORSE_ANIM_* bytes (mm's s32)
 extern s32 gHorsePlayedEponasSong;                   // 0x00688580
 
+void FUN_003ede98(Vec2f* curStick, f32* stickMag, s16* angle);                                    // 0x3EDE98
+void FUN_00515f40(EnHorse* self);                                                                 // 0x515F40
+void EnHorse_Frozen(EnHorse* self, PlayState* play);                                              // 0x4F4A44
+void EnHorse_MountedRearing(EnHorse* self, PlayState* play);                                      // 0x51044C
+void FUN_0043594c(EnHorse* self, PlayState* play, CsCmdActorCue* cue);                            // 0x43594C: cue 11
 void EnHorse_StartMountedIdle(EnHorse* self);                                                     // 0x517224
 void EnHorse_ResolveCollision(EnHorse* self, PlayState* play, CollisionPoly* colPoly);            // 0x4D8DB0
 void EnHorse_StartMovingAnimation(EnHorse* self, u8 animIndex, f32 morphFrames, f32 startFrames); // 0x515CB8

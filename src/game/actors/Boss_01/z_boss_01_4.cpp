@@ -7,7 +7,6 @@
 #include "game/actors/Boss_01/z_boss_01.h"
 
 #define ODOLWA_WAIT_RANDOM 100
-#define ODOLWA_SWORD_STATE_ACTIVE 1
 
 extern "C" {
 

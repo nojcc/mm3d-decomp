@@ -4,6 +4,7 @@
 #define MM3D_Z3DENVIRONMENT_H
 
 #include "types.h"
+#include "z3Dmath.h"
 
 #define LIGHT_MODE_TIME 0
 #define LIGHT_SETTING_OVERRIDE_NONE 0xFF
@@ -49,6 +50,8 @@ typedef struct EnvironmentContext {
     /* 0x1C */ char unk_1C[0x39];
     /* 0x55 */ u8 lightConfig;
     /* 0x56 */ u8 changeLightNextConfig;
+    /* 0x57 */ char unk_57[0xB5];
+    /* 0x10C */ f32 unk_10C; // FUN_0018bee4 steps it with Math_SmoothStepToF
 } EnvironmentContext;
 
 // z_kankyo's .data. sInitSkyboxConfig is the byte at +0x12; sTimeJump is the u16 at +0x14.
@@ -72,6 +75,14 @@ extern "C" {
 
 extern KankyoStaticData sKankyoData; // 0x688648
 
+#define SKYBOX_NORMAL_SKY 1 // PlayState.skyboxId; mm's
+
+extern s32 D_0068866C; // 0x0068866C
+void FUN_0018bee4(struct PlayState* play, EnvironmentContext* envCtx, struct View* view, struct PlayUnk100* gfxCtx,
+                  Vec3f* pos, f32 scale, f32 colorIntensity, f32 arg7, f32 arg8, s16 glareStrength, u8 isSun,
+                  f32* arg11, s32* arg12, s32 arg13, s32 arg14); // 0x18BEE4
+void Environment_DrawSunLensFlare(struct PlayState* play, EnvironmentContext* envCtx, struct View* view,
+                                  struct PlayUnk100* gfxCtx, Vec3f* vec); // 0x16FBF0
 #ifdef __cplusplus
 }
 #endif

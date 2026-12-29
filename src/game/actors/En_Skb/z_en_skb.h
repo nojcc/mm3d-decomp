@@ -17,15 +17,19 @@ typedef struct EnSkb {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0xC0];
+    /* 0x288 */ ColliderJntSph collider;
+    /* 0x2A8 */ char unk_2A8[0xA0];
     /* 0x348 */ EnSkbActionFunc actionFunc;
     /* 0x34C */ char unk_34C[0xC88];
     /* 0xFD4 */ s16 unk_FD4; // mm's unk_3DC
     /* 0xFD6 */ s16 unk_FD6; // mm's unk_3DE
-    /* 0xFD8 */ char unk_FD8[0x2];
+    /* 0xFD8 */ s16 unk_FD8; // mm's unk_3E0
     /* 0xFDA */ s16 unk_FDA; // mm's unk_3E2
+    /* 0xFDC */ char unk_FDC[0x3];
+    /* 0xFDF */ u8 blinkTimer; // FUN_002e7fa8 counts it
 } EnSkb;
 
+void FUN_002e7fa8(EnSkb* self, PlayState* play);                // 0x2E7FA8, mm's func_80995190
 void func_80995A30(EnSkb* self);                                // 0x367E1C
 void FUN_004a50b4(EnSkb* self);                                 // 0x4A50B4, mm's func_8099504C
 void func_80995244(EnSkb* self, PlayState* play);               // 0x45E824
