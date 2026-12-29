@@ -152,9 +152,6 @@ uint32_t FUN_002aed04(void) {
 void FUN_002b8a9c(void) {
 }
 
-void FUN_002b9dd4(void) {
-}
-
 void FUN_002b9dd8(void) {
 }
 

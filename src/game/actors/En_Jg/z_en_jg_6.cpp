@@ -5,7 +5,7 @@
  * inlines it. A second caller in that file would keep the helper out of line.
  * MM3D's: the last frame comes from FUN_00240c08 and the freeze starts on FUN_0022dc60 of that frame at
  * 2/3 speed, where mm compares curFrame with Animation_GetLastFrame. The freeze sound is 0x10003B2
- * (mm's NA_SE_EV_FREEZE_S). The talk action is FUN_00322a4c (mm's EnJg_SetupTalk). `this` is `self`. */
+ * (mm's NA_SE_EV_FREEZE_S). `this` is `self`. */
 #include "game/actors/En_Jg/z_en_jg.h"
 
 extern "C" {
@@ -69,7 +69,7 @@ void EnJg_CheckIfTalkingToPlayerAndHandleFreezeTimer(EnJg* self, PlayState* play
         }
 
         Message_StartTextbox(play, self->textId, &self->actor);
-        self->actionFunc = FUN_00322a4c;
+        self->actionFunc = EnJg_SetupTalk;
     } else {
         if ((self->actor.xzDistToPlayer < 100.0f) || self->actor.isLockedOn) {
             Actor_OfferTalkNearColChkInfoCylinder(&self->actor, play);

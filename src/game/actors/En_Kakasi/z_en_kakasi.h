@@ -12,6 +12,9 @@ extern "C" {
 #define SUB_CAM_ID_DONE 0
 #define ENKAKASI_ABOVE_GROUND_TYPE 2
 
+#define EVENTINF_17 0x17                                    // mm's
+#define WEEKEVENTREG_83_01 PACK_WEEKEVENTREG_FLAG(83, 0x01) // mm's
+
 struct EnKakasi;
 
 typedef void (*EnKakasiActionFunc)(struct EnKakasi*, PlayState*);
@@ -70,6 +73,8 @@ void EnKakasi_Update(Actor* thisx, PlayState* play);                   // 0x429C
 void EnKakasi_SetupIdleRisen(EnKakasi* self);                          // 0x443FA0
 void FUN_0037c16c(EnKakasi* self, PlayState* play);                    // 0x37C16C, mm's EnKakasi_IdleStanding
 void FUN_003d0d18(Actor* thisx, PlayState* play);                      // 0x3D0D18, mm's EnKakasi_Destroy
+void EnKakasi_TimeSkipDialogue(EnKakasi* self, PlayState* play);       // 0x37CB20
+void FUN_0037bc00(EnKakasi* self, PlayState* play);                    // 0x37BC00, mm's EnKakasi_RegularDialogue
 void FUN_0046c9bc(EnKakasi* self);                                     // 0x46C9BC, mm's EnKakasi_SetupIdleStanding
 s32 FUN_00260e40(PlayState* play, Actor* thisx);                       // 0x260E40 mm's EnKakasi_ValidatePictograph
 void EnKakasi_IdleRisen(EnKakasi* self, PlayState* play);              // 0x33ADF4

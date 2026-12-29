@@ -139,6 +139,12 @@ typedef struct Vec3s {
     /* 0x4 */ int16_t z;
 } Vec3s; // size = 0x6
 
+// Two angles (zeldaret/mm's z64math.h).
+typedef struct Vec2s {
+    /* 0x0 */ s16 x;
+    /* 0x2 */ s16 z;
+} Vec2s; // size = 0x4
+
 typedef struct Vec3us {
     /* 0x0 */ u16 x;
     /* 0x2 */ u16 y;

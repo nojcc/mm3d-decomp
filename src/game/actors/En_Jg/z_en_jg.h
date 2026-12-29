@@ -24,8 +24,11 @@ typedef void (*EnJgActionFunc)(struct EnJg*, PlayState*);
 
 #define EN_JG_ANIM_IDLE 0
 #define EN_JG_ANIM_WALK 1
+#define EN_JG_ANIM_WAVING 2
+#define EN_JG_ANIM_SHAKING_HEAD 3
 #define EN_JG_ANIM_SURPRISE_START 4
 #define EN_JG_ANIM_SURPRISE_LOOP 5
+#define EN_JG_ANIM_ANGRY 6
 #define EN_JG_ANIM_FROZEN_START 7
 #define EN_JG_ANIM_FROZEN_LOOP 8
 
@@ -85,7 +88,8 @@ void EnJg_Walk(EnJg* self, PlayState* play);                       // 0x3227F4
 void EnJg_SetupWalk(EnJg* self, PlayState* play);                  // 0x2E0AF4
 void EnJg_Idle(EnJg* self, PlayState* play);                       // 0x246178
 void EnJg_CheckIfTalkingToPlayerAndHandleFreezeTimer(EnJg* self, PlayState* play); // 0x24617C
-void FUN_00322a4c(EnJg* self, PlayState* play);                                    // 0x322A4C, mm's EnJg_SetupTalk
+void EnJg_SetupTalk(EnJg* self, PlayState* play);                                  // 0x322A4C
+void FUN_00244090(EnJg* self, PlayState* play);                                    // 0x244090, mm's EnJg_Talk
 void FUN_002e0ad0(Actor* thisx, PlayState* play);                                  // 0x2E0AD0, mm's EnJg_Destroy
 
 #ifdef __cplusplus

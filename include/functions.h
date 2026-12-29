@@ -1264,6 +1264,10 @@ struct EnFsn;
 void FUN_002dd394(struct EnFsn* self, struct PlayState* play);
 void FUN_0017e63c(uint8_t value);
 uint32_t FUN_001b8398(void); // 0x1B8398: what FUN_0017e63c set
+
+// 0x4C0DB8, where mm calls BgCheck_FindWaterBox
+s32 FUN_004c0db8(PlayState* play, CollisionContext* colCtx, Vec3f* pos, f32 surfaceCheckDist, WaterBox** outWaterBox,
+                 s32* outBgId);
 struct Unk3E8170;
 void FUN_002fca7c(struct Unk3E8170* self, struct PlayState* play);
 struct Unk3E8714;

@@ -2231,7 +2231,8 @@ address,name,unit
 002b9aa0,FUN_002b9aa0,src/game/actors/En_Mt_tag/z_en_mt_tag_3
 002b9b94,FUN_002b9b94,src/game/unsorted/unk_7ce458_wrappers
 002b9c24,func_80B28478,src/game/actors/En_Fish2/z_en_fish2
-002b9dd4,FUN_002b9dd4,src/game/unsorted/empty_and_const
+002b9cb4,ObjDora_MoveGong,src/game/actors/Obj_Dora/z_obj_dora
+002b9dd4,ObjDora_Wait,src/game/actors/Obj_Dora/z_obj_dora
 002b9dd8,FUN_002b9dd8,src/game/unsorted/empty_and_const
 002b9ddc,EnSob1_WaitForBlink,src/game/actors/En_Sob1/z_en_sob1
 002b9e04,EnOssan_TalkToShopkeeper,src/game/actors/En_Ossan/z_en_ossan
@@ -2734,6 +2735,7 @@ address,name,unit
 00322344,FUN_00322344,src/game/actors/En_Gk/z_en_gk
 00322768,FUN_00322768,src/game/unsorted/focus_vec_and_collider
 00322794,FUN_00322794,src/game/actors/En_Jg/z_en_jg_7
+00322a4c,EnJg_SetupTalk,src/game/actors/En_Jg/z_en_jg_10
 00323794,FUN_00323794,src/game/unsorted/free_part_then_skeleton
 00323c54,FUN_00323c54,src/game/unsorted/destroy_light_models_skeleton
 00324230,FUN_00324230,src/game/unsorted/destroy_cylinder_model_face
@@ -3100,6 +3102,7 @@ address,name,unit
 0037c988,func_809AD084,src/game/actors/En_Encount3/z_en_encount3
 0037ca7c,FUN_0037ca7c,src/game/unsorted/run_away_150_frames
 0037cadc,func_808BDF60,src/game/actors/En_Dekunuts/z_en_dekunuts_9
+0037cb20,EnKakasi_TimeSkipDialogue,src/game/actors/En_Kakasi/z_en_kakasi_6
 0037cc34,func_80C0C238,src/game/actors/En_Bsb/z_en_bsb_3
 0037cd40,EnBigpo_SpawnCutsceneStage2,src/game/actors/En_Bigpo/z_en_bigpo
 0037ce50,func_808D2764,src/game/actors/En_Floormas/z_en_floormas_11
@@ -4596,6 +4599,7 @@ address,name,unit
 0049fe9c,FUN_0049fe9c,src/game/unsorted/exits_6400_68d0
 004a22a0,FUN_004a22a0,src/game/unsorted/empty_and_const
 004a22a4,FUN_004a22a4,src/game/unsorted/empty_and_const
+004a28b0,func_80865390,src/game/actors/En_Part/z_en_part_2
 004a347c,func_80B2F328,src/game/actors/En_Poh/z_en_poh
 004a3690,FUN_004a3690,src/game/actors/En_Rail_Skb/z_en_rail_skb_6
 004a36f8,func_80B71DF0,src/game/actors/En_Rail_Skb/z_en_rail_skb
@@ -5083,6 +5087,7 @@ address,name,unit
 004e983c,FUN_004e983c,src/game/z_bgcheck
 004e9868,EffKamejimaWave_Draw,src/game/actors/Eff_Kamejima_Wave/z_eff_kamejima_wave_2
 004e9924,FUN_004e9924,src/game/unsorted/halfword_48_zero_call
+004e9940,EffectSsGRipple_Update,src/game/effects/Effect_Ss_G_Ripple/z_eff_ss_g_ripple
 004e9b8c,EffectSsGSplash_Update,src/game/effects/Effect_Ss_G_Splash/z_eff_ss_g_splash
 004e9e5c,EnGinkoMan_SetupIdle,src/game/actors/En_Ginko_Man/z_en_ginko_man_2
 004ea1a0,EnHorse_UpdateIngoRace,src/game/actors/En_Horse/z_en_horse_3
