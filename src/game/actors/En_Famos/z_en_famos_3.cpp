@@ -7,7 +7,7 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// MM3D no longer pitches toward the player. About 15 words off.
+// MM3D no longer pitches toward the player. 26 words off.
 static void EnFamos_UpdateBobbingHeight(EnFamos* self) {
     if (self->hoverTimer == 0) {
         self->hoverTimer = 45;

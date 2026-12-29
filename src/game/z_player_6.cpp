@@ -10,7 +10,7 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// 12 words off: the game leaves the stack for its call of FUN_0022df90 (0x226F9C). It matches with mm's early return
+// 14 words off: the game leaves the stack for its call of FUN_0022df90 (0x226F9C). It matches with mm's early return
 // turned into an else, whose only reason is the generated code, so it is ruled out.
 static void func_8083B090(Player* self, PlayState* play) {
     FUN_001d2ec8(play, self, (void*)FUN_00235c3c, 1);

@@ -10,7 +10,7 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// 13 off once linked, the game's length. The jump table is the game's. The 13 words are the morph-5
+// 16 words off, the game's length. The jump table is the game's. The 16 words are the morph-5
 // calls: the game sets the animation index before the mode, and this sets the mode first.
 void func_80BD1764(EnZov* self) {
     if (FUN_004cfab0(&self->skelAnime)) {

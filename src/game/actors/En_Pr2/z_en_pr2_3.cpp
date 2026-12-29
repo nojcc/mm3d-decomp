@@ -59,8 +59,8 @@ static f32 D_006817DC[3] = { 1.5f, 1.5f, 1.0f };
 static f32 D_006817E8[3] = { -2.0f, -2.0f, 0.0f };
 
 #ifdef NON_MATCHING
-// MM3D's: the skeleton; the limbs of a broken one are hidden. About 109 words off: armcc inlines EnPr2_SetupIdle, which
-// the game calls (0x327A6C); 69 are left without it.
+// MM3D's: the skeleton; the limbs of a broken one are hidden. 178 words off: armcc inlines EnPr2_SetupIdle, which
+// the game calls (0x327A6C); 96 are left without it.
 void EnPr2_Init(Actor* thisx, PlayState* play) {
     EnPr2* self = (EnPr2*)thisx;
     ZARInfo* zarInfo;

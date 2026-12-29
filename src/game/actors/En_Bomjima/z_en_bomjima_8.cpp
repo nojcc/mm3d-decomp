@@ -9,7 +9,7 @@ extern "C" {
 
 #ifdef NON_MATCHING
 // MM3D's: a human always gets 0x719 (0x37E328), and a Deku who has entered the code without an ocarina 0x75F (0x37E370
-// to 0x37E390). About 17 words off: the game shares the store of case 2 (0x37E3C8), where mm's early return makes two.
+// to 0x37E390). 37 words off: the game shares the store of case 2 (0x37E3C8), where mm's early return makes two.
 void func_80BFE32C(EnBomjima* self, PlayState* play, s32 arg2) {
     Player* player = GET_PLAYER(play);
 

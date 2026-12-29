@@ -892,7 +892,7 @@ static Vec3f sEffectsBodyPartOffsets[3] = {
 };
 
 #ifdef NON_MATCHING
-// 5 words off: the game sets up FUN_00224540's dest and mtx arguments before src, armcc src first (as EnJso).
+// 3 words off: the game sets up FUN_00224540's dest and mtx arguments before src, armcc src first (as EnJso).
 void EnOkuta_PostLimbDraw(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx) {
     EnOkuta* self = (EnOkuta*)thisx;
     s32 bodyPartIndex = sLimbToBodyParts[limbIndex];

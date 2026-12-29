@@ -8,7 +8,7 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// About 7 words off, one short: the zero for the two turns is set up before the test, where the game sets it up at each
+// 13 words off, one short: the zero for the two turns is set up before the test, where the game sets it up at each
 // use (0x3D5E20, 0x3D5E30).
 static void EnTalkGibud_SetupAttemptPlayerFreeze(EnTalkGibud* self) {
     SkelAnime_SetUnk89(&self->skelAnime, 0);
