@@ -375,7 +375,8 @@ typedef struct PlayState {
     /* 0x882C */ u8 timeSeqState; // mm's envCtx.timeSeqState: TIMESEQ_*
     /* 0x882D */ char unk_882D[0x5];
     /* 0x8832 */ u8 sandstormState; // mm's envCtx.sandstormState
-    /* 0x8833 */ char unk_8833[0x8];
+    /* 0x8833 */ char unk_8833[0x7];
+    /* 0x883A */ u8 unk_883A; // func_80966F74 clears it where mm clears its rain
     /* 0x883B */ u8 unk_883B; // FUN_004da8cc removes its actor while it is set
     /* 0x883C */ u8 unk_883C; // moves to unk_883D by 2 every 16 frames (FUN_00311348)
     /* 0x883D */ u8 unk_883D;

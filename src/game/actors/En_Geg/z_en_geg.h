@@ -25,11 +25,14 @@ typedef struct EnGeg {
     /* 0xC3C */ EnGegActionFunc actionFunc;
     /* 0xC40 */ char unk_C40[0xC0];
     /* 0xD00 */ s16 unk_D00;
-    /* 0xD02 */ char unk_D02[0x16];
+    /* 0xD02 */ char unk_D02[0x12];
+    /* 0xD14 */ s16 unk_244; // mm's name, after its offset there
+    /* 0xD16 */ char unk_D16[0x2];
     /* 0xD18 */ s32 unk_D18;
     /* 0xD1C */ char unk_D1C[0x226];
     /* 0xF42 */ u16 unk_496; // mm's name, after its offset there
-    /* 0xF44 */ char unk_F44[0x4];
+    /* 0xF44 */ s16 csId;
+    /* 0xF46 */ char unk_F46[0x2];
     /* 0xF48 */ s16 csIdList[8];
     /* 0xF58 */ s32 animIndex;
     /* 0xF5C */ char unk_F5C[0x28];
@@ -48,6 +51,9 @@ void FUN_0052d584(EnGeg* self, PlayState* play);     // 0x52D584
 void func_80BB27D4(EnGeg* self, PlayState* play);    // 0x547588
 void func_80BB30B4(EnGeg* self, PlayState* play);    // 0x2B7F70
 void func_80BB3318(EnGeg* self, PlayState* play);    // 0x245ABC
+void FUN_00269540(EnGeg* self, PlayState* play);     // 0x269540, mm's func_80BB2A54
+void FUN_005476dc(EnGeg* self, PlayState* play);     // 0x5476DC, where mm sets func_80BB347C
+u16 FUN_003da920(EnGeg* self);                       // 0x3DA920, where mm calls func_80BB16D0
 
 #ifdef __cplusplus
 }

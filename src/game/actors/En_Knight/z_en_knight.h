@@ -19,7 +19,9 @@ typedef struct EnKnight {
     /* 0x1FA */ s16 randTimer;
     /* 0x1FC */ s16 timers[3];
     /* 0x202 */ u8 subAction; // after timers, where mm has it before them
-    /* 0x203 */ char unk_203[0x3];
+    /* 0x203 */ char unk_203[0x1];
+    /* 0x204 */ u8 inCurtainCutscene;
+    /* 0x205 */ char unk_205[0x1];
     /* 0x206 */ u8 closeCurtainAction;
     /* 0x207 */ char unk_207[0x1];
     /* 0x208 */ s16 invincibilityTimer;
@@ -28,9 +30,11 @@ typedef struct EnKnight {
     /* 0x20E */ s16 strafeMaxStep;
     /* 0x210 */ char unk_210[0x12];
     /* 0x222 */ s16 yawToPlayer;
-    /* 0x224 */ char unk_224[0x12];
+    /* 0x224 */ char unk_224[0x10];
+    /* 0x234 */ s16 neckYaw;
     /* 0x236 */ s16 neckYawTarget;
-    /* 0x238 */ char unk_238[0x4];
+    /* 0x238 */ s16 neckRoll;
+    /* 0x23A */ s16 neckRollTarget;
     /* 0x23C */ s16 neckRotationMaxStep;
     /* 0x23E */ s16 neckRotationStepScale;
     /* 0x240 */ u8 swordColliderActive;
@@ -41,7 +45,8 @@ typedef struct EnKnight {
     /* 0x2D0 */ f32 animEndFrame;
     /* 0x2D4 */ char unk_2D4[0xB4];
     /* 0x388 */ u8 isHeadless;
-    /* 0x389 */ char unk_389[0x13];
+    /* 0x389 */ u8 igosCurtainReaction;
+    /* 0x38A */ char unk_38A[0x12];
     /* 0x39C */ f32 animMovementX;
     /* 0x3A0 */ f32 animMovementZ;
     /* 0x3A4 */ Vec3f feetPositions[2];
@@ -53,7 +58,9 @@ typedef struct EnKnight {
     /* 0x10EC */ f32 blureAlpha;
     /* 0x10F0 */ Vec3f blureTranslation;
     /* 0x10FC */ Vec3f blureRotation;
-    /* 0x1108 */ char unk_1108[0x2C6];
+    /* 0x1108 */ char unk_1108[0x2BC];
+    /* 0x13C4 */ u8 inCurtainReaction;
+    /* 0x13C5 */ char unk_13C5[0x9];
     /* 0x13CE */ s16 subCamId;
     /* 0x13D0 */ char unk_13D0[0x34];
     /* 0x1404 */ u32 attackSfx;
@@ -73,6 +80,15 @@ typedef struct EnKnight {
 #define KNIGHT_SUB_ACTION_BREATH_ATTACK_0 0
 #define KNIGHT_SUB_ACTION_BREATH_ATTACK_1 1
 #define KNIGHT_SUB_ACTION_BREATH_ATTACK_2 2
+
+// mm's sub-actions of EnKnight_IgosReactToCurtains (z_en_knight.h).
+#define KNIGHT_SUB_ACTION_CURTAIN_REACT_WAIT 0
+#define KNIGHT_SUB_ACTION_CURTAIN_REACT_BEGIN 1
+#define KNIGHT_SUB_ACTION_CURTAIN_REACT_PERFORM 2
+
+// The first of mm's sub-actions of EnKnight_IgosSitting and of EnKnight_CaptainsHatCS (z_en_knight.c).
+#define KNIGHT_SUB_ACTION_IGOS_SITTING_0 0
+#define KNIGHT_SUB_ACTION_CAPTAINS_HAT_CS_IGOS_SITTING 0
 
 // mm's gKnightIgosBreathAttackAnim and gKnightIgosBreathAttackStopAnim, as indices, and the same in the set unk_10C4
 // chooses.
@@ -101,6 +117,10 @@ void EnKnight_SpawnDustAtFeet(EnKnight* self, PlayState* play, u8 timerMask);   
 void EnKnight_SetupJumpAttack(EnKnight* self, PlayState* play);                     // 0x414384
 void EnKnight_JumpAttack(EnKnight* self, PlayState* play);                          // 0x2FE358
 void EnKnight_FlyingHeadDone(EnKnight* self, PlayState* play);                      // 0x37DC58
+void EnKnight_IgosReactToCurtains(EnKnight* self, PlayState* play);                 // 0x27CC30
+void EnKnight_KnightCaptainsHatCS(EnKnight* self, PlayState* play);                 // 0x2C620C
+void FUN_002c4c88(EnKnight* self, PlayState* play); // 0x2C4C88, where mm sets EnKnight_IgosSitting
+void FUN_002fe488(EnKnight* self, PlayState* play); // 0x2FE488, where mm has EnKnight_CaptainsHatCS
 
 #ifdef __cplusplus
 }

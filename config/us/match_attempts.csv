@@ -14622,3 +14622,24 @@ run,address,name,outcome,words_off,reason
 52,0045bf14,func_80A4F4C8,match,0,"mm's func_80A4F4C8 draws display lists; MM3D's sets two material colours (0x45BF78, 0x45BFAC) and draws the skeleton (0x45BFD0)"
 52,001596f8,FUN_001596f8,blocked,0,"the C gives the game's bytes, but the report can't count it: its pool holds a wide string (0x1597C8), and compile.py's target object marks only the string's first word as data"
 52,00502948,FUN_00502948,near_miss,14,"retry (FUN_0051104c is placed and inlines it; its types are now known): as before, NON_MATCHING context, closer than the 19 words of the last row"
+53,0046ca68,func_80966A68,match,0,"mm's func_80966A68 (En_Weather_Tag) with func_8096689C inlined; its step is 3/2 of mm's, halved (0x46CA74 to 0x46CAAC)"
+53,00491340,func_80966D20,match,0,mm's func_80966D20 (En_Weather_Tag) without the step of D_801F4E74; it reads the weather mode through FUN_001b8398 (0x4913A8)
+53,0046d45c,func_80966F74,match,0,mm's func_80966F74 (En_Weather_Tag); it passes the day's light config where mm passes 0 (0x46D470 to 0x46D4A4)
+53,0046d4f8,func_80966E84,match,0,mm's func_80966E84 (En_Weather_Tag); it passes the day's light config where mm passes 0 (0x46D50C to 0x46D540)
+53,003bda1c,func_80966E0C,match,0,"mm's func_80966E0C (En_Weather_Tag), with the current light config where mm passes 0 (0x3BDA28); moved to the actor's files, with its types"
+53,003ea008,func_80966B08,near_miss,32,"mm's func_80966B08 (En_Weather_Tag); 3 forms. Two words short: the game reaches the skybox bytes through play + 0x86B0 (0x3EA044, 0x3EA04C), mm's envCtx, which PlayState does not have as a member. It matched only with a cast of play plus that offset: not allowed in new code"
+53,004af9b4,FUN_004af9b4,match,0,"empty; the state func_80966B08 (En_Weather_Tag) ends in (0x3EA0EC), moved to the actor's files"
+53,00269540,FUN_00269540,match,0,mm's func_80BB2A54 (En_Geg) with MM3D's timer (0x2695B0); the message closes through FUN_001d17fc (0x2695D0)
+53,0027cc30,EnKnight_IgosReactToCurtains,match,0,"mm's EnKnight_IgosReactToCurtains with EnKnight_SetupIgosSitting inlined (0x27CD2C), MM3D's animation indices, sounds and timer"
+53,002c620c,EnKnight_KnightCaptainsHatCS,match,0,mm's EnKnight_KnightCaptainsHatCS with the speed stored first (0x2C6238) and the matrix on the stack (0x2C6294)
+53,004d7220,FUN_004d7220,near_miss,5,"mm's func_800B1598 (z_effect_soft_sprite_old_init.c); 5 forms. Same length: 65536.0f and 1.0f are in each other's registers, s20 and s19 (0x4D724C, 0x4D7250, 0x4D726C, 0x4D72BC)"
+53,00584580,FUN_00584580,near_miss,7,mm's EnCow_DoTail with MM3D's timer (0x5845A4 to 0x5845FC) and animation index; 3 forms. Same length: the registers of the yaw test (0x58463C to 0x584654)
+53,001ebeb0,EffectSsHahen_SpawnBurst,near_miss,23,"mm's EffectSsHahen_SpawnBurst; 3 forms. One word long: the game keeps the integer display list index in s18 (0x1EBEEC, 0x1EBF84), armcc in a core register"
+53,00130324,APT_GlanceParameter_Locked,near_miss,16,"APT_GlanceParameter with the APT lock held, null outputs replaced by locals; 4 forms, on 4.1. One word short: the game copies the command and buffer pointers to new registers as it tests them (0x130358, 0x13035C)"
+53,002f7884,FUN_002f7884,near_miss,29,"mm's EnKnight_LowSwing with EnKnight_SetupLowSwingEnd inlined; 4 forms. Three words short: the game keeps the address of skelAnime's object at +0x3C in r6 (0x2F78E0) and reads curFrame through it (0x2F7930, 0x2F7A0C)"
+53,003bef50,FUN_003bef50,near_miss,7,"mm's ObjMine_Air_Stationary, with actionFunc stored before draw (0x3BEFF4); 3 forms. Same length: the registers of the inlined ObjMine_AirWater_CheckOC (0x3BEF80 to 0x3BEF9C)"
+53,003865a8,FUN_003865a8,near_miss,7,"mm's ObjMine_Water_Stationary, with actionFunc stored before draw (0x38664C); 3 forms. Same length: the registers of the inlined ObjMine_AirWater_CheckOC, as in ObjMine_Air_Stationary"
+53,0040a188,FUN_0040a188,near_miss,23,"mm's ObjMine_Path_Update; 3 forms. One word short: the game copies the argument to a second register (0x40A190) and reads update and flags through it (0x40A238, 0x40A268)"
+53,00265db8,FUN_00265db8,near_miss,29,"mm's EnBal_FloatIdle with MM3D's steps (0x265DDC, 0x265DEC); 3 forms. Same length: the game loads 0 once in each branch of the animation change (0x265E88, 0x265ED8), armcc once before both"
+53,00296b50,FUN_00296b50,near_miss,7,"mm's EnBal_FloatUp with MM3D's limits and steps (0x296B5C, 0x296C04, 0x296C30); 6 forms. Same length: the order of two constant loads and the store of limbIndex (0x296C58 to 0x296C70)"
+53,0038feec,FUN_0038feec,near_miss,59,"mm's EnBal_Update with its helpers inlined and one more branch for damageEffect 13 (0x38FF24); 5 forms. One word long: the game copies self and play to new registers for the inlined helpers (0x38FFE8, 0x39005C)"

@@ -1907,6 +1907,7 @@ address,name,unit
 00268d40,FUN_00268d40,src/game/unsorted/empty_and_const
 002693e4,FUN_002693e4,src/game/actors/En_Gb2/z_en_gb2_2
 00269464,func_80B11268,src/game/actors/En_Gb2/z_en_gb2
+00269540,FUN_00269540,src/game/actors/En_Geg/z_en_geg_3
 002696d4,func_8088424C,src/game/actors/En_Horse/z_en_horse
 0026978c,Math3D_CosOut,src/game/sys_math3d
 0026991c,FUN_0026991c,src/game/unsorted/global_byte_loads
@@ -2003,6 +2004,7 @@ address,name,unit
 0027c1cc,EnMinideath_Scatter,src/game/actors/En_Minideath/z_en_minideath
 0027c2c0,func_80C124B0,src/game/actors/En_Thiefbird/z_en_thiefbird
 0027c5e4,EnAttackNiw_FlyAway,src/game/actors/En_Attack_Niw/z_en_attack_niw_3
+0027cc30,EnKnight_IgosReactToCurtains,src/game/actors/En_Knight/z_en_knight_9
 0027cd90,FUN_0027cd90,src/game/unsorted/floats_100_and_13
 0027cdac,func_808B0B4C,src/game/actors/En_Am/z_en_am_2
 0027cff8,func_80C0CFDC,src/game/actors/En_Bsb/z_en_bsb
@@ -2289,6 +2291,7 @@ address,name,unit
 002c4310,EnDt_TriggerMeetingRewardEvent,src/game/actors/En_Dt/z_en_dt
 002c4498,func_80BC7440,src/game/actors/En_Guruguru/z_en_guruguru
 002c456c,func_809C59F0,src/game/actors/En_Bom_Bowl_Man/z_en_bom_bowl_man
+002c620c,EnKnight_KnightCaptainsHatCS,src/game/actors/En_Knight/z_en_knight_9
 002c658c,func_80897A94,src/game/actors/En_Peehat/z_en_peehat
 002c6870,FUN_002c6870,src/game/actors/En_Floormas/z_en_floormas_8
 002c6a14,EnKaizoku_PlayerLoss,src/game/actors/En_Kaizoku/z_en_kaizoku
@@ -3396,7 +3399,7 @@ address,name,unit
 003bd6c4,func_80AEE4D0,src/game/actors/En_Tk/z_en_tk_2
 003bd8f4,EnBigokuta_SetupIdleAboveWater,src/game/actors/En_Bigokuta/z_en_bigokuta
 003bd924,EnKarebaba_SetupUpright,src/game/actors/En_Karebaba/z_en_karebaba
-003bda1c,FUN_003bda1c,src/game/unsorted/start_talk_46d4f8
+003bda1c,func_80966E0C,src/game/actors/En_Weather_Tag/z_en_weather_tag_3
 003bdd38,ObjLightSwitch_SetupAsleep,src/game/actors/Obj_Lightswitch/z_obj_lightswitch
 003bdd54,ObjLightSwitch_SetupDisabled,src/game/actors/Obj_Lightswitch/z_obj_lightswitch
 003bdffc,func_80B41ACC,src/game/actors/En_Kgy/z_en_kgy
@@ -4313,11 +4316,14 @@ address,name,unit
 0046c9bc,FUN_0046c9bc,src/game/actors/En_Kakasi/z_en_kakasi
 0046c9dc,FUN_0046c9dc,src/game/unsorted/empty_and_const
 0046c9e0,EnIk_TakeOutAxe,src/game/actors/En_Ik/z_en_ik_3
+0046ca68,func_80966A68,src/game/actors/En_Weather_Tag/z_en_weather_tag_3
 0046cddc,EnKakasi_RisenDialogue,src/game/actors/En_Kakasi/z_en_kakasi
 0046ce40,EnGrasshopper_Bounced,src/game/actors/En_Grasshopper/z_en_grasshopper_3
 0046d0c0,EnBigpo_WaitingForDampe,src/game/actors/En_Bigpo/z_en_bigpo
 0046d0f8,EnPametfrog_SetupLookAround,src/game/actors/En_Pametfrog/z_en_pametfrog_4
 0046d2b8,FUN_0046d2b8,src/game/unsorted/cutscene_then_window_mode
+0046d45c,func_80966F74,src/game/actors/En_Weather_Tag/z_en_weather_tag_3
+0046d4f8,func_80966E84,src/game/actors/En_Weather_Tag/z_en_weather_tag_3
 0046e1fc,FUN_0046e1fc,src/game/actors/Bg_Hakugin_Post/z_bg_hakugin_post_3
 0046e244,FUN_0046e244,src/game/actors/Bg_Hakugin_Post/z_bg_hakugin_post_4
 0046e28c,FUN_0046e28c,src/game/actors/Dm_Char05/z_dm_char05
@@ -4493,6 +4499,7 @@ address,name,unit
 00490720,func_80997FF0,src/game/actors/En_Gs/z_en_gs
 0049076c,func_809C4DA4,src/game/actors/En_Bom_Bowl_Man/z_en_bom_bowl_man_5
 00490f24,FUN_00490f24,src/game/unsorted/turn_then_animate
+00491340,func_80966D20,src/game/actors/En_Weather_Tag/z_en_weather_tag_3
 004913c8,func_80966BF4,src/game/actors/En_Weather_Tag/z_en_weather_tag
 004914b0,EnSyatekiMan_Swamp_GiveReward,src/game/actors/En_Syateki_Man/z_en_syateki_man
 0049199c,Player_Action_StartWarpSongArrive,src/game/z_player
@@ -4671,7 +4678,7 @@ address,name,unit
 004aef04,EnBigpo_RevealedFireGrowing,src/game/actors/En_Bigpo/z_en_bigpo
 004aef90,FUN_004aef90,src/game/unsorted/start_moving_to_random_offset
 004af59c,BossHakugin_SetupWait,src/game/actors/Boss_Hakugin/z_boss_hakugin
-004af9b4,FUN_004af9b4,src/game/unsorted/empty_and_const
+004af9b4,FUN_004af9b4,src/game/actors/En_Weather_Tag/z_en_weather_tag_3
 004afcdc,FUN_004afcdc,src/game/unsorted/address_float_halfword_stores
 004affb4,MsgEvent_AwaitTextJump,src/game/z_msgevent
 004b001c,MsgEvent_CheckOnDay,src/game/z_msgevent

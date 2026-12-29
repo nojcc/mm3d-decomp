@@ -1263,6 +1263,7 @@ void FUN_0032d9e8(s32 arg0);
 struct EnFsn;
 void FUN_002dd394(struct EnFsn* self, struct PlayState* play);
 void FUN_0017e63c(uint8_t value);
+uint32_t FUN_001b8398(void); // 0x1B8398: what FUN_0017e63c set
 struct Unk3E8170;
 void FUN_002fca7c(struct Unk3E8170* self, struct PlayState* play);
 struct Unk3E8714;
@@ -1763,7 +1764,6 @@ void FUN_00161294(void* entry);                                                 
 void FUN_001983f8(void* self, void* arg, s32 i, u8 a, s32 b, s32 c);                                    // 0x1983F8
 void FUN_004e9c44(void* self, void* a, void* b, void* c, void* d, u32 e, f32 x, f32 y, f32 z);          // 0x4E9C44
 s32 FUN_00444b50(void* self, void* play, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);                     // 0x444B50
-void FUN_0046d4f8(void);                                                                                // 0x46D4F8
 void FUN_0012b8c8(void* self, s32 a);                                                                   // 0x12B8C8
 void FUN_0012c6a8(struct LayoutDrawManager* self, u32 queue);                                           // 0x12C6A8
 void FUN_001ca37c(void* self);                                                                          // 0x1CA37C

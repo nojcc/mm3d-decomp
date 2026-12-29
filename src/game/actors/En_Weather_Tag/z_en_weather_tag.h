@@ -17,6 +17,8 @@ typedef void (*EnWeatherTagActionFunc)(struct EnWeatherTag*, PlayState*);
 
 #define SANDSTORM_6 6
 #define SANDSTORM_7 7
+#define SANDSTORM_8 8
+#define SANDSTORM_9 9
 
 typedef struct EnWeatherTag {
     /* 0x000 */ Actor actor;
@@ -25,12 +27,28 @@ typedef struct EnWeatherTag {
     /* 0x200 */ u8 pathCount;
     /* 0x201 */ char unk_201[0x3];
     /* 0x204 */ Vec3s* pathPoints;
-    /* 0x208 */ char unk_208[0x8];
+    /* 0x208 */ u16 unk_208;      // mm's unk154
+    /* 0x20A */ u16 fadeDistance; // mm's name
+    /* 0x20C */ u16 unk_20C;      // mm's unk158
+    /* 0x20E */ char unk_20E[0x2];
 } EnWeatherTag; // size = 0x210
 
 void EnWeatherTag_DoNothing(EnWeatherTag* self, PlayState* play); // 0x4D2D3C
 void func_80967148(EnWeatherTag* self, PlayState* play);          // 0x4D2CF0
 void func_809672DC(EnWeatherTag* self, PlayState* play);          // 0x3EA144
+void func_80966A68(EnWeatherTag* self, PlayState* play);          // 0x46CA68
+void func_80966B08(EnWeatherTag* self, PlayState* play);          // 0x3EA008
+void func_80966D20(EnWeatherTag* self, PlayState* play);          // 0x491340
+void func_80966E0C(EnWeatherTag* self, PlayState* play);          // 0x3BDA1C
+void func_80966E84(EnWeatherTag* self, PlayState* play);          // 0x46D4F8
+void func_80966F74(EnWeatherTag* self, PlayState* play);          // 0x46D45C
+void FUN_003bd9b4(EnWeatherTag* self, PlayState* play);           // 0x3BD9B4, mm's func_80966EF0
+void FUN_004af9b4(EnWeatherTag* self, PlayState* play);           // 0x4AF9B4, an empty state
+void FUN_004c41e0(EnWeatherTag* self, PlayState* play);           // 0x4C41E0, mm's EnWeatherTag_Die
+
+// 0x46D2F8, mm's func_80966758
+u8 FUN_0046d2f8(EnWeatherTag* self, PlayState* play, s32 a3, s32 a4, u8 lightConfig, u8 changeLightNextConfig,
+                u16 changeDuration);
 
 extern f32 D_801F4E74; // 0x006886A4, mm's, which func_80966BF4 steps toward 0
 extern u8 D_801F4E30;  // 0x00688659, mm's, which func_809672DC stores as a byte

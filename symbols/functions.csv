@@ -2562,6 +2562,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00268d40,FUN_00268d40,,,
 002693e4,FUN_002693e4,,,
 00269464,func_80B11268,,,
+00269540,FUN_00269540,,func_80BB2A54,"the body is mm's; it sets the state 0x5476DC where mm sets func_80BB347C"
 002696d4,func_8088424C,,,
 0026978c,Math3D_CosOut,,,
 00269810,Math3D_DefPlane,,,
@@ -2692,6 +2693,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0027c2c0,func_80C124B0,,,
 0027c5e4,EnAttackNiw_FlyAway,,,
 0027c6f0,EnNiw_Held,,,
+0027cc30,EnKnight_IgosReactToCurtains,,,
 0027cd90,FUN_0027cd90,,,
 0027cdac,func_808B0B4C,,,
 0027cff8,func_80C0CFDC,,,
@@ -3119,6 +3121,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002c4498,func_80BC7440,,,
 002c456c,func_809C59F0,,,
 002c5378,func_80B5C3D8,,,
+002c620c,EnKnight_KnightCaptainsHatCS,,,
 002c6368,EnDt_FinishMeetingCutscene,,,
 002c658c,func_80897A94,
 002c6870,FUN_002c6870,,func_808D0F14,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -4628,7 +4631,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003bd6c4,func_80AEE4D0,,,
 003bd8f4,EnBigokuta_SetupIdleAboveWater,,,
 003bd924,EnKarebaba_SetupUpright,,,
-003bda1c,FUN_003bda1c,,,
+003bda1c,func_80966E0C,,,
 003bdd38,ObjLightSwitch_SetupAsleep,,,
 003bdd54,ObjLightSwitch_SetupDisabled,
 003bdf74,ObjTokeidai_ExteriorGear_Collapse,,,
@@ -4936,6 +4939,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003e9dc4,FUN_003e9dc4,,func_80B5D114,"byte match with this counterpart; ambiguous: 3 zeldaret functions and 1 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 003e9df4,func_80A725E0,,,
 003e9e04,BossHakugin_Wait,,,
+003ea008,func_80966B08,,,
 003ea144,func_809672DC,,,
 003ea49c,func_80B42660,,,
 003ea538,ObjTokeidai_Counterweight_Collapse,,,
@@ -5825,12 +5829,15 @@ vaddr,name,mangled,candidate,candidate_evidence
 0046c9bc,FUN_0046c9bc,,EnKakasi_SetupIdleStanding,"sets FUN_0037c16c, as mm's sets EnKakasi_IdleStanding; ambiguous: the game has 4 functions with its code shape"
 0046c9dc,FUN_0046c9dc,,,
 0046c9e0,EnIk_TakeOutAxe,,,
+0046ca68,func_80966A68,,,
 0046cddc,EnKakasi_RisenDialogue,,,
 0046ce40,EnGrasshopper_Bounced,,,
 0046d0c0,EnBigpo_WaitingForDampe,,,
 0046d0f8,EnPametfrog_SetupLookAround,,,
 0046d14c,EnWiz_StartIntroCutscene,,,
 0046d2b8,FUN_0046d2b8,,,
+0046d45c,func_80966F74,,,
+0046d4f8,func_80966E84,,,
 0046dbd4,FUN_0046dbd4,,,
 0046e0dc,func_80ABCD98,,,
 0046e1fc,FUN_0046e1fc,,func_80A9D434,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -6070,6 +6077,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0049076c,func_809C4DA4,,,
 00490dfc,EnBigpo_SpawnCutsceneStage8,,,
 00490f24,FUN_00490f24,,,
+00491340,func_80966D20,,,
 004913c8,func_80966BF4,,,
 004914b0,EnSyatekiMan_Swamp_GiveReward,,,
 0049199c,Player_Action_StartWarpSongArrive,,,"the action FUN_004c6c64 sets, which hides the player and sets stateFlags1 0x20000000 as mm's Player_StartMode_WarpSong does; it spawns Demo_Kankyo with params 0x10. FUN_004c6c64 is entry 5 of the player's start mode table at 0x6909B8"
