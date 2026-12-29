@@ -121,6 +121,22 @@ def test_a_named_function_keeps_the_add_before_its_push(monkeypatch):
     assert fallthrough(code, [BASE, BASE + 4], {BASE, BASE + 4}, monkeypatch) == [BASE, BASE + 4]
 
 
+def test_a_named_functions_early_return_stays_with_its_push(monkeypatch):
+    words = [
+        0xE35C0002,  # 100000 cmp ip, #2
+        0x1A000001,  # 100004 bne 100010
+        0xE5C03296,  # 100008 strb r3, [r0, #0x296]
+        0xE12FFF1E,  # 10000c bx lr
+        0xE92D4010,  # 100010 push {r4, lr}: Ghidra's entry
+        0xE8BD8010,  # 100014 pop {r4, pc}
+    ]
+    assert fallthrough(image(*words), [BASE, BASE + 16], {BASE}, monkeypatch) == [BASE]
+    assert fallthrough(image(*words), [BASE, BASE + 16], (), monkeypatch) == [BASE, BASE + 16]
+    # a second branch: the piece is a function of its own that leaves for the next one, as __aeabi_idivmod does
+    words[0] = 0x0A000001  # beq 10000c
+    assert fallthrough(image(*words), [BASE, BASE + 16], {BASE}, monkeypatch) == [BASE, BASE + 16]
+
+
 def test_a_tail_call_stays_with_its_pop(monkeypatch):
     code = image(
         0xE92D4010,  # 100000 push {r4, lr}

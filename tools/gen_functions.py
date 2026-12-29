@@ -227,6 +227,16 @@ def adjusts_this(w):
     return (w & 0xFFFFF000) in (0xE2800000, 0xE2400000)
 
 
+def early_return(code, text_lo, p, a):
+    """Whether [p, a) is straight code to a bx lr whose only branch is a conditional one to a: what a function does
+    before its push when it can return early."""
+    ws = [arm_scan.word(code, text_lo, x) for x in range(p, a, 4)]
+    if ws[-1] != 0xE12FFF1E or any(leaves(w) for w in ws[:-1] if (w >> 28) == 0xE):
+        return False
+    targets = [bt for k, w in enumerate(ws) for bt in [arm_scan.branch_target(w, p + 4 * k)] if bt]
+    return targets == [(a, False, False)]
+
+
 def merge_fallthrough(code, text_lo, entries, rows, calls):
     """armcc with --split_sections never runs from one function into the next, so a piece whose
     code does not end in a branch, a return or another write of pc continues into the piece after
@@ -277,6 +287,19 @@ def merge_fallthrough(code, text_lo, entries, rows, calls):
                 and (arm_scan.word(code, text_lo, a) >> 24) == 0xEA
             ):
                 # pop {.., lr}, then b: the tail call the pop belongs to, cut off by Ghidra
+                merged += 1
+                continue
+            if (
+                not rows[p]
+                and not p & 3
+                and not rows[a]
+                and a not in bl
+                and a not in named
+                and p in named
+                and (arm_scan.word(code, text_lo, a) & 0xFFFF4000) == 0xE92D4000
+                and early_return(code, text_lo, p, a)
+            ):
+                # a named function's early return before its frame: Ghidra started the function at the push
                 merged += 1
                 continue
             if not rows[p] and not p & 3 and not rows[a] and a not in bl and a not in named:
