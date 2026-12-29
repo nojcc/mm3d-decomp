@@ -12,6 +12,7 @@
 #define ENHORSE_ACTION_MOUNTED_IDLE 7
 #define ENHORSE_ACTION_HBA 20 // mm's 19
 
+#define ENHORSE_JUMPING (1 << 2)
 #define ENHORSE_LAND2_SOUND (1 << 11)
 #define ENHORSE_SANDDUST_SOUND (1 << 12)
 #define ENHORSE_TURNING_TO_PLAYER (1 << 15)
@@ -23,8 +24,9 @@
 #define ENHORSE_ANIM_REARING 3
 #define ENHORSE_ANIM_WALK 4
 #define ENHORSE_ANIM_TROT 5
-#define ENHORSE_ANIM_GALLOP 7 // mm's 6
-#define ENHORSE_ANIM_9 9      // MM3D's own moving animation
+#define ENHORSE_ANIM_GALLOP 7     // mm's 6
+#define ENHORSE_ANIM_HIGH_JUMP 13 // mm's 8
+#define ENHORSE_ANIM_9 9          // MM3D's own moving animation
 
 #define HORSE_TYPE_EPONA 0
 #define HORSE_TYPE_HNI 1
@@ -59,7 +61,11 @@ typedef struct EnHorse {
     /* 0x2A4 */ char unk_2A4[0x4];
     /* 0x2A8 */ char jointTable[0x548];
     /* 0x7F0 */ char morphTable[0x548];
-    /* 0xD38 */ char unk_D38[0x200];
+    /* 0xD38 */ char unk_D38[0x1F0];
+    /* 0xF28 */ u32 unk_F28; // MM3D's; the cutscene jump sets its low three bits and clears them on landing
+    /* 0xF2C */ char unk_F2C[0x4];
+    /* 0xF30 */ f32 unk_F30; // MM3D's; the root joint matrix's y when the cutscene jump starts
+    /* 0xF34 */ char unk_F34[0x4];
     /* 0xF38 */ u32 stateFlags; // ENHORSE_*
     /* 0xF3C */ u32 unk_1EC;    // mm's name; bit 0x10 keeps the horse camera off
     /* 0xF40 */ char unk_F40[0x18];
@@ -71,7 +77,9 @@ typedef struct EnHorse {
     /* 0xF68 */ Vec3f unk_21C; // mm's names, after their offsets there
     /* 0xF74 */ Vec3f unk_228;
     /* 0xF80 */ s32 unk_230; // mm's name
-    /* 0xF84 */ char unk_F84[0x1C];
+    /* 0xF84 */ char unk_F84[0xC];
+    /* 0xF90 */ void* postDrawFunc;
+    /* 0xF94 */ char unk_F94[0xC];
     /* 0xFA0 */ s16 followTimer;
     /* 0xFA2 */ char unk_FA2[0x2];
     /* 0xFA4 */ u8 prevAction;
@@ -79,11 +87,15 @@ typedef struct EnHorse {
     /* 0xFB4 */ u8 unk_FB4; // MM3D's; cleared by EnHorse_StartMountedIdle
     /* 0xFB5 */ char unk_FB5[0x3];
     /* 0xFB8 */ Vec2f curStick;
-    /* 0xFC0 */ char unk_FC0[0xC];
+    /* 0xFC0 */ char unk_FC0[0x8];
+    /* 0xFC8 */ f32 jumpStartY;
     /* 0xFCC */ ColliderCylinder collider1;
     /* 0x1024 */ ColliderCylinder collider2;
     /* 0x107C */ ColliderJntSph colliderJntSph;
-    /* 0x109C */ char unk_109C[0x5E];
+    /* 0x109C */ char unk_109C[0x59];
+    /* 0x10F5 */ u8 unk_10F5; // MM3D's; set when the cutscene jump lands
+    /* 0x10F6 */ u8 unk_10F6; // MM3D's; set while the cutscene jumps
+    /* 0x10F7 */ char unk_10F7[0x3];
     /* 0x10FA */ s16 unk_10FA; // MM3D's; cleared by EnHorse_StartMountedIdle
     /* 0x10FC */ char unk_10FC[0x6];
     /* 0x1102 */ u8 cutsceneAction;
@@ -94,7 +106,9 @@ typedef struct EnHorse {
     /* 0x110C */ Actor* rider;
     /* 0x1110 */ char unk_1110[0x50];
     /* 0x1160 */ s32 cueId;
-    /* 0x1164 */ char unk_1164[0x14];
+    /* 0x1164 */ char unk_1164[0x8];
+    /* 0x116C */ s16 unk_3EC; // mm's name
+    /* 0x116E */ char unk_116E[0xA];
     /* 0x1178 */ s32 cueChannel;
     /* 0x117C */ char unk_117C[0x4];
     /* 0x1180 */ s32 unk_538; // OBJ_UM_ANIM_*: the animation Obj_Um's cart asks of the horse pulling it
@@ -122,6 +136,9 @@ extern f32 sPlaybackSpeeds[];                        // 0x00679188, by ENHORSE_A
 extern u8 sIdleAnimIndices[];                        // 0x0067914C, ENHORSE_ANIM_* bytes (mm's s32)
 extern s32 gHorsePlayedEponasSong;                   // 0x00688580
 
+void FUN_004d7220(PlayState* play, f32 arg1, Vec3f* pos); // 0x4D7220: where mm calls func_800B1598
+void FUN_0051236c(EnHorse* self);                         // 0x51236C: where mm calls EnHorse_StartWalkingInterruptable
+void FUN_00515590(EnHorse* self);                         // 0x515590
 void FUN_003ede98(Vec2f* curStick, f32* stickMag, s16* angle);                                    // 0x3EDE98
 void FUN_00515f40(EnHorse* self);                                                                 // 0x515F40
 void EnHorse_Frozen(EnHorse* self, PlayState* play);                                              // 0x4F4A44

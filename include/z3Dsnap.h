@@ -3,9 +3,9 @@
 #ifndef MM3D_Z3DSNAP_H
 #define MM3D_Z3DSNAP_H
 
+#include "z3Dactor.h"
 #include "z3Dmath.h"
 
-struct Actor;
 struct PlayState;
 
 typedef enum PictoValidFlag {
@@ -31,9 +31,21 @@ typedef enum PictoValidFlag {
     /* 0x3F */ PICTO_VALID_BAD_DISTANCE
 } PictoValidFlag;
 
+// How an actor came to be in the picture (Snap_RecordPictographedActors).
+#define PICTO_SEEN_IN_SCENE 1
+#define PICTO_SEEN_ANYWHERE 2
+
+// What an actor that can be pictographed starts with.
+typedef struct PictoActor {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ s32 (*validationFunc)(struct PlayState* play, struct Actor* actor);
+} PictoActor;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+s32 Snap_RecordPictographedActors(struct PlayState* play); // 0x1AD7EC
 
 u32 Snap_CheckFlag(s32 flag); // 0x549B54
 

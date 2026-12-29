@@ -263,7 +263,7 @@ typedef struct InterfaceContext {
     /* 0x260 */ s16 dungeonSceneIndex; // mm's interfaceCtx.dungeonSceneIndex (Map_InitRoomData)
     /* 0x262 */ s16 mapRoomNum;        // mm's interfaceCtx.mapRoomNum
     /* 0x264 */ char unk_264[0x2];
-    /* 0x266 */ u8 minigameState; // mm's interfaceCtx.minigameState: MINIGAME_STATE_*
+    /* 0x266 */ s8 minigameState; // mm's interfaceCtx.minigameState: MINIGAME_STATE_*
     /* 0x267 */ char unk_267[0x5];
     /* 0x26C */ u8 unk_26C; // EnMttag's Init sets it
     /* 0x26D */ char unk_26D[0x1];
@@ -368,7 +368,9 @@ typedef struct PlayState {
     /* 0x8815 */ char unk_8815[0x1];
     /* 0x8816 */ u16 fogNear; // mm's envCtx.lightSettings.fogNear
     /* 0x8818 */ f32 zFar;    // mm's envCtx.lightSettings.zFar, a float here
-    /* 0x881C */ char unk_881C[0x8];
+    /* 0x881C */ char unk_881C[0x4];
+    /* 0x8820 */ u16 lightBlendRateOverride; // mm's envCtx.lightBlendRateOverride
+    /* 0x8822 */ char unk_8822[0x2];
     /* 0x8824 */ f32 lightBlend;             // mm's envCtx.lightBlend
     /* 0x8828 */ uint8_t lightBlendOverride; // mm's envCtx.lightBlendOverride
     /* 0x8829 */ char unk_8829[0x1];
@@ -414,7 +416,9 @@ typedef struct PlayState {
     /* 0xC42C */ char unk_C42C[0x10];
     /* 0xC43C */ s32 (*grabPlayer)(struct PlayState* play, struct Player* player, s32 arg2); // MM3D's third argument
     /* 0xC440 */ s32 (*tryPlayerCsAction)(struct PlayState* play, struct Player* player, s32 csAction); // Player's
-    /* 0xC444 */ char unk_C444[0x18];
+    /* 0xC444 */ char unk_C444[0x4];
+    /* 0xC448 */ s32 (*damagePlayer)(struct PlayState* play, s32 damage);
+    /* 0xC44C */ char unk_C44C[0x10];
     /* 0xC45C */ void (*setPlayerTalkAnim)(struct PlayState* play, s32 anim, s32 mode); // anim: an index
     /* 0xC460 */ int16_t playerCsIds[PLAYER_CS_ID_MAX]; // CutsceneEntry indices, by PlayerCsId
     /* 0xC474 */ f32 viewProjectionMtxF[4][4]; // mm's viewProjectionMtxF, 4x4 here (FUN_0019048c reads all of it)
@@ -582,7 +586,9 @@ typedef struct PlayState {
     /* 0xF05C */ s32 unk_F05C; // the next block's number in unk_F058, 0 to 31 (FUN_004aa088)
     /* 0xF060 */ char unk_F060[0x4];
     /* 0xF064 */ s32 unk_F064; // where MM3D keeps EnBal's file-level sGetItemPending, a map is being given
-    /* 0xF068 */ char unk_F068[0x14];
+    /* 0xF068 */ char unk_F068[0xC];
+    /* 0xF074 */ s32 sModFromLosingTime; // where MM3D keeps EnSyatekiMan_Town_RunGame's static
+    /* 0xF078 */ char unk_F078[0x4];
     /* 0xF07C */ s32 sCurrentRing; // where MM3D keeps EnTwig's file-level sCurrentRing, the ring to fly through
     /* 0xF080 */ s16 sRingCount;   // and the race's ring count (EnTwig's sRingCount)
     /* 0xF082 */ s16 sRingNotCollected[25];                     // and EnTwig's sRingNotCollected

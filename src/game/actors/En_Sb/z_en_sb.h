@@ -21,13 +21,15 @@ typedef struct EnSb {
     /* 0x288 */ char unk_288[0x20C];
     /* 0x494 */ EnSbActionFunc actionFunc;
     /* 0x498 */ ColliderCylinder collider;
-    /* 0x4F0 */ char unk_4F0[0x2];
-    /* 0x4F2 */ s16 state; // SHELLBLADE_*
+    /* 0x4F0 */ s16 fireCount; // mm's
+    /* 0x4F2 */ s16 state;     // SHELLBLADE_*
     /* 0x4F4 */ char unk_4F4[0x2];
     /* 0x4F6 */ s16 attackTimer;
     /* 0x4F8 */ s16 vulnerableTimer;
     /* 0x4FA */ s16 yawAngle;
     /* 0x4FC */ s16 bounceCounter;
+    /* 0x4FE */ char unk_4FE[0x6];
+    /* 0x504 */ s16 unk_504;
 } EnSb;
 
 #define SHELLBLADE_OPEN 0
@@ -44,16 +46,18 @@ typedef struct EnSb {
 #define SB_ANIM_LUNGE ((struct AnimationHeader*)3)
 #define SB_ANIM_BOUNCE ((struct AnimationHeader*)4)
 
-void EnSb_ReturnToIdle(EnSb* self, PlayState* play); // 0x2BA0D4
-void EnSb_Open(EnSb* self, PlayState* play);         // 0x51E1D8
-void EnSb_Bounce(EnSb* self, PlayState* play);       // 0x26A3C8
-void EnSb_Idle(EnSb* self, PlayState* play);         // 0x51E2B4
-void EnSb_Lunge(EnSb* self, PlayState* play);        // 0x26A2F8
-void EnSb_WaitOpen(EnSb* self, PlayState* play);     // 0x2BA04C
-void EnSb_TurnAround(EnSb* self, PlayState* play);   // 0x548244
-void EnSb_SetupWaitClosed(EnSb* self);               // 0x265848
-void EnSb_SetupLunge(EnSb* self);                    // 0x31A2F8
-void FUN_002e7d5c(Actor* thisx, PlayState* play);    // 0x2E7D5C, mm's EnSb_Destroy
+void EnSb_ReturnToIdle(EnSb* self, PlayState* play);                   // 0x2BA0D4
+void EnSb_Open(EnSb* self, PlayState* play);                           // 0x51E1D8
+void EnSb_Bounce(EnSb* self, PlayState* play);                         // 0x26A3C8
+void EnSb_Idle(EnSb* self, PlayState* play);                           // 0x51E2B4
+void EnSb_Lunge(EnSb* self, PlayState* play);                          // 0x26A2F8
+void EnSb_WaitOpen(EnSb* self, PlayState* play);                       // 0x2BA04C
+void EnSb_TurnAround(EnSb* self, PlayState* play);                     // 0x548244
+void EnSb_SetupWaitClosed(EnSb* self);                                 // 0x265848
+void EnSb_SetupLunge(EnSb* self);                                      // 0x31A2F8
+extern Vec3f D_00682B38[];                                             // 0x00682B38, mm's sFlamePosOffsets
+void FUN_002e7d84(void* arg0, s32 limbIndex, MtxF* mtx, Actor* actor); // 0x2E7D84
+void FUN_002e7d5c(Actor* thisx, PlayState* play);                      // 0x2E7D5C, mm's EnSb_Destroy
 
 #ifdef __cplusplus
 }

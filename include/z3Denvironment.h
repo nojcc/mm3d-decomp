@@ -8,6 +8,7 @@
 
 #define LIGHT_MODE_TIME 0
 #define LIGHT_SETTING_OVERRIDE_NONE 0xFF
+#define LIGHT_BLEND_OVERRIDE_NONE 0
 
 typedef enum SkyboxConfig {
     /* 0x00 */ SKYBOX_CONFIG_0,

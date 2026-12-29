@@ -19,6 +19,7 @@
  * Math3D_Vec3f_DistXYZ only calls Math_Vec3f_DistXYZ (z_lib.cpp), the function after it; armlink's --branchnop made
  * that tail call a NOP.
  * Math3D_PointRelativeToCubeVertices writes each test the other way round (`point > max`; MM3D's).
+ * Math3D_PointRelativeToCubeEdges writes its six upper-bound tests the other way round too (from 0x1D40EC).
  * Math3D_PointInSquare2D writes its two lower-bound tests the other way round (`upperLeftX <= x`; MM3D's).
  * Math3D_SphVsSphOverlapCenterDist is static (MM3D inlines it into Math3D_SphVsSphOverlap); its overlap threshold is
  * 0.0001f (mm's 0.008f).
@@ -765,5 +766,58 @@ s32 Math3D_SphVsSphOverlap(Spheref* sphereA, Spheref* sphereB, f32* overlapSize)
     f32 centerDist;
 
     return Math3D_SphVsSphOverlapCenterDist(sphereA, sphereB, overlapSize, &centerDist);
+}
+
+s32 Math3D_PointRelativeToCubeEdges(Vec3f* point, Vec3f* min, Vec3f* max) {
+    s32 ret = 0;
+
+    if ((-point->x + point->y) > (-min->x + max->y)) {
+        ret |= 1;
+    }
+
+    if ((-point->x + point->y) < (-max->x + min->y)) {
+        ret |= 2;
+    }
+
+    if ((point->x + point->y) > (max->x + max->y)) {
+        ret |= 4;
+    }
+
+    if ((point->x + point->y) < (min->x + min->y)) {
+        ret |= 8;
+    }
+
+    if ((-point->z + point->y) > (-min->z + max->y)) {
+        ret |= 0x10;
+    }
+
+    if ((-point->z + point->y) < (-max->z + min->y)) {
+        ret |= 0x20;
+    }
+
+    if ((point->z + point->y) > (max->z + max->y)) {
+        ret |= 0x40;
+    }
+
+    if ((point->z + point->y) < (min->z + min->y)) {
+        ret |= 0x80;
+    }
+
+    if ((-point->z + point->x) > (-min->z + max->x)) {
+        ret |= 0x100;
+    }
+
+    if ((-point->z + point->x) < (-max->z + min->x)) {
+        ret |= 0x200;
+    }
+
+    if ((point->z + point->x) > (max->z + max->x)) {
+        ret |= 0x400;
+    }
+
+    if ((point->z + point->x) < (min->z + min->x)) {
+        ret |= 0x800;
+    }
+    return ret;
 }
 }

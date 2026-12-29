@@ -42,7 +42,8 @@ typedef struct EnWiz {
     /* 0x1B50 */ char unk_1B50[0x4];
     /* 0x1B54 */ f32 animEndFrame;
     /* 0x1B58 */ f32 scale;
-    /* 0x1B5C */ char unk_1B5C[0x18];
+    /* 0x1B5C */ Vec3f staffFlamePos;
+    /* 0x1B68 */ char unk_1B68[0xC];
     /* 0x1B74 */ Vec3f staffTargetFlameScale;
     /* 0x1B80 */ char unk_1B80[0x18];
     /* 0x1B98 */ Vec3f platformLightPos;
@@ -58,7 +59,9 @@ typedef struct EnWiz {
     /* 0x1F7A */ s16 type;
     /* 0x1F7C */ s16 switchFlag;
     /* 0x1F7E */ s16 subCamId;
-    /* 0x1F80 */ char unk_1F80[0xA2];
+    /* 0x1F80 */ char unk_1F80[0x10];
+    /* 0x1F90 */ Vec3f bodyPartsPos[12];
+    /* 0x2020 */ s16 bodyPartIndex;
     /* 0x2022 */ s16 ghostAlpha[10];
     /* 0x2036 */ s16 ghostNextPlatformIndex[10];
     /* 0x204A */ char unk_204A[0x2];

@@ -32,6 +32,14 @@ void BgIkanaDharma_StartCutscene(BgIkanaDharma* self, PlayState* play);        /
 void BgIkanaDharma_Update(Actor* thisx, PlayState* play);                      // 0x4D5BCC
 void BgIkanaDharma_Destroy(Actor* thisx, PlayState* play);                     // 0x4B3308
 
+extern ColliderCylinderInit D_0065D394; // 0x0065D394, mm's sCylinderInit
+extern InitChainEntry D_0065D3CC[];     // 0x0065D3CC, mm's sInitChain
+
+#define BGIKANADHARMA_IS_CHILD(thisx) (((thisx)->params >> 5) & 1)
+#define BGIKANADHARMA_NUM_SEGMENTS(thisx) ((thisx)->params & 0xF)
+#define BGIKANADHARMA_PARAMS(switchFlag, isChild, numSegments) \
+    (((switchFlag & 0x7F) << 8) | ((isChild & 1) << 5) | (numSegments & 0xF))
+
 #ifdef __cplusplus
 }
 #endif

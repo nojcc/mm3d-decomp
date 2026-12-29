@@ -511,6 +511,16 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_SKB 0xA0         // mm's 0xED
 #define ACTOR_EN_PST 0x182        // mm's 0x1F2 (EnTest3_ProcessSchedule_FindMailCarrier)
 #define ACTOR_EN_SYATEKI_MAN 0xC2 // MM3D's id (EnSyatekiOkuta_AttachToShootingGalleryMan's search)
+#define ACTOR_EN_MNK 0x133        // mm's 0x19E
+#define ACTOR_EN_BIGOKUTA 0x13D   // mm's 0x1A8
+#define ACTOR_EN_KAKASI 0x8A      // mm's 0xCA
+#define ACTOR_EN_ZOV 0x1E1        // mm's 0x252
+#define ACTOR_EN_BAL 0x10E        // mm's 0x176
+#define ACTOR_EN_DNQ 0x104        // mm's 0x16A
+#define ACTOR_EN_GE1 0x70         // mm's 0x9F
+#define ACTOR_EN_GE3 0xA8         // mm's 0xFA
+#define ACTOR_EN_KAIZOKU 0x1AC    // mm's 0x21D
+#define ACTOR_EN_GE2 0x1AD        // mm's 0x21E
 #define ACTOR_EN_PM 0x166         // mm's 0x1D5
 #define ACTOR_EN_DOOR 0x5         // SubS_FindScheduleDoor's search
 #define ACTOR_BG_IKNV_OBJ 0x1EB   // mm's 0x25C (EnTest3_SetupTalk_CutsceneCheck)

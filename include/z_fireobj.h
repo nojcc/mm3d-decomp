@@ -9,7 +9,28 @@
 extern "C" {
 #endif
 
-struct ModelPair;
+// A model and the CMB manager it was made of (model_pair.cpp).
+typedef struct ModelPair {
+    /* 0x00 */ Model* model;
+    /* 0x04 */ void* cmb;
+} ModelPair;
+
+// mm's FireObjInitParams and FireObjLightParams.
+typedef struct FireObjInitParams {
+    /* 0x0 */ f32 size;
+    /* 0x4 */ f32 dynamicSizeStep;
+    /* 0x8 */ u8 state;
+    /* 0x9 */ u8 sizeGrowsCos2;
+    /* 0xA */ u8 colorsIndex;
+    /* 0xB */ u8 flags;
+    /* 0xC */ u8 lightParamsIndex;
+} FireObjInitParams; // size = 0x10
+
+typedef struct FireObjLightParams {
+    /* 0x0 */ s16 radius;
+    /* 0x2 */ Color_RGB8 color;
+    /* 0x5 */ Color_RGB8 maxColorAdj;
+} FireObjLightParams; // size = 0x8
 
 typedef struct FireObjLight {
     /* 0x00 */ LightNode* light;
@@ -43,8 +64,11 @@ typedef enum FireState {
     /* 3 */ FIRE_STATE_NOT_LIT
 } FireState;
 
-void FireObj_Destroy(PlayState* play, FireObj* fire); // 0x2EA030
-void FUN_004db03c(FireObj* fire, Vec3f* pos);         // 0x4DB03C
+void FireObj_Init(PlayState* play, FireObj* fire, FireObjInitParams* init, Actor* actor); // 0x2E9E5C
+void FireObj_Destroy(PlayState* play, FireObj* fire);                                     // 0x2EA030
+void FUN_004db03c(FireObj* fire, Vec3f* pos);                                             // 0x4DB03C
+
+void FUN_005efbf8(ModelPair* pair, PlayState* play, void* arg2, s32 cmbIndex, s32 cmabIndex); // 0x5EFBF8
 
 #ifdef __cplusplus
 }

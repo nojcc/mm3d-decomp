@@ -6,8 +6,12 @@
  * while the first byte of sEnHorseCsParams counts down (0x4F4B30 to 0x4F4B4C), the cutscene's state comes from
  * FUN_0023d63c (0x4F4B5C), params is cleared unless it is 11 (0x4F4B1C), the gallop after a trot is animation 8 with no
  * morph (0x4F4B90 to 0x4F4BB8) and plays at 1.5 (0x4F4BEC), and the mounted idle also clears curFrame, through
- * SkelAnime_SetCurFrame (0x4F4AF4), and a bit of unk_1EC. EnHorse_MountedRearing is NON_MATCHING: see the comment on
- * it. */
+ * SkelAnime_SetCurFrame (0x4F4AF4), and a bit of unk_1EC.
+ * EnHorse_MountedIdleWhinnying (entry 8 of the action table, 0x67938C), with EnHorse_StartWalkingFromIdle inlined: the
+ * stick is read by FUN_003ede98, and FUN_00515f40 and FUN_00515590 are called to reverse and to turn (0x50C4B4,
+ * 0x50C4E4). MM3D's EnHorse_StartWalkingFromIdle starts the walk's animation only if one of the two flags is set
+ * (0x50C508), and otherwise sets the timers and the action alone (0x50C51C to 0x50C53C). EnHorse_MountedRearing is
+ * NON_MATCHING: see the comment on it. */
 #include "game/actors/En_Horse/z_en_horse.h"
 
 extern "C" {
@@ -81,6 +85,45 @@ void EnHorse_Frozen(EnHorse* self, PlayState* play) {
         } else {
             EnHorse_ChangeIdleAnimation(self, ENHORSE_ANIM_IDLE, 0.0f);
         }
+    }
+}
+
+static inline void EnHorse_StartWalkingFromIdle(EnHorse* self) {
+    if (!(self->stateFlags & 0x100) && !(self->stateFlags & 0x200)) {
+        self->stateFlags |= 0x200;
+        self->unk_10FA = 12;
+        self->noInputTimer = 0;
+        self->noInputTimerMax = 0;
+        self->action = 10;
+        self->unk_F64 = 0;
+    } else {
+        self->unk_10FA = 0;
+        FUN_0051236c(self);
+    }
+}
+
+void EnHorse_MountedIdleWhinnying(EnHorse* self, PlayState* play) {
+    f32 stickMag;
+    s16 stickAngle = 0;
+
+    self->actor.speed = 0.0f;
+    FUN_003ede98(&self->curStick, &stickMag, &stickAngle);
+    if (stickMag > 10.0f) {
+        if (EnHorse_PlayerCanMove(self, play) == true) {
+            if (Math_CosS(stickAngle) <= -0.5f) {
+                FUN_00515f40(self);
+            } else if (Math_CosS(stickAngle) <= 0.7071f) {
+                FUN_00515590(self);
+            } else {
+                EnHorse_StartWalkingFromIdle(self);
+            }
+        } else if (self->unk_3EC != self->actor.world.rot.y) {
+            FUN_00515590(self);
+        }
+    }
+
+    if (SkelAnime_Update(&self->skelAnime)) {
+        EnHorse_StartMountedIdleResetAnim(self);
     }
 }
 

@@ -47,7 +47,8 @@ typedef struct EnSellnuts {
     /* 0xD7C */ EnSellnutsActionFunc actionFunc;
     /* 0xD80 */ ColliderCylinder collider;
     /* 0xDD8 */ s16 unk_328; // mm's name
-    /* 0xDDA */ char unk_DDA[0x6];
+    /* 0xDDA */ char unk_DDA[0x2];
+    /* 0xDDC */ f32 unk_32C; // mm's name
     /* 0xDE0 */ Path* path;
     /* 0xDE4 */ s32 unk_334; // mm's names, after their offsets there
     /* 0xDE8 */ u16 unk_338; // mm's name
@@ -57,10 +58,12 @@ typedef struct EnSellnuts {
     /* 0xDF0 */ u16 unk_340; // mm's name: the text id
     /* 0xDF2 */ u16 unk_342;
     /* 0xDF4 */ s16 unk_344;
-    /* 0xDF6 */ char unk_DF6[0x6];
+    /* 0xDF6 */ char unk_DF6[0x4];
+    /* 0xDFA */ s16 unk_34A; // mm's name
     /* 0xDFC */ s16 animIndex;
     /* 0xDFE */ s16 unk_DFE; // mm's unk_34E: the wait before the next animation
-    /* 0xE00 */ char unk_E00[0x14];
+    /* 0xE00 */ char unk_E00[0x10];
+    /* 0xE10 */ f32 unk_360; // mm's name
     /* 0xE14 */ s16 unk_364;
     /* 0xE16 */ s16 unk_366;
     /* 0xE18 */ s16 unk_368;
@@ -85,6 +88,8 @@ void func_80ADB0D8(EnSellnuts* self, PlayState* play); // 0x4692A4
 void func_80ADBFA0(EnSellnuts* self, PlayState* play); // 0x32FBCC
 void func_80ADBCE4(EnSellnuts* self, PlayState* play); // 0x40CBE8
 void FUN_00431f90(Actor* thisx, PlayState* play);      // 0x431F90, mm's EnSellnuts_Destroy
+
+void FUN_002ecfb0(EnSellnuts* self, PlayState* play); // 0x2ECFB0, where mm sets func_80ADC034
 
 #ifdef __cplusplus
 }

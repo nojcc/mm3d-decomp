@@ -14857,3 +14857,27 @@ run,address,name,outcome,words_off,reason
 62,00402fd4,EnTanron2_Init,near_miss,29,mm's EnTanron2_Init with MM3D's models; 5 forms. The registers of the object's archive differ (0x40301C)
 62,0042504c,EnEncount2_Init,near_miss,18,mm's EnEncount2_Init with 22 models; 5 forms. The first model is stored from the register it is returned in (0x425078)
 62,003dbef8,ObjTsubo_Init,near_miss,33,mm's ObjTsubo_Init with two entrances' larger pots; 5 forms. The game reads the type's table entry earlier (0x3DBF08)
+63,001d40d0,Math3D_PointRelativeToCubeEdges,match,0,mm's Math3D_PointRelativeToCubeEdges; the upper tests compare the point with the maximum (0x1D40D0)
+63,0050c424,EnHorse_MountedIdleWhinnying,match,0,mm's EnHorse_MountedIdleWhinnying with MM3D's calls (entry 8 of the action table at 0x67936C); the start of the walk and of the idle are inlined
+63,001ad7ec,Snap_RecordPictographedActors,match,0,mm's Snap_RecordPictographedActors with MM3D's actor numbers
+63,0055e05c,FUN_0055e05c,match,0,mm's EnRaf_Chew with MM3D's skeleton
+63,00589c18,func_80BF0DE0,match,0,mm's func_80BF0DE0; unk146 stops at 0x4000
+63,004e25a4,func_80881398,near_miss,8,"mm's func_80881398 with MM3D's jump flags; 3 forms. The current frame is moved out of its register earlier (0x4E2600), and two registers of the floor's test are the other way round (0x4E268C)"
+63,0032cf08,EnHorse_CsJumpInit,near_miss,15,mm's EnHorse_CsJumpInit with the root joint's height in unk_F30; 3 forms. The game keeps the actor +0xC00 in a register (0x32CF28)
+63,00245d48,EnHorse_CsJump,near_miss,148,"mm's EnHorse_CsJump with EnHorse_CsMoveToPoint and EnHorse_RotateToPoint inlined; 7 forms. The game addresses the turn's rate from sAnimationHeaders (0x245DB4) and reads it without its sign (0x245DBC), which moves the words after it. 18 off with turnYaw as a wider field"
+63,002e9e5c,FireObj_Init,near_miss,32,"mm's FireObj_Init with a float collider and the flame's model; 3 forms. The game works out the three dimensions together (0x2E9F14). 25 off with a setter for the three, which nothing else shows"
+63,002bfdac,SubS_GetDayDependentPath,near_miss,42,mm's SubS_GetDayDependentPath; 3 forms. The game saves one more register (0x2BFDAC)
+63,005453d0,func_800CC260,near_miss,70,mm's func_800CC260 with Camera_CheckOOB and func_800CBC30 inlined; 3 forms. The game's stack frame is 24 bytes larger (0x5453E0)
+63,003bcae0,func_80A97E48,near_miss,4,mm's func_80A97E48 with func_80A97EAC inlined; 3 forms. The registers of three addresses differ (0x3BCB6C)
+63,0040be50,ObjYasi_Update,near_miss,27,"mm's ObjYasi_Update at 30 frames a second; 3 forms. The registers of play and of the drop's position differ (0x40BE58, 0x40BE8C)"
+63,003676f0,EnSb_Draw,near_miss,15,mm's EnSb_Draw with SkelAnime_DrawOpa; 5 forms. The registers of the count of flames differ (0x367780)
+63,004272c8,EnGuruguru_Init,near_miss,14,mm's EnGuruguru_Init with MM3D's skeleton and face animations; 3 forms. The game copies the actor before play (0x4272CC)
+63,00282df4,FUN_00282df4,near_miss,15,mm's func_80BA0AD8 with func_80BA08E8 inlined; 3 forms. The registers of the rotation (0x282E2C) and of the player's form (0x282E68) differ
+63,003ed474,FUN_003ed474,match,0,"the update of scene configuration 10 (0x69B13C): its lights, set by switch 11 (0x3ED4B8) and by the week event 12_01 (0x3ED4F8)"
+63,003ba628,EnSyatekiMan_Town_RunGame,near_miss,80,mm's EnSyatekiMan_Town_RunGame with sModFromLosingTime in the play state; 3 forms. The game reads the two halves of the timer together (0x3BA634)
+63,004e68f8,func_80B8296C,near_miss,70,"mm's func_80B8296C with ripples that last half as long again; 3 forms. The function's second half is a row of its own in the function table (0x4E6970), and the words off are of both. 0.5f is taken off the random number at another place (0x4E6950)"
+63,0029c5e8,FUN_0029c5e8,near_miss,52,mm's EnWiz_PostLimbDrawXlu; 5 forms. The game's stack frame is 8 bytes smaller (0x29C5EC). 38 off with the two vectors declared together
+63,003f37d0,EffectSsStick_Init,near_miss,12,mm's EffectSsStick_Init with a model of its own; 4 forms. The two vectors are copied through another register (0x3F37FC)
+63,004b312c,BgIkanaDharma_Init,near_miss,34,mm's BgIkanaDharma_Init; 3 forms. The order of the model's arguments (0x4B317C) and the registers of the loop (0x4B31F4) differ
+63,002ba83c,FUN_002ba83c,near_miss,26,"mm's func_80ADC118 with FUN_00315444 inlined; 3 forms. The registers of play and of 0 differ (0x2BA84C, 0x2BA880)"
+63,00327f60,EnPst_Init,near_miss,18,mm's EnPst_Init with MM3D's skeleton; 4 forms. The registers of the skeleton's tables (0x327FD8) and the last flag's address (0x328090) differ

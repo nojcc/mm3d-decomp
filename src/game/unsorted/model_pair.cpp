@@ -4,14 +4,9 @@
  * animation, looped at speed 1. FUN_005efcec (0x5EFCEC) frees the model (the actor at 0x2DB5F0 and FireObj_Destroy call
  * it) through FUN_001ee4b4, then clears both words. Written from the game's code: no zeldaret counterpart. No assert
  * string names the file, so the name is a placeholder. */
-#include "global.h"
+#include "z_fireobj.h"
 
 extern "C" {
-
-typedef struct ModelPair {
-    /* 0x00 */ Model* model;
-    /* 0x04 */ void* cmb; // the CMB manager the model was made of
-} ModelPair;
 
 void FUN_005efbf8(ModelPair* pair, PlayState* play, void* arg2, s32 cmbIndex, s32 cmabIndex) {
     ZARInfo* zarInfo = &Object_GetLoadedEntry(play, Object_GetSlot(&play->objectCtx, GAMEPLAY_KEEP))->zarInfo;

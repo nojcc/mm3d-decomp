@@ -16,7 +16,8 @@ typedef void (*EnPstActionFunc)(struct EnPst*, PlayState*);
 typedef struct EnPst {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0xD0];
+    /* 0x284 */ SkelJoint jointTable[2];
+    /* 0x2EC */ SkelJoint morphTable[2];
     /* 0x354 */ EnPstActionFunc actionFunc;
     /* 0x358 */ ColliderCylinder collider;
     /* 0x3B0 */ u8 scheduleResult;
@@ -72,8 +73,13 @@ typedef enum {
 extern ScheduleScript* sEnPstScheduleScripts[]; // 0x00681BE4, mm's sScheduleScripts
 extern MsgScript D_00681AA4[];                  // 0x00681AA4: one of mm's msg scripts (which one is not known)
 
-s32 EnPst_ChooseBehaviour(Actor* thisx, PlayState* play);                            // 0x2968D8
-void FUN_003280e8(Actor* thisx, PlayState* play);                                    // 0x3280E8, mm's EnPst_Destroy
+s32 EnPst_ChooseBehaviour(Actor* thisx, PlayState* play); // 0x2968D8
+void FUN_003280e8(Actor* thisx, PlayState* play);         // 0x3280E8, mm's EnPst_Destroy
+extern ColliderCylinderInit D_00681B90;                   // 0x00681B90, mm's sCylinderInit
+extern CollisionCheckInfoInit2 D_00681BC8;                // 0x00681BC8, mm's sColChkInfoInit
+extern AnimationInfoS D_00681BD4[];                       // 0x00681BD4, mm's sAnimationInfo
+
+void EnPst_Init(Actor* thisx, PlayState* play);                                      // 0x327F60
 void EnPst_FollowSchedule(EnPst* self, PlayState* play);                             // 0x3B5240
 void EnPst_Talk(EnPst* self, PlayState* play);                                       // 0x52F0A0
 s32 EnPst_OverrideLimbDraw(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x53603C

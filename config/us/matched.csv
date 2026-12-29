@@ -1078,6 +1078,7 @@ address,name,unit
 0019a150,FUN_0019a150,src/sound/unk_17c7ac
 001ad5c0,FUN_001ad5c0,src/game/unsorted/global_6a40c4_calls
 001ad5d0,Environment_LerpWeight,src/game/z_kankyo
+001ad7ec,Snap_RecordPictographedActors,src/game/z_snap
 001ad908,Interface_SetHudVisibility,src/game/z_parameter
 001ad960,FUN_001ad960,src/game/unsorted/cutscene_playing
 001ad990,Message_ShouldAdvance,src/game/z_message
@@ -1342,6 +1343,7 @@ address,name,unit
 001d2098,Player_StartCsAction,src/game/z_player_2
 001d3ed8,Math3D_TriChkPointParaYIntersectDist,src/game/sys_math3d
 001d3f5c,Math3D_TriLineIntersect,src/game/sys_math3d
+001d40d0,Math3D_PointRelativeToCubeEdges,src/game/sys_math3d
 001d41d4,Math3D_PointRelativeToCubeVertices,src/game/sys_math3d
 001d5348,Unk7CDB30_Dtor,src/game/unsorted/unk_7cdb30_dtor
 001d55ac,FUN_001d55ac,src/game/unsorted/infrared_events
@@ -3750,6 +3752,7 @@ address,name,unit
 003ece6c,FUN_003ece6c,src/game/unsorted/scale_by_switch_215
 003ed454,FUN_003ed454,src/game/unsorted/call_if_third_arg
 003ed464,FUN_003ed464,src/game/unsorted/call_if_third_arg
+003ed474,FUN_003ed474,src/game/unsorted/scene_lights_switch_11
 003ed57c,FUN_003ed57c,src/game/unsorted/find_actor_169
 003ed6fc,FUN_003ed6fc,src/game/unsorted/animation_tables
 003ed784,func_80B3415C,src/game/actors/En_Kbt/z_en_kbt
@@ -5408,6 +5411,7 @@ address,name,unit
 0050c044,CollisionCheck_OC_JntSphVsJntSph,src/game/z_collision_check_2
 0050c168,func_80977E6C,src/game/effects/Effect_Ss_Kirakira/z_eff_ss_kirakira
 0050c2f4,EffectSs_LerpU8,src/game/z_effect_soft_sprite
+0050c424,EnHorse_MountedIdleWhinnying,src/game/actors/En_Horse/z_en_horse_14
 0050c6c4,EnLiftNuts_MovePlayerToActor,src/game/actors/En_Lift_Nuts/z_en_lift_nuts
 0050c7d8,FUN_0050c7d8,src/game/unsorted/act_then_light_by_strength
 0050c85c,FUN_0050c85c,src/game/unsorted/scene_flag_bits
@@ -5677,6 +5681,7 @@ address,name,unit
 0055d78c,EnSlime_IceBlockThaw,src/game/actors/En_Slime/z_en_slime
 0055d9dc,EnSnowman_Melt,src/game/actors/En_Snowman/z_en_snowman
 0055e028,EnWallmas_Land,src/game/actors/En_Wallmas/z_en_wallmas
+0055e05c,FUN_0055e05c,src/game/actors/En_Raf/z_en_raf_4
 0055e32c,EnDinofos_Walk,src/game/actors/En_Dinofos/z_en_dinofos
 0055f098,EnRat_Idle,src/game/actors/En_Rat/z_en_rat
 0055f1e4,EnKame_Walk,src/game/actors/En_Kame/z_en_kame
@@ -5827,6 +5832,7 @@ address,name,unit
 005897ec,FUN_005897ec,src/game/unsorted/empty_and_const
 00589b7c,func_80BDD79C,src/game/actors/En_Zow/z_en_zow
 00589bfc,FUN_00589bfc,src/game/unsorted/obj_um_idle_update
+00589c18,func_80BF0DE0,src/game/actors/Eff_Stk/z_eff_stk_2
 0058a250,FUN_0058a250,src/game/unsorted/sfx_when_268c_and_148
 0058a648,func_80BDE090,src/game/actors/En_Talk/z_en_talk
 0058ab5c,func_8096EFD0,src/game/actors/Elf_Msg2/z_elf_msg2_2

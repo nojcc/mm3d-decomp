@@ -113,7 +113,7 @@ Confirmed library (named and internal): **65 of 266** Thumb functions, 5906 of 2
 
 ### ARM functions
 
-**42** ARM functions, 9124 code bytes, are in `runtime`: library routines named in config/us/runtime_library.csv, and ARM code only the runtime reaches. Of the 29 ARM functions that only Thumb code reaches, 7 are `runtime`, 1 `sdk` and 21 stay `game` (a Thumb function that reaches them is not confirmed library).
+**43** ARM functions, 9212 code bytes, are in `runtime`: library routines named in config/us/runtime_library.csv, and ARM code only the runtime reaches. Of the 29 ARM functions that only Thumb code reaches, 7 are `runtime`, 1 `sdk` and 21 stay `game` (a Thumb function that reaches them is not confirmed library).
 
 | Address | Code bytes | Reached from | Role |
 |---|---|---|---|
@@ -132,6 +132,7 @@ Confirmed library (named and internal): **65 of 266** Thumb functions, 5906 of 2
 | `0x001cdce0` | 1888 | 6 ARM game | `__hardfp_powf`: ARM: the C library powf: two floats; a 16-entry log2 table (46.171875 = 32/ln 2 in two parts), then exp2, with the special cases and __set_errno the standard asks for |
 | `0x001ce440` | 432 | 5 ARM game | `__hardfp_tanf`: ARM: the C library tanf: __mathlib_rredf2 for large arguments, else 2/pi and pi/2 in parts; -1/t for odd quadrants; __set_errno for infinities |
 | `0x001d2000` | 16 | 1 ARM runtime |  |
+| `0x001d2018` | 88 | 5 ARM game | `__aeabi_l2f`: ARM: signed 64-bit integer to float: takes the sign from r1's top bit, makes the value positive, shifts it by its leading zeroes and rounds to even |
 | `0x001d8820` | 48 | 45 ARM game | `__aeabi_uidivmod`: ARM: unsigned division by the shift-and-subtract ladder inside __aeabi_idivmod (0x3020c4), which it branches into; quotient in r0, remainder in r1 |
 | `0x001e4d68` | 628 | 31 ARM game | `__hardfp_atan2f`: ARM: the C library atan2f for --fpu hard-float: two float arguments, quadrant results from +-pi/2 and +-pi constants, y/x through __ARM_fpclassifyf (0x1c6a90) and __mathlib_flt_underflow (0x1c6abc) when the quotient is subnormal |
 | `0x001f26d8` | 116 | 100 ARM game, 2 ARM runtime, 3 ARM sdk | `__aeabi_memcpy4`: ARM: word-aligned copy in 32-byte LDM/STM blocks with PLD prefetch, then 16, 8, 4, 2 and 1-byte tails; hand-written RVCT library code, 105 game callers |

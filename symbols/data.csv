@@ -89,6 +89,7 @@ vaddr,name,unit
 006251bc,D_006251BC,
 006251e8,D_006251E8,
 006251f4,D_006251F4,
+00625218,sOctorokFlagsPerWave,src/game/actors/En_Syateki_Man/z_en_syateki_man_5
 00625254,D_00625254,
 00625264,D_00625264,
 00625298,sEnTest2ModelIndices,
@@ -527,6 +528,8 @@ vaddr,name,unit
 0065c534,D_0065C534,
 0065c790,sInitChain,src/game/actors/Bg_Ctower_Rot/z_bg_ctower_rot
 0065c7b4,D_80AF7530,
+0065c7f0,D_80B83A90,src/game/actors/Bg_Dblue_Balance/z_bg_dblue_balance_4
+0065c7f2,D_80B83A94,src/game/actors/Bg_Dblue_Balance/z_bg_dblue_balance_4
 0065c8ac,sBgDblueElevatorData,
 0065c930,D_80A2B96C,
 0065c938,D_80A2B870,src/game/actors/Bg_Dblue_Movebg/z_bg_dblue_movebg
@@ -558,6 +561,8 @@ vaddr,name,unit
 0065d2f4,sBgIkanaBombwallCylinder1,
 0065d32c,sBgIkanaBombwallCylinder2,
 0065d364,sBgIkanaBombwallInitChain,
+0065d394,D_0065D394,
+0065d3cc,D_0065D3CC,
 0065d8cc,sBgIkanaShutterInitChain,
 0065d908,sBgIkninsideCylinderInit,
 0065d940,sBgIkninsideCylinderInit2,
@@ -592,6 +597,8 @@ vaddr,name,unit
 00667848,D_00667848,
 00667850,sGlobalCamDataSettingsPtr,
 00667894,sCameraSettings,
+00667e6c,D_801B9E18,src/game/z_camera_9
+00667e88,D_801B9E34,src/game/z_camera_9
 006683a8,sDamageTablePresets,
 0066868c,sDamageMultipliers,src/game/z_collision_check
 006686e4,sATResetFuncs,
@@ -702,6 +709,7 @@ vaddr,name,unit
 0066fe04,sEnAniInitChain,
 0066fe0c,sEnAniCylinderInit,
 00670300,sEnAttackNiwInitChain,
+0067031c,D_0067031C,
 00670788,sEnBabaAnimationInfo,
 006709b0,sEnBaisenTextIds,
 00670cb4,sEnBbColChkInfoInit,
@@ -828,6 +836,7 @@ vaddr,name,unit
 00678628,sEnGuardNutsTextIds,src/game/actors/En_Guard_Nuts/z_en_guard_nuts
 0067863c,D_80ABBE38,src/game/actors/En_Guard_Nuts/z_en_guard_nuts
 00678684,textIDs,src/game/actors/En_Guruguru/z_en_guruguru
+006786ac,sCylinderInit,src/game/actors/En_Guruguru/z_en_guruguru_3
 00678704,sColChkInfoInit,src/game/actors/En_Hakurock/z_en_hakurock_2
 0067870c,sCylinderInit,src/game/actors/En_Hakurock/z_en_hakurock_2
 00678744,sDamageTable,src/game/actors/En_Hakurock/z_en_hakurock_2
@@ -854,6 +863,7 @@ vaddr,name,unit
 00679120,sEnHorseCsParams,
 0067914c,sIdleAnimIndices,
 00679174,sAnimationHeaders,
+00679188,sPlaybackSpeeds,
 00679188,sPlaybackSpeeds,src/game/actors/En_Horse/z_en_horse
 006793e4,sEponaAnimations,
 00679434,sHniAnimations,
@@ -1094,6 +1104,9 @@ vaddr,name,unit
 006817dc,D_006817DC,
 006817e8,D_006817E8,
 00681aa4,D_00681AA4,
+00681b90,D_00681B90,
+00681bc8,D_00681BC8,
+00681bd4,D_00681BD4,
 00681be4,sEnPstScheduleScripts,
 00681d54,sSelectedDogInfo,
 00681ef8,D_00681EF8,
@@ -1109,6 +1122,7 @@ vaddr,name,unit
 00682964,sDamageTable,src/game/actors/En_Ruppecrow/z_en_ruppecrow_2
 00682a60,D_8091FACC,src/game/actors/En_Fish/z_en_fish
 00682a66,D_8091FAD4,src/game/actors/En_Fish/z_en_fish
+00682b38,D_00682B38,
 00682c9c,sRupeeInfo,
 00682d4c,sEnSellnutsTextIds,
 00682d58,D_00682D58,
@@ -1256,6 +1270,8 @@ vaddr,name,unit
 00687c2c,D_00687C2C,
 00687ce8,D_00687CE8,
 00687ddc,D_00687DDC,
+00687fe0,sFireObjLightParams,src/game/z_fireobj_2
+00687fe8,sFireObjCollisionInit,src/game/z_fireobj_2
 0068805c,D_0068805C,
 006881cc,D_006881CC,
 00688580,gHorsePlayedEponasSong,
@@ -1432,6 +1448,7 @@ vaddr,name,unit
 006a0158,D_006A0158,
 006a0160,D_006A0160,
 006a09a4,D_006A09A4,
+006a0c1c,sPathDayFlags,src/game/z_sub_s_3
 006a0dcc,D_006A0DCC,
 006a0dd8,D_006A0DD8,
 006a0de4,D_006A0DE4,

@@ -7,16 +7,6 @@
  * - EnRaf_ChangeAnim's morph frames are -2.0f (mm's -4.0f). */
 #include "game/actors/En_Raf/z_en_raf.h"
 
-typedef enum CarnivorousLilyPadAnimation {
-    /* 0 */ CARNIVOROUS_LILY_ANIM_IDLE,
-    /* 1 */ CARNIVOROUS_LILY_ANIM_CLOSE,
-    /* 2 */ CARNIVOROUS_LILY_ANIM_CHEW,
-    /* 3 */ CARNIVOROUS_LILY_ANIM_SPIT,
-    /* 4 */ CARNIVOROUS_LILY_ANIM_CONVULSE,
-    /* 5 */ CARNIVOROUS_LILY_ANIM_DEATH,
-    /* 6 */ CARNIVOROUS_LILY_ANIM_MAX
-} CarnivorousLilyPadAnimation;
-
 extern const s32 D_00681F58[CARNIVOROUS_LILY_ANIM_MAX]; // 0x681F58: sAnimations, {2, 4, 3, 2, 0, 1}
 extern const u8 D_00681EF8[CARNIVOROUS_LILY_ANIM_MAX];  // 0x681EF8: sAnimationModes
 

@@ -49,7 +49,6 @@ void EnViewer_Init(Actor* thisx, PlayState* play) {
 // func_8089F014 and func_8089F0A0 are inlined. 4 off, the same length: playerHeightRel / unk_150 divides
 // with the dividend in s1, and the game has it in s0, so the compare and the vdiv are swapped.
 // The y test is reversed (player.y >= actor.y); mm's direction is 7 off.
-#define LIGHT_BLEND_OVERRIDE_NONE 0
 #define LIGHT_BLEND_OVERRIDE_FULL_CONTROL 2
 
 static void func_8089F014(EnViewer* self, PlayState* play, f32 arg2) {

@@ -35,12 +35,13 @@ typedef struct EnSyatekiMan {
         s16 guayAppearTimer;
         s16 octorokState;
     };
-    /* 0xAB6 */ char unk_AB6[0x2];
+    /* 0xAB6 */ s16 lastHitOctorokType; // mm's
     /* 0xAB8 */ s16 talkWaitTimer;
     /* 0xABA */ s16 dekuScrubFlags;
     /* 0xABC */ s16 guayFlags;
     /* 0xABE */ s16 wolfosFlags;
-    /* 0xAC0 */ char unk_AC0[0x8];
+    /* 0xAC0 */ char unk_AC0[0x6];
+    /* 0xAC6 */ s16 flagsIndex; // mm's
     /* 0xAC8 */ s16 score;
     /* 0xACA */ char unk_ACA[0x2];
     /* 0xACC */ s16 prevTextId;
@@ -58,6 +59,7 @@ void EnSyatekiMan_SetupIdle(struct EnSyatekiMan* self, struct PlayState* play); 
 void EnSyatekiMan_Swamp_Idle(struct EnSyatekiMan* self, struct PlayState* play);       // 0x444C88
 void EnSyatekiMan_Town_Idle(struct EnSyatekiMan* self, struct PlayState* play);        // 0x44289C
 void EnSyatekiMan_Town_EndGame(struct EnSyatekiMan* self, struct PlayState* play);     // 0x413380
+void FUN_004cd03c(Actor* thisx, PlayState* play);                     // 0x4CD03C, where mm sets EnSyatekiMan_Draw
 void FUN_002f5b90(struct EnSyatekiMan* self, struct PlayState* play); // 0x2F5B90, where mm sets EnSyatekiMan_Town_Talk
 
 #ifdef __cplusplus

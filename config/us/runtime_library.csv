@@ -118,6 +118,7 @@ address,name,confidence,evidence
 001c6abc,__mathlib_flt_underflow,confirmed,ARM: returns a tiny constant squared to raise the underflow flag; called only by the library's float math
 001cdce0,__hardfp_powf,confirmed,"ARM: the C library powf: two floats; a 16-entry log2 table (46.171875 = 32/ln 2 in two parts), then exp2, with the special cases and __set_errno the standard asks for"
 001ce440,__hardfp_tanf,confirmed,"ARM: the C library tanf: __mathlib_rredf2 for large arguments, else 2/pi and pi/2 in parts; -1/t for odd quadrants; __set_errno for infinities"
+001d2018,__aeabi_l2f,confirmed,"ARM: signed 64-bit integer to float: takes the sign from r1's top bit, makes the value positive, shifts it by its leading zeroes and rounds to even"
 001d8820,__aeabi_uidivmod,confirmed,"ARM: unsigned division by the shift-and-subtract ladder inside __aeabi_idivmod (0x3020c4), which it branches into; quotient in r0, remainder in r1"
 001e4d68,__hardfp_atan2f,confirmed,"ARM: the C library atan2f for --fpu hard-float: two float arguments, quadrant results from +-pi/2 and +-pi constants, y/x through __ARM_fpclassifyf (0x1c6a90) and __mathlib_flt_underflow (0x1c6abc) when the quotient is subnormal"
 001f26d8,__aeabi_memcpy4,confirmed,"ARM: word-aligned copy in 32-byte LDM/STM blocks with PLD prefetch, then 16, 8, 4, 2 and 1-byte tails; hand-written RVCT library code, 105 game callers"

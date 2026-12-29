@@ -8,7 +8,6 @@
 
 extern "C" {
 
-#define LIGHT_BLEND_OVERRIDE_NONE 0
 #define LIGHT_BLEND_OVERRIDE_FULL_CONTROL 2
 
 static void func_8089F014(EnViewer* self, PlayState* play, f32 arg2) {

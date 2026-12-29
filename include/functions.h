@@ -1456,6 +1456,24 @@ void FUN_002bbe94(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 f32 FUN_001e4d68(f32 y, f32 x);                // 0x1E4D68, atan2f's arguments
 void FUN_001835f8(const char* file, s32 line); // 0x1835F8, an assert's
 void* FUN_0020b054(void* mgr, struct PlayState* play, s32 arg2, s32 arg3, s32 actorId, s32 arg5); // 0x20B054
+// Stands where mm calls SubS_ActorPathing_Init.
+void FUN_003b8bec(struct PlayState* play, Vec3f* worldPos, struct Actor* actor, struct ActorPathing* actorPath,
+                  struct Path* paths, s32 pathIndex, s32 arg6, s32 arg7, s32 arg8, s32 arg9); // 0x3B8BEC
+struct Path* SubS_GetDayDependentPath(struct PlayState* play, u8 pathIndex, u8 pathIndexNone,
+                                      s32* startPointIndex); // 0x2BFDAC
+s32 CollisionCheck_LineOCCheck(struct PlayState* play, struct CollisionCheckContext* colChkCtx, Vec3f* a, Vec3f* b,
+                               struct Actor** exclusions, s32 numExclusions); // 0x4E171C
+PosRot FUN_0016ea1c(struct Actor* actor);                                     // 0x16EA1C, mm's Actor_GetFocus
+f32 FUN_0040ce5c(struct CollisionPoly* poly, Vec3f* point);                   // 0x40CE5C
+void FUN_00246398(struct EnvironmentContext* envCtx, s32 lightSetting, s32 toSetting, f32 lerp); // 0x246398
+void FUN_00502c14(struct PlayState* play);                                                       // 0x502C14
+struct Unk63A514;
+s32 FUN_005a9368(struct Unk63A514* skelAnime, f32 frame, f32 updateRate); // 0x5A9368
+void FUN_004e9058(struct PlayState* play, struct Collider* collider,
+                  Vec3f* pos);                                             // 0x4E9058, mm's CollisionCheck_GreenBlood
+s32 Math3D_PointRelativeToCubeEdges(Vec3f* point, Vec3f* min, Vec3f* max); // 0x1D40D0
+void EffectSsEnFire_SpawnVec3f(struct PlayState* play, struct Actor* actor, Vec3f* pos, s16 scale, s16 params,
+                               s16 flags, s16 bodyPart);
 struct Unk3A6A1C;
 s32 FUN_00535ca0(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk3A6A1C* self);
 void FUN_005345f0(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
@@ -1722,7 +1740,6 @@ void FUN_0014554c(struct Unk63D460* self);                       // 0x14554C: cl
 void FUN_003e2d88(void* model);                                  // 0x3E2D88: frees a model given directly
 void FUN_003c2d50(void);                                         // 0x3C2D50, an OverrideLimbDraw, not read yet
 void FUN_003c2e1c(void);                                         // 0x3C2E1C, a PostLimbDraw, not read yet
-void FUN_00589c18(void);                                         // 0x589C18, not read yet
 void FUN_00516e9c(struct PlayState* play, Vec3f* v, Vec3f* pos); // 0x516E9C
 void FUN_005171ec(struct PlayState* play, Vec3f* v, Vec3f* pos); // 0x5171EC
 void FUN_002bc9bc(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx); // 0x2BC9BC, a PostLimbDraw
