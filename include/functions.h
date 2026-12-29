@@ -889,8 +889,9 @@ void FUN_001d24e4(struct PlayState* play); // 0x1D24E4: MM3D's, after the Bomber
 s32 func_801242B4(struct Player* player);  // 0x21B87C
 void FUN_005f2988(struct PlayHud* self);   // 0x5F2988: MM3D's; EnFu_Init passes it PlayState.unk_CCC4
 void FUN_003db6a8(void);                   // 0x3DB6A8: where mm's func_80962F4C calls Audio_StopSubBgm
-void FUN_002d3304(struct PlayState* play, s32 type); // 0x2D3304: mm's Interface_SetPerfectLetters (func_80962F4C)
-void FUN_00208e4c(void** model);                     // 0x208E4C: frees the model at *model (EnFu_Destroy's ten)
+void FUN_002d3304(struct PlayState* play,
+                  s16 perfectLettersType);       // 0x2D3304: mm's Interface_SetPerfectLetters (func_80962F4C)
+void FUN_00208e4c(void** model);                 // 0x208E4C: frees the model at *model (EnFu_Destroy's ten)
 void FUN_0021e974(MtxF* mtx, s32 mode, f32 rad); // 0x21E974 (where mm's EnFu_OverrideLimbDraw calls Matrix_RotateXS)
 void EffectSsDeadDb_Spawn(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, Color_RGBA8* prim,
                           Color_RGBA8* env, s16 scale, s16 scaleStep, s32 life);                      // 0x31B3A0

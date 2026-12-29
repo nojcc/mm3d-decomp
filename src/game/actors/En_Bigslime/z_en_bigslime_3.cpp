@@ -9,8 +9,8 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// About 48 words off: the game walks the vertices with post-indexed loads (0x2C4164) and stores playSpeed through the
-// skeleton's address (0x2C4100).
+// About 37 words off: the game walks the vertices with post-indexed loads (0x2C4180). FUN_004f7144's store takes the
+// place of its call (0x2C4100).
 static void EnBigslime_InitShockwave(EnBigslime* self, PlayState* play) {
     play->lightSettingOverride = 3;
     Math_Vec3f_Copy(&self->frozenPos, &self->actor.world.pos);
@@ -42,7 +42,7 @@ static void EnBigslime_SetTargetVtxToStaticVtx(EnBigslime* self) {
 }
 
 static void EnBigslime_SetTargetVtxFromPreFrozen(EnBigslime* self) {
-    self->skelAnime.unk_3C.playSpeed = 1.0f;
+    FUN_004f7144(&self->skelAnime, 1.0f);
     self->bigslimeCollider[0].base.acFlags |= AC_ON;
     self->actionFunc = self->actionFuncStored;
     if (self->actionFunc == FUN_0055c84c) {

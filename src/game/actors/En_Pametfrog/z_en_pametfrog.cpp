@@ -941,7 +941,7 @@ void EnPametfrog_SetupWallCrawl(EnPametfrog* self) {
     if (self->actionFunc == EnPametfrog_JumpToWall) {
         FUN_00512ba4(&self->skelAnime, 6);
         self->skelAnime.unk_3C.playSpeed = 1.5f;
-        SkelAnime_SetUnk89(&self->skelAnime, 1);
+        self->skelAnime.unk_89 = 1;
         self->collider.base.acFlags |= AC_ON;
         CopyF32(&self->actor.world.pos.y, &self->actor.focus.pos.y);
         self->unk_2D0.x = 0.0f;

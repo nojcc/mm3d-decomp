@@ -24,7 +24,9 @@ void func_80881398(EnHorse* self, PlayState* play) {
     self->unk_FB4 = 0;
     self->stateFlags |= ENHORSE_JUMPING;
     self->unk_F28 |= 2;
-    self->actor.speed = (self->actor.speed > 14.0f) ? self->actor.speed : 14.0f;
+    if (self->actor.speed < 14.0f) {
+        self->actor.speed = 14.0f;
+    }
 
     isAnimFinished = SkelAnime_Update(&self->skelAnime);
     curFrame = FUN_004d19ec(&self->skelAnime);

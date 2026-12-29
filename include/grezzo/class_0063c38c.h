@@ -17,4 +17,8 @@ struct Unk63C38C : Unk63C814 {
     /* 0x180 */ s32 unk_180;
 };
 
+extern "C" {
+void FUN_005f5798(Unk63C38C* self); // 0x5F5798: plays anims[0] and clears unk_180
+}
+
 #endif

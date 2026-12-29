@@ -7,16 +7,18 @@
  * as FUN_0046bf8c.
  * SubS_ChangeAnimationByInfoS calls FUN_00240c08 and FUN_0046bf8c as SubS_ChangeAnimationBySpeedInfo does.
  * SubS_FindActorCustom tests actorIter for NULL (mm tests actorListStart, which it holds), as SubS_FindActor does.
- * SubS_UpdateLimb (NON_MATCHING) takes the matrix as a seventh argument and calls FUN_00224540 and FUN_002272ec on it
- * (mm's Matrix_MultVec3f, Matrix_Get and Matrix_MtxFToYXZRot on the current matrix).
+ * SubS_UpdateLimb takes the matrix as a seventh argument and calls FUN_00224540 and FUN_002272ec on it
+ * (mm's Matrix_MultVec3f, Matrix_Get and Matrix_MtxFToYXZRot on the current matrix) and copies both vectors whole
+ * with CopyVec3f.
  * SubS_ComputeTrackPointRot (NON_MATCHING) does not scale the step by gFramerateDivisorHalf, and tests
  * `prevRotStep > -stepMin` (mm's `-stepMin < prevRotStep`). SubS_TrackPointStep (NON_MATCHING) tests
  * `(s16)ABS(yaw) <= BINANG_ADD(...)` (mm's `BINANG_ADD(...) >= (s16)ABS(yaw)`), and the same for the pitch.
  * FUN_00289f84 is mm's SubS_ActorPathing_MoveWithoutGravityReverse; it calls FUN_004b15ec (mm's
  * Actor_MoveWithoutGravityReverse).
- * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ * CopyVec3f copies a Vec3f through core registers, where the game's bytes do (CONTRIBUTING section 6).
  */
 #include "global.h"
+#include "copy_vec3f.h"
 #include "game/actors/En_Door/z_en_door.h"
 
 extern "C" {
@@ -469,22 +471,15 @@ EnDoor* SubS_FindScheduleDoor(PlayState* play, s32 schType) {
     return door;
 }
 
-#ifdef NON_MATCHING
-// 6 words off: stepRot and the matrix are in r9 and r10 the other way round, and the `stepRot || overrideRot` test
-// is scheduled before the copy to pos where the game has it after.
 s32 SubS_UpdateLimb(s16 newRotZ, s16 newRotY, Vec3f* pos, Vec3s* rot, s32 stepRot, s32 overrideRot, MtxF* mtx) {
     Vec3f newPos;
     Vec3f zeroVec;
     Vec3s newRot;
 
-    CopyF32(&zeroVec.x, &gZeroVec3f.x);
-    CopyF32(&zeroVec.y, &gZeroVec3f.y);
-    CopyF32(&zeroVec.z, &gZeroVec3f.z);
+    CopyVec3f(&zeroVec, &gZeroVec3f);
     FUN_00224540(&newPos, mtx, &zeroVec);
     FUN_002272ec(mtx, &newRot, false);
-    CopyF32(&pos->x, &newPos.x);
-    CopyF32(&pos->y, &newPos.y);
-    CopyF32(&pos->z, &newPos.z);
+    CopyVec3f(pos, &newPos);
 
     if (!stepRot && !overrideRot) {
         rot->x = newRot.x;
@@ -503,7 +498,6 @@ s32 SubS_UpdateLimb(s16 newRotZ, s16 newRotY, Vec3f* pos, Vec3s* rot, s32 stepRo
     Math_SmoothStepToS(&rot->z, newRot.z, 3, 0x2AA8, 0xB6);
     return true;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 18 words off (with the jump table's relocations): SUBS_OFFER_MODE_GET_ITEM and SUBS_OFFER_MODE_AUTO load

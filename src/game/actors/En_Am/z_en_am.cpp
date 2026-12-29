@@ -135,8 +135,8 @@ void EnAm_Init(Actor* thisx, PlayState* play) {
 #endif
 
 #ifdef NON_MATCHING
-// func_808B0208: the game sets curFrame through the skelAnime base followed by two NOPs, tests the second guard
-// through its own literal and keeps play in r8.
+// func_808B0208: armcc forms self + 0x700 early where the game leaves a NOP (0x2BD758). The current frame
+// is set with SkelAnime_SetCurFrame, whose store takes the place of its call (0x2BD7D4).
 static void EnAm_SpawnEffects(EnAm* self, PlayState* play) {
     static Vec3fCtor sVelocity(0.0f, -1.5f, 0.0f);
     static Vec3fCtor sAccel(0.0f, -(1.0f / 5.0f), 0.0f);
@@ -170,7 +170,7 @@ void func_808B0208(EnAm* self, PlayState* play) {
         CopyF32(&self->actor.speed, &self->speed);
     } else if (FUN_004d19ec(&self->skelAnime) > 11.0f) {
         if (!(self->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
-            self->skelAnime.unk_3C.curFrame = 11.0f;
+            SkelAnime_SetCurFrame(&self->skelAnime, 11.0f);
         } else {
             Math_ScaledStepToS(&self->actor.world.rot.y, self->armosYaw, 0x1F40);
             self->actor.speed = 0.0f;

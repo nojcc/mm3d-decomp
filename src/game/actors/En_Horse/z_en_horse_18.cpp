@@ -25,7 +25,7 @@ void EnHorse_CsWarpRearingInit(EnHorse* self, PlayState* play, CsCmdActorCue* cu
     self->cutsceneFlags &= ~4;
     self->stateFlags &= ~ENHORSE_LAND2_SOUND;
 
-    if (self->stateFlags & 0x8000000) {
+    if (self->stateFlags & ENHORSE_DRAW) {
         CopyVec3f(&self->unk_21C, &self->unk_228);
         Audio_PlaySfx_AtPos(&self->unk_21C, self->type == HORSE_TYPE_2 ? 0x100029A : NA_SE_EV_HORSE_NEIGH);
     }

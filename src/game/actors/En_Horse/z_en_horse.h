@@ -15,6 +15,7 @@
 #define ENHORSE_SANDDUST_SOUND (1 << 12)
 #define ENHORSE_TURNING_TO_PLAYER (1 << 15)
 #define ENHORSE_FLAG_19 (1 << 19)
+#define ENHORSE_DRAW (1 << 27)
 #define ENHORSE_FLAG_29 (1 << 29)
 
 #define ENHORSE_ANIM_IDLE 0
