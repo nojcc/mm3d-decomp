@@ -21,7 +21,7 @@ typedef struct BgF40Block {
     /* 0x210 */ s32 unk_160;
     /* 0x214 */ s32 unk_164;
     /* 0x218 */ s32 unk_168;
-    /* 0x21C */ char unk_21C[0x4];
+    /* 0x21C */ void* model; // MM3D's
     /* 0x220 */ BgF40BlockActionFunc actionFunc;
     /* 0x224 */ s16 csId; // FUN_0046c0dc stops it when timer runs out
     /* 0x226 */ u16 timer;

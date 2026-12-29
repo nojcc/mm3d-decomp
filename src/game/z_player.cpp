@@ -46,7 +46,9 @@
  * - Player_CsAction_2 (called through the cutscene tables, 0x69036C and 0x6903D4): unchanged; FUN_001f01f4
  *   is called where mm calls func_80847880, and FUN_0040e820 where it calls func_80859300.
  * FUN_00234cd8 (0x234CD8) is the action FUN_0022f83c sets: when the animation ends, it goes back to FUN_0022f83c or on
- * to FUN_001fc924, with the form's animation from D_0068F20C. It is written from the game's code. */
+ * to FUN_001fc924, with the form's animation from D_0068F20C. It is written from the game's code.
+ * Player_StartMode_D (entry 13 of the start modes' table at 0x6909B8): unchanged; FUN_00494680 is where mm calls
+ *   func_8083A878. */
 #include "global.h"
 #include "z_player_lib.h"
 #include "z3Dregs.h"
@@ -445,6 +447,12 @@ void Player_CsAction_2(PlayState* play, Player* self, CsCmdActorCue* cue) {
         if (func_801240DC(self) || (self->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR)) {
             FUN_001df294(self, play);
         }
+    }
+}
+
+void Player_StartMode_D(PlayState* play, Player* self) {
+    if (FUN_00494680(play, self, 180.0f)) {
+        self->av2.actionVar2 = -20;
     }
 }
 }

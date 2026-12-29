@@ -14,7 +14,6 @@ extern "C" {
 #define ENDNS_GET_4000(thisx) ((thisx)->params & 0x4000)
 #define ENDNS_GET_8000(thisx) ((thisx)->params & 0x8000)
 
-#define WEEKEVENTREG_09_80 PACK_WEEKEVENTREG_FLAG(9, 0x80)
 #define WEEKEVENTREG_23_20 PACK_WEEKEVENTREG_FLAG(23, 0x20)
 
 #define EVENTINF_15 0x15

@@ -58,9 +58,11 @@ vaddr,name,unit
 00624440,sTalkAngles,src/game/actors/En_Daiku/z_en_daiku
 00624480,D_00624480,
 006244b0,D_006244B0,
+006244c4,D_006244C4,
 006245f0,.constdata,src/game/actors/En_Elf/z_en_elf
 006246ec,D_006246EC,
 00624800,sEnFuKagoModelIndices,
+00624818,sEnFuMatoModelIndices,
 00624ad4,.constdata,src/game/actors/En_Horse/z_en_horse
 00624b60,sUfoCsName,src/game/actors/En_Invadepoh_Demo/z_en_invadepoh_demo
 00624de8,D_00624DE8,
@@ -624,6 +626,7 @@ vaddr,name,unit
 00669fe4,sDmStkAnimationInfo,
 0066a374,D_0066A374,
 0066a774,sAnimationInfo,
+0066a83c,sDoorAnaCylinderInit,
 0066a874,sDoorAnaEntrances,
 0066a8c4,D_808A2180,
 0066a8f4,D_808A21B0,
@@ -687,6 +690,8 @@ vaddr,name,unit
 0066e92a,D_80BD3DF8,
 0066e939,D_80BD3E08,
 0066e988,sEnAhAnimationInfo,
+0066edbc,sEnAlCylinderInit,
+0066edf4,sEnAlColChkInfoInit,
 0066ee00,sEnAlAnimationInfo,
 0066eec0,_ZGVsAccel,src/game/actors/En_Am/z_en_am
 0066eec4,_ZGVsVelocity,src/game/actors/En_Am/z_en_am
@@ -702,6 +707,7 @@ vaddr,name,unit
 0066ef80,D_808B1128,src/game/actors/En_Am/z_en_am
 0066efbc,D_808B1164,src/game/actors/En_Am/z_en_am
 0066efd4,D_808B117C,src/game/actors/En_Am/z_en_am
+0066f072,D_0066F072,
 0066f4bc,D_80BF3318,
 0066f972,D_0066F972,
 0066fa84,sEnAnAnimationInfo,
@@ -772,6 +778,8 @@ vaddr,name,unit
 00673994,sEnDnhAnimationInfo,
 00673c98,sEnDnoAnimationSpeedInfo,
 00674044,sDnpMsgScript,
+006740d8,sEnDnqCylinderInit,
+00674110,sEnDnqColChkInfoInit,
 00674330,sEnDnsCylinderInit,
 00674368,sEnDnsColChkInfoInit,
 00674374,sEnDnsAnimationInfo,
@@ -816,6 +824,7 @@ vaddr,name,unit
 00675f2c,sAnimationInfo,src/game/actors/En_Fu/z_en_fu
 00676034,sCylinderInit,src/game/actors/En_Fu/z_en_fu
 00676090,sEnFuKagoSphereInit,
+006761c0,sEnFuMatoSphereInit,
 006763b8,sEnGamelupyPrimColor,
 006763bc,sEnGamelupyEnvColor,
 006766d8,sEnGegAnimationInfo,
@@ -974,9 +983,17 @@ vaddr,name,unit
 0067c38c,sUnitDirections,src/game/actors/En_Kusa/z_en_kusa
 0067c3bc,sFragmentScales,src/game/actors/En_Kusa/z_en_kusa
 0067c3cc,sInitChain,src/game/actors/En_Kusa/z_en_kusa
+0067c404,D_80A60B08,src/game/actors/En_Kusa2/z_en_kusa2_2
+0067c406,D_80A60B0A,src/game/actors/En_Kusa2/z_en_kusa2_2
+0067c408,D_80A60B0C,src/game/actors/En_Kusa2/z_en_kusa2_2
+0067c40a,D_80A60B0E,src/game/actors/En_Kusa2/z_en_kusa2_2
+0067c40c,D_80A60B10,src/game/actors/En_Kusa2/z_en_kusa2_2
+0067c410,D_80A60900,src/game/actors/En_Kusa2/z_en_kusa2_2
 0067c414,D_80A5EAF4,src/game/actors/En_Kusa2/z_en_kusa2
 0067c41a,D_80A5EAFC,src/game/actors/En_Kusa2/z_en_kusa2
 0067c420,D_80A5EB04,src/game/actors/En_Kusa2/z_en_kusa2
+0067c428,sEnKusa2CylinderInit,
+0067c484,sEnKusa2InitChain,
 0067c80c,gDekuPalaceGuardSkel,src/game/actors/En_Look_Nuts/z_en_look_nuts
 0067c810,gDekuPalaceGuardDigAnim,src/game/actors/En_Look_Nuts/z_en_look_nuts
 0067c814,gDekuPalaceGuardWalkAnim,src/game/actors/En_Look_Nuts/z_en_look_nuts
@@ -1205,6 +1222,9 @@ vaddr,name,unit
 00685a62,sNightOfTextIds,src/game/actors/En_Test4/z_en_test4_2
 00685a68,sDawnOfTextIds,src/game/actors/En_Test4/z_en_test4_2
 00685cf4,sOwlWarpEntrances,src/game/actors/En_Test7/z_en_test7
+00685d48,sEnTgCylinderInit,
+00685d80,sEnTgColChkInfoInit,
+00685d8c,sEnTgAnimationInfo,
 00685e94,D_80C13664,src/game/actors/En_Thiefbird/z_en_thiefbird
 00685f40,D_80896B3C,src/game/actors/En_Tite/z_en_tite_4
 00685f44,D_80896B40,src/game/actors/En_Tite/z_en_tite_4
@@ -1651,6 +1671,7 @@ vaddr,name,unit
 0079ab38,sKaizokuDustVelocity,src/game/actors/En_Kaizoku/z_en_kaizoku_12
 0079ab44,sKaizokuDustAccel,src/game/actors/En_Kaizoku/z_en_kaizoku_12
 0079aba4,sVelocity,src/game/actors/En_Kame/z_en_kame
+0079ae14,D_80A5F1C0,
 0079b60c,D_8095A2A0,src/game/actors/En_Mk/z_en_mk
 0079b63c,sAccel,src/game/actors/En_Insect/z_en_insect
 0079b66c,sDeadDbVel,src/game/actors/En_Neo_Reeba/z_en_neo_reeba
@@ -1672,6 +1693,7 @@ vaddr,name,unit
 0079b844,sVelocity,src/game/actors/En_Snowwd/z_en_snowwd
 0079b850,sFocusOffset,src/game/actors/En_Sth/z_en_sth_5
 0079b8f8,sBubbleAccel,src/game/actors/En_Syateki_Okuta/z_en_syateki_okuta
+0079b9a0,sEnTgDamageTable,
 0079b9cc,D_80C13920,
 0079b9d8,sAccel,src/game/actors/En_Tite/z_en_tite_4
 0079b9e4,D_80896B44,src/game/actors/En_Tite/z_en_tite_4

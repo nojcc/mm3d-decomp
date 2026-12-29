@@ -6,9 +6,10 @@
 #include "global.h"
 
 #define BIGSLIME_NUM_RING_FACES 12
-#define NA_SE_EN_FROG_JUMP 0x10005C3 // the N64 game's 0x395B + 0xFFCC68
-#define BIGSLIME_NUM_VTX 162         // Number of vertices
-#define BIGSLIME_RADIUS_F 1000.0f    // Radius of reference sphere float
+#include "game/actors/En_Pametfrog/z_en_pametfrog.h" // GEKKO_BODYPART_MAX, as mm's
+#define NA_SE_EN_FROG_JUMP 0x10005C3                 // the N64 game's 0x395B + 0xFFCC68
+#define BIGSLIME_NUM_VTX 162                         // Number of vertices
+#define BIGSLIME_RADIUS_F 1000.0f                    // Radius of reference sphere float
 
 #define GBT_ROOM_5_CENTER_X 1338.0f
 #define GBT_ROOM_5_CENTER_Y -390.0f
@@ -42,7 +43,8 @@ typedef struct EnBigslime {
     /* 0x028C */ char unk_028C[0x889];
     /* 0x0B15 */ u8 dynamicVtxState; // Toggles between two states of dynamic Vtx
     /* 0x0B16 */ u8 isAnimFinished;
-    /* 0x0B17 */ char unk_0B17[0x3];
+    /* 0x0B17 */ char unk_0B17[0x2];
+    /* 0x0B19 */ u8 gekkoDrawDmgEffType;
     /* 0x0B1A */ s16 gekkoYaw;
     /* 0x0B1C */ s16 csId;
     union { // mm's union of timers
@@ -51,13 +53,19 @@ typedef struct EnBigslime {
         /* 0x0B1E */ s16 noticeTimer;
         /* 0x0B1E */ s16 isInitJump;
     };
-    /* 0x0B20 */ char unk_0B20[0x12];
+    /* 0x0B20 */ char unk_0B20[0x2];
+    /* 0x0B22 */ s16 stunTimer;
+    /* 0x0B24 */ char unk_0B24[0xE];
     /* 0x0B32 */ Vec3s gekkoRot;
     /* 0x0B38 */ char unk_0B38[0xC];
     /* 0x0B44 */ Vec3f gekkoProjectedPos;
-    /* 0x0B50 */ char unk_0B50[0xAC];
+    /* 0x0B50 */ char unk_0B50[0xC];
+    /* 0x0B5C */ Vec3f gekkoBodyPartsPos[GEKKO_BODYPART_MAX];
+    /* 0x0BEC */ f32 gekkoDrawDmgEffAlpha;
+    /* 0x0BF0 */ char unk_0BF0[0xC];
     /* 0x0BFC */ f32 vtxSurfacePerturbation[BIGSLIME_NUM_VTX];
-    /* 0x0E84 */ char unk_0E84[0x64];
+    /* 0x0E84 */ char unk_0E84[0xC];
+    /* 0x0E90 */ ColliderCylinder gekkoCollider;
     /* 0x0EE8 */ ColliderCylinder bigslimeCollider[BIGSLIME_NUM_RING_FACES];
     /* 0x1308 */ char unk_1308[0x3C];
     /* 0x1344 */ struct EnMinislime* minislimeToThrow;
@@ -77,9 +85,10 @@ void EnBigslime_FrozenFall(EnBigslime* self, PlayState* play);          // 0x2C3
 void FUN_0037ca7c(EnBigslime* self);                                    // 0x37CA7C, mm's EnBigslime_SetupJumpGekko
 void EnBigslime_ThrowMinislime(EnBigslime* self, PlayState* play);      // 0x3BCA4C
 void EnBigslime_CutsceneStartBattle(EnBigslime* self, PlayState* play); // 0x280678
-void FUN_00280734(EnBigslime* self, PlayState* play); // 0x280734, mm's EnBigslime_CutsceneNoticePlayer
-void FUN_0033bdf8(EnBigslime* self, PlayState* play); // 0x33BDF8: the intro cutscene's camera
-void FUN_004ae710(EnBigslime* self);                  // 0x4AE710, mm's EnBigslime_SetupCutscene
+void FUN_00280734(EnBigslime* self, PlayState* play);           // 0x280734, mm's EnBigslime_CutsceneNoticePlayer
+void FUN_0033bdf8(EnBigslime* self, PlayState* play);           // 0x33BDF8: the intro cutscene's camera
+void FUN_004ae710(EnBigslime* self);                            // 0x4AE710, mm's EnBigslime_SetupCutscene
+void EnBigslime_DamageGekko(EnBigslime* self, PlayState* play); // 0x2798D8
 }
 
 #endif

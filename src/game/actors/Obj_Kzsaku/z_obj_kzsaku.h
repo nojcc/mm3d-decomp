@@ -15,7 +15,7 @@ typedef void (*ObjKzsakuActionFunc)(struct ObjKzsaku*, PlayState*);
 
 typedef struct ObjKzsaku {
     /* 0x000 */ DynaPolyActor dyna;
-    /* 0x20C */ char unk_20C[0x4];
+    /* 0x20C */ void* model; // MM3D's
     /* 0x210 */ ObjKzsakuActionFunc actionFunc;
     /* 0x214 */ f32 raisedAmount;
     /* 0x218 */ s32 switchFlag;

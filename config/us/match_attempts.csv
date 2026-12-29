@@ -14881,3 +14881,28 @@ run,address,name,outcome,words_off,reason
 63,004b312c,BgIkanaDharma_Init,near_miss,34,mm's BgIkanaDharma_Init; 3 forms. The order of the model's arguments (0x4B317C) and the registers of the loop (0x4B31F4) differ
 63,002ba83c,FUN_002ba83c,near_miss,26,"mm's func_80ADC118 with FUN_00315444 inlined; 3 forms. The registers of play and of 0 differ (0x2BA84C, 0x2BA880)"
 63,00327f60,EnPst_Init,near_miss,18,mm's EnPst_Init with MM3D's skeleton; 4 forms. The registers of the skeleton's tables (0x327FD8) and the last flag's address (0x328090) differ
+64,004731a0,FUN_004731a0,match,0,mm's BgDkjailIvy_Destroy by its slot in the actor's profile; the model is freed too
+64,004d5b2c,FUN_004d5b2c,match,0,mm's BgIkanaBombwall_Destroy by its slot in the actor's profile; the model is freed too
+64,00389d40,FUN_00389d40,match,0,mm's BgLotus_Destroy by its slot in the actor's profile; the model is freed too
+64,003d50d0,FUN_003d50d0,match,0,mm's EnFish_Destroy by its slot in the actor's profile; the skeleton is freed too
+64,0040a14c,FUN_0040a14c,match,0,mm's ObjKzsaku_Destroy by its slot in the actor's profile; the model is freed too
+64,0044d2d4,FUN_0044d2d4,match,0,mm's BgF40Block_Destroy by its slot in the actor's profile; the model is freed too
+64,004947c4,Player_StartMode_D,match,0,"mm's Player_StartMode_D, entry 13 of the start modes' table at 0x6909B8"
+64,0048eb2c,FUN_0048eb2c,match,0,an action of the actor in include/unk_43fb78.h: message 0xE9B once the save is written
+64,0020f704,FUN_0020f704,match,0,mm's Collider_ResetQuadAC by its slot in the AC reset table (0x668704); the cylinder's and the sphere's compile to the same code
+64,00348c10,FUN_00348c10,match,0,mm's EnAn_FollowSchedule with its two search functions inlined; the actor to look at is found before the result is kept (0x348D0C)
+64,0038dacc,DoorAna_Init,match,0,mm's DoorAna_Init with MM3D's model and object loads
+64,0025f5d4,OceffSpot_End,match,0,mm's OceffSpot_End; the light fades by 1/30 a frame and stops at 0
+64,00564b88,EnIk_Frozen,match,0,mm's EnIk_Frozen with EnIk_Thaw and EnIk_SetupCutscene inlined
+64,00564c8c,func_809923E4,match,0,mm's func_809923E4 with func_80990854 and func_80992D6C inlined; a third collider and a timer of 38
+64,0052d4c0,func_80BB26EC,match,0,mm's func_80BB26EC; FUN_001d17fc closes the message
+64,006121e8,FUN_006121e8,match,0,"searches a widget's children, last first, for one with an element and the given name"
+64,003fa8cc,EnFuMato_Init,near_miss,2,mm's EnFuMato_Init with seven models; 4 forms. Two arguments are set in the other order (0x3FA960)
+64,0031ebd4,EnDnq_Init,near_miss,4,mm's EnDnq_Init with MM3D's skeleton; 3 forms. The registers of FUN_004c3b88's arguments differ (0x31EC44)
+64,002d9800,EnAl_Init,near_miss,6,mm's EnAl_Init with MM3D's skeleton; 3 forms. The game copies the actor before play (0x2D9808)
+64,002e86e0,EnTg_Init,near_miss,14,mm's EnTg_Init with MM3D's skeleton and ten models; 3 forms. The first loads are in another order (0x2E86E0)
+64,0039da08,EnKusa2_Init,near_miss,76,mm's EnKusa2_Init with four functions inlined and MM3D's models; 3 forms. The registers of the actor and of play differ from the start (0x39DA0C)
+64,004462bc,EnMnk_Monkey_FollowPathAndWait,near_miss,13,mm's EnMnk_Monkey_FollowPathAndWait with EnMnk_Monkey_SetAnim inlined; 3 forms. The game's body is one word longer (0x4462E8)
+64,0027ce34,func_80992068,near_miss,49,mm's func_80992068 at 30 frames a second; 3 forms. The game saves one more float register (0x27CE44)
+64,00565c5c,EnBigslime_StunGekko,near_miss,10,mm's EnBigslime_StunGekko with two functions inlined; 3 forms. The game loads the 0 for unk_89 again (0x565D1C)
+64,0024ef58,EnFamos_Chase,near_miss,15,"mm's EnFamos_Chase with EnFamos_UpdateBobbingHeight inlined; 4 forms. The game keeps the actor +0x400 in a register (0x24EF5C). 4 off with mm's vector over the player, which MM3D has no use for, so it is ruled out"

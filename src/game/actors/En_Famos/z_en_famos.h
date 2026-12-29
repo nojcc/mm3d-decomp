@@ -22,17 +22,21 @@ typedef void (*EnFamosActionFunc)(struct EnFamos*, PlayState*);
 typedef struct EnFamos {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x268];
+    /* 0x284 */ char unk_284[0x260];
+    /* 0x4E4 */ struct AnimPlayer* unk_4E4;
+    /* 0x4E8 */ char unk_4E8[0x4];
     /* 0x4EC */ EnFamosActionFunc actionFunc;
     /* 0x4F0 */ u8 animatedMaterialIndex;
-    /* 0x4F1 */ char unk_4F1[0x3];
+    /* 0x4F1 */ char unk_4F1[0x1];
+    /* 0x4F2 */ s16 hoverTimer;
     /* 0x4F4 */ s16 stateTimer;
     /* 0x4F6 */ s16 debrisTimer; // also counts frames until despawning bom after death
-    /* 0x4F8 */ char unk_4F8[0x8];
+    /* 0x4F8 */ char unk_4F8[0x6];
+    /* 0x4FE */ s16 flipRot;
     /* 0x500 */ s16 unk_500; // a yaw FUN_0055d4f8 turns to
     /* 0x502 */ char unk_502[0x2];
     /* 0x504 */ f32 baseHeight;
-    /* 0x508 */ char unk_508[0x4];
+    /* 0x508 */ f32 aggroDistance;
     /* 0x50C */ Vec3f targetDest;
     /* 0x518 */ char unk_518[0x10];
     /* 0x528 */ u8 collider1AtFlags; // mm's collider1.base.atFlags
@@ -40,15 +44,18 @@ typedef struct EnFamos {
     /* 0x580 */ u8 collider2AtFlags; // mm's collider2.base.atFlags
 } EnFamos;
 
-void EnFamos_Attack(EnFamos* self, PlayState* play);         // 0x272010
-void EnFamos_AttackAim(EnFamos* self, PlayState* play);      // 0x3BAE3C
-void EnFamos_FinishAttack(EnFamos* self, PlayState* play);   // 0x55C3F0
-void EnFamos_AttackRebound(EnFamos* self, PlayState* play);  // 0x522094
-void EnFamos_DeathExplosion(EnFamos* self, PlayState* play); // 0x2A419C
-void EnFamos_DeathSlam(EnFamos* self, PlayState* play);      // 0x24F66C
-void FUN_0030b8ec(Actor* thisx);                             // 0x30B8EC: stops it at its base height
-void FUN_0055d4f8(EnFamos* self, PlayState* play);           // 0x55D4F8
-void FUN_0056cba4(EnFamos* self, PlayState* play);           // 0x56CBA4
+void FUN_0048ff38(EnFamos* self);                                          // 0x48FF38: mm's EnFamos_SetupAttackAim
+s32 FUN_004de2c0(CollisionContext* colCtx, CollisionPoly* poly, s32 bgId); // 0x4DE2C0
+void EnFamos_Chase(EnFamos* self, PlayState* play);                        // 0x24EF58
+void EnFamos_Attack(EnFamos* self, PlayState* play);                       // 0x272010
+void EnFamos_AttackAim(EnFamos* self, PlayState* play);                    // 0x3BAE3C
+void EnFamos_FinishAttack(EnFamos* self, PlayState* play);                 // 0x55C3F0
+void EnFamos_AttackRebound(EnFamos* self, PlayState* play);                // 0x522094
+void EnFamos_DeathExplosion(EnFamos* self, PlayState* play);               // 0x2A419C
+void EnFamos_DeathSlam(EnFamos* self, PlayState* play);                    // 0x24F66C
+void FUN_0030b8ec(Actor* thisx);                                           // 0x30B8EC: stops it at its base height
+void FUN_0055d4f8(EnFamos* self, PlayState* play);                         // 0x55D4F8
+void FUN_0056cba4(EnFamos* self, PlayState* play);                         // 0x56CBA4
 
 #ifdef __cplusplus
 }

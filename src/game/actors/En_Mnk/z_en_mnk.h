@@ -29,12 +29,15 @@ typedef struct EnMnk {
     /* 0x200 */ SkelAnime skelAnime;
     /* 0x28C */ char unk_28C[0x6E8];
     /* 0x974 */ SkelAnime propSkelAnime;
-    /* 0xA00 */ char unk_A00[0x23A];
+    /* 0xA00 */ char unk_A00[0x228];
+    /* 0xC28 */ Path* path; // mm's name
+    /* 0xC2C */ char unk_C2C[0xE];
     /* 0xC3A */ s16 animIndex;
-    /* 0xC3C */ char unk_C3C[0x8];
-    /* 0xC44 */ s32 unk_3C8; // mm's name
-    /* 0xC48 */ s16 unk_3CC; // mm's name
-    /* 0xC4A */ s16 unk_3CE; // mm's name
+    /* 0xC3C */ char unk_C3C[0x4];
+    /* 0xC40 */ s32 pathIndex; // mm's name
+    /* 0xC44 */ s32 unk_3C8;   // mm's name
+    /* 0xC48 */ s16 unk_3CC;   // mm's name
+    /* 0xC4A */ s16 unk_3CE;   // mm's name
     /* 0xC4C */ union {
         s16 cueId;   // mm's name (tied monkey)
         s16 unk_3D0; // mm's name (hanging monkey)
@@ -47,6 +50,12 @@ typedef struct EnMnk {
     /* 0xC62 */ char unk_C62[0x2];
     /* 0xC64 */ EnMnkActionFunc actionFunc;
 } EnMnk;
+
+#define MONKEY_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
+
+s32 FUN_002c09e8(EnMnk* self, u16 flags);                          // 0x2C09E8, mm's EnMnk_FollowPath
+void EnMnk_Monkey_WaitToFollowPath(EnMnk* self, PlayState* play);  // 0x3EB340
+void EnMnk_Monkey_FollowPathAndWait(EnMnk* self, PlayState* play); // 0x4462BC
 
 extern u8 sMonkeyAnimations[]; // 0x67D75A: the animations by index, an index each
 

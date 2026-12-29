@@ -23,12 +23,22 @@ typedef enum EnAlAnimation {
     /*  8 */ ENAL_ANIM_MAX
 } EnAlAnimation;
 
+#define MADAME_AROMA_LIMB_MAX 26
+
+struct EnAl;
+
+typedef void (*EnAlActionFunc)(struct EnAl*, PlayState*);
+
 typedef struct EnAl {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0xC18];
+    /* 0x284 */ SkelJoint jointTable[MADAME_AROMA_LIMB_MAX];
+    /* 0x7CC */ SkelJoint morphTable[MADAME_AROMA_LIMB_MAX];
+    /* 0xD14 */ EnAlActionFunc actionFunc;
+    /* 0xD18 */ char unk_D18[0x184];
     /* 0xE9C */ ColliderCylinder unk_310;
-    /* 0xEF4 */ char unk_EF4[0x28];
+    /* 0xEF4 */ u8 scheduleResult;
+    /* 0xEF5 */ char unk_EF5[0x27];
     /* 0xF1C */ f32 animPlaySpeed;
     /* 0xF20 */ char unk_F20[0x18];
     /* 0xF38 */ s16 unk_4E4; // mm's unk_4E4
@@ -38,8 +48,12 @@ typedef struct EnAl {
     /* 0xF50 */ char unk_F50[0x4];
 } EnAl; // size = 0xF54
 
-extern AnimationInfoS sEnAlAnimationInfo[]; // 0x0066EE00, mm's sAnimationInfo
+extern AnimationInfoS sEnAlAnimationInfo[];         // 0x0066EE00, mm's sAnimationInfo
+extern ColliderCylinderInit sEnAlCylinderInit;      // 0x0066EDBC, mm's sCylinderInit
+extern CollisionCheckInfoInit2 sEnAlColChkInfoInit; // 0x0066EDF4, mm's sColChkInfoInit
 
+void EnAl_Init(Actor* thisx, PlayState* play);  // 0x2D9800
+void FUN_00348640(EnAl* self, PlayState* play); // 0x348640, mm's func_80BDF5E8
 s32 FUN_0028f8dc(EnAl* self, s32 animIndex);    // 0x28F8DC, mm's EnAl_ChangeAnim
 void FUN_00330798(EnAl* self, PlayState* play); // 0x330798, mm's func_80BDEFE4
 

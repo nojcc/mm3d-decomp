@@ -43,12 +43,14 @@ struct UiElement {
     virtual void vfunc_08();
     virtual void vfunc_0C();
     virtual bool vfunc_10(float* bounds, s32 arg1, f32 x, f32 y); // [4] whether the point is in it
+
+    /* 0x04 */ u16 type; // 3 for a text's, 4 to 7 for a picture's (widget_element_by_type.cpp)
 };
 
 // The element of a pane that marks a place in a page ("item_set_pos00"), as far as the C reads it. The name is a
 // placeholder.
 struct PlaceElement : public UiElement {
-    /* 0x04 */ char unk_04[0x8];
+    /* 0x06 */ char unk_06[0x6];
     /* 0x0C */ Vec3f pos;
 };
 
@@ -92,7 +94,7 @@ struct TextPrint {
 
 // The text element, whose vtable address point is 0x63C864.
 struct TextElement : public UiElement {
-    /* 0x004 */ char unk_004[0xC];
+    /* 0x006 */ char unk_006[0xA];
     /* 0x010 */ Vec3f offset;
     /* 0x01C */ Vec2f box;
     /* 0x024 */ void* heap;
@@ -127,7 +129,7 @@ typedef struct UiWidget {
     /* 0x018 */ uint32_t childCount;     // the slots in children
     /* 0x01C */ int32_t unk_01C;         // the children set: 0x5C55E8 counts it up and down
     /* 0x020 */ struct UiLayout* layout; // the layout a widget stands for, or NULL
-    /* 0x024 */ int16_t unk_024;         // -1 to start with
+    /* 0x024 */ uint16_t unk_024;        // 0xFFFF to start with
     /* 0x026 */ char unk_026[0x2];
     /* 0x028 */ struct UiElement* element;
     /* 0x02C */ float bounds[4]; // left, top, right, bottom on the screen, as last drawn

@@ -19,17 +19,17 @@ void* UiLayout_FindWidget(void* layout, const char* name) {
 }
 
 void* FUN_001598a0(void* layout, const char* name, s32 recursive) {
-    Unk63AB30Entry** entries = ((Unk63AB30*)layout)->entries;
+    UiWidget** entries = ((Unk63AB30*)layout)->entries;
     s32 i;
     void* found;
 
     for (i = 0; i < ((Unk63AB30*)layout)->entryCount; i++) {
         if (FUN_00169e74(entries[i]) == 1) {
             if (strcmp(entries[i]->name, name) == 0) {
-                return entries[i]->child;
+                return entries[i]->layout;
             }
-            if (recursive && (entries[i]->child != NULL)) {
-                found = FUN_001598a0(entries[i]->child, name, recursive);
+            if (recursive && (entries[i]->layout != NULL)) {
+                found = FUN_001598a0(entries[i]->layout, name, recursive);
                 if (found != NULL) {
                     return found;
                 }

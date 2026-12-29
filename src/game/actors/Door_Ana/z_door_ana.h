@@ -18,7 +18,7 @@ typedef struct DoorAna {
     /* 0x1F8 */ ColliderCylinder bombCollider;
     /* 0x250 */ DoorAnaActionFunc actionFunc;
     /* 0x254 */ void* model;
-    /* 0x258 */ char unk_258[0x4]; // what FUN_005ef2bc frees
+    /* 0x258 */ char unk_258[0x8]; // what FUN_005ef200 loads and FUN_005ef2bc frees
 } DoorAna;
 
 #define DOORANA_TYPE_BITMASK 0x300
@@ -31,6 +31,8 @@ typedef struct DoorAna {
 #define DOORANA_GET_EXIT_INDEX(thisx) ((thisx)->params & 0x1F)
 #define DOORANA_GET_ENTRANCE(thisx) ((((thisx)->params >> 12) & 0x7) - 1)
 #define DOORANA_GET_EX_ENTRANCE(thisx) ((thisx)->home.rot.z + 1)
+
+extern ColliderCylinderInit sDoorAnaCylinderInit; // 0x0066A83C, mm's sCylinderInit
 
 extern u16 sDoorAnaEntrances[]; // 0x0066A874, mm's sEntrances
 

@@ -13,6 +13,8 @@ struct EnWf;
 
 typedef void (*EnWfActionFunc)(struct EnWf*, PlayState*);
 
+#define WOLFOS_BODYPART_MAX 10
+
 // MM3D's offsets.
 typedef struct EnWf {
     /* 0x000 */ Actor actor;
@@ -21,17 +23,25 @@ typedef struct EnWf {
     /* 0xCFC */ EnWfActionFunc actionFunc;
     /* 0xD00 */ char unk_D00[0x1];
     /* 0xD01 */ u8 unk_295; // mm's name, after its offset there
-    /* 0xD02 */ char unk_D02[0x4];
+    /* 0xD02 */ u8 drawDmgEffType;
+    /* 0xD03 */ char unk_D03[0x1];
+    /* 0xD04 */ s16 unk_298; // mm's name, after its offset there
     /* 0xD06 */ s16 unk_29A; // mm's name, after its offset there
     /* 0xD08 */ char unk_D08[0x2];
     /* 0xD0A */ s16 unk_29E; // mm's name, after its offset there
     /* 0xD0C */ s16 unk_2A0; // mm's name, after its offset there
     /* 0xD0E */ u16 unk_2A2; // mm's name, after its offset there
     /* 0xD10 */ f32 unk_2A4; // mm's name, after its offset there
-    /* 0xD14 */ char unk_D14[0x88];
+    /* 0xD14 */ char unk_D14[0x4];
+    /* 0xD18 */ f32 drawDmgEffAlpha;
+    /* 0xD1C */ char unk_D1C[0x8];
+    /* 0xD24 */ Vec3f bodyPartsPos[WOLFOS_BODYPART_MAX];
     /* 0xD9C */ ColliderJntSph collider1;
     /* 0xDBC */ char unk_DBC[0x140];
     /* 0xEFC */ ColliderCylinder collider2;
+    /* 0xF54 */ ColliderCylinder collider3;
+    /* 0xFAC */ ColliderCylinder unk_FAC; // MM3D's
+    /* 0x1004 */ s32 unk_1004;            // MM3D's
 } EnWf;
 
 #define NA_SE_EN_WOLFOS_CRY 0x10004A6 // SFX_FLAG folded in
@@ -61,6 +71,7 @@ void func_8099177C(EnWf* self, PlayState* play);           // 0x33B868
 void func_80992A74(EnWf* self, PlayState* play);           // 0x414CC8
 void func_80992B8C(EnWf* self, PlayState* play);           // 0x305CB4
 void FUN_003796bc(EnWf* self, PlayState* play);            // 0x3796BC
+void FUN_00553df0(EnWf* self, PlayState* play);            // 0x553DF0: mm's func_80992E0C
 void FUN_0056b854(EnWf* self, PlayState* play);            // 0x56B854
 
 #ifdef __cplusplus

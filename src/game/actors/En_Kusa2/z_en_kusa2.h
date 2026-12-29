@@ -39,7 +39,25 @@ typedef struct EnKusa2 {
     /* 0x28F */ u8 unk_28F; // mm's unk_1CF
     /* 0x290 */ s8 unk_290; // mm's unk_1D0
     /* 0x291 */ s8 unk_291; // mm's unk_1D1
+    /* 0x292 */ char unk_292[0x2];
+    /* 0x294 */ void* model;
+    /* 0x298 */ void* models[10];
+    /* 0x2C0 */ PlayState* unk_2C0;
 } EnKusa2;
+
+#define ENKUSA2_GET_1(thisx) ((thisx)->params & 1)
+
+extern InitChainEntry sEnKusa2InitChain[];        // 0x0067C484, mm's sInitChain
+extern ColliderCylinderInit sEnKusa2CylinderInit; // 0x0067C428, mm's sCylinderInit
+extern u32 D_80A5F1C0[0x660 / 4];                 // 0x0079AE14
+
+void EnKusa2_Init(Actor* thisx, PlayState* play);   // 0x39DA08
+void FUN_004afcdc(EnKusa2* self, PlayState* play);  // 0x4AFCDC, mm's func_80A5D5F4
+void func_80A5D7C4(EnKusa2* self, PlayState* play); // 0x312E90
+void FUN_004da130(Actor* thisx, PlayState* play);   // 0x4DA130, mm's func_80A5E604
+void FUN_0050963c(Actor* thisx, PlayState* play);   // 0x50963C, mm's EnKusa2_Draw
+void FUN_00334790(void);                            // 0x334790, mm's func_80A5B508
+void FUN_0050d254(Actor* actor, PlayState* play, s32 count, void** models, s32 cmbIndex, s32 arg5); // 0x50D254
 
 void func_80A5DC98(EnKusa2* self, PlayState* play); // 0x312BC8
 void func_80A5EA48(Actor* thisx, PlayState* play);  // 0x4F555C

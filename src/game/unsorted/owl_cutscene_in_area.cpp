@@ -1,17 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_0043fb78 (0x43FB78): starts its cutscene and wakes the owl statue once the player stands before it. Written from
  * the game's code. */
-#include "global.h"
-
-typedef void (*Unk43FB78ActionFunc)(struct Unk43FB78* self, PlayState* play);
-
-typedef struct Unk43FB78 {
-    /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x70];
-    /* 0x268 */ Unk43FB78ActionFunc actionFunc;
-    /* 0x26C */ char unk_26C[0xC];
-    /* 0x278 */ s16 csId;
-} Unk43FB78;
+#include "unk_43fb78.h"
 
 extern "C" {
 

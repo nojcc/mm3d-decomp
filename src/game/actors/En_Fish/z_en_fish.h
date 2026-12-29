@@ -22,7 +22,8 @@ typedef enum EnFishType {
 
 typedef struct EnFish {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x70];
+    /* 0x1F8 */ ColliderJntSph collider;
+    /* 0x218 */ ColliderJntSphElement colliderElements[1];
     /* 0x268 */ SkelAnime skelAnime;
     /* 0x2F4 */ char unk_2F4[0x1A0];
     /* 0x494 */ EnFishUnkFunc unkFunc;

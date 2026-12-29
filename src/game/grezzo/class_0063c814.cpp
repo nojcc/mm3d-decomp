@@ -29,24 +29,24 @@ void Unk63C814::vfunc_20() {
 
 void Unk63C814::vfunc_24(void* arg) {
     s32 i;
-    Unk63AB30Entry** list = entries;
+    UiWidget** list = entries;
 
     for (i = 0; i < entryCount; i++) {
-        Unk63AB30Entry* entry = list[i];
+        UiWidget* entry = list[i];
 
-        if ((entry != NULL) && (entry->child != NULL)) {
-            entry->child->vfunc_24(arg);
+        if ((entry != NULL) && (entry->layout != NULL)) {
+            ((Unk63C814*)entry->layout)->vfunc_24(arg);
         }
     }
 }
 
 void Unk63C814::vfunc_1C(void* arg) {
     s32 i;
-    Unk63AB30Entry** list = entries;
+    UiWidget** list = entries;
 
     for (i = 0; i < entryCount; i++) {
         if (list[i] != NULL && FUN_00169e74(list[i]) == 1) {
-            Unk63AB30Child* child = list[i]->child;
+            Unk63C814* child = (Unk63C814*)list[i]->layout;
 
             if (child != NULL) {
                 child->vfunc_1C(arg);

@@ -13,17 +13,23 @@ struct EnIk;
 
 typedef void (*EnIkActionFunc)(struct EnIk*, PlayState*);
 
+#define IRON_KNUCKLE_BODYPART_MAX 13
+
 typedef struct EnIk {
     /* 0x0000 */ Actor actor;
     /* 0x01F8 */ SkelAnime skelAnime;
     /* 0x0284 */ char unk_284[0xBF4];
     /* 0x0E78 */ EnIkActionFunc actionFunc;
     /* 0x0E7C */ u8 drawArmorFlags;
-    /* 0x0E7D */ char unk_E7D[0x1];
+    /* 0x0E7D */ u8 drawDmgEffType;
     /* 0x0E7E */ s16 timer;
     /* 0x0E80 */ char unk_E80[0x4];
     /* 0x0E84 */ u8 unk_E84; // MM3D's; EnIk_SetupWalk and EnIk_CheckActions clear it
-    /* 0x0E85 */ char unk_E85[0x10B];
+    /* 0x0E85 */ char unk_E85[0xB];
+    /* 0x0E90 */ f32 drawDmgEffAlpha;
+    /* 0x0E94 */ char unk_E94[0x8];
+    /* 0x0E9C */ Vec3f bodyPartsPos[IRON_KNUCKLE_BODYPART_MAX];
+    /* 0x0F38 */ ColliderCylinder colliderCylinder;
     /* 0x0F90 */ ColliderQuad colliderQuad;
     /* 0x1010 */ ColliderTris colliderTris;
 } EnIk;
@@ -34,6 +40,7 @@ typedef struct EnIk {
 #define NA_SE_EN_IRONNACK_PULLOUT 0x100061A
 #define NA_SE_EN_TWINROBA_SHOOT_VOICE 0x1000747 // MM3D's id, with the flag folded in
 
+void FUN_003e6080(EnIk* self, PlayState* play);         // 0x3E6080: mm's EnIk_PlayCutscene
 void EnIk_Block(EnIk* self, PlayState* play);           // 0x2A4598
 s32 EnIk_IsChangingAction(EnIk* self, PlayState* play); // 0x376D88
 void EnIk_CheckActions(EnIk* self, PlayState* play);    // 0x376E60

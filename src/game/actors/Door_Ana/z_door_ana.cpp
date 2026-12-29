@@ -5,7 +5,9 @@
  * CutsceneManager_IsNext and CutsceneManager_Queue take (include/functions.h). DoorAna_SetupAction is static: MM3D
  * inlines it. DoorAna_WaitOpen: MM3D copies all of world.pos into the grotto respawn (mm sets only pos.y), through
  * core registers (three CopyF32), and Play_SetupRespawnPoint is 0x226C98.
- * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
+ * DoorAna_Init: MM3D also loads an object's file for the hidden grottos (0x38DB60) and the model (0x38DB04), and sets
+ * bit 3 of actor.unk_020[0] (0x38DB1C). */
 #include "game/actors/Door_Ana/z_door_ana.h"
 
 extern "C" {
@@ -115,4 +117,29 @@ void DoorAna_WaitOpen(DoorAna* self, PlayState* play) {
     Actor_SetScale(&self->actor, self->actor.scale.x);
 }
 #endif
+
+void DoorAna_Init(Actor* thisx, PlayState* play) {
+    DoorAna* self = (DoorAna*)thisx;
+    s32 grottoType = DOORANA_GET_TYPE(&self->actor);
+
+    self->actor.shape.rot.y = self->actor.shape.rot.z = 0;
+
+    if (grottoType == DOORANA_TYPE_HIDDEN_STORMS || grottoType == DOORANA_TYPE_HIDDEN_BOMB) {
+        if (grottoType == DOORANA_TYPE_HIDDEN_BOMB) {
+            Collider_InitAndSetCylinder(play, &self->bombCollider, thisx, &sDoorAnaCylinderInit);
+        } else {
+            self->actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED; // always update
+        }
+
+        Actor_SetScale(thisx, 0);
+        DoorAna_SetupAction(self, DoorAna_WaitClosed);
+        FUN_005ef200(self->unk_258, 1, 0, play);
+    } else {
+        DoorAna_SetupAction(self, DoorAna_WaitOpen);
+    }
+
+    FUN_001f4fec(thisx, play, &self->model, 0, 0);
+    self->actor.attentionRangeType = ATTENTION_RANGE_0;
+    self->actor.unk_020[0] |= 8;
+}
 }

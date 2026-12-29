@@ -510,7 +510,10 @@ typedef struct PlayState {
     /* 0xCD94 */ s16 D_809366B0;      // where MM3D keeps EnKusa's file-level D_809366B0, the bushes' count
     /* 0xCD96 */ u8 D_809366B4;       // where MM3D keeps EnKusa's file-level D_809366B4, sway not yet set
     /* 0xCD97 */ u8 unk_CD97;         // MM3D's: func_808B90CC (DoorWarp1) sets it as the warp opens
-    /* 0xCD98 */ char unk_CD98[0x10];
+    /* 0xCD98 */ u8 D_80A5EAEC;       // where MM3D keeps EnKusa2's file-level D_80A5EAEC, the random state not yet set
+    /* 0xCD99 */ char unk_CD99[0x1];
+    /* 0xCD9A */ u16 D_80A5EAF0; // where MM3D keeps EnKusa2's file-level D_80A5EAF0
+    /* 0xCD9C */ char unk_CD9C[0xC];
     /* 0xCDA8 */ s16 kibakoRotXTarget; // where MM3D keeps ObjKibako's file-level D_80927380, the thrown crate's spin
     /* 0xCDAA */ s16 kibakoRotX;       // where MM3D keeps ObjKibako's file-level D_80927384
     /* 0xCDAC */ s16 kibakoRotYTarget; // where MM3D keeps ObjKibako's file-level D_80927388
