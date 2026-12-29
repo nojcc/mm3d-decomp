@@ -43,8 +43,6 @@ typedef struct EnSth {
 #define STH_LIMB_HEAD 9 // MM3D's numbers
 #define AHG_LIMB_HEAD 14
 
-#define SPIDER_HOUSE_TOKENS_REQUIRED 30
-
 extern u16 sSthOceanspiderhousePanicText[];              // 0x00683CC4
 extern ColliderCylinderInit sEnSthCylinderInit;          // 0x00683CD8, mm's sCylinderInit
 extern u16 sSthFirstOceansideSpiderHouseGreet2TextIds[]; // 0x00683CCA
@@ -67,6 +65,18 @@ void EnSth_Update(Actor* thisx, PlayState* play);                               
 void EnSth_Draw(Actor* thisx, PlayState* play);                                    // 0x3A80C8
 s32 FUN_002f0b70(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx);         // 0x2F0B70
 void FUN_002bd3c0(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx);             // 0x2BD3C0
+
+// 33 off, two words short (121 vs 123). The velocity prelude and the facing tests match. Left: the zero for the
+// torso lives in r6 here and in r7 in the game, the frame is 32 bytes against the game's 28, and self is not
+// kept in r6 for Actor_IsFacingPlayer.
+static inline s32 EnSth_CanSpeakToPlayer(EnSth* self, PlayState* play) {
+    if ((self->actor.xzDistToPlayer < 100.0f) && Player_IsFacingActor(&self->actor, 0x3000, play) &&
+        Actor_IsFacingPlayer(&self->actor, 0x2000)) {
+        return true;
+    } else {
+        return false;
+    }
+}
 
 #ifdef __cplusplus
 }

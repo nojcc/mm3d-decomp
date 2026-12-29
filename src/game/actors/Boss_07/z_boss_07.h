@@ -71,6 +71,14 @@ void FUN_00251d2c(Boss07* self, PlayState* play);           // 0x251D2C, the act
 void FUN_0055d5d8(Boss07* self, PlayState* play);           // 0x55D5D8, the action mm's Boss07_Wrath_SetupTryGrab sets
 void FUN_003046e8(Boss07* self, PlayState* play, s32 arg2); // 0x3046E8, where mm calls Boss07_Wrath_SetupAttack
 
+static inline void Boss07_SmoothStop(Boss07* self, f32 maxStep) {
+    Math_ApproachZeroF(&self->actor.speed, 1.0f, maxStep);
+
+    if (self->actor.bgCheckFlags & (BGCHECKFLAG_WALL | BGCHECKFLAG_CEILING)) {
+        self->actor.speed = 0.0f;
+    }
+}
+
 #ifdef __cplusplus
 }
 #endif

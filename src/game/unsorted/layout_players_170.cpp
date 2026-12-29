@@ -15,9 +15,9 @@ void FUN_001b6b2c(Unk63C288* self, s32 frame) {
 }
 
 void FUN_001d74f4(Unk63CD18* self) {
-    FUN_00191e88((UiAnimPlayer*)self->players[0], NULL, 0.0f);
-    FUN_00191e88((UiAnimPlayer*)self->players[2], NULL, 0.0f);
-    FUN_00191e88((UiAnimPlayer*)self->players[1], NULL, 0.0f);
+    FUN_00191e88(self->players[0], NULL, 0.0f);
+    FUN_00191e88(self->players[2], NULL, 0.0f);
+    FUN_00191e88(self->players[1], NULL, 0.0f);
 }
 
 void FUN_001582d8(Unk63C288* digit, u8 color) {

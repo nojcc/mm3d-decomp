@@ -90,25 +90,6 @@ static InitChainEntry sInitChain[] = {
     ICHAIN_F32_DIV1000(gravity, -1500, ICHAIN_STOP),
 };
 
-static void EnWallmas_SetupReturnToCeiling(EnWallmas* self) {
-    self->actor.speed = 0.0f;
-    self->timer = 0;
-    FUN_0046bf8c(&self->skelAnime, WALLMASTER_ANIM_JUMP_UP, 1.0f, 0.0f,
-                 FUN_00240c0c(&self->skelAnime, WALLMASTER_ANIM_JUMP_UP), ANIMMODE_ONCE, -3.0f);
-    self->actionFunc = EnWallmas_ReturnToCeiling;
-}
-
-static void EnWallmas_ProximityOrSwitchInit(EnWallmas* self) {
-    self->timer = 0;
-    self->actor.draw = NULL;
-    self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
-    if (WALLMASTER_GET_TYPE(&self->actor) == WALLMASTER_TYPE_PROXIMITY) {
-        self->actionFunc = EnWallmas_WaitForProximity;
-    } else {
-        self->actionFunc = EnWallmas_WaitForSwitchFlag;
-    }
-}
-
 #ifdef NON_MATCHING
 // 5 words off: the game has the flags in ip, this in r3. EnWallmas_Init inlines it.
 void EnWallmas_TimerInit(EnWallmas* self, PlayState* play) {

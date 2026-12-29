@@ -9,12 +9,6 @@ extern "C" {
 #ifdef NON_MATCHING
 // MM3D's: the matrix is the limb's own argument. 52 words off: the game's stack frame is 8 bytes
 // smaller (0x29C5EC).
-static void Matrix_MultZero(MtxF* mtx, Vec3f* dest) {
-    CopyF32(&dest->x, &mtx->mf[0][3]);
-    CopyF32(&dest->y, &mtx->mf[1][3]);
-    CopyF32(&dest->z, &mtx->mf[2][3]);
-}
-
 void FUN_0029c5e8(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx) {
     Vec3f staffFlamePos;
     EnWiz* self = (EnWiz*)thisx;

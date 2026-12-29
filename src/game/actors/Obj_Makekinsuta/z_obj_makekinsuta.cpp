@@ -49,8 +49,6 @@ void ObjMakekinsuta_Destroy(Actor* thisx, PlayState* play) {
 }
 #endif
 
-#define NA_SE_EN_STALGOLD_ROLL 0x1000642
-
 #ifdef NON_MATCHING
 // 9 words off, one long. play is saved and restored around the switch-flag load; the game moves play into r0
 // first and loads the flag into r1. The timer is 12 (mm's 8) or FUN_001f7488(0x28, 0x28).

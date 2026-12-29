@@ -7,7 +7,6 @@
 #include "game/actors/En_Lift_Nuts/z_en_lift_nuts.h"
 
 #define EVENTINF_34 0x34
-#define SET_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] |= (1 << ((flag) & 0xF)))
 
 extern "C" {
 

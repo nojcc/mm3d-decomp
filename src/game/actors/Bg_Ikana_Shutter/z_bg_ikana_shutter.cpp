@@ -15,11 +15,6 @@ extern "C" {
 // Not in the header: z_bg_ikana_shutter_2.cpp has a static copy, which BgIkanaShutter_Init inlines.
 void func_80BD5828(BgIkanaShutter* self); // 0x3EB3E4
 
-static void BgIkanaShutter_SetupDoNothing(BgIkanaShutter* self) {
-    self->actionFunc = BgIkanaShutter_DoNothing;
-    self->dyna.actor.world.pos.y = self->dyna.actor.home.pos.y + -220.0f;
-}
-
 void func_80BD5BD8(BgIkanaShutter* self, PlayState* play) {
     Math_StepToF(&self->dyna.actor.velocity.y, 4.0f, 0.5f);
     if (Math_SmoothStepToF(&self->dyna.actor.world.pos.y, self->dyna.actor.home.pos.y + -220.0f, 0.5f,
@@ -31,11 +26,6 @@ void func_80BD5BD8(BgIkanaShutter* self, PlayState* play) {
 static void func_80BD58F0(BgIkanaShutter* self) {
     self->dyna.actor.velocity.y = 0.6f;
     self->actionFunc = func_80BD5910;
-}
-
-static void func_80BD599C(BgIkanaShutter* self) {
-    self->actionFunc = func_80BD59C4;
-    self->dyna.actor.world.pos.y = self->dyna.actor.home.pos.y + 220.0f;
 }
 
 void func_80BD5910(BgIkanaShutter* self, PlayState* play) {

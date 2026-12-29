@@ -168,11 +168,6 @@ void func_808D1458(EnFloormas* self, PlayState* play) {
     Math_StepToS(&self->unk_192, 1200, 100);
 }
 
-static void func_808D0C14(EnFloormas* self) {
-    FUN_00515538(&self->skelAnime, FLOORMAS_ANIM_STAND_UP, -3.0f);
-    self->actionFunc = func_808D0C58;
-}
-
 void func_808D1B44(EnFloormas* self, PlayState* play) {
     if (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
         if (FUN_004cfab0(&self->skelAnime)) {

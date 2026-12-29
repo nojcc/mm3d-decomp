@@ -12,7 +12,6 @@ extern "C" {
 struct EnNiw;
 
 #define ACTOR_EN_ATTACK_NIW 0x79 // mm's 0xAA
-#define ATTACK_NIW_REGULAR 0     // spawned by EnNiw
 
 // The skeleton's animations, by index.
 #define NIW_SKELANIM_IDLE ((struct AnimationHeader*)1)     // mm's gNiwIdleAnim, in EnNiw_SetupIdle
@@ -122,6 +121,15 @@ void EnNiw_CuccoStorm(EnNiw* self, PlayState* play);                      // 0x3
 void EnNiw_SetupCuccoStorm(EnNiw* self, PlayState* play);                 // 0x33E240
 void EnNiw_RunAway(EnNiw* self, PlayState* play);                         // 0x2A8A20
 void EnNiw_LandBeforeIdle(EnNiw* self, PlayState* play);                  // 0x44395C
+
+static inline void EnNiw_SetupRunAway(EnNiw* self) {
+    FUN_0046bf8c(&self->skelAnime, NIW_SKELANIM_RUN_AWAY, 1.0f, 0.0f,
+                 FUN_00240c08(&self->skelAnime, NIW_SKELANIM_RUN_AWAY), ANIMMODE_LOOP, -10.0f);
+    self->isRunningRight = Rand_ZeroFloat(1.99f);
+    self->actor.speed = 4.0f;
+    self->niwState = NIW_STATE_RUNNING;
+    self->actionFunc = EnNiw_RunAway;
+}
 
 #ifdef __cplusplus
 }

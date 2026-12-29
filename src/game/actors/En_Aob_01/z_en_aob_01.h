@@ -17,8 +17,6 @@ extern "C" {
 
 // The dog race's weekEventReg and eventInf flags; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64save.h, without the `(void)0,` they read through.
-#define WEEKEVENTREG_KICKOUT_WAIT PACK_WEEKEVENTREG_FLAG(63, 0x01)
-#define WEEKEVENTREG_KICKOUT_TIME_PASSED PACK_WEEKEVENTREG_FLAG(63, 0x02)
 #define EVENTINF_DOG_RACE_STATE_NOT_STARTED 0
 #define EVENTINF_DOG_RACE_STATE_ENDED 3
 #define EVENTINF_DOG_RACE_STATE_MASK 7

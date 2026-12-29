@@ -6,8 +6,6 @@
  * z_en_death.cpp calls it; its rotation step is scaled for 30 frames a second (STEP_30FPS) before the truncation. */
 #include "game/actors/En_Death/z_en_death.h"
 
-#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
-
 extern "C" {
 
 void EnDeath_Dead(EnDeath* self, PlayState* play) {

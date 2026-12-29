@@ -5,20 +5,15 @@
 
 struct Unk5F8F44Item {
     /* 0x000 */ char unk_000[0x3CC];
-    /* 0x3CC */ void* widget;
-    /* 0x3D0 */ void* layout;
-};
-
-struct Unk5F8F44Widget {
-    /* 0x00 */ char unk_00[0x20];
-    /* 0x20 */ s32 unk_20;
+    /* 0x3CC */ UiWidget* widget;
+    /* 0x3D0 */ UiLayout* layout;
 };
 
 struct Unk5F8F44Slot {
     /* 0x00 */ char unk_00[0x4];
     /* 0x04 */ Unk5F8F44Item* item;
     /* 0x08 */ char unk_08[0x20];
-    /* 0x28 */ Unk5F8F44Widget* widget;
+    /* 0x28 */ UiWidget* widget;
 };
 
 struct Unk5F8F44 {
@@ -68,7 +63,7 @@ void FUN_005f8f44(Unk5F8F44* self) {
     for (i = 4; i < 8; i++) {
         Unk5F8F44Slot* slot = &self->slots[i];
 
-        if (slot->widget->unk_20 != 0) {
+        if (slot->widget->layout != NULL) {
             UiWidget_SetLayout(slot->item->widget, slot->item->layout);
             UiWidget_SetLayout(slot->widget, NULL);
         }

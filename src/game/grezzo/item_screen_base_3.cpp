@@ -19,7 +19,7 @@ void FUN_005c0f74(ItemScreen* self, UiLayout* page, UiButtonListener* listener) 
     LayoutManager& layoutMgr = LayoutManager::Get();
     u16 id = layoutMgr.FindId("Joker.Main.Play.ItemIconButton");
 
-    FUN_00159864(FUN_001598a0(page, "right_item_set_l", 0), D_006568B8, (void**)self->buttonSpots, 4);
+    FUN_00159864(FUN_001598a0(page, "right_item_set_l", 0), D_006568B8, self->buttonSpots, 4);
     for (s32 i = 0; i < 4; i++) {
         self->buttonSlots[i] = GetLayout(self->buttonSpots[i]);
     }
@@ -33,22 +33,22 @@ void FUN_005c0f74(ItemScreen* self, UiLayout* page, UiButtonListener* listener) 
     }
     self->inAnim = UiLayout_FindAnim(page, "in_right_set_anim");
     self->outAnim = UiLayout_FindAnim(page, "out_right_set_anim");
-    self->player = (UiAnimPlayer*)UiLayout_FindPlayer(page, "rightPaneTransition");
+    self->player = UiLayout_FindPlayer(page, "rightPaneTransition");
     {
         const char* names[3] = { D_0063FA30, D_006420B8, D_006420C4 };
 
         for (u32 i = 0; i < 3; i++) {
-            self->tabs[i] = (UiLayout*)FUN_001598a0(page, names[i], 1);
+            self->tabs[i] = FUN_001598a0(page, names[i], 1);
             SetListener(self->tabs[i], listener);
         }
     }
     for (u32 i = 0; i < 4; i++) {
-        self->buttonFrames[i] = (UiWidget*)UiLayout_FindWidget(page, D_006568C8[i]);
+        self->buttonFrames[i] = UiLayout_FindWidget(page, D_006568C8[i]);
     }
     self->unk_68 = layoutMgr.CreateByName("Joker.Main.Play.SubMenu.DropSpot");
     UiWidgetPlace_SetVisible(&self->unk_68->root.place, false);
 
-    UiAnimPlayer* player = (UiAnimPlayer*)UiLayout_FindPlayer(self->unk_68, "main");
+    UiAnimPlayer* player = UiLayout_FindPlayer(self->unk_68, "main");
 
     UiAnimPlayer_Play(player, UiLayout_FindAnim(self->unk_68, "idle"), 1, 0.0f);
     id = layoutMgr.FindId("Joker.Main.ItemIcon");

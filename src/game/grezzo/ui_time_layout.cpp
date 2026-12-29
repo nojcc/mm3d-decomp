@@ -3,7 +3,7 @@
  * placeholder. No zeldaret counterpart. */
 #include "grezzo/ui_layouts.h"
 
-static inline bool UiAnimPlayer_IsPlaying(UiAnimPlayer* player, void* anim) {
+static inline bool UiAnimPlayer_IsPlaying(UiAnimPlayer* player, UiAnim* anim) {
     return player->anim == anim && player->playing;
 }
 
@@ -81,17 +81,6 @@ s32 FUN_005f40d8(UiLayout* layout) {
 #endif
 
 #ifdef NON_MATCHING
-static inline void UiWidget_SetTranslateX(UiWidgetPlace* place, f32 x) {
-    if (place->translate.x != x) {
-        place->translate.x = x;
-        place->flags |= UI_WIDGET_TRANSLATE_X;
-        place->activeFlags &= ~UI_WIDGET_TRANSLATE_X;
-        if (x == 0.0f) {
-            place->activeFlags |= UI_WIDGET_TRANSLATE_X;
-        }
-    }
-}
-
 // 19 words off: the same operations, scheduled differently (the game subtracts the bar's ends and converts both
 // arguments before it multiplies by 1/24; armcc loads 1/24 first and multiplies as soon as it can).
 void FUN_005f4a9c(UiLayout* layout, s32 hour, s32 minute) {

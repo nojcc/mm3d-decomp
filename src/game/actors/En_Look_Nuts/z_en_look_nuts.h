@@ -13,8 +13,6 @@ struct EnLookNuts;
 
 typedef void (*EnLookNutsActionFunc)(struct EnLookNuts*, PlayState*);
 
-#define WEEKEVENTREG_17_04 PACK_WEEKEVENTREG_FLAG(17, 0x04)
-
 #define DEKU_PALACE_GUARD_LIMB_MAX 9 // MM3D's skeleton
 
 #define LOOKNUTS_GET_SPAWN_INDEX(thisx) (((thisx)->params >> 0xC) & 0xF)

@@ -93,6 +93,46 @@ void EnJg_SetupTalk(EnJg* self, PlayState* play);                               
 void FUN_00244090(EnJg* self, PlayState* play);                                    // 0x244090, mm's EnJg_Talk
 void FUN_002e0ad0(Actor* thisx, PlayState* play);                                  // 0x2E0AD0, mm's EnJg_Destroy
 
+// 11 off. 0xDAE is loaded into r7 and 0xDB6 (0xDAE + 8) into r9; the game has those registers the other way,
+// so the move of the chosen text id into the stored register sits on the other return.
+static inline s32 EnJg_GetStartingConversationTextId(EnJg* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (!EN_JG_IS_IN_GORON_SHRINE(&self->actor)) {
+        if (player->transformation == PLAYER_FORM_GORON) {
+            if (CHECK_WEEKEVENTREG(WEEKEVENTREG_24_10) || CHECK_QUEST_ITEM(QUEST_SONG_LULLABY) ||
+                CHECK_QUEST_ITEM(QUEST_SONG_LULLABY_INTRO)) {
+                // The player has already talked as a Goron at least once.
+                return 0xDBC; // Following me won't do you any good
+            }
+
+            // The player has never talked as a Goron.
+            return 0xDB6; // "Hunh???"
+        }
+
+        if (CHECK_WEEKEVENTREG(WEEKEVENTREG_24_20)) {
+            // The player has already talked as a non-Goron at least once.
+            return 0xDB5; // This is our problem (repeat)
+        }
+
+        // The player has never talked as a non-Goron.
+        return 0xDAE; // Do you have business with the Elder?
+    }
+
+    if (player->transformation == PLAYER_FORM_GORON) {
+        if (CHECK_WEEKEVENTREG(WEEKEVENTREG_77_80)) {
+            // The player has heard the Goron Shrine cheer as a Goron at least once.
+            return 0xDDE; // Come back after entering the race
+        }
+
+        // The player has never heard the Goron Shrine cheer as a Goron.
+        return 0xDCD; // I've been waiting impatiently for you
+    }
+
+    // The player is talking to the elder in Goron Shrine as a non-Goron.
+    return 0xDCB; // Welcome to spring
+}
+
 #ifdef __cplusplus
 }
 #endif

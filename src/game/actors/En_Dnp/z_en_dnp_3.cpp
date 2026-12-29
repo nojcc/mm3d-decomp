@@ -5,8 +5,6 @@
  * IsNext takes 0 and Queue takes 1. The week-event flag is byte 23, mask 0x20. */
 #include "game/actors/En_Dnp/z_en_dnp.h"
 
-#define WEEKEVENTREG_23_20 PACK_WEEKEVENTREG_FLAG(23, 0x20)
-
 extern "C" {
 
 void func_80B3D558(EnDnp* self, PlayState* play) {

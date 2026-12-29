@@ -6,9 +6,8 @@
 
 extern "C" {
 
-void FUN_00198838(void* item, void* arg, f32 frame) {
-    Unk198838* self = (Unk198838*)item;
-    UiWidget* widget = (UiWidget*)FUN_001b41e4((Unk63AB30*)arg, self->unk_4->unk_0);
+void FUN_00198838(Unk198838* self, UiLayout* layout, f32 frame) {
+    UiWidget* widget = FUN_001b41e4(layout, self->unk_4->unk_0);
 
     if (widget != NULL) {
         UiWidgetPlace* place = &widget->unk_08C; // the block the appliers write

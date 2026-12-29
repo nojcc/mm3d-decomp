@@ -29,11 +29,11 @@ u8 FUN_001c030c(Unk1C0280* self, s32 id, u32 flags, void* arg3) {
     if (play != NULL) {
         self->unk_F8 = play->frames;
         if (play->unk_13D == 4 && play->unk_C4CA != 0) {
-            FUN_00193dd4((Unk193F34*)self->sound, play->unk_C4CA >> 1);
+            FUN_00193dd4(self->sound, play->unk_C4CA >> 1);
         }
     }
     if (flags & 0x8000) {
-        FUN_00193dd4((Unk193F34*)self->sound, 8);
+        FUN_00193dd4(self->sound, 8);
     }
     return ok;
 }

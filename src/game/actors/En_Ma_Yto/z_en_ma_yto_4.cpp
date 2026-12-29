@@ -10,17 +10,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// 42 words off, five short. Both branches set the same face, so the stores are hoisted above the unk310 test; the
-// game repeats them in each branch. The notebook event numbers are MM3D's and the queue's third argument is -1.
-static void EnMaYto_SetFaceExpression(EnMaYto* self, s16 overrideEyeTexIndex, s16 mouthIndex) {
-    self->overrideEyeTexIndex = overrideEyeTexIndex;
-    self->mouthTexIndex = mouthIndex;
-}
-
-static void EnMaYto_SetupPostMilkRunWaitDialogueEnd(EnMaYto* self) {
-    self->actionFunc = EnMaYto_PostMilkRunWaitDialogueEnd;
-}
-
 void EnMaYto_PostMilkRunExplainReward(EnMaYto* self, PlayState* play) {
     if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
         if (self->unk310 == 1) {

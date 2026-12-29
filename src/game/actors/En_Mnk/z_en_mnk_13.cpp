@@ -8,11 +8,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// About 28 words off: the game shifts the type before it compares it, and has that branch out of line (0x3EC250).
-static void EnMnk_Monkey_SetAnim(EnMnk* self, s32 animIndex) {
-    EnMnk_Monkey_ChangeAnim(self, animIndex, ANIMMODE_LOOP, -5.0f);
-}
-
 void FUN_003ec1b8(EnMnk* self, PlayState* play) {
     FUN_004cfab0(&self->skelAnime);
     FUN_00388b80(self, play);

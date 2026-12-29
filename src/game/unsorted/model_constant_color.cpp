@@ -8,8 +8,8 @@ extern "C" {
 
 #ifdef NON_MATCHING
 // About 16 words off.
-void FUN_001ff064(void* model, s8 materialIndex, s32 constantIndex, Color_RGBAf* color, s32 arg4) {
-    Unk1FF064* self = (Unk1FF064*)((Model*)model)->unk_9C;
+void FUN_001ff064(Model* model, s8 materialIndex, s32 constantIndex, Color_RGBAf* color, s32 arg4) {
+    Unk1FF064* self = (Unk1FF064*)model->unk_9C;
 
     if (self == NULL) {
         return;

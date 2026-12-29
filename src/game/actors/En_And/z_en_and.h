@@ -53,6 +53,16 @@ void EnAnd_Init(Actor* thisx, PlayState* play);          // 0x31B478
 void EnAnd_Update(Actor* thisx, PlayState* play);        // 0x38F2D0
 void EnAnd_HandleCutscene(EnAnd* self, PlayState* play); // 0x52A9B0
 
+static inline s32 EnAnd_ChangeAnim(EnAnd* self, s32 animIndex) {
+    s32 didAnimChange = false;
+
+    if (self->animIndex != animIndex) {
+        self->animIndex = animIndex;
+        didAnimChange = SubS_ChangeAnimationByInfoS(&self->skelAnime, sEnAndAnimationInfo, animIndex);
+    }
+    return didAnimChange;
+}
+
 #ifdef __cplusplus
 }
 #endif

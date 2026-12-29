@@ -50,6 +50,20 @@ void EnTalkGibud_Stunned(EnTalkGibud* self, PlayState* play);              // 0x
 // mm's EnTalkGibud_GrabFail; the game has two copies of its code (FUN_0045d990, EnRailgibud's).
 void FUN_00483338(EnTalkGibud* self, PlayState* play); // 0x483338
 
+static void EnTalkGibud_SetupWalkToPlayer(EnTalkGibud* self) {
+    self->skelAnime.unk_89 = 0;
+    Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnTalkGibudAnimationInfo, EN_TALK_GIBUD_ANIM_WALK);
+    self->actor.speed = 0.4f;
+
+    if (self->actionFunc == EnTalkGibud_AttemptPlayerFreeze) {
+        self->headShakeTimer = 120;
+    } else {
+        self->headShakeTimer = 30;
+    }
+
+    self->actionFunc = EnTalkGibud_WalkToPlayer;
+}
+
 #ifdef __cplusplus
 }
 #endif

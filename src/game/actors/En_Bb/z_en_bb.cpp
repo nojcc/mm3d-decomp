@@ -14,20 +14,6 @@
 
 extern "C" {
 
-static void EnBb_CheckForWall(EnBb* self) {
-    s16 yawDiff;
-
-    if (self->actor.bgCheckFlags & BGCHECKFLAG_WALL) {
-        yawDiff = self->actor.shape.rot.y - self->actor.wallYaw;
-        if (ABS_ALT(yawDiff) > 0x4000) {
-            self->actor.shape.rot.y = ((self->actor.wallYaw * 2) - self->actor.shape.rot.y) - 0x8000;
-        }
-
-        self->targetYRotation = self->actor.shape.rot.y;
-        self->actor.bgCheckFlags &= ~BGCHECKFLAG_WALL;
-    }
-}
-
 void EnBb_Down(EnBb* self, PlayState* play) {
     FUN_004cfab0(&self->skelAnime);
     EnBb_CheckForWall(self);

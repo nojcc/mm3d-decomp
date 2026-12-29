@@ -4,8 +4,6 @@
  * code: no zeldaret counterpart. */
 #include "global.h"
 
-#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
-
 extern "C" {
 
 void FUN_00177bb4(s32* value, s32 target, s32 scale, s32 maxStep) {

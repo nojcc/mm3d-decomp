@@ -19,13 +19,6 @@ extern "C" {
 
 #ifdef NON_MATCHING
 // About 38 words off: the loop that clears the elements.
-static void EffectTireMark_InitElement(EffectTireMarkElement* elem) {
-    elem->flags = 0;
-    elem->p1.x = elem->p1.y = elem->p1.z = elem->p2.x = elem->p2.y = elem->p2.z = 0;
-    elem->life = 0;
-    elem->colPoly = NULL;
-}
-
 void EffectTireMark_Init(void* thisx, void* initParamsx) {
     EffectTireMark* self = (EffectTireMark*)thisx;
     EffectTireMarkInit* initParams = (EffectTireMarkInit*)initParamsx;

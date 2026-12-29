@@ -18,9 +18,6 @@ typedef void (*EnInsectActionFunc)(struct EnInsect*, PlayState*);
 #define GAMEPLAY_KEEP_SKEL_0527A0 ((void*)50)                   // mm's gameplay_keep_Skel_0527A0, an index
 #define GAMEPLAY_KEEP_ANIM_05140C ((struct AnimationHeader*)15) // mm's gameplay_keep_Anim_05140C, an index
 
-// MM3D's frame count converted to the N64 game's 20 frames a second, rounded away from zero.
-#define N64_FRAMES(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
-
 #define INSECT_FLAG_0 (1 << 0)
 #define INSECT_FLAG_IS_SHORT_LIVED (1 << 2)
 #define INSECT_FLAG_UNCATCHABLE (1 << 3)

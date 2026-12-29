@@ -22,12 +22,6 @@ static inline void Matrix_MultVecX(MtxF* mtx, f32 x, Vec3f* dest) {
     dest->z = mtx->mf[2][3] + mtx->mf[2][0] * x;
 }
 
-static inline void Matrix_MultZero(MtxF* mtx, Vec3f* dest) {
-    CopyF32(&dest->x, &mtx->mf[0][3]);
-    CopyF32(&dest->y, &mtx->mf[1][3]);
-    CopyF32(&dest->z, &mtx->mf[2][3]);
-}
-
 static void EnCrow_SetupFlyIdleInline(EnCrow* self) {
     self->timer = 150;
     FUN_004f7144(&self->skelAnime, 1.0f);

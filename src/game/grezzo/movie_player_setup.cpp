@@ -14,10 +14,8 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// About 91 words off.
-s32 FUN_00144454(void* m, u32 heapStart, u32 heapSize, u32 arg3) {
-    MoviePlayer* self = (MoviePlayer*)m;
-
+// About 70 words off.
+s32 FUN_00144454(MoviePlayer* self, u32 heapStart, u32 heapSize, u32 arg3) {
     if (self->unk_009 == 0) {
         const Unk1F1EBCDesc samplerDesc = { { 0x2600, 0x2600, 0x812F, 0x812F }, 0, 0.0f, { 0.0f, 0.0f, 0.0f, 1.0f } };
         Unk17D8CCDesc desc = { 0 };

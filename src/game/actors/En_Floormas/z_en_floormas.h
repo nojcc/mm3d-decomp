@@ -82,6 +82,11 @@ void func_808D0B50(EnFloormas* self, PlayState* play); // 0x56F5FC
 void func_808D1F7C(EnFloormas* self, PlayState* play); // 0x555580
 void FUN_004256c4(Actor* thisx, PlayState* play);      // 0x4256C4, mm's EnFloormas_Destroy
 
+static inline void func_808D0C14(EnFloormas* self) {
+    FUN_00515538(&self->skelAnime, FLOORMAS_ANIM_STAND_UP, -3.0f);
+    self->actionFunc = func_808D0C58;
+}
+
 #ifdef __cplusplus
 }
 #endif

@@ -9,19 +9,6 @@
 
 extern "C" {
 
-static s32 func_80B7EDC4(BgIkanaBlock* self, PlayState* play) {
-    Vec3f pos;
-    s32 bgId;
-
-    CopyF32(&pos.x, &self->dyna.actor.world.pos.x);
-    pos.y = self->dyna.actor.world.pos.y + self->unk_220 + 40.0f;
-    CopyF32(&pos.z, &self->dyna.actor.world.pos.z);
-    self->dyna.actor.floorHeight =
-        BgCheck_EntityRaycastFloor5_2(play, &play->colCtx, &self->dyna.actor.floorPoly, &bgId, &self->dyna.actor, &pos);
-    self->dyna.actor.floorBgId = bgId;
-    return ((self->dyna.actor.world.pos.y + self->unk_220) - self->dyna.actor.floorHeight) < 2.0f;
-}
-
 static s32 func_80B7EEB4(BgIkanaBlock* self, PlayState* play) {
     func_80B7EDC4(self, play);
     if (self->dyna.actor.floorHeight > (BGCHECK_Y_MIN + 1.0f)) {

@@ -25,8 +25,6 @@ typedef struct BgKin2Shelf {
     /* 0x217 */ s8 unk_167;
 } BgKin2Shelf;
 
-#define NA_SE_SY_TRE_BOX_APPEAR 0x1000773 // MM3D's id
-
 extern f32 D_80B70750[]; // 0x0065DE64, mm's D_80B70750; not from C yet
 extern f32 D_80B70758[]; // 0x0065DE6C, mm's D_80B70758; not from C yet
 

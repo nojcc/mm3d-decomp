@@ -4,6 +4,7 @@
 #include "grezzo/anim_player_factories.h"
 #include "grezzo/class_0063c740.h"
 #include "unk_60b690.h"
+#include "sound/player.h"
 
 // The object at 0x6A40B0; 0x140064 stores a block and its size in it.
 struct Unk6A40B0 {
@@ -34,8 +35,8 @@ u32 FUN_0015a78c(Unk60B690* self) {
     return self->unk_04 != NULL;
 }
 
-u32 FUN_0017c72c(OcarinaMgrUnk00Owner* self) {
-    return self->unk_0C != NULL;
+u32 FUN_0017c72c(Unk193F34* self) {
+    return self->unk_0C.handle != NULL;
 }
 
 Unk17DE10* FUN_0017de10(Unk17DE10* self) {
@@ -53,8 +54,8 @@ void FUN_0020af54(Model* model, Unk63BDE4* callback) {
     model->skeleton->limbCallback = callback;
 }
 
-u32 FUN_005d41dc(OcarinaMgrUnk00Owner* self) {
-    return self->unk_08 != NULL;
+u32 FUN_005d41dc(Unk193F34* self) {
+    return self->unk_08.handle != NULL;
 }
 
 char* FUN_005d4880(char* self) {

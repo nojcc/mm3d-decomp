@@ -18,13 +18,6 @@ static void func_80C2003C(EnHintSkb* self) {
     self->actionFunc = FUN_003cfa74;
 }
 
-static s32 func_80C21414(EnHintSkb* self) {
-    if (Actor_IsFacingPlayer(&self->actor, 0x11C7) && (self->actor.xzDistToPlayer < 60.0f)) {
-        return true;
-    }
-    return false;
-}
-
 #ifdef NON_MATCHING
 // 19 words off: the game keeps skelAnime + 0x3C in r5 for curFrame and endFrame (a hoisted skelAnime base); the rest
 // is the registers that shifts.

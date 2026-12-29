@@ -12,15 +12,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// About 13 words off.
-static void Boss07_SmoothStop(Boss07* self, f32 maxStep) {
-    Math_ApproachZeroF(&self->actor.speed, 1.0f, maxStep);
-
-    if (self->actor.bgCheckFlags & (BGCHECKFLAG_WALL | BGCHECKFLAG_CEILING)) {
-        self->actor.speed = 0.0f;
-    }
-}
-
 static void Boss07_Wrath_SetupThrowTop(Boss07* self, PlayState* play) {
     self->actionFunc = FUN_00251d2c;
     FUN_00515538(&self->skelAnime, (struct AnimationHeader*)11, -5.0f);

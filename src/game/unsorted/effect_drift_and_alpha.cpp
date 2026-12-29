@@ -13,7 +13,6 @@ typedef struct Unk4F2950 {
     /* 0x052 */ s16 alpha;
     /* 0x054 */ s16 alphaStep;
 } Unk4F2950;
-#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
 
 extern "C" {
 

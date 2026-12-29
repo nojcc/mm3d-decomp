@@ -228,10 +228,11 @@ static inline void UiWidget_SetTranslate(UiWidget* widget, const Vec3f& translat
     UiWidgetPlace_SetTranslate(&widget->place, &translate);
 }
 
-// The class at 0x63AB30; include/grezzo/class_0063ab30.h has it as the base of Grezzo's layout classes.
+// The class at 0x63AB30, the base of Grezzo's layout classes (include/grezzo/class_0063ab30.h).
 typedef struct UiLayout {
 #ifdef __cplusplus
-    virtual ~UiLayout();                                                      // [0] 0x5C595C, [1] 0
+    UiLayout();                                                               // 0x5C5910
+    virtual ~UiLayout();                                                      // [0] 0x5C595C, [1] 0 (--vfe)
     virtual void vfunc_08(Vec3f v);                                           // [2] 0x5C5810
     virtual void vfunc_0C();                                                  // [3] 0x5C53EC
     virtual void vfunc_10(void* a, void* b, void* c, float speed, s32 extra); // [4] 0x161AB4
@@ -240,13 +241,25 @@ typedef struct UiLayout {
 #endif
     /* 0x004 */ void* layoutClass;
     /* 0x008 */ UiWidget root;
-    /* 0x144 */ char unk_144[0x2C];
-} UiLayout; // size = 0x170
+    /* 0x144 */ struct Unk63AC50** unk_144; // the panes (include/grezzo/class_0063aa60.h)
+    /* 0x148 */ s32 unk_148;                // how many
+    /* 0x14C */ struct UiAnimPlayer** players;
+    /* 0x150 */ s32 playerCount;
+    /* 0x154 */ UiWidget** entries;
+    /* 0x158 */ s32 entryCount;
+    /* 0x15C */ void* unk_15C;
+    /* 0x160 */ s32 unk_160;
+    /* 0x164 */ uint8_t unk_164;
+    /* 0x165 */ char unk_165[0x3];
+    /* 0x168 */ void* unk_168;
+} UiLayout; // size = 0x16C (0x60AD30 returns it)
 
 // A layout animation (UiAnimPlayer's anim), as far as UiAnimPlayer_SetFrame reads it.
 typedef struct UiAnim {
     /* 0x00 */ char unk_00[0xC];
-    /* 0x0C */ s32 frameCount; // the frame UiAnimPlayer_SetFrame wraps or clamps at
+    /* 0x0C */ s32 frameCount;           // the frame UiAnimPlayer_SetFrame wraps or clamps at
+    /* 0x10 */ struct Unk198838** items; // what it moves, one a widget (FUN_0017ffd4)
+    /* 0x14 */ s32 itemCount;
 } UiAnim;
 
 // A layout animation player (UiAnimPlayer_Play's first argument), as far as the C reads it.
@@ -256,14 +269,15 @@ typedef struct UiAnimPlayer {
     /* 0x09 */ uint8_t mode;    // UiAnimPlayer_Play's third argument
     /* 0x0A */ uint8_t unk_0A;  // UiAnimPlayer_Play sets it
     /* 0x0B */ char unk_0B[0x1];
-    /* 0x0C */ void* anim;  // UiAnimPlayer_Play's second argument
-    /* 0x10 */ float frame; // UiAnimPlayer_SetFrame's
-    /* 0x14 */ float speed; // 1 from FUN_00179e40
+    /* 0x0C */ UiAnim* anim; // UiAnimPlayer_Play's second argument
+    /* 0x10 */ float frame;  // UiAnimPlayer_SetFrame's
+    /* 0x14 */ float speed;  // 1 from FUN_00179e40
 } UiAnimPlayer;
 
 // Joker.Main.Play.AActionIcon and BActionIcon.
 typedef struct PlayActionIcon {
     /* 0x000 */ UiLayout layout;
+    /* 0x16C */ u32 unk_16C;
     /* 0x170 */ char unk_170[0x20];
     /* 0x190 */ uint16_t textNum;    // the label shown: PlayState.aButtonDoAction once the change has played
     /* 0x192 */ uint8_t changeState; // 0 settled, 1 the old word leaving, 2 the new one arriving
@@ -272,6 +286,7 @@ typedef struct PlayActionIcon {
 // Joker.Main.ItemIcon (docs/ui.md "Item icons"), as far as the C reads it.
 typedef struct ItemIcon {
     /* 0x000 */ UiLayout layout;
+    /* 0x16C */ u32 unk_16C;
     /* 0x170 */ char unk_170[0x4];
     /* 0x174 */ s32 frame;       // ItemIcon_SetFrame's: a frame of the item sheet, or ITEM_ICON_NONE
     /* 0x178 */ s32 number;      // ItemIcon_SetCount's
@@ -302,6 +317,7 @@ void ItemScreen_CountColor(ItemIcon* self, u8 item);       // 0x5A1738
 // Joker.Main.Play.ItemIconButton: an Items or Masks screen's cell.
 typedef struct ItemIconButton {
     /* 0x000 */ UiLayout layout;
+    /* 0x16C */ u32 unk_16C;
     /* 0x170 */ char unk_170[0x14];
     /* 0x184 */ struct UiButtonListener* listener; // the screen's second base
     /* 0x188 */ char unk_188[0x38];
@@ -311,6 +327,7 @@ typedef struct ItemIconButton {
 // Joker.Main.Play.Hud: the top screen's clock and action buttons.
 typedef struct PlayHud {
     /* 0x000 */ UiLayout layout;
+    /* 0x16C */ u32 unk_16C;
     /* 0x170 */ UiWidget* chatAlert;
     /* 0x174 */ UiWidget* eventTimer;
     /* 0x178 */ UiWidget* gyroGroup;

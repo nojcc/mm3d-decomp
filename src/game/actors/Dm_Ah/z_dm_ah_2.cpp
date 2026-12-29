@@ -6,18 +6,6 @@
 
 extern "C" {
 
-#define CS_CMD_ACTOR_CUE_562 0x232
-
-static s32 DmAh_ChangeAnim(DmAh* self, s32 animIndex) {
-    s32 didAnimChange = false;
-
-    if (self->animIndex != animIndex) {
-        self->animIndex = animIndex;
-        didAnimChange = SubS_ChangeAnimationByInfoS(&self->skelAnime, sDmAhAnimationInfo, animIndex);
-    }
-    return didAnimChange;
-}
-
 void DmAh_HandleCutscene(DmAh* self, PlayState* play) {
     s32 csAnimIndex[] = {
         DMAH_ANIM_0, DMAH_ANIM_0, DMAH_ANIM_0, DMAH_ANIM_0, DMAH_ANIM_0,

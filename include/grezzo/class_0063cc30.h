@@ -21,11 +21,11 @@ struct Unk63CC30 : Unk63C814 {
     /* 0x17C */ void* unk_17C;
     /* 0x180 */ void* unk_180;
     /* 0x184 */ void* unk_184[4];
-    /* 0x194 */ void* player;
-    /* 0x198 */ void* anims[6];
-    /* 0x1B0 */ void* player2;
+    /* 0x194 */ UiAnimPlayer* player;
+    /* 0x198 */ UiAnim* anims[6];
+    /* 0x1B0 */ UiAnimPlayer* player2;
     /* 0x1B4 */ void* anims2[4];
-    /* 0x1C4 */ void* anim;
+    /* 0x1C4 */ UiAnim* anim;
     /* 0x1C8 */ void* unk_1C8;
 }; // size = 0x1CC (at least)
 

@@ -5,7 +5,7 @@
 
 extern "C" {
 
-void FUN_005fd7c0(void* layout, const char** names, void** players, s32 count) {
+void FUN_005fd7c0(UiLayout* layout, const char** names, UiAnimPlayer** players, s32 count) {
     s32 i;
 
     for (i = 0; i < count; i++) {

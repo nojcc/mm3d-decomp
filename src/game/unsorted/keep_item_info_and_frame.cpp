@@ -11,7 +11,7 @@ extern "C" {
 void FUN_001695b8(Unk1695B8* self, UiWidget* widget, const Unk1695B8Info* info) {
     self->unk_180 = widget;
     self->info = *info;
-    UiAnimPlayer_SetAnim(self->player, UiLayout_FindAnim(self, D_0017EA50));
+    UiAnimPlayer_SetAnim(self->player, UiLayout_FindAnim(&self->layout, D_0017EA50));
     f32 frame = (s32)D_0061ED78[info->item];
 
     UiAnimPlayer_SetFrame(self->player, frame);

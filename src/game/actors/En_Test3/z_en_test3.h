@@ -83,7 +83,6 @@ typedef struct EnTest3ScheduledAction {
 // MM3D's index of mm's gPlayerAnim_al_yareyare in the player's animation table, and mm's
 // PLAYER_ANIM_ADJUSTED_SPEED.
 #define PLAYER_ANIM_AL_YAREYARE 26
-#define PLAYER_ANIM_ADJUSTED_SPEED (2.0f / 3.0f)
 #define KAFEI_SCH_INSIDE_SAKONS_HIDEOUT 7
 
 // MM3D's Bombers' Notebook event ids for mm's events of these names.
@@ -138,6 +137,17 @@ s32 EnTest3_HandleSchedule_RunToTownCs(EnTest3* self, PlayState* play);  // 0x51
 s32 EnTest3_ProcessSchedule_CouplesMaskCs(EnTest3* self, PlayState* play, EnTest3ScheduleResultData* schResultData,
                                           ScheduleOutput* scheduleOutput); // 0x50B3F0
 s32 EnTest3_HandleSchedule_CouplesMaskCs(EnTest3* self, PlayState* play);  // 0x50F5A4
+
+static inline s32 EnTest3_SetMainAction(EnTest3* self, EnTest3ActionFunc actionFunc) {
+    if (actionFunc == self->mainActionFunc) {
+        return false;
+    } else {
+        self->mainActionFunc = actionFunc;
+        self->bellTimer = 0;
+        self->scheduleResult = KAFEI_SCH_NONE;
+        return true;
+    }
+}
 
 #ifdef __cplusplus
 }

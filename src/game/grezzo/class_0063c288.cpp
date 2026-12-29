@@ -24,9 +24,9 @@ void Unk63C288::vfunc_1C(void* arg) {
     for (i = 0; i < 2; i++) {
         players[i] = UiLayout_FindPlayer(this, playerNames[i]);
         UiAnimPlayer_SetAnim(players[i], UiLayout_FindAnim(this, animNames[i]));
-        ((UiAnimPlayer*)players[i])->speed = 0.0f;
+        (players[i])->speed = 0.0f;
     }
-    unk_17C[0] = ((UiAnimPlayer*)players[0])->anim;
+    unk_17C[0] = (players[0])->anim;
     unk_17C[1] = UiLayout_FindAnim(this, "number01_ani");
     unk_17C[2] = UiLayout_FindAnim(this, "hint_num");
     ready = true;

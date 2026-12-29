@@ -76,6 +76,13 @@ void EnDodongo_Destroy(Actor* thisx, PlayState* play); // 0x3F9010
 void func_808773C4(EnDodongo* self);                   // 0x30BE44
 void func_80877D90(EnDodongo* self, PlayState* play);  // 0x2FBEC0
 
+static inline void func_80877494(EnDodongo* self) {
+    Animation_MorphToLoop(&self->skelAnime, object_dodongo_Anim_008B1C, -4.0f);
+    self->actor.speed = self->unk_334 * 1.5f;
+    self->timer = FUN_001f7488(50, 70);
+    self->actionFunc = func_80877500;
+}
+
 #ifdef __cplusplus
 }
 #endif

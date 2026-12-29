@@ -46,6 +46,14 @@ void EnYb_TeachingDance(EnYb* self, PlayState* play);       // 0x33FE90
 void EnYb_TeachingDanceFinish(EnYb* self, PlayState* play); // 0x2852EC
 void FUN_002e9648(Actor* thisx, PlayState* play);           // 0x2E9648, mm's EnYb_Destroy
 
+static inline void EnYb_UpdateAnimation(EnYb* self, PlayState* play) {
+    SkelAnime_Update(&self->skelAnime);
+}
+
+static inline void EnYb_EnableProximityMusic(EnYb* self) {
+    Actor_PlaySeq_FlaggedKamaroDance(&self->actor);
+}
+
 #ifdef __cplusplus
 }
 #endif

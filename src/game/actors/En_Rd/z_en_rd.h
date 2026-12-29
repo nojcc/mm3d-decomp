@@ -92,6 +92,18 @@ void EnRd_EndClappingOrSquattingDanceWhenPlayerIsClose(EnRd* self, PlayState* pl
 void EnRd_StandUp(EnRd* self, PlayState* play);                                      // 0x36587C
 void EnRd_Pirouette(EnRd* self, PlayState* play);
 
+static inline void EnRd_SetupAttemptPlayerFreeze(EnRd* self) {
+    self->action = EN_RD_ACTION_ATTEMPTING_PLAYER_STUN;
+    self->actionFunc = EnRd_AttemptPlayerFreeze;
+}
+
+static inline void EnRd_SetupStandUp(EnRd* self) {
+    self->skelAnime.unk_89 = 0;
+    FUN_00515538(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_STAND_UP, -4.0f);
+    self->action = EN_RD_ACTION_STANDING_UP;
+    self->actionFunc = EnRd_StandUp;
+}
+
 #ifdef __cplusplus
 }
 #endif

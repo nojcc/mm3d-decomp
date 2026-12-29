@@ -7,8 +7,6 @@
  * unk_02DC is the word 1. */
 #include "game/actors/En_Bsb/z_en_bsb.h"
 
-#define WEEKEVENTREG_85_40 PACK_WEEKEVENTREG_FLAG(85, 0x40)
-
 extern "C" {
 
 void func_80C0C86C(EnBsb* self) {

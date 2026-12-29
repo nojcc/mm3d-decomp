@@ -44,6 +44,10 @@ void func_80BA2514(ObjNozoki* self, PlayState* play); // 0x2CDF1C
 void func_80BA28DC(ObjNozoki* self, PlayState* play); // 0x57CFF8
 void func_80BA2AB4(ObjNozoki* self, PlayState* play); // 0x2587A4
 
+static inline void ObjNozoki_SetupAction(ObjNozoki* self, ObjNozokiActionFunc actionFunc) {
+    self->actionFunc = actionFunc;
+}
+
 #ifdef __cplusplus
 }
 #endif

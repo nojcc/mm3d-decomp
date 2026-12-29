@@ -402,12 +402,6 @@ void EnSnowman_SetupReadySnowball(EnSnowman* self) {
     self->actionFunc = EnSnowman_ReadySnowball;
 }
 
-static void EnSnowman_SetupIdle(EnSnowman* self) {
-    Animation_PlayLoop(&self->skelAnime, &gEenoIdleAnim);
-    self->work.timer = 90;
-    self->actionFunc = EnSnowman_Idle;
-}
-
 void EnSnowman_SetupSubmerge(EnSnowman* self, PlayState* play) {
     FUN_0048e844(&self->skelAnime, &gEenoEmergeAnim, -1.0f, FUN_00240c08(&self->skelAnime, EENO_ANIM_EMERGE), 0.0f,
                  ANIMMODE_ONCE, -3.0f);

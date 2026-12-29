@@ -18,14 +18,6 @@
 extern "C" {
 
 // mm's func_8082DC64.
-static inline void func_8082DC64(PlayState* play, Player* self) {
-    if ((self->subCamId != CAM_ID_NONE) && (play->cameraPtrs[self->subCamId] != NULL)) {
-        self->subCamId = CAM_ID_NONE;
-    }
-
-    self->stateFlags2 &= ~(PLAYER_STATE2_400 | PLAYER_STATE2_800);
-}
-
 // mm's func_8083B32C.
 static inline void func_8083B32C(PlayState* play, Player* self, f32 arg2) {
     self->stateFlags1 |= PLAYER_STATE1_40000;
@@ -46,23 +38,7 @@ static inline void func_80839E74(Player* self, PlayState* play, f32 morphFrames)
 }
 
 // mm's Player_GetFloorSfxByAge; MM3D's sound ids are words.
-static inline u32 Player_GetFloorSfxByAge(Player* self, u32 sfxId) {
-    return sfxId + self->unk_11EDC + self->ageProperties->surfaceSfxIdOffset;
-}
-
 // mm's Player_AnimSfx_PlayFloorJump.
-static inline void Player_AnimSfx_PlayFloorJump(Player* self) {
-    u32 sfxId = 0x100001E;
-
-    if (self->currentBoots != PLAYER_BOOTS_ZORA_UNDERWATER) {
-        sfxId = Player_GetFloorSfxByAge(self, 0x1000011);
-        if ((self->currentMask != PLAYER_MASK_GIANT) && FUN_0020ba34(self)) {
-            Player_PlaySfx(self, 0x10001CC);
-        }
-    }
-    Player_PlaySfx(self, sfxId);
-}
-
 void FUN_001ef0a0(Player* self, PlayState* play) {
     s32 animFinished;
     f32 frame;

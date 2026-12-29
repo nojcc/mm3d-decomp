@@ -225,7 +225,7 @@ void MasksScreen::InitLayouts(UiScreenContext* context) {
     page = layoutMgr.CreateByName("Joker.Main.Play.SubMenu.MenuMask");
     if (page != NULL) {
         UiLayout_Calc(page, 1.0f / 30.0f);
-        unk_CC = (UiAnimPlayer*)UiLayout_FindPlayer(page, "leftPaneTransition");
+        unk_CC = UiLayout_FindPlayer(page, "leftPaneTransition");
         unk_C4 = UiLayout_FindAnim(page, "in_menu_mask_anim");
         unk_C8 = UiLayout_FindAnim(page, "out_menu_mask_anim");
         FUN_005c0f74((ItemScreen*)this, page, this);

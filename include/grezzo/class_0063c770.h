@@ -17,8 +17,8 @@ struct Unk63C770 : Unk63C814 {
     /* 0x176 */ u8 unk_176; // the frame FUN_005fbfcc gives the seal's icon
     /* 0x177 */ char unk_177[0x389];
     /* 0x500 */ void* unk_500;
-    /* 0x504 */ void* widget;
-    /* 0x508 */ void* layout;
+    /* 0x504 */ UiWidget* widget;
+    /* 0x508 */ UiLayout* layout;
 };
 
 #endif

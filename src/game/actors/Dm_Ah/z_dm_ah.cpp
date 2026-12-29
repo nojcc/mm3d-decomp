@@ -9,16 +9,6 @@
 
 extern "C" {
 
-static s32 DmAh_ChangeAnim(DmAh* self, s32 animIndex) {
-    s32 didAnimChange = false;
-
-    if (self->animIndex != animIndex) {
-        self->animIndex = animIndex;
-        didAnimChange = SubS_ChangeAnimationByInfoS(&self->skelAnime, sDmAhAnimationInfo, animIndex);
-    }
-    return didAnimChange;
-}
-
 static Actor* DmAh_FindAnjuActor(PlayState* play) {
     Actor* actorIter = NULL;
 

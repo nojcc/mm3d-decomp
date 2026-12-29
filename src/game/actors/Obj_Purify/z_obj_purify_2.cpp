@@ -7,21 +7,6 @@
 
 extern "C" {
 
-static s32 ObjPurify_IsPurified(ObjPurify* self) {
-    ObjPurifyInfo* info = &sObjPurifyInfo[OBJPURIFY_GET_INFO_INDEX(&self->dyna.actor)];
-
-    if (!info->isDekuCity) {
-        if (CHECK_WEEKEVENTREG(WEEKEVENTREG_12_01)) {
-            return true;
-        }
-    } else {
-        if (CHECK_WEEKEVENTREG(WEEKEVENTREG_CLEARED_WOODFALL_TEMPLE)) {
-            return true;
-        }
-    }
-    return false;
-}
-
 static void func_80A85048(ObjPurify* self) {
     self->dyna.actor.draw = func_80A851C8;
     self->gfxIndex = 0;

@@ -7,8 +7,6 @@
  * 0x1000999 is played where mm has NA_SE_EN_MIBOSS_GND1_OLD; the ids do not correspond, so it keeps its number. */
 #include "game/actors/Boss_01/z_boss_01.h"
 
-#define ODOLWA_WAIT_RANDOM 100
-
 extern "C" {
 
 // mm's Matrix_MultVecZ, on a matrix of the caller's.

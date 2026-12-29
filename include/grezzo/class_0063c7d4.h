@@ -9,10 +9,7 @@
 
 #include "global.h"
 
-struct Unk159808V {
-    virtual void v0();
-    virtual void v1();
-};
+struct Unk63C7E4;
 
 struct Unk63C7D4 {
     Unk63C7D4();             // 0x195D7C
@@ -26,7 +23,7 @@ struct Unk63C7D4 {
     /* 0x04 */ u8 state;
     /* 0x08 */ s32 unk_08;
     /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ Unk159808V* unk_10;
+    /* 0x10 */ Unk63C7E4* unk_10; // told when the movie starts and stops
 }; // size = 0x14 (at least)
 
 extern "C" {

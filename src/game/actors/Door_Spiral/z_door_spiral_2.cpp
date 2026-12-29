@@ -24,12 +24,6 @@ extern SpiralSceneInfo sDoorSpiralSceneInfo[7];
 extern InitChainEntry sDoorSpiralInitChain[];
 
 #ifdef NON_MATCHING
-// The room test falls through into the body and branches to Actor_Kill at the end. The game branches over a
-// tail call to Actor_Kill. Reversing the comparison does not change that.
-static void DoorSpiral_SetupAction(DoorSpiral* self, DoorSpiralActionFunc actionFunc) {
-    self->actionFunc = actionFunc;
-}
-
 static u8 func_809A2BF8(PlayState* play) {
     SpiralSceneInfo* spiralSceneInfo = sDoorSpiralSceneInfo;
     s32 i;

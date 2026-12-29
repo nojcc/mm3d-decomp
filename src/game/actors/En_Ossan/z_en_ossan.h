@@ -127,6 +127,10 @@ extern s16 sEnOssanObjectIds[];                     // 0x0067F844, mm's sObjectI
 extern InitChainEntry sEnOssanInitChain[];          // 0x0067F848, mm's sInitChain
 extern AnimationInfoS* sEnOssanAnimationInfoList[]; // 0x0067F850, mm's sAnimationInfoList
 
+static inline void EnOssan_SetupAction(EnOssan* self, EnOssanActionFunc action) {
+    self->actionFunc = action;
+}
+
 #ifdef __cplusplus
 }
 #endif

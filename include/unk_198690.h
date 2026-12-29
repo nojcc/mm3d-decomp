@@ -22,8 +22,8 @@ struct Unk169AECGlow {
 }; // size = 0x18
 
 struct Unk169AECPart {
-    /* 0x00 */ void* unk_00; // FUN_001d7400 is its destructor
-    /* 0x04 */ s32 unk_04;
+    /* 0x00 */ struct Unk1D7194* unk_00; // FUN_001d7400 is its destructor
+    /* 0x04 */ void* cmb;
     /* 0x08 */ void* model; // FUN_001ee4b4 deletes it
     /* 0x0C */ Unk79CEC0* lists[3];
     /* 0x18 */ Unk63C030* unk_18[3]; // given back with FUN_001b6574

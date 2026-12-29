@@ -4,11 +4,12 @@
  * Written from the game's code. */
 #include "z3Daudio.h"
 #include "global.h"
+#include "sound/player.h"
 
 #ifdef NON_MATCHING
 // The id of the sound an entry holds, -1 for none.
 static inline s32 GetSoundId(const Unk1C0280* entry) {
-    OcarinaMgrUnk00Owner* sound = static_cast<OcarinaMgrUnk00Owner*>(entry->sound);
+    Unk193F34* sound = entry->sound;
 
     return sound != NULL ? sound->id : -1;
 }

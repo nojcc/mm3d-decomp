@@ -7,14 +7,6 @@
 
 extern "C" {
 
-static void EnYb_UpdateAnimation(EnYb* self, PlayState* play) {
-    SkelAnime_Update(&self->skelAnime);
-}
-
-static void EnYb_EnableProximityMusic(EnYb* self) {
-    Actor_PlaySeq_FlaggedKamaroDance(&self->actor);
-}
-
 void EnYb_TeachingDanceFinish(EnYb* self, PlayState* play) {
     EnYb_UpdateAnimation(self, play);
     if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {

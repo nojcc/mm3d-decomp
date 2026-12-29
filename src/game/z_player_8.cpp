@@ -14,10 +14,6 @@ extern "C" {
 #ifdef NON_MATCHING
 // About 17 words off: the game tests the floor type's two limits one after the other (0x219198 to 0x2191A4). It matches
 // with mm's test split into two ifs, whose only reason is the generated code, so it is ruled out.
-static s32 Player_DecelerateToZero(Player* self) {
-    return Math_StepToF(&self->speedXZ, 0.0f, R_DECELERATE_RATE / 100.0f);
-}
-
 static s32 func_808340AC(s32 floorType) {
     s32 temp_v0 = floorType - FLOOR_TYPE_2;
 
@@ -37,10 +33,6 @@ static s32 func_808344C0(PlayState* play, Player* self) {
 
     self->bodyIsBurning = true;
     return FUN_0020dc5c(play, self);
-}
-
-static void Player_AnimSfx_PlayFloor(Player* self, u32 sfxId) {
-    Player_PlaySfx(self, sfxId + self->unk_11EDC);
 }
 
 void FUN_00219148(Player* self, PlayState* play) {
@@ -81,14 +73,6 @@ static void func_8082F164(Player* self, u16 button) {
         CHECK_BTN_ANY(self->pad->buttonsHeld, PAD_R)) {
         self->stateFlags1 |= 0x10;
     }
-}
-
-static void func_8082DC64(PlayState* play, Player* self) {
-    if ((self->subCamId != CAM_ID_NONE) && (play->cameraPtrs[self->subCamId] != NULL)) {
-        self->subCamId = CAM_ID_NONE;
-    }
-
-    self->stateFlags2 &= ~(PLAYER_STATE2_400 | PLAYER_STATE2_800);
 }
 
 static void func_8082ECE0(Player* self) {

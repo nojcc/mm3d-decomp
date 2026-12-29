@@ -84,6 +84,20 @@ void EnKame_FlipUpright(EnKame* self, PlayState* play);          // 0x27E49C
 void EnKame_ProcessAttackEffects(EnKame* self, PlayState* play); // 0x48EB88
 void EnKame_BurstIntoFlames(EnKame* self, PlayState* play);      // 0x250A08
 
+static inline void EnKame_SetupStruggle(EnKame* self) {
+    FUN_00515538(&self->snapperSkelAnime, ENKAME_ANIM_WIGGLE_LEGS, -3.0f);
+    self->actor.speed = 0.0f;
+    self->collider.base.acFlags |= AC_ON;
+    self->collider.base.acFlags &= ~AC_HARD;
+    self->collider.base.colMaterial = COL_MATERIAL_HIT6;
+    self->actionFunc = EnKame_Struggle;
+}
+
+static inline void EnKame_SetAttackSpeed(EnKame* self) {
+    self->actor.speed = self->angularVelocityY * (5.0f / 0x1D80);
+    self->actor.shape.rot.z = self->angularVelocityY * (13.0f / 118.0f);
+}
+
 #ifdef __cplusplus
 }
 #endif

@@ -10,6 +10,6 @@ Unk63C508::~Unk63C508() {
 
 // 0x5F86EC: gives the layout's two picture panes their textures.
 extern "C" void FUN_005f86ec(Unk63C508* self, void* left, void* right) {
-    ((Unk63CEB8*)FUN_001b87fc((UiWidget*)UiLayout_FindWidget(self, "picture_left_pane")))->texture = left;
-    ((Unk63CEB8*)FUN_001b87fc((UiWidget*)UiLayout_FindWidget(self, "picture_right_pane")))->texture = right;
+    ((Unk63CEB8*)FUN_001b87fc(UiLayout_FindWidget(self, "picture_left_pane")))->texture = left;
+    ((Unk63CEB8*)FUN_001b87fc(UiLayout_FindWidget(self, "picture_right_pane")))->texture = right;
 }

@@ -48,7 +48,7 @@ void FUN_005a8400(TitleScreen* self) {
     for (u32 i = 0; i < 3; i++) {
         self->anims[i] = UiLayout_FindAnim(self->pressStart, D_00656AF0[i]);
     }
-    self->animPlayer = (UiAnimPlayer*)UiLayout_FindPlayer(self->pressStart, "main");
+    self->animPlayer = UiLayout_FindPlayer(self->pressStart, "main");
     FUN_00179e40(self->animPlayer);
 }
 

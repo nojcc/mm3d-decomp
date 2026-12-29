@@ -50,8 +50,6 @@ typedef struct EnMaYts {
 #define ENMATYS_ANIM_20 20
 #define ENMATYS_ANIM_22 22 // MM3D's index where mm's EnMaYts_EndCreditsHandler has ENMATYS_ANIM_12
 
-#define CS_CMD_ACTOR_CUE_120 120
-
 extern u16 sEnMaYtsCueId; // 0x0067D0A8, mm's sCueId (an s16 there)
 
 void EnMaYts_StartDialogue(EnMaYts* self, PlayState* play);   // 0x42D420

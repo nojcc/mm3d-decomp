@@ -40,7 +40,7 @@ void Unk63CD78::vfunc_1C(void* arg) {
     player = UiLayout_FindPlayer(this, "main");
     if (player != NULL) {
         UiAnimPlayer_SetFrame(player, 0.0f);
-        ((UiAnimPlayer*)player)->speed = 0.0f;
+        (player)->speed = 0.0f;
     }
     enabled = true;
     for (i = 0; i < 4; i++) {

@@ -82,6 +82,22 @@ void func_80938C1C(Actor* thisx, PlayState* play);  // 0x4BE074
 void func_80937C30(ObjBean* self);                  // 0x3465E4
 void func_809385A8(ObjBean* self, PlayState* play); // 0x314EE4
 
+static inline void func_80937B54(ObjBean* self) {
+    Math_StepToS(&self->unk_1EE, self->unk_1F0, self->unk_1F2);
+    Math_StepToS(&self->unk_1F4, self->unk_1F6, self->unk_1F8);
+    self->unk_1FA += self->unk_1F4;
+    self->unk_1FC = 6372.0f - (Math_SinS(self->unk_1FA) * self->unk_1EE);
+    self->dyna.actor.scale.y = Math_SinS(self->unk_1FC) * 0.17434467f;
+    self->dyna.actor.scale.x = self->dyna.actor.scale.z = Math_CosS(self->unk_1FC) * 0.12207746f;
+}
+
+static inline void func_80938AA4(ObjBean* self) {
+    self->dyna.actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
+    self->dyna.actor.draw = func_80938E00;
+    self->unk_1B2 = 45;
+    self->actionFunc = func_80938AD8;
+}
+
 #ifdef __cplusplus
 }
 #endif

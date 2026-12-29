@@ -6,14 +6,16 @@
 #include "grezzo/ui_layouts.h"
 
 typedef struct Unk5F27C8 {
-    /* 0x000 */ char unk_000[0x238];
-    /* 0x238 */ void* player;
+    /* 0x000 */ UiLayout layout;
+    /* 0x16C */ u32 unk_16C;
+    /* 0x170 */ char unk_170[0xC8];
+    /* 0x238 */ UiAnimPlayer* player;
 } Unk5F27C8;
 
 extern "C" {
 
 void FUN_005f27c8(Unk5F27C8* self, bool visible) {
-    UiWidget* widget = (UiWidget*)UiLayout_FindWidget(self, "icon_fairy_comp");
+    UiWidget* widget = UiLayout_FindWidget(&self->layout, "icon_fairy_comp");
 
     UiWidget_SetVisible(&widget->place, visible);
     if (visible) {

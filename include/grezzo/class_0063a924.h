@@ -30,7 +30,7 @@ struct Unk63A924 : Unk63A8AC, UiButtonListener {
     /* 0x38 */ UiStateLayout* unk_38;
     /* 0x3C */ UiAnimPlayer* animPlayer;
     /* 0x40 */ char unk_40[0x4];
-    /* 0x44 */ void* anim; // what vfunc_28 plays on animPlayer
+    /* 0x44 */ UiAnim* anim; // what vfunc_28 plays on animPlayer
 };
 
 #endif

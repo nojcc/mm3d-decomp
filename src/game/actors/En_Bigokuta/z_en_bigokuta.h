@@ -17,14 +17,6 @@ typedef void (*EnBigokutaActionFunc)(struct EnBigokuta*, PlayState*);
 
 #define TATL_HINT_ID_BIG_OCTO 0x59
 
-// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, ovl_En_Clear_Tag/z_en_clear_tag.h.
-#define CLEAR_TAG_LARGE_LIGHT_RAYS 4
-#define CLEAR_TAG_PARAMS(type) (type)
-
-#define EVENTINF_35 0x35
-#define EVENTINF_41 0x41
-#define CHECK_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] & (1 << ((flag) & 0xF)))
-
 // MM3D's skeleton has no root limb (19 limbs to mm's 20), and its limbs are in another order (sLimbToBodyParts).
 #define BIGOKUTA_LIMB_MAX 19
 

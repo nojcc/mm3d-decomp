@@ -6,8 +6,6 @@
  * and Animation_OnFrame is FUN_004cfac0 with a step of 2/3. */
 #include "game/actors/En_Floormas/z_en_floormas.h"
 
-#define NA_SE_EN_FALL_WALK 0x10004FC
-
 extern "C" {
 
 static void func_808D0F50(EnFloormas* self) {

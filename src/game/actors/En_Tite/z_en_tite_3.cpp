@@ -10,13 +10,6 @@
 
 extern "C" {
 
-static s32 func_80893ADC(EnTite* self) {
-    if ((self->actor.params == ENTITE_MINUS_2) && (self->actor.bgCheckFlags & BGCHECKFLAG_WATER)) {
-        return true;
-    }
-    return false;
-}
-
 static void func_80893E54(EnTite* self, PlayState* play) {
     if (self->drawDmgEffType == ACTOR_DRAW_DMGEFF_FROZEN_NO_SFX) {
         self->drawDmgEffType = ACTOR_DRAW_DMGEFF_FIRE;
@@ -32,15 +25,6 @@ void func_80893ED4(EnTite* self) {
     self->unk_2BC = FUN_001f7488(15, 30);
     self->actor.speed = 0.0f;
     self->actionFunc = func_80893F30;
-}
-
-static void func_808955E4(EnTite* self) {
-    self->unk_2B9 = 0;
-    self->actor.velocity.y = 13.0f;
-    Actor_PlaySfx(&self->actor, NA_SE_EN_LAST1_GROW_HEAD);
-    self->actor.bgCheckFlags &= ~BGCHECKFLAG_GROUND;
-    self->collider.base.acFlags &= ~AC_ON;
-    self->actionFunc = func_80895640;
 }
 
 void func_80894E0C(EnTite* self, PlayState* play) {

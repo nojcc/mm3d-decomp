@@ -11,7 +11,6 @@ extern "C" {
 
 struct EnBombers;
 
-#define OBJECT_CS_LIMB_MAX 17
 #define ENBOMBERS_GET_NUMBER(thisx) ((thisx)->params & 0xF)
 #define ENBOMBERS_GET_TYPE(thisx) (((thisx)->params >> 4) & 0xF)
 #define ENBOMBERS_TYPE_NPC 0

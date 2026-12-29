@@ -51,6 +51,12 @@ void func_80A0B290(BgDyYoseizo* self, PlayState* play);           // 0x33252C
 extern const char D_00621FC4[];                                   // the name of the cutscene that func_80A0B290 tests
 void BgDyYoseizo_TrainPlayer(BgDyYoseizo* self, PlayState* play); // 0x259640
 
+// 13 off, the game's length. The bob, the 1.5 play speed and the timer of 180 match. The 13 words are the
+// spawn's argument setup: the zero, the player position and the 200 are scheduled apart from the game.
+static inline void BgDyYoseizo_Bob(BgDyYoseizo* self, PlayState* play) {
+    self->actor.shape.yOffset = Math_SinS(play->gameplayFrames * 2.0f / 3.0f * 1000) * 15.0f;
+}
+
 #ifdef __cplusplus
 }
 #endif

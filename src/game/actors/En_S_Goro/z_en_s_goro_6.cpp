@@ -12,12 +12,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// About 56 words off: registers, and the order of the blocks that set the skeleton's byte (0x29AE90).
-static void EnSGoro_ChangeAnim(AnimationInfoS* info, SkelAnime* skelAnime, s32 animIndex) {
-    SubS_ChangeAnimationByInfoS(skelAnime, info, animIndex);
-    skelAnime->unk_89 = (info->animation == (AnimationHeader*)9) || (info->animation == (AnimationHeader*)5);
-}
-
 static void EnSGoro_UpdateToHandtapAnimation(EnSGoro* self) {
     s16 endFrame = FUN_00240c0c(&self->skelAnime, sEnSGoroAnimationInfo[self->animIndex].animation);
 

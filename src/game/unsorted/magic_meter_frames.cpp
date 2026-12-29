@@ -8,8 +8,8 @@ typedef struct Unk1CFA74 {
     /* 0x000 */ char unk_000[0x18];
     /* 0x018 */ UiWidget* widget;
     /* 0x01C */ char unk_01C[0x88];
-    /* 0x0A4 */ void* player;
-    /* 0x0A8 */ void* player2;
+    /* 0x0A4 */ UiAnimPlayer* player;
+    /* 0x0A8 */ UiAnimPlayer* player2;
     /* 0x0AC */ char unk_0AC[0x13F];
     /* 0x1EB */ u8 unk_1EB;
 } Unk1CFA74;

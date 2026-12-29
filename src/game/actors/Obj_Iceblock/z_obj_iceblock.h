@@ -81,6 +81,21 @@ void FUN_003139c8(ObjIceblock* self, PlayState* play);                          
 void func_80A25FD4(ObjIceblock* self, PlayState* play);                         // 0x343E0C
 void func_80A262EC(ObjIceblock* self, PlayState* play);                         // 0x46E9E4
 
+static inline void func_80A2541C(ObjIceblock* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    player->stateFlags2 &= ~PLAYER_STATE2_10;
+    self->dyna.pushForce = 0.0f;
+}
+
+static inline void func_80A23690(ObjIceblock* self) {
+    self->dyna.actor.velocity.y += self->dyna.actor.gravity;
+    if (self->dyna.actor.velocity.y < self->dyna.actor.terminalVelocity) {
+        self->dyna.actor.velocity.y = self->dyna.actor.terminalVelocity;
+    }
+    self->dyna.actor.world.pos.y += self->dyna.actor.velocity.y;
+}
+
 #ifdef __cplusplus
 }
 #endif

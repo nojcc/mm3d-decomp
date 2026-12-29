@@ -46,8 +46,6 @@ typedef struct EnPrz {
     /* 0x484 */ ColliderCylinder collider;
 } EnPrz;
 
-#define NA_SE_EN_BUBLEWALK_DEAD 0x10005E0 // MM3D's id
-
 #define ENPRZ_GET(thisx) ((thisx)->params & 0xFF)
 
 #define ENPRZ_ANIM_0 0

@@ -8,9 +8,9 @@ struct Unk13440C {
     /* 0x178 */ u8 state;
     /* 0x179 */ u8 unk_179;
     /* 0x17A */ char unk_17A[0x226];
-    /* 0x3A0 */ void* player;
+    /* 0x3A0 */ UiAnimPlayer* player;
     /* 0x3A4 */ char unk_3A4[0x14];
-    /* 0x3B8 */ void* anim;
+    /* 0x3B8 */ UiAnim* anim;
 };
 
 extern "C" {

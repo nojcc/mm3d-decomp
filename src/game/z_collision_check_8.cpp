@@ -9,19 +9,6 @@
 
 extern "C" {
 
-static void Collider_ResetACBase(PlayState* play, Collider* col) {
-    col->acFlags &= ~(AC_HIT | AC_BOUNCED);
-    col->ac = NULL;
-}
-
-static void Collider_ResetACElement(PlayState* play, ColliderElement* elem) {
-    elem->acElemFlags &= ~ACELEM_HIT;
-    elem->acElemFlags &= ~ACELEM_DRAW_HITMARK;
-    elem->acHit = NULL;
-    elem->acHitElem = NULL;
-    elem->acDmgInfo.hitPos.x = elem->acDmgInfo.hitPos.y = elem->acDmgInfo.hitPos.z = 0;
-}
-
 s32 FUN_0020f690(PlayState* play, Collider* col) {
     ColliderCylinder* cyl = (ColliderCylinder*)col;
 

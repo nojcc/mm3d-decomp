@@ -52,14 +52,6 @@ void EnYb_ActorShadowFunc(Actor* thisx, Lights* mapper, PlayState* play) {
 }
 #endif
 
-static void EnYb_UpdateAnimation(EnYb* self, PlayState* play) {
-    SkelAnime_Update(&self->skelAnime);
-}
-
-static void EnYb_EnableProximityMusic(EnYb* self) {
-    Actor_PlaySeq_FlaggedKamaroDance(&self->actor);
-}
-
 static void func_80BFA2FC(PlayState* play) {
     if (func_001F3D5C(ITEM_MASK_KAMARO) == ITEM_MASK_KAMARO) {
         Message_BombersNotebookQueueEvent(play, BOMBERS_NOTEBOOK_EVENT_RECEIVED_KAMAROS_MASK, -1);

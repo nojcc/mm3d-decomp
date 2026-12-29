@@ -12,12 +12,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// 13 off, the game's length. The bob, the 1.5 play speed and the timer of 180 match. The 13 words are the
-// spawn's argument setup: the zero, the player position and the 200 are scheduled apart from the game.
-static void BgDyYoseizo_Bob(BgDyYoseizo* self, PlayState* play) {
-    self->actor.shape.yOffset = Math_SinS(play->gameplayFrames * 2.0f / 3.0f * 1000) * 15.0f;
-}
-
 void func_80A0B500(BgDyYoseizo* self, PlayState* play) {
     Player* player = GET_PLAYER(play);
 

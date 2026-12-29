@@ -15,8 +15,6 @@ extern "C" {
 #define rScale regs[1]
 #define rRot regs[2]
 #define rRotVel regs[3]
-// A step of mm's 20 frames a second at 30, rounded to the nearest.
-#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
 
 void EffectEnIceBlock_Update(PlayState* play, u32 index, EffectSs* self) {
     WaterBox* waterBox;

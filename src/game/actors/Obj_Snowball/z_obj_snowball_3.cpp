@@ -35,22 +35,6 @@ static void func_80B02EE4(ObjSnowball* self, PlayState* play) {
     }
 }
 
-static void func_80B03FF8(ObjSnowball* self, PlayState* play) {
-    s32 pad;
-    s16 rotY = self->actor.home.rot.y;
-    ObjSnowballStruct2* sp18 = &D_0068BE7C[rotY];
-
-    if (sp18->unk_04 != NULL) {
-        sp18->unk_04(self, play);
-    }
-
-    Actor_PlaySfx(&self->actor, NA_SE_EV_SNOWBALL_BROKEN);
-
-    if (rotY == 5) {
-        Flags_SetSwitch(play, OBJSNOWBALL_GET_SWITCH_FLAG(&self->actor));
-    }
-}
-
 static void func_80B04540(ObjSnowball* self, PlayState* play) {
     CutsceneManager_Queue(self->actor.csId, 1);
     self->actionFunc = func_80B0457C;

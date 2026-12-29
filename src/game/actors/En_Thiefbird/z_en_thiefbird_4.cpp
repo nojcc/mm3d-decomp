@@ -8,7 +8,6 @@
 
 #define TAKKURI_ANIM_FLY_WITH_ITEM ((struct AnimationHeader*)1) // mm's gTakkuriFlyWithItemAnim
 #define TAKKURI_ANIM_FLY ((struct AnimationHeader*)2)           // mm's gTakkuriFlyAnim
-#define ACTOR_FLAG_HOOKSHOT_PULLS_ACTOR (1 << 9)
 
 extern "C" {
 

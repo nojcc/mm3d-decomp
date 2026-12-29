@@ -60,16 +60,6 @@ void EnJso2_SpinBeforeAttack(EnJso2* self, PlayState* play) {
 }
 #endif
 
-static void EnJso2_SetupJumpBack(EnJso2* self) {
-    EnJso2_ChangeAnim(self, EN_JSO2_ANIM_JUMP_BACK);
-    self->actor.speed = 7.0f;
-    self->actor.velocity.y = 20.0f;
-    self->actor.world.rot.y = -self->actor.world.rot.y;
-    self->isTeleporting = false;
-    self->action = EN_JSO2_ACTION_JUMP_BACK;
-    self->actionFunc = EnJso2_JumpBack;
-}
-
 void EnJso2_Stunned(EnJso2* self, PlayState* play) {
     if (self->drawDmgEffType == ACTOR_DRAW_DMGEFF_FROZEN_SFX) {
         if ((self->drawDmgEffAlpha != 0) && (self->drawDmgEffAlpha < 90)) {

@@ -111,9 +111,6 @@ typedef struct BossHakugin {
 
 #define GOHT_ANIM_STATIONARY ((struct AnimationHeader*)4) // mm's gGohtStationaryAnim, an index
 
-#define CLEAR_TAG_PARAMS(type) (type)
-#define CLEAR_TAG_LARGE_LIGHT_RAYS 4
-
 // mm's GOHT_DMGEFF_*
 #define GOHT_DMGEFF_FIRE 2
 #define GOHT_DMGEFF_FREEZE 3
@@ -136,6 +133,17 @@ void BossHakugin_StepVector(Vec3f* norm, Vec3f* targetNorm, f32 angleStep, f32 a
 
 // MM3D only: called by EnHakurock_AddRockEffect with its new effect and the two arguments MM3D adds to it.
 void FUN_00513d28(BossHakugin* parent, GohtRockEffect* rockEffect, s32 arg2, s32 arg3); // 0x513D28
+
+static inline s32 BossHakugin_Vec3fNormalize(Vec3f* vec) {
+    f32 magnitude = Math3D_Vec3fMagnitude(vec);
+
+    if (magnitude < 0.0001f) {
+        return false;
+    }
+
+    Math_Vec3f_Scale(vec, 1.0f / magnitude);
+    return true;
+}
 
 #ifdef __cplusplus
 }

@@ -16,16 +16,6 @@
 
 extern "C" {
 
-static void EnKaizoku_SetupSlashInline(EnKaizoku* self) {
-    EnKaizoku_ChangeAnim(self, KAIZOKU_ANIM_SLASH_ATTCK);
-    self->swordCollider.base.atFlags &= ~AT_BOUNCED;
-    self->actor.speed = 0.0f;
-    self->spinAttackState = 0;
-    AudioSfx_StopByPosAndId(&self->actor.world.pos, NA_SE_EN_PIRATE_BREATH);
-    self->action = KAIZOKU_ACTION_SLASH;
-    self->actionFunc = EnKaizoku_Slash;
-}
-
 static void EnKaizoku_SetupRollForward(EnKaizoku* self) {
     EnKaizoku_ChangeAnim(self, KAIZOKU_ANIM_FLIP);
     self->combatTimer = 0;
@@ -34,15 +24,6 @@ static void EnKaizoku_SetupRollForward(EnKaizoku* self) {
     Actor_PlaySfx(&self->actor, NA_SE_EN_TEKU_JUMP);
     self->action = KAIZOKU_ACTION_ROLL_FORWARD;
     self->actionFunc = EnKaizoku_RollForward;
-}
-
-static void EnKaizoku_SetupSpinAttack(EnKaizoku* self) {
-    EnKaizoku_ChangeAnim(self, KAIZOKU_ANIM_SPIN_ATTACK);
-    self->swordCollider.base.atFlags &= ~(AT_BOUNCED | AT_HIT);
-    self->actor.speed = 0.0f;
-    self->spinAttackState = 0;
-    self->action = KAIZOKU_ACTION_SPIN_ATTACK;
-    self->actionFunc = EnKaizoku_SpinAttack;
 }
 
 void EnKaizoku_Advance(EnKaizoku* self, PlayState* play) {

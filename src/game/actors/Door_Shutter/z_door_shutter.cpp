@@ -9,11 +9,6 @@
 
 extern "C" {
 
-static void DoorShutter_SetupAction(DoorShutter* self, DoorShutterActionFunc actionFunc) {
-    self->actionFunc = actionFunc;
-    self->unk_167 = 0;
-}
-
 void func_808A0F88(DoorShutter* self, PlayState* play) {
     if (Flags_GetClear(play, self->slidingDoor.dyna.actor.room) ||
         FUN_00503ab4(play, self->slidingDoor.dyna.actor.room)) {
@@ -103,30 +98,6 @@ s32 DoorShutter_SetupDoor(DoorShutter* self, PlayState* play) {
 }
 
 #ifdef NON_MATCHING
-// func_808A1784, with func_808A1478 inlined: 10 words off. The game copies self into r1 for func_800F22C4 on entry
-// (armcc moves it just before the call), and loads unk_168 into s1 and 1.0f into s0 where armcc swaps them (either
-// side of the comparison, and with the helper after its caller).
-static s32 func_808A1478(DoorShutter* self, PlayState* play, f32 arg2) {
-    f32 temp = 1.0f - arg2;
-
-    if (temp == self->unk_168) {
-        if (arg2 == 1.0f) {
-            Actor_PlaySfx(&self->slidingDoor.dyna.actor, NA_SE_EV_METALDOOR_CLOSE);
-        } else {
-            Actor_PlaySfx(&self->slidingDoor.dyna.actor, NA_SE_EV_METALDOOR_OPEN);
-        }
-
-        if ((self->csId != CS_ID_NONE) && (CutsceneManager_GetCurrentCsId() == self->csId)) {
-            Player_SetCsAction(play, &self->slidingDoor.dyna.actor, PLAYER_CSACTION_1);
-        }
-    }
-
-    if (Math_StepToF(&self->unk_168, arg2, 0.2f)) {
-        return true;
-    }
-    return false;
-}
-
 void func_808A1784(DoorShutter* self, PlayState* play) {
     if (self->unk_167 != 0) {
         if (func_800F22C4(self->csId, &self->slidingDoor.dyna.actor) != 0) {

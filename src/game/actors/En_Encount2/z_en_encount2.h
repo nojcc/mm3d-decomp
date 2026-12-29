@@ -13,9 +13,6 @@ struct EnEncount2;
 
 #define EN_ENCOUNT2_EFFECT_COUNT 20
 
-#define CLEAR_TAG_PARAMS(type) (type)
-#define CLEAR_TAG_LARGE_EXPLOSION 1
-
 typedef struct EnEncount2Effect {
     /* 0x00 */ u8 isEnabled;
     /* 0x04 */ Vec3f pos;

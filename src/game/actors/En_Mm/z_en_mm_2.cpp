@@ -7,10 +7,6 @@
 
 extern "C" {
 
-static void EnMm_SetupAction(EnMm* self, EnMmActionFunc actionFunc) {
-    self->actionFunc = actionFunc;
-}
-
 void func_80965D3C(EnMm* self, PlayState* play) {
     s16 csId = CutsceneManager_GetAdditionalCsId(self->actor.csId);
 

@@ -125,6 +125,20 @@ typedef struct EnTrtShopItem {
 } EnTrtShopItem;                   // size = 0x8
 extern EnTrtShopItem D_006865A8[]; // mm's sShop
 
+static u16 EnTrt_GetItemTextId(EnTrt* self) {
+    EnGirlA* item = self->items[self->cursorIndex];
+
+    if ((item->actor.params == SI_POTION_BLUE) && !(self->flags & ENTRT_GIVEN_MUSHROOM)) {
+        return 0x880;
+    }
+    return item->actor.textId;
+}
+
+static void EnTrt_ResetItemPosition(EnTrt* self) {
+    self->shopItemSelectedTween = 0.0f;
+    EnTrt_PositionSelectedItem(self);
+}
+
 #ifdef __cplusplus
 }
 #endif

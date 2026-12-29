@@ -7,20 +7,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// MM3D's: the timer is 90, and the fountain's sound follows. About 9 words off: the game keeps the actor in one more
-// register (0x341A64).
-static s32 func_80B83D04(BgDblueWaterfall* self, PlayState* play) {
-    s32 phi_v1;
-    s32 sp18 = BGDBLUEWATERFALL_GET_100(&self->actor);
-
-    if (Flags_GetSwitch(play, BGDBLUEWATERFALL_GET_SWITCH_FLAG(&self->actor))) {
-        phi_v1 = true;
-    } else {
-        phi_v1 = false;
-    }
-    return phi_v1 ^ sp18;
-}
-
 static void func_80B83D94(BgDblueWaterfall* self, PlayState* play) {
     s32 switchFlag = BGDBLUEWATERFALL_GET_SWITCH_FLAG(&self->actor);
     s32 sp1C = BGDBLUEWATERFALL_GET_100(&self->actor);

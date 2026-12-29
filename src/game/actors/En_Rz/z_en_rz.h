@@ -68,6 +68,31 @@ void func_80BFC728(EnRz* self, PlayState* play);                                
 void func_80BFC7E0(EnRz* self, PlayState* play);                                                 // 0x285704
 void EnRz_Walk(EnRz* self, PlayState* play);                                                     // 0x58E1D4
 
+static inline s32 EnRz_UpdateSkelAnime(EnRz* self, PlayState* play) {
+    if (self->animIndex < EN_RZ_ANIM_LINK_NORMAL_WAIT_FREE) {
+        return SkelAnime_Update(&self->skelAnime);
+    } else {
+        return PlayerAnimation_Update(play, &self->skelAnime);
+    }
+}
+
+static inline s32 func_80BFBFAC(EnRz* self, PlayState* play) {
+    if (self->actor.csId == CS_ID_NONE) {
+        Message_StartTextbox(play, 0x2925, &self->actor);
+        self->actionFunc = func_80BFC078;
+    } else if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+        CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+        CutsceneManager_Queue(self->actor.csId, 1);
+        return false;
+    } else if (CutsceneManager_IsNext(self->actor.csId, 0)) {
+        CutsceneManager_Start(self->actor.csId, &self->actor);
+        return true;
+    } else {
+        CutsceneManager_Queue(self->actor.csId, 1);
+    }
+    return false;
+}
+
 #ifdef __cplusplus
 }
 #endif

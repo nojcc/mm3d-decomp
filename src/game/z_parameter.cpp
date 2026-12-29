@@ -30,7 +30,6 @@
 #include "unk_7ce458.h"
 
 #define PICTO_BOX_STATE_OFF 0
-#define PICTO_BOX_STATE_SETUP_PHOTO 2
 // mm's (include/regs.h, include/z64pause_menu.h)
 #define R_PAUSE_BG_PRERENDER_STATE SREG(94)
 #define PAUSE_BG_PRERENDER_PROCESS 2
@@ -109,8 +108,6 @@ s32 Inventory_HasItemInBottle(u8 item) {
     }
     return false;
 }
-
-#define CUR_CAPACITY(upg) gUpgradeCapacities[upg][GET_CUR_UPG_VALUE(upg)]
 
 static void Inventory_ChangeAmmoCapped(u16 item, u16 ammoChange, s32 upg) {
     s8 ammo;

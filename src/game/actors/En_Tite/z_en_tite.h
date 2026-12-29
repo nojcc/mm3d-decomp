@@ -29,10 +29,8 @@ typedef enum EnTiteBodyPart {
     /* 8 */ ENTITE_BODYPART_8
 } EnTiteBodyPart;
 #define ENTITE_BODYPART_MAX 9
-#define MASS_HEAVY 0xFE
 #define TATL_HINT_ID_BLUE_TEKTITE 0x46
 #define OBJECT_TITE_LIMB_MAX 10 // MM3D's skeleton has 10 limbs (mm's 25)
-#define BODYPART_NONE -1
 
 // MM3D's: the animation player of the skeleton's model (its +0x98), as EnTite_Init drives it.
 struct EnTiteAnimPlayer;
@@ -115,6 +113,51 @@ void FUN_00369758(Actor* thisx, PlayState* play);                               
 void func_80895A10(EnTite* self);                                                 // 0x444170
 void func_80895AC0(EnTite* self, PlayState* play);                                // 0x33C938
 void EnTite_PostLimbDraw(void* arg0, s32 limbIndex, MtxF* limbMtx, Actor* thisx); // 0x3751F8
+
+static inline s32 func_80893A34(EnTite* self, PlayState* play) {
+    if ((self->actor.params == ENTITE_MINUS_2) && (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) &&
+        (SurfaceType_GetFloorType(&play->colCtx, self->actor.floorPoly, self->actor.floorBgId) == FLOOR_TYPE_5)) {
+        return true;
+    }
+    return false;
+}
+
+static inline s32 func_80893ADC(EnTite* self) {
+    if ((self->actor.params == ENTITE_MINUS_2) && (self->actor.bgCheckFlags & BGCHECKFLAG_WATER)) {
+        return true;
+    }
+    return false;
+}
+
+static inline s32 func_80893B10(EnTite* self) {
+    Math_StepToF(&self->actor.velocity.y, 0.0f, 2.0f);
+    return Math_StepToF(&self->actor.world.pos.y, (self->actor.world.pos.y + self->actor.depthInWater) - 1.0f, 2.0f);
+}
+
+static inline void func_80893B70(EnTite* self) {
+    if (self->actor.params == ENTITE_MINUS_2) {
+        if (self->actor.bgCheckFlags & BGCHECKFLAG_WATER) {
+            self->actor.gravity = 0.0f;
+            func_80893B10(self);
+        } else {
+            self->actor.gravity = -1.0f;
+        }
+    }
+}
+
+static inline void func_80894414(EnTite* self) {
+    FUN_0050f550(&self->skelAnime, ENTITE_ANIM_00069C);
+    self->actionFunc = func_80894454;
+}
+
+static inline void func_808955E4(EnTite* self) {
+    self->unk_2B9 = 0;
+    self->actor.velocity.y = 13.0f;
+    Actor_PlaySfx(&self->actor, NA_SE_EN_LAST1_GROW_HEAD);
+    self->actor.bgCheckFlags &= ~BGCHECKFLAG_GROUND;
+    self->collider.base.acFlags &= ~AC_ON;
+    self->actionFunc = func_80895640;
+}
 
 #ifdef __cplusplus
 }

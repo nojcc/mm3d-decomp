@@ -102,13 +102,6 @@ static s8 sLimbToBodyParts2[OBJECT_TITE_LIMB_MAX] = {
     ENTITE_BODYPART_2, ENTITE_BODYPART_7, ENTITE_BODYPART_3, ENTITE_BODYPART_8, ENTITE_BODYPART_4,
 };
 
-static s32 func_80893ADC(EnTite* self) {
-    if ((self->actor.params == ENTITE_MINUS_2) && (self->actor.bgCheckFlags & BGCHECKFLAG_WATER)) {
-        return true;
-    }
-    return false;
-}
-
 void func_80894BC8(EnTite* self, PlayState* play) {
     Math_SmoothStepToF(&self->actor.speed, 0.0f, 1.0f, 0.5f, 0.0f);
     if (SkelAnime_Update(&self->skelAnime)) {
@@ -378,27 +371,6 @@ void EnTite_PostLimbDraw(void* arg0, s32 limbIndex, MtxF* limbMtx, Actor* thisx)
 }
 #endif
 
-static s32 func_80893B10(EnTite* self) {
-    Math_StepToF(&self->actor.velocity.y, 0.0f, 2.0f);
-    return Math_StepToF(&self->actor.world.pos.y, (self->actor.world.pos.y + self->actor.depthInWater) - 1.0f, 2.0f);
-}
-
-static void func_80893B70(EnTite* self) {
-    if (self->actor.params == ENTITE_MINUS_2) {
-        if (self->actor.bgCheckFlags & BGCHECKFLAG_WATER) {
-            self->actor.gravity = 0.0f;
-            func_80893B10(self);
-        } else {
-            self->actor.gravity = -1.0f;
-        }
-    }
-}
-
-static void func_80894414(EnTite* self) {
-    FUN_0050f550(&self->skelAnime, ENTITE_ANIM_00069C);
-    self->actionFunc = func_80894454;
-}
-
 void func_80893F30(EnTite* self, PlayState* play) {
     SkelAnime_Update(&self->skelAnime);
     func_80893B70(self);
@@ -475,15 +447,6 @@ void func_80895020(EnTite* self, PlayState* play) {
         ptr->y = Rand_ZeroFloat(3.5f) + 5.5f;
     }
     self->actionFunc = func_808951B8;
-}
-
-static void func_808955E4(EnTite* self) {
-    self->unk_2B9 = 0;
-    self->actor.velocity.y = 13.0f;
-    Actor_PlaySfx(&self->actor, NA_SE_EN_LAST1_GROW_HEAD);
-    self->actor.bgCheckFlags &= ~BGCHECKFLAG_GROUND;
-    self->collider.base.acFlags &= ~AC_ON;
-    self->actionFunc = func_80895640;
 }
 
 void func_80895424(EnTite* self, PlayState* play) {

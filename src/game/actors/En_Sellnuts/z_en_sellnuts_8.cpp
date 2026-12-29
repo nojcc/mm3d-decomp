@@ -7,19 +7,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// MM3D's: FUN_00315444 (0x315444) is inlined where mm calls SubS_ChangeAnimationByInfoS. About 26 words off: the
-// registers of play and of 0 (0x2BA84C, 0x2BA880). The game's own FUN_00315444 (0x315444), which it inlines here.
-static s32 FUN_00315444Inline(SkelAnime* skelAnime, AnimationInfoS* animationInfo, s32 animIndex) {
-    s32 ret = SubS_ChangeAnimationByInfoS(skelAnime, animationInfo, animIndex);
-
-    if (animationInfo[animIndex].animation == (struct AnimationHeader*)14) {
-        SkelAnime_SetUnk89(skelAnime, true);
-    } else {
-        SkelAnime_SetUnk89(skelAnime, false);
-    }
-    return ret;
-}
-
 void FUN_002ba83c(EnSellnuts* self, PlayState* play) {
     Vec3f sp34;
     s16 endFrame = FUN_00240c08(&self->skelAnime, sEnAkindonutsAnimationInfo[self->animIndex].animation);

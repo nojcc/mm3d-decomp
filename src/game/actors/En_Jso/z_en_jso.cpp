@@ -402,17 +402,6 @@ void EnJso_CirclePlayer(EnJso* self, PlayState* play) {
 #endif
 
 #ifdef NON_MATCHING
-// 2 words off: the game sets up the FUN_00224540 call's mtx argument (r1) before its src (r2), armcc the other way
-// round.
-static void EnJso_SetupKnockedBack(EnJso* self) {
-    EnJso_ChangeAnim(self, EN_JSO_ANIM_KNOCKED_BACK);
-    self->actor.speed = 0.0f;
-    self->bodyCollider.base.acFlags &= ~AC_HARD;
-    self->timer = 45;
-    self->action = EN_JSO_ACTION_KNOCKED_BACK;
-    self->actionFunc = EnJso_KnockedBack;
-}
-
 static void EnJso_SetupWaitAfterSlash(EnJso* self) {
     if (self->slashHitSomething) {
         EnJso_ChangeAnim(self, EN_JSO_ANIM_SLASH_LOOP);
@@ -580,18 +569,6 @@ void EnJso_JumpBack(EnJso* self, PlayState* play) {
         self->attackTimer = FUN_001f7488(10, 10);
         EnJso_SetupCirclePlayer(self, play);
     }
-}
-
-static void EnJso_SetupFallDownAndTalk(EnJso* self, PlayState* play) {
-    EnJso_ChangeAnim(self, EN_JSO_ANIM_FALL_DOWN);
-    self->textIndex = 2;
-    self->actor.colChkInfo.mass = MASS_IMMOVABLE;
-    self->actor.flags |= (ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY);
-    Actor_ChangeCategory(play, &play->actorCtx, &self->actor, ACTORCAT_NPC);
-    self->actor.flags &= ~ACTOR_FLAG_LOCK_ON_DISABLED;
-    self->actor.flags &= ~ACTOR_FLAG_FREEZE_EXCEPTION;
-    self->action = EN_JSO_ACTION_FALL_DOWN_AND_TALK;
-    self->actionFunc = EnJso_FallDownAndTalk;
 }
 
 void EnJso_Dead(EnJso* self, PlayState* play) {
@@ -823,7 +800,7 @@ void EnJso_PostLimbDraw(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx)
             !self->disableBlure) {
             FUN_0023004c(Effect_GetByIndex(self->leftSwordBlureIndex), &swordTipPos, &swordBasePos);
         } else if (self->disableBlure == true) {
-            FUN_0045189c(Effect_GetByIndex(self->leftSwordBlureIndex));
+            FUN_0045189c((EffectBlure*)Effect_GetByIndex(self->leftSwordBlureIndex));
         }
     } else if (limbIndex == EN_JSO_LIMB_RIGHT_SWORD) {
         FUN_001fe8a0(&swordMtx, mtx);
@@ -848,7 +825,7 @@ void EnJso_PostLimbDraw(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx)
             !self->disableBlure) {
             FUN_0023004c(Effect_GetByIndex(self->rightSwordBlureIndex), &swordTipPos, &swordBasePos);
         } else if (self->disableBlure == true) {
-            FUN_0045189c(Effect_GetByIndex(self->rightSwordBlureIndex));
+            FUN_0045189c((EffectBlure*)Effect_GetByIndex(self->rightSwordBlureIndex));
             self->disableBlure = false;
         }
     } else if (!((limbIndex == 7) || (limbIndex == 11) || (limbIndex == 8) || (limbIndex == 9) || (limbIndex == 10) ||

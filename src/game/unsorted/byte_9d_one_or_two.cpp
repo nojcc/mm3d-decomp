@@ -7,9 +7,7 @@
 
 extern "C" {
 
-bool FUN_00135ff8(void* sound) {
-    Unk193F34* self = (Unk193F34*)sound;
-
-    return self->unk_9D == 1 || self->unk_9D == 2;
+bool FUN_00135ff8(Unk193F34* sound) {
+    return sound->unk_9D == 1 || sound->unk_9D == 2;
 }
 }

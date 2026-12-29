@@ -7,16 +7,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// 49 words off, one long. GET_PLAYER is the pool literal 0x20DC, loaded in the prologue, and the game keeps
-// this+0x400 in fp. The playSpeed 1.5f, the inlined setup and the distance test match.
-static void func_80A32854(EnPr* self) {
-    if (self->animIndex != ENPR_ANIM_0) {
-        EnPr_ChangeAnim(self, ENPR_ANIM_0);
-    }
-    self->unk_206 = 1;
-    self->actionFunc = func_80A3289C;
-}
-
 void func_80A32D28(EnPr* self, PlayState* play) {
     Player* player = GET_PLAYER(play);
 

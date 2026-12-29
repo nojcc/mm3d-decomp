@@ -62,11 +62,6 @@ void EnSyatekiDekunuts_Emerge(EnSyatekiDekunuts* self, PlayState* play) {
     self->timer++;
 }
 
-static void EnSyatekiDekunuts_SetupBurrow(EnSyatekiDekunuts* self) {
-    Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnSyatekiDekunutsAnimationInfo, SG_DEKU_ANIM_BURROW);
-    self->actionFunc = EnSyatekiDekunuts_Burrow;
-}
-
 void EnSyatekiDekunuts_LookAround(EnSyatekiDekunuts* self, PlayState* play) {
     EnSyatekiMan* syatekiMan = (EnSyatekiMan*)self->actor.parent;
 

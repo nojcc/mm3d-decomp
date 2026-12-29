@@ -25,6 +25,14 @@ s32 func_8096EC4C(ElfMsg2* self, PlayState* play);  // 0x46AC88
 void func_8096EF98(ElfMsg2* self, PlayState* play); // 0x57C3C0
 void func_8096EFD0(ElfMsg2* self, PlayState* play); // 0x58AB5C
 
+static void ElfMsg2_SetupAction(ElfMsg2* self, ElfMsg2ActionFunc actionFunc) {
+    self->actionFunc = actionFunc;
+}
+
+static s32 func_8096EE50(ElfMsg2* self) {
+    return ELFMSG2_GET_FF(&self->actor) + 0x200;
+}
+
 #ifdef __cplusplus
 }
 #endif

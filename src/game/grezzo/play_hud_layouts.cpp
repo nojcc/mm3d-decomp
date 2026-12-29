@@ -22,7 +22,7 @@ void Unk63C674::vfunc_1C(void* arg) {
     const char* names[6] = { D_0064061C, D_0064060C, D_006405FC, D_006405EC, D_006405D4, D_006405BC };
     FUN_00611c90(this, names, digits, 6, 0);
 
-    void* anim = UiLayout_FindAnim(this, "switch_digit_anim");
+    UiAnim* anim = UiLayout_FindAnim(this, "switch_digit_anim");
     player = UiLayout_FindPlayer(this, "main");
     UiAnimPlayer_Play(player, anim, 0, 0.0f);
     FUN_0019294c(player);
@@ -46,9 +46,9 @@ void Unk63C6A4::vfunc_1C(void* arg) {
     FUN_005fd7c0(this, playerNames, players, 3);
     for (s32 i = 0; i <= 1; i++) {
         UiAnimPlayer_SetAnim(players[i], UiLayout_FindAnim(this, animNames[i]));
-        ((UiAnimPlayer*)players[i])->speed = 0.0f;
+        (players[i])->speed = 0.0f;
     }
-    ((UiAnimPlayer*)players[2])->speed = 1.0f;
+    (players[2])->speed = 1.0f;
     for (s32 i = 2; i <= 3; i++) {
         textAnims[i - 2] = UiLayout_FindAnim(this, animNames[i]);
     }
@@ -82,7 +82,7 @@ void Unk63C38C::vfunc_1C(void* arg) {
 
 void Unk63C198::SetupMinigame() {
     Start(&minigamePlayer, "switch_minigame_anim", "switch_minigame_anim_player");
-    minigameGroup = (UiWidget*)UiLayout_FindWidget(this, "minigame_g");
+    minigameGroup = UiLayout_FindWidget(this, "minigame_g");
 
     const char* names[4] = { D_00640578, D_00640580, D_00640588, D_00640590 };
     FUN_00611c90(this, names, minigameDigits, 4, 0);
@@ -98,18 +98,18 @@ void Unk63C198::SetupTimers() {
                                     D_00640958, D_00640B0C, D_006409FC, D_0064093C, D_00640910 };
 
     for (s32 i = 0; i < 17; i++) {
-        void* anim = UiLayout_FindAnim(this, animNames[i]);
+        UiAnim* anim = UiLayout_FindAnim(this, animNames[i]);
 
-        players[i] = (UiAnimPlayer*)UiLayout_FindPlayer(this, playerNames[i]);
+        players[i] = UiLayout_FindPlayer(this, playerNames[i]);
         UiAnimPlayer_Play(players[i], anim, 0, 0.0f);
         FUN_0019294c(players[i]);
     }
 
-    void* anim = players[15]->anim;
+    UiAnim* anim = players[15]->anim;
     unk_210 = anim;
     UiAnimPlayer_SetAnim(players[15], NULL);
-    lastTimerGroup = (UiWidget*)UiLayout_FindWidget(this, "last_timer_g");
-    gameTimerGroup = (UiWidget*)UiLayout_FindWidget(this, "game_timer_g");
+    lastTimerGroup = UiLayout_FindWidget(this, "last_timer_g");
+    gameTimerGroup = UiLayout_FindWidget(this, "game_timer_g");
     FUN_00191df4(&lastTimerGroup->place, 0.0f);
     FUN_00191df4(&gameTimerGroup->place, 0.0f);
     UiAnimPlayer_SetFrame(players[3], 0.0f);
@@ -119,7 +119,7 @@ void Unk63C198::vfunc_1C(void* arg) {
     Unk63C814::vfunc_1C(arg);
 
     const char* names[6] = { D_00640B4C, D_00640904, D_006408B4, D_00640598, D_00640870, D_00640880 };
-    FUN_00159864(this, names, (void**)widgets, 6);
+    FUN_00159864(this, names, widgets, 6);
 
     const char* layoutNames[4] = { D_00640B4C, D_00640904, D_00640870, D_00640880 };
     void** layouts[4] = { &chatAlert, &eventTimer, &aActionIcon, &bActionIcon };
@@ -128,7 +128,7 @@ void Unk63C198::vfunc_1C(void* arg) {
     }
 
     const char* chatNames[3] = { D_0064077C, D_006406D4, D_00640708 };
-    chatPlayer = (UiAnimPlayer*)UiLayout_FindPlayer(this, "main");
+    chatPlayer = UiLayout_FindPlayer(this, "main");
     for (s32 i = 0; i < 3; i++) {
         chatAnims[i] = UiLayout_FindAnim(this, chatNames[i]);
     }
@@ -136,7 +136,7 @@ void Unk63C198::vfunc_1C(void* arg) {
     FUN_0019294c(chatPlayer);
     unk_19D = 4;
 
-    buttonsPlayer = (UiAnimPlayer*)UiLayout_FindPlayer(this, "btn_ab_pos_anim_player");
+    buttonsPlayer = UiLayout_FindPlayer(this, "btn_ab_pos_anim_player");
     UiAnimPlayer_Play(buttonsPlayer, UiLayout_FindAnim(this, "btn_ab_pos_anim"), 0, 0.0f);
     FUN_0019294c(buttonsPlayer);
 

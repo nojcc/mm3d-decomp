@@ -67,20 +67,14 @@ void EnKarebaba_Grow(EnKarebaba* self, PlayState* play);         // 0x2C838C
 #define KAREBABA_DMGEFF_LIGHT 4
 #define KAREBABA_DMGEFF_ELECTRIC 5
 
-#define NA_SE_EN_DEKU_WAKEUP 0x100064A  // MM3D's id
 #define NA_SE_EN_DEKU_JR_DEAD 0x10004CA // MM3D's id
-
-// mm's per-frame step scaled for 30 frames a second.
-#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
 
 #define TATL_HINT_ID_MINI_BABA 0x02        // mm's and MM3D's hint id
 #define TATL_HINT_ID_WILTED_DEKU_BABA 0x09 // mm's and MM3D's hint id
 #ifndef MASS_HEAVY
-#define MASS_HEAVY 0xFE
 #endif
 
 // En_Clear_Tag's params (mm's z_en_clear_tag.h).
-#define CLEAR_TAG_PARAMS(type) (type)
 #define CLEAR_TAG_SMALL_LIGHT_RAYS 3
 
 #ifdef __cplusplus

@@ -53,31 +53,6 @@ static ColliderSphereInit sSphereInit = {
 
 static CollisionCheckInfoInit2 sColChkInfoInit = { 0, 0, 0, 0, MASS_IMMOVABLE };
 
-static Actor* EnGm_FindActor(EnGm* self, PlayState* play, u8 actorCategory, s16 actorId) {
-    Actor* actorIter = NULL;
-
-    while (true) {
-        actorIter = SubS_FindActor(play, actorIter, actorCategory, actorId);
-
-        if (actorIter == NULL) {
-            break;
-        }
-
-        if ((actorIter != &self->actor) && (actorIter->update != NULL)) {
-            break;
-        }
-
-        if (actorIter->next == NULL) {
-            actorIter = NULL;
-            break;
-        }
-
-        actorIter = actorIter->next;
-    }
-
-    return actorIter;
-}
-
 void EnGm_Init(Actor* thisx, PlayState* play) {
     EnGm* self = (EnGm*)thisx;
     ZARInfo* zarInfo;

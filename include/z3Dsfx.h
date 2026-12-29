@@ -273,6 +273,19 @@
 #define NA_SE_IT_SLING_SHOT 0x1000207
 #define NA_SE_IT_MAGIC_ARROW_SHOT 0x1000220
 #define NA_SE_EN_NPC_APPEAR 0x10006EF
+#define NA_SE_EN_ANSATSUSYA_CRYING 0x1000628 // SFX_FLAG folded in
+#define NA_SE_EN_ANSATSUSYA_DASH_2 0x1000626 // SFX_FLAG folded in
+#define NA_SE_EN_ANSATSUSYA_ENTRY 0x100047A  // SFX_FLAG folded in
+#define NA_SE_EN_ANSATSUSYA_MOVING 0x1000625 // SFX_FLAG folded in
+#define NA_SE_EN_ANSATSUSYA_SKIP 0x1000629   // SFX_FLAG folded in
+#define NA_SE_EN_BUBLE_DOWN 0x1000535
+#define NA_SE_EN_DEKU_WAKEUP 0x100064A // MM3D's id
+#define NA_SE_EN_FROG_JUMP 0x10005C3   // the N64 game's 0x395B + 0xFFCC68
+#define NA_SE_EN_PO_FLY 0x10004D9      // SFX_FLAG folded in
+#define NA_SE_EN_STALGOLD_ROLL 0x1000642
+#define NA_SE_EN_STALKIDS_APPEAR 0x10004DB
+#define NA_SE_EN_WIZ_DISAPPEAR 0x10004DF    // SFX_FLAG folded in
+#define NA_SE_EV_WATER_LEVEL_DOWN 0x10002B4 // SFX_FLAG folded in
 
 // The sequence an object's sound plays in (Audio_PlayObjSoundBgm); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/tables/sequence_table.h.

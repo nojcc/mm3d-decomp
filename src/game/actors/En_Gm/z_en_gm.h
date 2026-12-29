@@ -80,6 +80,31 @@ void func_80950DB8(EnGm* self, PlayState* play); // 0x51B44C
 void FUN_0036c608(EnGm* self, PlayState* play);  // 0x36C608, mm's func_80950CDC
 extern MsgScript D_006779E4[];                   // 0x006779E4
 
+static inline Actor* EnGm_FindActor(EnGm* self, PlayState* play, u8 actorCategory, s16 actorId) {
+    Actor* actorIter = NULL;
+
+    while (true) {
+        actorIter = SubS_FindActor(play, actorIter, actorCategory, actorId);
+
+        if (actorIter == NULL) {
+            break;
+        }
+
+        if ((actorIter != &self->actor) && (actorIter->update != NULL)) {
+            break;
+        }
+
+        if (actorIter->next == NULL) {
+            actorIter = NULL;
+            break;
+        }
+
+        actorIter = actorIter->next;
+    }
+
+    return actorIter;
+}
+
 #ifdef __cplusplus
 }
 #endif

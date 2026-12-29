@@ -5,8 +5,8 @@
 
 typedef struct Unk5F31D4 {
     /* 0x000 */ char unk_000[0x174];
-    /* 0x174 */ void* animPlayer;
-    /* 0x178 */ void* anim;
+    /* 0x174 */ UiAnimPlayer* animPlayer;
+    /* 0x178 */ UiAnim* anim;
 } Unk5F31D4;
 
 extern "C" void FUN_005f31d4(Unk5F31D4* self, s32 off) {

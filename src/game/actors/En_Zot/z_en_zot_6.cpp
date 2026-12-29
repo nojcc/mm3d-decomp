@@ -8,7 +8,6 @@
 #include "game/actors/En_Zot/z_en_zot.h"
 #include "z3Dsnap.h"
 
-#define QUEST_PICTOGRAPH 25
 #define PLAYER_IA_PICTOGRAPH_BOX 0x13
 
 extern "C" {

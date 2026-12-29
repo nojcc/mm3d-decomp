@@ -209,12 +209,12 @@ void ItemsScreen::InitLayouts(UiScreenContext* context) {
     page = layoutMgr.CreateByName("Joker.Main.Play.SubMenu.MenuItem");
     if (page != NULL) {
         UiLayout_Calc(page, 1.0f / 30.0f);
-        unk_CC = (UiAnimPlayer*)UiLayout_FindPlayer(page, "leftPaneTransition");
+        unk_CC = UiLayout_FindPlayer(page, "leftPaneTransition");
         unk_C4 = UiLayout_FindAnim(page, "in_menu_item_anim");
         unk_C8 = UiLayout_FindAnim(page, "out_menu_item_anim");
         FUN_005c0f74((ItemScreen*)this, page, this);
     }
-    FUN_00159864(page, D_0065696C, (void**)spots, 20);
+    FUN_00159864(page, D_0065696C, spots, 20);
     for (s32 i = 0; i < 20; i++) {
         slots[i] = spots[i]->layout;
     }

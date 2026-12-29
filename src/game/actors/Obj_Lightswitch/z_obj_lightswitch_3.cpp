@@ -6,8 +6,6 @@
  * at 24 (0x2AA940), and at 27 it becomes 1 and the switch sounds (0x2AA950), where mm does both at 15. */
 #include "game/actors/Obj_Lightswitch/z_obj_lightswitch.h"
 
-#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
-
 extern "C" {
 
 #ifdef NON_MATCHING

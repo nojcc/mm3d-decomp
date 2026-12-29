@@ -13,6 +13,7 @@ extern "C" {
 #define ENVIEWER_GET_FE00(thisx) ((thisx)->params >> 9)
 #define ENVIEWER_GET_1FC(thisx) (((thisx)->params >> 2) & 0x7F)
 #define ENVIEWER_GET_8000(thisx) (((thisx)->params & 0xFFFF) >> 9)
+#define LIGHT_BLEND_OVERRIDE_FULL_CONTROL 2
 
 struct EnViewer;
 
@@ -37,6 +38,34 @@ void func_8089F17C(EnViewer* self, PlayState* play); // 0x2598C8
 void func_8089F218(EnViewer* self, PlayState* play); // 0x284140
 void func_8089F2C4(EnViewer* self, PlayState* play); // 0x287910
 void EnViewer_Init(Actor* thisx, PlayState* play);   // 0x3D7780
+
+static void func_8089F014(EnViewer* self, PlayState* play, f32 arg2) {
+    if (arg2 > 1.0f) {
+        arg2 = 1.0f;
+    } else if (arg2 < 0.0f) {
+        arg2 = 0.0f;
+    }
+
+    play->lightSettingOverride = 0;
+    play->lightBlendOverride = LIGHT_BLEND_OVERRIDE_FULL_CONTROL;
+    play->lightSetting = self->actor.world.rot.x;
+    play->prevLightSetting = self->actor.world.rot.z;
+    play->lightBlend = arg2;
+}
+
+static void func_8089F0A0(EnViewer* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if ((++play->D_8089F3E4 == play->D_8089F3E0) && (play->lightSettingOverride != LIGHT_SETTING_OVERRIDE_NONE)) {
+        play->lightSettingOverride = LIGHT_SETTING_OVERRIDE_NONE;
+        play->lightBlendOverride = LIGHT_BLEND_OVERRIDE_NONE;
+        play->lightBlend = 1.0f;
+        Environment_ChangeLightSetting(play,
+                                       FUN_00220b3c(&play->colCtx, player->actor.floorPoly, player->actor.floorBgId));
+        play->lightBlend = 1.0f;
+        play->prevLightSetting = play->lightSetting;
+    }
+}
 
 #ifdef __cplusplus
 }

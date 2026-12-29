@@ -7,7 +7,6 @@
  * (mm: false). */
 #include "game/actors/Boss_01/z_boss_01.h"
 
-#define TIMER_CURRENT_ACTION 0
 #define ODOLWA_ANIM_DAMAGED_LOOP 0x1B
 
 extern "C" {

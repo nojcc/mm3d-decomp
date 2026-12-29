@@ -7,7 +7,7 @@
 // A player and the animations it plays.
 typedef struct Unk5F5204Anims {
     /* 0x0 */ UiAnimPlayer* player;
-    /* 0x4 */ void* anims[1]; // as many as the layout has
+    /* 0x4 */ UiAnim* anims[1]; // as many as the layout has
 } Unk5F5204Anims;
 
 typedef struct Unk5F325C {

@@ -60,14 +60,6 @@ void Boss07_Wrath_SetupIdle(Boss07* self, PlayState* play, s16 idleTimer) {
     self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
 }
 
-static void Boss07_SmoothStop(Boss07* self, f32 maxStep) {
-    Math_ApproachZeroF(&self->actor.speed, 1.0f, maxStep);
-
-    if (self->actor.bgCheckFlags & (BGCHECKFLAG_WALL | BGCHECKFLAG_CEILING)) {
-        self->actor.speed = 0.0f;
-    }
-}
-
 void FUN_0026f764(Boss07* self, PlayState* play) {
     self->actor.shape.shadowAlpha = 0;
     FUN_004cfab0(&self->skelAnime);

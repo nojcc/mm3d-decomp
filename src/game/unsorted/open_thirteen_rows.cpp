@@ -9,10 +9,10 @@ struct Unk133A34 {
     /* 0x178 */ u8 state;
     /* 0x179 */ u8 unk_179;
     /* 0x17A */ char unk_17A[0x2A2];
-    /* 0x41C */ void* player;
-    /* 0x420 */ void* anim0;
+    /* 0x41C */ UiAnimPlayer* player;
+    /* 0x420 */ UiAnim* anim0;
     /* 0x424 */ char unk_424[0x8];
-    /* 0x42C */ void* anim1;
+    /* 0x42C */ UiAnim* anim1;
     /* 0x430 */ char unk_430[0x8];
     /* 0x438 */ u8 unk_438;
 };

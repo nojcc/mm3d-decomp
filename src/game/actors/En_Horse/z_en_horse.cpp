@@ -96,14 +96,6 @@ void EnHorse_ResolveCollision(EnHorse* self, PlayState* play, CollisionPoly* col
 }
 #endif
 
-static void func_8087C1C0(EnHorse* self) {
-    if (self->type == HORSE_TYPE_2) {
-        Audio_PlaySfx_AtPos(&self->actor.world.pos, NA_SE_EV_KID_HORSE_RUN);
-    } else {
-        Audio_PlaySfx_AtPos(&self->actor.world.pos, NA_SE_EV_HORSE_RUN);
-    }
-}
-
 void func_80884604(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {
     Cutscene_ActorTranslateAndYaw(&self->actor, play, self->cueChannel);
     if (SkelAnime_Update(&self->skelAnime)) {

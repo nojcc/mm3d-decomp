@@ -22,7 +22,7 @@ void Unk63C598::vfunc_1C(void* arg) {
     for (i = 0; i < 7; i++) {
         players[i] = UiLayout_FindPlayer(this, playerNames[i]);
         UiAnimPlayer_SetAnim(players[i], UiLayout_FindAnim(this, animNames[i]));
-        ((UiAnimPlayer*)players[i])->speed = 0.0f;
+        (players[i])->speed = 0.0f;
     }
     inOutPlayer = UiLayout_FindPlayer(this, "in_out_anim_player");
     {
@@ -32,7 +32,7 @@ void Unk63C598::vfunc_1C(void* arg) {
             inOutAnims[i] = UiLayout_FindAnim(this, inOutNames[i]);
         }
     }
-    iconComp = (UiWidget*)UiLayout_FindWidget(this, "icon_comp");
+    iconComp = UiLayout_FindWidget(this, "icon_comp");
     tenHour = UiLayout_FindWidget(this, "ten_hour");
     ready = true;
 }

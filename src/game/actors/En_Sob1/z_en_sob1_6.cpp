@@ -13,10 +13,6 @@ extern s16 DAT_006838a0[][3];                     // 0x006838A0
 extern InitChainEntry DAT_0068382c[];             // 0x0068382C
 void FUN_0029a420(EnSob1* self, PlayState* play); // 0x29A420
 
-static void EnSob1_SetupAction(EnSob1* self, EnSob1ActionFunc action) {
-    self->actionFunc = action;
-}
-
 static s32 EnSob1_GetObjectIndices(EnSob1* self, PlayState* play, s16* objectIds) {
     if (objectIds[1] != OBJECT_ID_MAX) {
         self->unusedObjectSlot = Object_GetSlot(&play->objectCtx, objectIds[1]);

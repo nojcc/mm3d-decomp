@@ -31,7 +31,7 @@ struct UiDialogLayout : Unk63C814, UiDialogButtonHandler {
     /* 0x178 */ void* unk_178;              // FUN_0012cae0's "e_message"
     /* 0x17C */ UiDialogButton* buttons[6]; // D_006564D8's widgets' layouts
     /* 0x194 */ UiAnimPlayer* players[3];   // D_006564F0's
-    /* 0x1A0 */ void* anims[22];            // D_006564FC's
+    /* 0x1A0 */ UiAnim* anims[22];          // D_006564FC's
     /* 0x1F8 */ UiWidget* touchRect;        // window_touch_rect_n
     /* 0x1FC */ UiWidget* cursor;           // cursor_g, shown while there are two or more buttons (FUN_005ff5e4)
     /* 0x200 */ struct PlayState* unk_200;

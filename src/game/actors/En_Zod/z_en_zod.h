@@ -20,9 +20,6 @@ typedef enum EnZodAnimation {
 } EnZodAnimation;
 
 #define WEEKEVENTREG_78_20 PACK_WEEKEVENTREG_FLAG(78, 0x20)
-#define WEEKEVENTREG_79_01 PACK_WEEKEVENTREG_FLAG(79, 0x01)
-
-#define CS_CMD_ACTOR_CUE_515 515
 
 struct EnZod;
 

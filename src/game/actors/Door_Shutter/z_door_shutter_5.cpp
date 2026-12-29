@@ -7,11 +7,6 @@
 
 extern "C" {
 
-static void DoorShutter_SetupAction(DoorShutter* self, DoorShutterActionFunc actionFunc) {
-    self->actionFunc = actionFunc;
-    self->unk_167 = 0;
-}
-
 void func_808A1618(DoorShutter* self, PlayState* play) {
     if ((self->slidingDoor.unk_15C == 0) &&
         !Flags_GetSwitch(play, DOORSHUTTER_GET_SWITCH_FLAG(&self->slidingDoor.dyna.actor))) {

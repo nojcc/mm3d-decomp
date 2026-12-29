@@ -21,6 +21,7 @@ typedef void (*BgDanpeiMovebgActionFunc)(struct BgDanpeiMovebg*, PlayState*);
 
 #define BGDANPEIMOVEBG_GET_PATH_INDEX(thisx) ((thisx)->params & 0x7F)
 #define BGDANPEIMOVEBG_GET_TYPE(thisx) (((thisx)->params >> 0xE) & 3)
+#define NA_SE_EV_PLATE_LIFT_LEVEL 0x1000359 // SFX_FLAG folded in
 
 typedef struct BgDanpeiMovebg {
     /* 0x000 */ DynaPolyActor dyna;
@@ -48,6 +49,22 @@ void func_80AF72F8(BgDanpeiMovebg* self, PlayState* play);      // 0x338DD8
 void func_80AF7354(BgDanpeiMovebg* self, PlayState* play);      // 0x338CA8
 void func_80AF746C(BgDanpeiMovebg* self, PlayState* play);      // 0x338E60
 s32 func_80AF6DE0(PlayState* play, ActorPathing* actorPathing); // 0x4C60D4
+
+static inline u16 func_80AF705C(BgDanpeiMovebg* self, u16 flags) {
+    u16 newFlags = flags & ~(DANPEI_MOVEBG_FLAG_4 | DANPEI_MOVEBG_FLAG_8 | DANPEI_MOVEBG_FLAG_10);
+
+    if (FUN_00486ee4(&self->dyna) && (self->flags & DANPEI_MOVEBG_FLAG_1)) {
+        newFlags |= DANPEI_MOVEBG_FLAG_4;
+    }
+    if (FUN_004ec7dc(&self->dyna)) {
+        if (gCommonData.save.playerForm == PLAYER_FORM_DEKU) {
+            newFlags |= DANPEI_MOVEBG_FLAG_8;
+        } else {
+            newFlags |= DANPEI_MOVEBG_FLAG_10;
+        }
+    }
+    return newFlags;
+}
 
 #ifdef __cplusplus
 }

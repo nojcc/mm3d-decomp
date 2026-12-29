@@ -9,15 +9,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// About 22 words off: the game keeps the skeleton's address for the frame test (0x446B24), and the registers of play
-// and of the sound id are the other way round (0x446AC4, 0x446B14).
-static void EnMnk_PlayWalkSfx(EnMnk* self) {
-    if (FUN_0022dc60(&self->skelAnime, 1.0f, 2.0f / 3.0f)) {
-        Actor_PlaySfx(&self->actor, NA_SE_EV_MONKEY_VO_WALK);
-        Actor_PlaySfx(&self->actor, NA_SE_EV_MONKEY_WALK);
-    }
-}
-
 static void EnMnk_PlayWaterWalkSfx(EnMnk* self) {
     if (FUN_0022dc60(&self->skelAnime, 1.0f, 2.0f / 3.0f)) {
         Actor_PlaySfx(&self->actor, NA_SE_EV_MONKEY_VO_WALK);

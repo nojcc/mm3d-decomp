@@ -12,9 +12,6 @@
 #define rScale regs[11]
 #define rLifespan regs[12]
 
-// A step scaled to 30 frames a second and rounded
-#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
-
 extern "C" {
 
 void func_80977F28(PlayState* play, u32 index, EffectSs* self) {

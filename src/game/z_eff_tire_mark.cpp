@@ -15,13 +15,6 @@ void func_800AEF44(EffectTireMark* self) {
 
 #ifdef NON_MATCHING
 // 5 words off: the registers in the copy of each element.
-static void EffectTireMark_InitElement(EffectTireMarkElement* elem) {
-    elem->flags = 0;
-    elem->p1.x = elem->p1.y = elem->p1.z = elem->p2.x = elem->p2.y = elem->p2.z = 0;
-    elem->life = 0;
-    elem->colPoly = NULL;
-}
-
 s32 EffectTireMark_Update(void* thisx) {
     EffectTireMark* self = (EffectTireMark*)thisx;
     s32 i;

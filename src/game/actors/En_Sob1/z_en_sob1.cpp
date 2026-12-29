@@ -25,10 +25,6 @@
 
 extern "C" {
 
-static void EnSob1_SetupAction(EnSob1* self, EnSob1ActionFunc action) {
-    self->actionFunc = action;
-}
-
 void EnSob1_SetupWalk(EnSob1* self, PlayState* play) {
     Actor* player = play->actorCtx.actorLists[ACTORCAT_PLAYER].head;
 

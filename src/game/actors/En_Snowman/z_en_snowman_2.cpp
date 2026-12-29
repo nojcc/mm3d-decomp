@@ -50,12 +50,6 @@ void EnSnowman_SetupSplitDoNothing(EnSnowman* self) {
     self->actionFunc = FUN_00251184;
 }
 
-static void EnSnowman_SetupIdle(EnSnowman* self) {
-    Animation_PlayLoop(&self->skelAnime, &gEenoIdleAnim);
-    self->work.timer = 90;
-    self->actionFunc = EnSnowman_Idle;
-}
-
 void EnSnowman_ThrowSnowball(EnSnowman* self, PlayState* play) {
     Player* player = GET_PLAYER(play);
     s32 params;

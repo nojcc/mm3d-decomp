@@ -11,7 +11,6 @@ void FUN_005b2d64(ScheduleScreen* self) {
         self->unk_050->vfunc_04();
     }
     if (self->promptLayout != NULL) {
-        ((Unk63CEB8*)FUN_001b87fc((UiWidget*)UiLayout_FindWidget(self->promptLayout, "event_map_pane")))->texture =
-            NULL;
+        ((Unk63CEB8*)FUN_001b87fc(UiLayout_FindWidget(self->promptLayout, "event_map_pane")))->texture = NULL;
     }
 }

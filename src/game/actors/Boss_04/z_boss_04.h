@@ -16,9 +16,6 @@ struct Boss04;
 
 typedef void (*Boss04ActionFunc)(struct Boss04*, PlayState*);
 
-#define CLEAR_TAG_PARAMS(type) (type)
-#define CLEAR_TAG_LARGE_EXPLOSION 1
-
 typedef struct Boss04 {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8_skel[0x3D0]; // MM3D's skeleton; mm's unk_1F8 is a field below

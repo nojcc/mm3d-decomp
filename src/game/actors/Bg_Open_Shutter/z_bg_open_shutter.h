@@ -27,9 +27,6 @@ typedef enum BgOpenShutterDoorState {
     /* 2 */ BGOPENSHUTTER_DOOR_CLOSED
 } BgOpenShutterDoorState;
 
-#define NA_SE_EV_SLIDE_DOOR_OPEN 0x100026A
-#define NA_SE_EV_SLIDE_DOOR_CLOSE 0x1000272
-
 extern InitChainEntry sBgOpenShutterInitChain[]; // 0x0065E108, mm's sInitChain
 
 void func_80ACAD88(BgOpenShutter* self, PlayState* play); // 0x58DB28

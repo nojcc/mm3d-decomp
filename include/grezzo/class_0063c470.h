@@ -20,14 +20,14 @@ struct Unk63C470 : Unk63C814 {
     /* 0x1AC */ void* instrumentButton;
     /* 0x1B0 */ UiWidget* songWidgets[14];
     /* 0x1E8 */ UiWidget* songPositions[14];
-    /* 0x220 */ void* widget;
-    /* 0x224 */ void* player;
-    /* 0x228 */ void* switchPlayer;
-    /* 0x22C */ void* imagePlayer;
-    /* 0x230 */ void* inAnim;
-    /* 0x234 */ void* outAnim;
-    /* 0x238 */ void* pressedAnim;
-    /* 0x23C */ void* imageAnim;
+    /* 0x220 */ UiWidget* widget;
+    /* 0x224 */ UiAnimPlayer* player;
+    /* 0x228 */ UiAnimPlayer* switchPlayer;
+    /* 0x22C */ UiAnimPlayer* imagePlayer;
+    /* 0x230 */ UiAnim* inAnim;
+    /* 0x234 */ UiAnim* outAnim;
+    /* 0x238 */ UiAnim* pressedAnim;
+    /* 0x23C */ UiAnim* imageAnim;
 };
 
 extern "C" {

@@ -8,8 +8,6 @@
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_Horse/z_en_horse.h"
 
-#define NA_SE_EV_KID_HORSE_LAND2 0x1000281
-
 extern "C" {
 
 void FUN_00246040(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {

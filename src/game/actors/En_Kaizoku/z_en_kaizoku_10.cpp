@@ -13,16 +13,6 @@
 
 extern "C" {
 
-static void EnKaizoku_SetupSlashInline(EnKaizoku* self) {
-    EnKaizoku_ChangeAnim(self, KAIZOKU_ANIM_SLASH_ATTCK);
-    self->swordCollider.base.atFlags &= ~AT_BOUNCED;
-    self->actor.speed = 0.0f;
-    self->spinAttackState = 0;
-    AudioSfx_StopByPosAndId(&self->actor.world.pos, NA_SE_EN_PIRATE_BREATH);
-    self->action = KAIZOKU_ACTION_SLASH;
-    self->actionFunc = EnKaizoku_Slash;
-}
-
 void EnKaizoku_Circle(EnKaizoku* self, PlayState* play) {
     Player* player = GET_PLAYER(play);
     s16 angleBehindPlayer;

@@ -50,6 +50,21 @@ extern ObjSnowballStruct2 D_0068BE7C[];
 void FUN_00445010(ObjSnowball* self, PlayState* play); // 0x445010
 void FUN_004454e4(ObjSnowball* self, PlayState* play); // 0x4454E4
 
+static inline void func_80B03FF8(ObjSnowball* self, PlayState* play) {
+    s16 rotY = self->actor.home.rot.y;
+    ObjSnowballStruct2* sp18 = &D_0068BE7C[rotY];
+
+    if (sp18->unk_04 != NULL) {
+        sp18->unk_04(self, play);
+    }
+
+    Actor_PlaySfx(&self->actor, NA_SE_EV_SNOWBALL_BROKEN);
+
+    if (rotY == 5) {
+        Flags_SetSwitch(play, OBJSNOWBALL_GET_SWITCH_FLAG(&self->actor));
+    }
+}
+
 #ifdef __cplusplus
 }
 #endif

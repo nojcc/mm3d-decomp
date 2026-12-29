@@ -13,11 +13,11 @@ struct Unk63C598 : Unk63C814 {
     virtual void vfunc_1C(void* arg); // [7] 0x5F899C
 
     /* 0x170 */ u8 ready; // set by vfunc_1C, cleared by vfunc_08
-    /* 0x174 */ void* players[7];
+    /* 0x174 */ UiAnimPlayer* players[7];
     /* 0x190 */ UiWidget* iconComp;
-    /* 0x194 */ void* tenHour;
-    /* 0x198 */ void* inOutPlayer;
-    /* 0x19C */ void* inOutAnims[2];
+    /* 0x194 */ UiWidget* tenHour;
+    /* 0x198 */ UiAnimPlayer* inOutPlayer;
+    /* 0x19C */ UiAnim* inOutAnims[2];
 };
 
 #endif

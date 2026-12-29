@@ -579,19 +579,6 @@ void EnPametfrog_Damage(EnPametfrog* self, PlayState* play) {
     }
 }
 
-static void EnPametfrog_JumpWaterEffects(EnPametfrog* self, PlayState* play) {
-    Vec3f pos;
-
-    if (self->actor.depthInWater > 0.0f) {
-        CopyF32(&pos.x, &self->actor.world.pos.x);
-        CopyF32(&pos.z, &self->actor.world.pos.z);
-        pos.y = self->actor.world.pos.y + self->actor.depthInWater;
-        EffectSsGRipple_Spawn(play, &pos, 150, 550, 0);
-        pos.y += 8.0f;
-        EffectSsGSplash_Spawn(play, &pos, NULL, NULL, 0, 550);
-    }
-}
-
 static void EnPametfrog_SetupFallOnGround(EnPametfrog* self, PlayState* play) {
     FUN_0050f550(&self->skelAnime, GEKKO_ANIM_FALL_ON_GROUND);
     SkelAnime_SetUnk89(&self->skelAnime, 0);

@@ -15,20 +15,6 @@ void func_809289B4(ObjTsubo* self) {
 }
 
 #ifdef NON_MATCHING
-// func_80927818 with func_809275C0, ObjTsubo_SpawnBoes and ObjTsubo_SpawnGoldSkulltula, which it inlines: 15 words off,
-// registers only. MM3D keeps play in r8 and the actor context in r7 where this has them in r5 and r8. MM3D's Gold
-// Skulltula chest flag is 6 bits, mm's 8.
-static bool func_809275C0(ObjTsubo* self, PlayState* play) {
-    s32 chestFlag = -1;
-    s32 skulltulaParams = (OBJ_TSUBO_P001F(&self->actor) << 2) | 0xFF01;
-
-    if (ENSW_GETS_3(skulltulaParams)) {
-        chestFlag = ENSW_GETS_3FC(skulltulaParams);
-    }
-
-    return (chestFlag < 0) == true || !Flags_GetTreasure(play, chestFlag);
-}
-
 static void ObjTsubo_SpawnBoes(ObjTsubo* self, PlayState* play, s32 arg2) {
     Actor_Spawn(&play->actorCtx, play, ACTOR_EN_MKK, self->actor.world.pos.x, self->actor.world.pos.y,
                 self->actor.world.pos.z, 0, 0, 0, 2, 1);

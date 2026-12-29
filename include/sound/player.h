@@ -240,7 +240,7 @@ struct Unk193F34 {
     /* 0x0A0 */ s32 unk_A0;
     /* 0x0A4 */ s32 unk_A4;
     /* 0x0A8 */ s32 unk_A8;
-    /* 0x0AC */ s32 unk_AC;
+    /* 0x0AC */ s32 id;     // -1 until it is given one
     /* 0x0B0 */ u32 unk_B0; // each player set up gets the next number
     /* 0x0B4 */ Unk19A150 unk_B4;
     /* 0x0C4 */ f32 unk_C4;
@@ -315,13 +315,13 @@ struct Unk194780 {
 
 // What an Unk17C7AC keeps at 0x2AF4: the link of whoever follows it, which has the player's address in turn.
 struct Unk17C7ACLinkHolder {
-    void Release(void* other) {
+    void Release(struct Unk1B38E8Link* other) {
         if (link == other) {
             link = NULL;
         }
     }
 
-    /* 0x00 */ void* link;
+    /* 0x00 */ struct Unk1B38E8Link* link;
 };
 
 struct Unk17C7AC : Unk193F34 {
@@ -385,7 +385,7 @@ struct Unk19416C : Unk193F34 {
     void FUN_005d50c8(const Unk5D50C8Args* arg1, const Unk5DB074* arg2);                          // 0x5D50C8
     void FUN_005d5214(u32 arg1, u32 arg2, u32 arg3, u8 arg4, s8 arg5, SoundCommand13::Pair arg6); // 0x5D5214
 
-    /* 0x114 */ void* unk_114;
+    /* 0x114 */ class UnkWeakRef* unk_114; // the reference registered with it
     /* 0x118 */ Unk193F34Owner* owner;
     /* 0x11C */ u8 unk_11C;
     /* 0x11D */ u8 unk_11D;
@@ -420,7 +420,7 @@ extern "C" {
 void FUN_00193dec(LinkList* list, Unk193F34* player); // 0x193DEC: takes the player out of the list
 void FUN_005d630c(void* loader);                      // 0x5D630C
 void FUN_005d6be0(void* loader);                      // 0x5D6BE0: unregisters it from the static FUN_0019405c returns
-void FUN_001b4e50(void* link); // 0x1B4E50: undoes a link to an Unk17C7AC from the follower's side
+void FUN_001b4e50(struct Unk1B38E8Link* link); // 0x1B4E50: undoes a link to an Unk17C7AC from the follower's side
 }
 
 #endif

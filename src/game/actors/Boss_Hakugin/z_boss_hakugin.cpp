@@ -130,17 +130,6 @@ void BossHakugin_SpawnSteam(BossHakugin* self, PlayState* play, s32 steamFollows
     EffectSsIceSmoke_Spawn(play, &pos, &velocity, &gZeroVec3f, 600);
 }
 
-static s32 BossHakugin_Vec3fNormalize(Vec3f* vec) {
-    f32 magnitude = Math3D_Vec3fMagnitude(vec);
-
-    if (magnitude < 0.0001f) {
-        return false;
-    }
-
-    Math_Vec3f_Scale(vec, 1.0f / magnitude);
-    return true;
-}
-
 void BossHakugin_UpdateSubCam(BossHakugin* self, PlayState* play, f32 posStep, s16 angleStep) {
     Camera* subCam = Play_GetCamera(play, self->subCamId);
     Vec3f diff;

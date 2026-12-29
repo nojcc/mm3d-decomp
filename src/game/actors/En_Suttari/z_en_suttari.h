@@ -96,6 +96,25 @@ s32 func_80BABF64(EnSuttari* self, PlayState* play, ScheduleOutput* scheduleOutp
 
 s32 FUN_00529ef4(Actor* thisx, PlayState* play); // 0x529EF4, mm's func_80BAC220
 
+static inline s16 EnSuttari_GetDistSqAndOrient(Path* path, s32 index, Vec3f* pos, f32* distSq) {
+    Vec3s* points;
+    f32 diffX;
+    f32 diffZ;
+
+    if (path != NULL) {
+        points = (Vec3s*)Lib_SegmentedToVirtual(path->points);
+        points = &points[index];
+        diffX = points->x - pos->x;
+        diffZ = points->z - pos->z;
+    } else {
+        diffX = 0.0f;
+        diffZ = 0.0f;
+    }
+
+    *distSq = SQ(diffX) + SQ(diffZ);
+    return RAD_TO_BINANG(Math_Atan2F_XY(diffZ, diffX));
+}
+
 #ifdef __cplusplus
 }
 #endif

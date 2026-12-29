@@ -9,18 +9,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// 19 words off, one short: the zero is kept in r0, where the game sets it in r1 and copies it to r0 so the byte and
-// the halfword can both be stored after r1 is reused for the action pointer. play stays in r6, where the game keeps
-// it in r5 and uses r6 for the actor+0x200 base.
-static void func_80B2CD14(EnPoh* self) {
-    FUN_00512ba4(&self->skelAnime, 2);
-    self->skelAnime.unk_3C.playSpeed = 1.0f;
-    self->skelAnime.unk_89 = 0;
-    self->actionFunc = func_80B2CD64;
-    self->unk_18E = 0;
-    self->actor.speed = 2.0f;
-}
-
 void func_80B2D6EC(EnPoh* self, PlayState* play) {
     FUN_004cfab0(&self->skelAnime);
     if (Math_ScaledStepToS(&self->actor.world.rot.y, self->unk_192, 0x71C)) {

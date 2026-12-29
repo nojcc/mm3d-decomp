@@ -8,28 +8,6 @@
 
 extern "C" {
 
-static void EnMinideath_UpdateCrowdState(EnMinideath* self, s32 crowdParent) {
-    if (self->crowdState != crowdParent) {
-        self->crowdState = crowdParent;
-        if (crowdParent == true) {
-            self->actor.parent->params++;
-        } else {
-            self->actor.parent->params--;
-        }
-    }
-}
-
-static void EnMinideath_SetupIntro3(EnMinideath* self) {
-    s32 i;
-
-    self->actor.speed = 0.0f;
-    EnMinideath_UpdateCrowdState(self, true);
-    for (i = 0; i < MINIDEATH_NUM_EFFECTS; i++) {
-        self->effects[i].timer = 0;
-    }
-    self->actionFunc = EnMinideath_Intro3;
-}
-
 #ifdef NON_MATCHING
 // 5 off, same length. The speed factor is held in s0 where the game holds it in s1 and preloads 6.0.
 void EnMinideath_Return(EnMinideath* self, PlayState* play) {

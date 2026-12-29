@@ -16,7 +16,6 @@ typedef void (*EnPeehatActionFunc)(struct EnPeehat*, PlayState*);
 #define PEEHAT_BODYPART_MAX 18
 #define OBJECT_PH_LIMB_MAX 10
 
-#define MASS_HEAVY 0xFE
 #define TATL_HINT_ID_PEAHAT 0x48       // MM3D's hint id
 #define TATL_HINT_ID_PEAHAT_LARVA 0x49 // MM3D's hint id
 
@@ -51,7 +50,6 @@ typedef struct EnPeehat {
 } EnPeehat;
 
 #define NA_SE_EN_PIHAT_SM_FLY 0x10005EC  // SFX_FLAG folded in
-#define NA_SE_EN_EXTINCT 0x10004E0       // SFX_FLAG folded in
 #define NA_SE_EN_PIHAT_SM_DEAD 0x10005ED // SFX_FLAG folded in
 #define NA_SE_EN_PIHAT_UP 0x10005BC      // SFX_FLAG folded in
 #define NA_SE_EN_PIHAT_DAMAGE 0x10005BE  // SFX_FLAG folded in
@@ -64,9 +62,6 @@ extern struct ColliderTrisElementInit sEnPeehatTrisElementsInit[2]; // 0x0068034
 #define OBJECT_PH_ANIM_0009C4 ((struct AnimationHeader*)0) // mm's object_ph_Anim_0009C4, an index
 #define OBJECT_PH_ANIM_000350 ((struct AnimationHeader*)1) // mm's object_ph_Anim_000350, an index
 #define OBJECT_PH_ANIM_0005C4 2                            // mm's object_ph_Anim_0005C4, an index
-
-// mm's per-frame step at 30 frames a second: x * 2 / 3, rounded half away from zero
-#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
 
 void func_80897A94(EnPeehat* self, PlayState* play); // 0x2C658C
 void func_80898338(EnPeehat* self, PlayState* play); // 0x252CB4

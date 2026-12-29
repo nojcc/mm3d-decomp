@@ -22,7 +22,7 @@ void ScheduleScreen_UpdateCommon(ScheduleScreen* self, UiScreenContext* context)
         }
         if (self->prompt != SCHEDULE_PROMPT_NONE) {
             self->unk_050->vfunc_00(self->unk_008->GetData());
-            ((Unk63CEB8*)FUN_001b87fc((UiWidget*)UiLayout_FindWidget(self->promptLayout, "event_map_pane")))->texture =
+            ((Unk63CEB8*)FUN_001b87fc(UiLayout_FindWidget(self->promptLayout, "event_map_pane")))->texture =
                 self->unk_050;
             if (!self->promptState->playing) {
                 UiAnimPlayer_Play(self->promptState, self->unk_05C[0], 0, 0.0f);

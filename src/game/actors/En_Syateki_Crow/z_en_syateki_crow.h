@@ -41,8 +41,6 @@ typedef struct EnSyatekiCrow {
 extern InitChainEntry sEnSyatekiCrowInitChain[];    // 0x006843B0, mm's sInitChain
 extern ColliderJntSphInit sEnSyatekiCrowJntSphInit; // 0x006843A0, mm's sJntSphInit
 
-#define NA_SE_EN_KAICHO_CRY 0x100051E
-
 void EnSyatekiCrow_SetupWaitForSignal(EnSyatekiCrow* self);                    // 0x4945E0
 void EnSyatekiCrow_Init(Actor* thisx, PlayState* play2);                       // 0x4BBE48
 void EnSyatekiCrow_Fly(EnSyatekiCrow* self, PlayState* play);                  // 0x44AB58

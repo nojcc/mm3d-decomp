@@ -15,31 +15,6 @@
 
 extern "C" {
 
-static void ObjSwitch_CrystalUpdateTimer(ObjSwitch* self) {
-    self->crystalAnimTimer++;
-}
-
-static void ObjSwitch_StopCutscene(Actor* thisx) {
-    ObjSwitch* self = (ObjSwitch*)thisx;
-
-    if (self->isPlayingCutscene) {
-        CutsceneManager_Stop(self->dyna.actor.csId);
-        self->isPlayingCutscene = false;
-    }
-}
-
-static void ObjSwitch_PlayFootSwitchSfx(ObjSwitch* self) {
-    if (self->sfxTimer <= 0) {
-        Actor_PlaySfx(&self->dyna.actor, NA_SE_EV_FOOT_SWITCH);
-    }
-}
-
-static void ObjSwitch_PlayDiamondSwitchSfx(ObjSwitch* self) {
-    if (self->sfxTimer <= 0) {
-        Actor_PlaySfx(&self->dyna.actor, NA_SE_EV_DIAMOND_SWITCH);
-    }
-}
-
 void ObjSwitch_FloorSwitchRiseUp(ObjSwitch* self, PlayState* play) {
     self->dyna.actor.scale.y += 0.0495f;
     if (self->floorSwitchUpScale <= self->dyna.actor.scale.y) {

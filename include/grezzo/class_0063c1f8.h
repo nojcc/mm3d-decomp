@@ -12,8 +12,8 @@ struct Unk63C1F8 : Unk63C814 {
     virtual void vfunc_1C(void* arg); // [7] 0x5F32B8
     virtual void vfunc_20();          // [8] 0x5F32B4
 
-    /* 0x170 */ void* player;
-    /* 0x174 */ void* anims[2];
+    /* 0x170 */ UiAnimPlayer* player;
+    /* 0x174 */ UiAnim* anims[2];
 };
 
 extern "C" {

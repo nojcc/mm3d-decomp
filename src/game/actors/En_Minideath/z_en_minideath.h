@@ -55,6 +55,38 @@ void EnMinideath_Intro2(EnMinideath* self, PlayState* play);        // 0x3BD3EC
 void EnMinideath_Intro3(EnMinideath* self, PlayState* play);        // 0x2FBF08
 void EnMinideath_PreBattle(EnMinideath* self, PlayState* play);     // 0x306760
 
+static inline void EnMinideath_UpdateCrowdState(EnMinideath* self, s32 crowdParent) {
+    // If the state is changed to the same as before, don't update the count
+    if (self->crowdState != crowdParent) {
+        self->crowdState = crowdParent;
+
+        // Gomess params stores the number of crowding bats
+        if (crowdParent == true) {
+            self->actor.parent->params++;
+        } else {
+            self->actor.parent->params--;
+        }
+    }
+}
+
+static inline void EnMinideath_SetupIntro3(EnMinideath* self) {
+    s32 i;
+
+    self->actor.speed = 0.0f;
+    EnMinideath_UpdateCrowdState(self, true);
+
+    for (i = 0; i < MINIDEATH_NUM_EFFECTS; i++) {
+        self->effects[i].timer = 0;
+    }
+    self->actionFunc = EnMinideath_Intro3;
+}
+
+static inline void EnMinideath_SetupCrowdParent(EnMinideath* self) {
+    self->actor.speed = 0.0f;
+    self->actor.shape.rot.x = 0;
+    self->actionFunc = EnMinideath_CrowdParent;
+}
+
 #ifdef __cplusplus
 }
 #endif

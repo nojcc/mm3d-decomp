@@ -8,12 +8,6 @@
 
 extern "C" {
 
-static void EnDg_PlaySfxBark(EnDg* self, f32 frame) {
-    if (FUN_0022dc60(&self->skelAnime, frame, 2.0f / 3)) {
-        Actor_PlaySfx(&self->actor, NA_SE_EV_SMALL_DOG_BARK);
-    }
-}
-
 void EnDg_IdleBark(EnDg* self, PlayState* play) {
     Player* player = GET_PLAYER(play);
 

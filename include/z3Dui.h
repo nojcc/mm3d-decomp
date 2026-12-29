@@ -55,7 +55,7 @@ typedef struct TitleScreen {
     /* 0x04 */ uint16_t archiveId; // Joker.Main.Startup.gar's, found by its slot 2
     /* 0x06 */ char unk_06[0x2];
     /* 0x08 */ struct UiLayout* pressStart; // PRESS START, queue 5
-    /* 0x0C */ void* anims[3];              // TITLE_ANIM_*, found by D_00656AF0's names
+    /* 0x0C */ UiAnim* anims[3];            // TITLE_ANIM_*, found by D_00656AF0's names
     /* 0x18 */ UiAnimPlayer* animPlayer;
     /* 0x1C */ struct UiLayout* touchBackground; // queue 4
 } TitleScreen;                                   // size = 0x20 (at least)
@@ -198,8 +198,8 @@ typedef struct ItemScreen {
     /* 0x2C */ struct UiLayout* buttonIcons[4]; // in the item buttons' column, queue 5
     /* 0x3C */ struct UiWidget* buttonSpots[4]; // where they go in the page
     /* 0x4C */ struct UiLayout* buttonSlots[4]; // what those hold in the page's own layout
-    /* 0x5C */ void* inAnim;                    // the base's slot 16 plays it on player
-    /* 0x60 */ void* outAnim;                   // the base's slot 15 sets it on player, stopped
+    /* 0x5C */ UiAnim* inAnim;                  // the base's slot 16 plays it on player
+    /* 0x60 */ UiAnim* outAnim;                 // the base's slot 15 sets it on player, stopped
     /* 0x64 */ UiAnimPlayer* player;            // the base's slot 18 says whether it is playing
     /* 0x68 */ struct UiLayout* unk_68;         // Joker.Main.Play.SubMenu.DropSpot, queue 5
     /* 0x6C */ struct UiLayout* unk_6C;         // an ItemIcon, as unk_70 is
@@ -217,8 +217,8 @@ typedef struct ItemScreen {
     /* 0xBC */ uint16_t unk_BC;          // each screen's slot 26 sets it to 1 as state 10 ends
     /* 0xBE */ char unk_BE[0x2];
     /* 0xC0 */ struct UiLayout* page;     // grid, tabs, item buttons' column and Return, queue 5
-    /* 0xC4 */ void* unk_C4;              // the one the builds play on it
-    /* 0xC8 */ void* unk_C8;              // the animation the Items screen's slot 10 plays on unk_CC
+    /* 0xC4 */ UiAnim* unk_C4;            // the one the builds play on it
+    /* 0xC8 */ UiAnim* unk_C8;            // the animation the Items screen's slot 10 plays on unk_CC
     /* 0xCC */ UiAnimPlayer* unk_CC;      // the Items and Masks screens' slot 11 waits for it to stop
     /* 0xD0 */ struct UiLayout* cells[1]; // 20 on Items, 24 on Masks, queue 5 (the array runs on)
 } ItemScreen;                             // size = 0xD0 (at least)
@@ -252,7 +252,7 @@ typedef struct GearScreen {
     /* 0x01C */ char unk_01C[0xC];
     /* 0x028 */ UiAnimPlayer* player; // its slot 11 waits for it to stop
     /* 0x02C */ char unk_02C[0x4];
-    /* 0x030 */ void* outAnim; // player plays it when the screen closes
+    /* 0x030 */ UiAnim* outAnim; // player plays it when the screen closes
     /* 0x034 */ char unk_034[0xFC];
     /* 0x130 */ struct UiLayout* cursor; // its root carries its place
     /* 0x134 */ char unk_134[0x61];
@@ -479,5 +479,16 @@ class UiScreenMgr {
     }
 };
 #endif
+
+static inline void UiWidget_SetTranslateX(UiWidgetPlace* place, f32 x) {
+    if (place->translate.x != x) {
+        place->translate.x = x;
+        place->flags |= UI_WIDGET_TRANSLATE_X;
+        place->activeFlags &= ~UI_WIDGET_TRANSLATE_X;
+        if (x == 0.0f) {
+            place->activeFlags |= UI_WIDGET_TRANSLATE_X;
+        }
+    }
+}
 
 #endif

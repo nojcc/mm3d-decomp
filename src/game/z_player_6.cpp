@@ -54,10 +54,6 @@ void FUN_00226ed0(Player* self, PlayState* play) {
 // FUN_0023acdc is mm's Player_Action_38. MM3D's: FUN_00231990 starts the next animation (0x23AD48), the buttons are A,
 // B, X and Y (0x23AD6C), and bits 0 and 1 of unk_129D0[1] do the same for the player (after 0x23AD78). 4 words off: the
 // registers of the pad and of the button mask (0x23AD6C).
-static s32 Player_DecelerateToZero(Player* self) {
-    return Math_StepToF(&self->speedXZ, 0.0f, R_DECELERATE_RATE / 100.0f);
-}
-
 void FUN_0023acdc(Player* self, PlayState* play) {
     Player_DecelerateToZero(self);
 

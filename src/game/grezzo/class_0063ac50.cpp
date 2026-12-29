@@ -9,7 +9,7 @@
 Unk63AC50::Unk63AC50() {
 }
 
-extern "C" Unk63AC50* FUN_005c58a8(Unk63AB30* self, const char* name) {
+extern "C" Unk63AC50* FUN_005c58a8(UiLayout* self, const char* name) {
     s32 i;
 
     for (i = 0; i < self->unk_148; i++) {

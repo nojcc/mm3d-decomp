@@ -28,19 +28,8 @@ struct Unk5ACD34Mark {
     /* 0x44 */ Unk5ACD34State state;
 };
 
-class Unk5ACD34Layout {
-  public:
-    virtual void vfunc_00();
-    virtual void vfunc_04();
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28(s32 arg0, s32 arg1, s32 arg2);
+struct Unk5ACD34Layout : Unk63C814 {
+    virtual void vfunc_28(s32 arg0, s32 arg1, s32 arg2); // [10]
 };
 
 struct Unk5ACD34 {

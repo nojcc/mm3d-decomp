@@ -21,8 +21,6 @@ typedef struct ElfMsg6 {
     /* 0x1F8 */ ElfMsg6ActionFunc actionFunc;
 } ElfMsg6;
 
-#define WEEKEVENTREG_83_02 PACK_WEEKEVENTREG_FLAG(83, 0x02)
-
 void func_80BA215C(ElfMsg6* self, PlayState* play); // 0x28536C
 void func_80BA1F80(ElfMsg6* self, PlayState* play); // 0x259D40
 

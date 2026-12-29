@@ -7,14 +7,6 @@
 
 extern "C" {
 
-static void ElfMsg2_SetupAction(ElfMsg2* self, ElfMsg2ActionFunc actionFunc) {
-    self->actionFunc = actionFunc;
-}
-
-static s32 func_8096EE50(ElfMsg2* self) {
-    return ELFMSG2_GET_FF(&self->actor) + 0x200;
-}
-
 void func_8096EFD0(ElfMsg2* self, PlayState* play) {
     if ((self->actor.home.rot.y < 0) && (self->actor.home.rot.y >= -0x80) &&
         Flags_GetSwitch(play, -self->actor.home.rot.y - 1)) {

@@ -11,24 +11,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// About 61 words off: the game has the code after the tests before them (0x511F34), and multiplies the turn by a loaded
-// 1.0 (0x511F48).
-static inline void EnHorse_StartMountedIdleResetAnim(EnHorse* self) {
-    SkelAnime_SetCurFrame(&self->skelAnime, 0.0f);
-    self->curFrame = 0.0f;
-    self->unk_1EC &= ~0x400;
-    EnHorse_StartMountedIdle(self);
-    self->stateFlags &= ~ENHORSE_SANDDUST_SOUND;
-}
-
-static inline void EnHorse_StartReversing(EnHorse* self) {
-    self->action = 15;
-    self->animIndex = ENHORSE_ANIM_WALK;
-    self->unk_F64 = 0;
-    FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], 1.5f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]), ANIMMODE_LOOP, -3.0f);
-}
-
 void EnHorse_Reverse(EnHorse* self, PlayState* play) {
     f32 stickMag;
     s16 stickAngle;

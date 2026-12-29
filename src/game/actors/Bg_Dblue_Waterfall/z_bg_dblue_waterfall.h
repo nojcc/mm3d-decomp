@@ -32,7 +32,6 @@ typedef struct BgDblueWaterfall {
     /* 0x274 */ f32 unk_274;
 } BgDblueWaterfall;
 
-#define NA_SE_EV_ICE_MELT_LEVEL 0x100039A // SFX_FLAG folded in
 #define NA_SE_EV_FOUNTAIN 0x1000297
 
 void func_80B84348(BgDblueWaterfall* self, PlayState* play, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7,
@@ -49,6 +48,18 @@ extern InitChainEntry D_0065CAD8[];                        // mm's sInitChain
 void func_80B84F20(BgDblueWaterfall* self, PlayState* play);
 void FUN_005838b0(BgDblueWaterfall* self, PlayState* play); // 0x5838B0, mm's func_80B84928
 void FUN_002882ac(BgDblueWaterfall* self, PlayState* play); // 0x2882AC
+
+static inline s32 func_80B83D04(BgDblueWaterfall* self, PlayState* play) {
+    s32 phi_v1;
+    s32 sp18 = BGDBLUEWATERFALL_GET_100(&self->actor);
+
+    if (Flags_GetSwitch(play, BGDBLUEWATERFALL_GET_SWITCH_FLAG(&self->actor))) {
+        phi_v1 = true;
+    } else {
+        phi_v1 = false;
+    }
+    return phi_v1 ^ sp18;
+}
 
 #ifdef __cplusplus
 }

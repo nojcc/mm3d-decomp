@@ -9,21 +9,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// About 18 words off: the game stores unk_89 in each branch, and armcc merges the stores above them (0x483234).
-static void EnTalkGibud_SetupWalkToPlayer(EnTalkGibud* self) {
-    self->skelAnime.unk_89 = 0;
-    Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnTalkGibudAnimationInfo, EN_TALK_GIBUD_ANIM_WALK);
-    self->actor.speed = 0.4f;
-
-    if (self->actionFunc == EnTalkGibud_AttemptPlayerFreeze) {
-        self->headShakeTimer = 120;
-    } else {
-        self->headShakeTimer = 30;
-    }
-
-    self->actionFunc = EnTalkGibud_WalkToPlayer;
-}
-
 static void EnTalkGibud_SetupWalkToHome(EnTalkGibud* self) {
     self->skelAnime.unk_89 = 0;
     Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnTalkGibudAnimationInfo, EN_TALK_GIBUD_ANIM_WALK);

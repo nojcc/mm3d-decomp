@@ -6,7 +6,7 @@
 #include "global.h"
 #include "grezzo/class_0063ab30.h"
 
-extern "C" void* FUN_001b41e4(Unk63AB30* self, s32 index) {
+extern "C" UiWidget* FUN_001b41e4(UiLayout* self, s32 index) {
     if (self->entryCount <= index) {
         return NULL;
     }

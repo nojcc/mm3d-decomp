@@ -7,20 +7,6 @@
 
 extern "C" {
 
-static s32 EnAttackNiw_IsOnScreen(EnAttackNiw* self, PlayState* play) {
-    s16 screenPosX;
-    s16 screenPosY;
-
-    Actor_SetFocus(&self->actor, self->targetHeight);
-    Actor_GetScreenPos(play, &self->actor, &screenPosX, &screenPosY);
-
-    if ((self->actor.projectedPos.z < -20.0f) || !((screenPosX >= 0) && (screenPosX <= SCREEN_WIDTH)) ||
-        (screenPosY < 0) || (screenPosY > SCREEN_HEIGHT)) {
-        return false;
-    }
-    return true;
-}
-
 void EnAttackNiw_FlyAway(EnAttackNiw* self, PlayState* play) {
     if (!EnAttackNiw_IsOnScreen(self, play)) {
         Actor_Kill(&self->actor);

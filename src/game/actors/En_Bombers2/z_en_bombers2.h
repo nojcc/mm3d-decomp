@@ -11,8 +11,6 @@ extern "C" {
 
 struct EnBombers2;
 
-#define OBJECT_CS_LIMB_MAX 17 // MM3D's limb count
-
 typedef void (*EnBombers2ActionFunc)(struct EnBombers2*, PlayState*);
 
 typedef struct EnBombers2 {

@@ -40,16 +40,8 @@ typedef struct EnBbfall {
 
 #define NA_SE_EN_BUBLEFALL_APPEAR 0x1000685
 #define NA_SE_EN_BUBLEFALL_FIRE 0x1000537 // SFX_FLAG folded in, as mm's call subtracts it
-#define NA_SE_EN_BUBLE_DOWN 0x1000535
 
-#define BUBBLE_BODYPART_MAX 5
-
-#define BUBBLE_ANIM_FLYING ((struct AnimationHeader*)0) // mm's gBubbleFlyingAnim, an index
 #define BUBBLE_ANIM_ATTACK ((struct AnimationHeader*)1) // mm's gBubbleAttackAnim, an index
-#define BUBBLE_ANIM_DAMAGE ((struct AnimationHeader*)2) // an index
-
-// MM3D's conversion of a step per frame at 20 frames a second to one at 30, rounded away from zero.
-#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
 
 extern CollisionCheckInfoInit sEnBbfallColChkInfoInit; // 0x00670DF8
 

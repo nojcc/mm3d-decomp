@@ -9,7 +9,7 @@
 void Unk63A9F4::vfunc_00(s32 index, s32 show) {
     Unk10FE30* owner = this->owner;
     MessageMgr* msgMgr = MessageMgr_Get();
-    void* table = FUN_00169074();
+    struct Unk63C7E4* table = FUN_00169074();
 
     if (show) {
         s32 a = FUN_00146398(table, index);
@@ -29,7 +29,7 @@ void Unk63A9F4::vfunc_00(s32 index, s32 show) {
 void Unk63A9F4::vfunc_04(s32 event) {
     if (event == 13) {
         Unk10FE30* owner = this->owner;
-        void* anim = UiLayout_FindAnim(owner->message, "close");
+        UiAnim* anim = UiLayout_FindAnim(owner->message, "close");
 
         UiAnimPlayer_Play(UiLayout_FindPlayer(owner->message, D_0011DBEC), anim, 0, 0.0f);
     }

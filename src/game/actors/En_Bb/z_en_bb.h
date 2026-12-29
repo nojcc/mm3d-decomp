@@ -13,16 +13,9 @@ struct EnBb;
 
 typedef void (*EnBbActionFunc)(struct EnBb*, PlayState*);
 
-// A per-frame step of the 20 fps game for MM3D's 30 fps, rounded to nearest.
-#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
-
-#define BUBBLE_BODYPART_MAX 5
 #define BB_BODY_PART_DRAW_STATUS_ALIVE 0
 #define BB_BODY_PART_DRAW_STATUS_DEAD 1
-#define NA_SE_EN_BUBLE_DOWN 0x1000535
 #define NA_SE_EN_BUBLE_DEAD 0x1000536
-#define BUBBLE_ANIM_FLYING ((struct AnimationHeader*)0) // mm's gBubbleFlyingAnim, an index
-#define BUBBLE_ANIM_DAMAGE ((struct AnimationHeader*)2) // an index
 
 #define EN_BB_ATTACK_RANGE(thisx) (((thisx)->params >> 8) & 0xFF)
 
@@ -65,6 +58,20 @@ void EnBb_SetupDead(EnBb* self, PlayState* play);     // 0x2FAA74
 void EnBb_Draw(Actor* thisx, PlayState* play);        // 0x353290
 
 extern CollisionCheckInfoInit sEnBbColChkInfoInit; // 0x00670CB4
+
+static inline void EnBb_CheckForWall(EnBb* self) {
+    s16 yawDiff;
+
+    if (self->actor.bgCheckFlags & BGCHECKFLAG_WALL) {
+        yawDiff = self->actor.shape.rot.y - self->actor.wallYaw;
+        if (ABS_ALT(yawDiff) > 0x4000) {
+            self->actor.shape.rot.y = ((self->actor.wallYaw * 2) - self->actor.shape.rot.y) - 0x8000;
+        }
+
+        self->targetYRotation = self->actor.shape.rot.y;
+        self->actor.bgCheckFlags &= ~BGCHECKFLAG_WALL;
+    }
+}
 
 #ifdef __cplusplus
 }

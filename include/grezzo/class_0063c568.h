@@ -12,8 +12,8 @@ struct Unk63C568 : Unk63C814 {
     virtual void vfunc_0C();          // [3] 0: --vfe removed it
     virtual void vfunc_1C(void* arg); // [7] 0x5F8834
 
-    /* 0x170 */ void* anims[4];
-    /* 0x180 */ void* player;
+    /* 0x170 */ UiAnim* anims[4];
+    /* 0x180 */ UiAnimPlayer* player;
 };
 
 #endif

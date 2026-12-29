@@ -60,16 +60,6 @@ void EnSb_Lunge(EnSb* self, PlayState* play) {
     }
 }
 
-static void EnSb_SpawnBubbles(PlayState* play, EnSb* self) {
-    s32 bubbleCount;
-
-    if (self->actor.depthInWater > 0.0f) {
-        for (bubbleCount = 0; bubbleCount < 10; bubbleCount++) {
-            EffectSsBubble_Spawn(play, &self->actor.world.pos, 10.0f, 10.0f, 30.0f, 0.25f);
-        }
-    }
-}
-
 void EnSb_SetupWaitClosed(EnSb* self) {
     FUN_0046bf8c(&self->skelAnime, SB_ANIM_WAIT_CLOSED, 1.0f, 0, FUN_00240c08(&self->skelAnime, SB_ANIM_WAIT_CLOSED),
                  ANIMMODE_ONCE, -0.0f);

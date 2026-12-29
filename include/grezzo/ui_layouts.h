@@ -8,14 +8,15 @@
 // A screen's title bar (FileSelectScreen's, ItemScreen's titleBar): FUN_005f8934 says whether `player` is playing.
 typedef struct UiTitleBarLayout {
     /* 0x000 */ UiLayout layout;
+    /* 0x16C */ u32 unk_16C;
     /* 0x170 */ char unk_170[0x4];
     /* 0x174 */ UiAnimPlayer* dayPlayer; // UiTitleBar_SetDay sets its frame
     /* 0x178 */ char unk_178[0x14];
     /* 0x18C */ UiAnimPlayer* framePlayer; // FUN_00133acc sets its frame
     /* 0x190 */ char unk_190[0x8];
     /* 0x198 */ UiAnimPlayer* player;
-    /* 0x19C */ void* inAnim;  // FUN_00133adc plays it
-    /* 0x1A0 */ void* outAnim; // FUN_00133b0c plays it
+    /* 0x19C */ UiAnim* inAnim;  // FUN_00133adc plays it
+    /* 0x1A0 */ UiAnim* outAnim; // FUN_00133b0c plays it
 } UiTitleBarLayout;
 
 // One of a UiTimeLayout's three at +0x194.
@@ -25,6 +26,7 @@ typedef struct UiTitleBarLayout {
 // hold it as a UiLayout, so the functions here are written on that view rather than as Unk63C2F0 members.
 typedef struct UiTimeLayout {
     /* 0x000 */ UiLayout layout;
+    /* 0x16C */ u32 unk_16C;
     /* 0x170 */ char unk_170[0x1C];
     /* 0x18C */ UiWidget* hand;       // placed along the bar at the time shown (FUN_005f4a9c)
     /* 0x190 */ UiWidget* targetHand; // placed at the target time (FUN_005f4b4c)
@@ -32,10 +34,10 @@ typedef struct UiTimeLayout {
     /* 0x1A0 */ UiAnimPlayer* players[2];
     /* 0x1A8 */ char unk_1A8[0x8];
     /* 0x1B0 */ UiAnimPlayer* dayPlayer; // FUN_005f4c68 shows the day as its frame
-    /* 0x1B4 */ void* inAnim;            // on players[0]
-    /* 0x1B8 */ void* outAnim;           // on players[0]
-    /* 0x1BC */ void* dayInAnims[3];     // on players[1], by day
-    /* 0x1C8 */ void* dayOutAnims[3];    // on players[1], by day
+    /* 0x1B4 */ UiAnim* inAnim;          // on players[0]
+    /* 0x1B8 */ UiAnim* outAnim;         // on players[0]
+    /* 0x1BC */ UiAnim* dayInAnims[3];   // on players[1], by day
+    /* 0x1C8 */ UiAnim* dayOutAnims[3];  // on players[1], by day
     /* 0x1D4 */ char unk_1D4[0x8];
     /* 0x1DC */ f32 barStartX; // the hands' x at 6:00 on the first day
     /* 0x1E0 */ char unk_1E0[0x4];

@@ -9,13 +9,6 @@
 
 extern "C" {
 
-static bool BgIkanaShutter_AllSwitchesPressed(BgIkanaShutter* self, PlayState* play) {
-    return Flags_GetSwitch(play, BGIKANASHUTTER_GET_SWITCH_FLAG(&self->dyna.actor)) &&
-           Flags_GetSwitch(play, BGIKANASHUTTER_GET_SWITCH_FLAG(&self->dyna.actor) + 1) &&
-           Flags_GetSwitch(play, BGIKANASHUTTER_GET_SWITCH_FLAG(&self->dyna.actor) + 2) &&
-           Flags_GetSwitch(play, BGIKANASHUTTER_GET_SWITCH_FLAG(&self->dyna.actor) + 3);
-}
-
 static void func_80BD59F8(BgIkanaShutter* self) {
     self->actionFunc = func_80BD5A18;
     self->dyna.actor.velocity.y = -23.0f;
@@ -23,7 +16,7 @@ static void func_80BD59F8(BgIkanaShutter* self) {
 
 void func_80BD59C4(BgIkanaShutter* self, PlayState* play) {
     if (self->dyna.actor.xzDistToPlayer < 80.0f) {
-        void* base = FUN_00169074();
+        struct Unk63C7E4* base = FUN_00169074();
 
         if (FUN_00611c50(base, 0, 11) == 0) {
             FUN_00169118(base, 0, 11, 1);

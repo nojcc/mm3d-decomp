@@ -7,7 +7,7 @@ typedef struct Unk5F8074 {
     /* 0x000 */ char unk_000[0x224];
     /* 0x224 */ UiAnimPlayer* animPlayer;
     /* 0x228 */ char unk_228[0xC];
-    /* 0x234 */ void* anim;
+    /* 0x234 */ UiAnim* anim;
 } Unk5F8074;
 
 extern "C" bool FUN_005f8074(Unk5F8074* self) {

@@ -61,11 +61,6 @@ extern "C" {
 s32 FUN_0022b1f8(PlayState* play, Player* self, f32* outSpeedTarget, s16* outYawTarget, f32 speedMode);
 
 // mm's PlayerAnimation_Change: here the skeleton's virtual change.
-static inline void PlayerAnimation_Change(PlayState* play, SkelAnime* skelAnime, s32 animIndex, f32 playSpeed,
-                                          f32 startFrame, f32 endFrame, u8 mode, f32 morphFrames) {
-    skelAnime->vfunc_1C(play, (struct AnimationHeader*)animIndex, mode, playSpeed, startFrame, endFrame, morphFrames);
-}
-
 void Player_AnimSfx_PlayVoice(Player* self, u32 sfxId) {
     s32 sfxOffset;
 
@@ -207,10 +202,6 @@ static s32 func_808339D4(PlayState* play, Player* self, s32 damage) {
     }
 
     return FUN_0021e314(play, damage);
-}
-
-static s32 Player_DecelerateToZero(Player* self) {
-    return Math_StepToF(&self->speedXZ, 0.0f, R_DECELERATE_RATE / 100.0f);
 }
 
 void Player_CsAction_34(PlayState* play, Player* self, CsCmdActorCue* cue) {

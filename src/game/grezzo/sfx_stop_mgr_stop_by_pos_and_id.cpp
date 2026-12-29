@@ -18,7 +18,7 @@ template <class F> static inline F ForEachSound(Unk1C0280Sounds& sounds, F f) {
         OcarinaMgrUnk00 sound;
 
         sound.owner = NULL;
-        FUN_0017bf24(&sound, (OcarinaMgrUnk00Owner*)player);
+        FUN_0017bf24(&sound, player);
         f((SeqPlayerHandle*)&sound);
         sound.FUN_00155014();
     }

@@ -13,24 +13,6 @@
 
 extern "C" {
 
-static void EnSlime_Blink(EnSlime* self) {
-    if (self->eyeTexIndex != EN_SLIME_EYETEX_OPEN) {
-        self->eyeTexIndex++;
-        if (self->eyeTexIndex == EN_SLIME_EYETEX_MAX) {
-            self->eyeTexIndex = EN_SLIME_EYETEX_OPEN;
-        }
-    } else if (Rand_ZeroOne() < 0.05f) {
-        self->eyeTexIndex = EN_SLIME_EYETEX_HALF;
-    }
-}
-
-static void EnSlime_SetupMoveToHome(EnSlime* self) {
-    self->timer = 36;
-    self->idleRotY = FUN_004e81c4(&self->actor, &self->actor.home.pos);
-    self->actor.world.rot.y = self->actor.shape.rot.y;
-    self->actionFunc = EnSlime_MoveToHome;
-}
-
 void EnSlime_MoveToHome(EnSlime* self, PlayState* play) {
     f32 timerFactor;
 

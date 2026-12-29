@@ -50,16 +50,6 @@ u8 Environment_IsFinalHours(PlayState* play) {
     return ret;
 }
 
-static void Environment_LerpRGB8(u8* from, Color_RGB8* to, f32 lerp, s16* dst) {
-    Color_RGB8 result;
-
-    Color_RGB8_Lerp((Color_RGB8*)from, to, lerp, &result);
-
-    dst[0] = result.r - from[0];
-    dst[1] = result.g - from[1];
-    dst[2] = result.b - from[2];
-}
-
 void Environment_LerpAmbientColor(PlayState* play, Color_RGB8* to, f32 lerp) {
     Environment_LerpRGB8(play->ambientColor, to, lerp, play->adjAmbientColor);
     Environment_LerpRGB8(play->unk_8803, to, lerp, play->unk_87C6);

@@ -34,14 +34,6 @@ static inline void EnHorse_StartGalloping(EnHorse* self) {
                  morphFrames);
 }
 
-static inline void EnHorse_StartMountedIdleResetAnim(EnHorse* self) {
-    SkelAnime_SetCurFrame(&self->skelAnime, 0.0f);
-    self->curFrame = 0.0f;
-    self->unk_1EC &= ~0x400;
-    EnHorse_StartMountedIdle(self);
-    self->stateFlags &= ~ENHORSE_SANDDUST_SOUND;
-}
-
 static inline void EnHorse_ChangeIdleAnimation(EnHorse* self, u8 animIndex, f32 morphFrames) {
     EnHorse_PlayIdleAnimation(self, animIndex, morphFrames, self->curFrame);
 }
@@ -139,14 +131,6 @@ static inline void EnHorse_StartWalking(EnHorse* self) {
     self->unk_10FA = 0;
     FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], 1.5f, 0.0f,
                  FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][4]), ANIMMODE_ONCE, -3.0f);
-}
-
-static inline void EnHorse_StartReversing(EnHorse* self) {
-    self->action = 15;
-    self->animIndex = ENHORSE_ANIM_WALK;
-    self->unk_F64 = 0;
-    FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], 1.5f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]), ANIMMODE_LOOP, -3.0f);
 }
 
 void EnHorse_MountedRearing(EnHorse* self, PlayState* play) {

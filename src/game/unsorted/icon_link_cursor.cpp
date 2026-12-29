@@ -7,7 +7,9 @@
 #include "grezzo/class_0063ab30.h"
 
 typedef struct Unk5F0B38 {
-    /* 0x000 */ char unk_000[0x188];
+    /* 0x000 */ UiLayout layout;
+    /* 0x16C */ u32 unk_16C;
+    /* 0x170 */ char unk_170[0x18];
     /* 0x188 */ UiWidget* root;
     /* 0x18C */ char unk_18C[0x98];
     /* 0x224 */ UiAnimPlayer* player;
@@ -27,10 +29,10 @@ void FUN_005f0b38(Unk5F0B38* self, s32 index) {
     if ((u32)index < 5) {
         self->index = index;
         if (self->current == index) {
-            UiWidget_SetVisible(&((UiWidget*)FUN_0013be58(self->root, "icon_link"))->place, true);
+            UiWidget_SetVisible(&(FUN_0013be58(self->root, "icon_link"))->place, true);
             UiAnimPlayer_SetAnim(self->player, NULL);
         } else {
-            UiWidget_SetVisible(&((UiWidget*)FUN_0013be58(self->root, "icon_link"))->place, false);
+            UiWidget_SetVisible(&(FUN_0013be58(self->root, "icon_link"))->place, false);
             s32 top = self->top;
             s32 count = self->count;
 
@@ -47,7 +49,7 @@ void FUN_005f0b38(Unk5F0B38* self, s32 index) {
                 }
             }
             index = 5 - index - offset - 1;
-            UiAnimPlayer_SetAnim(self->player, UiLayout_FindAnim(self, "switch_icon_link_anim"));
+            UiAnimPlayer_SetAnim(self->player, UiLayout_FindAnim(&self->layout, "switch_icon_link_anim"));
             UiAnimPlayer_SetFrame(self->player, index);
         }
     }

@@ -547,11 +547,6 @@ static void Collider_ResetATBase(PlayState* play, Collider* col) {
     col->at = NULL;
 }
 
-static void Collider_ResetACBase(PlayState* play, Collider* col) {
-    col->acFlags &= ~(AC_HIT | AC_BOUNCED);
-    col->ac = NULL;
-}
-
 static void Collider_ResetOCBase(PlayState* play, Collider* col) {
     col->ocFlags1 &= ~OC1_HIT;
     col->oc = NULL;
@@ -567,14 +562,6 @@ static void Collider_ResetATElement(PlayState* play, ColliderElement* elem) {
     elem->atHit = NULL;
     elem->atHitElem = NULL;
     Collider_ResetATElementUnk(play, elem);
-}
-
-static void Collider_ResetACElement(PlayState* play, ColliderElement* elem) {
-    elem->acElemFlags &= ~ACELEM_HIT;
-    elem->acElemFlags &= ~ACELEM_DRAW_HITMARK;
-    elem->acHit = NULL;
-    elem->acHitElem = NULL;
-    elem->acDmgInfo.hitPos.x = elem->acDmgInfo.hitPos.y = elem->acDmgInfo.hitPos.z = 0;
 }
 
 static void Collider_ResetOCElement(PlayState* play, ColliderElement* elem) {

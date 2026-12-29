@@ -15,17 +15,6 @@ typedef struct HintMovieText {
     /* 0x18 */ UiWidget** widgets;
 } HintMovieText;
 
-static inline void UiWidget_SetTranslateX(UiWidgetPlace* place, f32 x) {
-    if (place->translate.x != x) {
-        place->translate.x = x;
-        place->flags |= UI_WIDGET_TRANSLATE_X;
-        place->activeFlags &= ~UI_WIDGET_TRANSLATE_X;
-        if (x == 0.0f) {
-            place->activeFlags |= UI_WIDGET_TRANSLATE_X;
-        }
-    }
-}
-
 static inline void UiWidget_SetTranslateY(UiWidgetPlace* place, f32 y) {
     if (place->translate.y != y) {
         place->translate.y = y;
@@ -41,8 +30,8 @@ void FUN_0012a1e0(Unk10FE30* self, s32 messageId) {
     UiWidgetPlace* place = &self->message->root.place;
 
     if (messageId != -1) {
-        UiAnimPlayer* player = (UiAnimPlayer*)UiLayout_FindPlayer(self->message, "main");
-        void* anim = UiLayout_FindAnim(self->message, "open");
+        UiAnimPlayer* player = UiLayout_FindPlayer(self->message, "main");
+        UiAnim* anim = UiLayout_FindAnim(self->message, "open");
         UiWidget* widget;
 
         if (player->anim != anim || player->frame <= 0.0f || !(place->flags & UI_WIDGET_VISIBLE)) {
@@ -56,7 +45,7 @@ void FUN_0012a1e0(Unk10FE30* self, s32 messageId) {
         UiWidget_SetTranslateY(place, 195.0f);
         UiWidget_Show(place);
 
-        widget = (UiWidget*)UiLayout_FindWidget(self->message, "e_text");
+        widget = UiLayout_FindWidget(self->message, "e_text");
         self->text = ((HintMovieText*)FUN_0017ea60((Unk17EA60*)widget->layout))->widgets[0];
         UiWidget_SetMessage(self->message, self->text, messageId, 0, 1, 0, 0);
     } else {

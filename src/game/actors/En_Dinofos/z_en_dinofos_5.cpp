@@ -10,14 +10,6 @@
 
 extern "C" {
 
-static s32 EnDinofos_IsFacingPlayer(EnDinofos* self) {
-    s16 angleToPlayer = self->actor.yawTowardsPlayer - (self->headRotY + self->actor.shape.rot.y);
-
-    if (ABS_ALT(angleToPlayer) < 0x3000) {
-        return true;
-    }
-    return false;
-}
 static void EnDinofos_SetupSlash(EnDinofos* self) {
     FUN_0050f550(&self->skelAnime, EN_DINOFOS_ANIM_ATTACK);
     self->knifeCollider.base.atFlags &= ~AT_BOUNCED;
@@ -27,23 +19,6 @@ static void EnDinofos_SetupSlash(EnDinofos* self) {
     self->timer2 = -1;
     self->actor.world.rot.y = self->actor.shape.rot.y;
     self->actionFunc = EnDinofos_Slash;
-}
-static void EnDinofos_SetupChooseJump(EnDinofos* self, s32 jumpType) {
-    if (jumpType == DINOFOS_JUMP_TYPE_FORWARD) {
-        FUN_00515538(&self->skelAnime, EN_DINOFOS_ANIM_JUMP, 2.0f);
-        EnDinofos_EnableBumperCollision(self);
-    } else {
-        FUN_00515538(&self->skelAnime, EN_DINOFOS_ANIM_JUMP, -1.0f);
-        if ((jumpType == DINOFOS_JUMP_TYPE_BACKWARD) || (jumpType == DINOFOS_JUMP_TYPE_SLASH)) {
-            self->bodyAndFireCollider.base.acFlags &= ~AC_ON;
-            EnDinofos_EnableBumperCollision(self);
-        }
-    }
-
-    self->actor.speed = 0.0f;
-    self->jumpType = jumpType;
-    self->actor.world.rot.y = self->actor.shape.rot.y;
-    self->actionFunc = EnDinofos_ChooseJump;
 }
 static void EnDinofos_SetupWalk(EnDinofos* self, PlayState* play) {
     f32 targetDist;

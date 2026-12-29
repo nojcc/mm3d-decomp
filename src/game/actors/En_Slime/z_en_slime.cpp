@@ -142,17 +142,6 @@ void EnSlime_IceBlockThaw(EnSlime* self, PlayState* play) {
     }
 }
 
-static void EnSlime_Blink(EnSlime* self) {
-    if (self->eyeTexIndex != EN_SLIME_EYETEX_OPEN) {
-        self->eyeTexIndex++;
-        if (self->eyeTexIndex == EN_SLIME_EYETEX_MAX) {
-            self->eyeTexIndex = EN_SLIME_EYETEX_OPEN;
-        }
-    } else if (Rand_ZeroOne() < 0.05f) {
-        self->eyeTexIndex = EN_SLIME_EYETEX_HALF;
-    }
-}
-
 void EnSlime_SetupTurnToPlayer(EnSlime* self) {
     self->actor.speed = 0.0f;
     self->actor.shape.rot.x = 0;
@@ -261,13 +250,6 @@ void EnSlime_Jump(EnSlime* self, PlayState* play) {
     if ((self->actor.velocity.y < 0.0f) && (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
         EnSlime_SetupLand(self);
     }
-}
-
-static void EnSlime_SetupMoveToHome(EnSlime* self) {
-    self->timer = 36;
-    self->idleRotY = FUN_004e81c4(&self->actor, &self->actor.home.pos);
-    self->actor.world.rot.y = self->actor.shape.rot.y;
-    self->actionFunc = EnSlime_MoveToHome;
 }
 
 void EnSlime_ReactToBluntHit(EnSlime* self, PlayState* play) {

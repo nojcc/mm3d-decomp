@@ -13,8 +13,8 @@ struct Unk63C674 : Unk63C814 {
 
     /* 0x170 */ void* digits[6];
     /* 0x188 */ char unk_188[0x84];
-    /* 0x20C */ void* player;
-    /* 0x210 */ void* colorPlayer;
+    /* 0x20C */ UiAnimPlayer* player;
+    /* 0x210 */ UiAnimPlayer* colorPlayer;
 };
 
 extern "C" void FUN_0017e5d8(Unk63C674* self); // 0x17E5D8: shows it and sets unk_188 +1 and the color back

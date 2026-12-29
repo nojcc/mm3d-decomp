@@ -18,18 +18,6 @@ void func_80B3C260(ObjGhaka* self) {
 }
 
 #ifdef NON_MATCHING
-// 40 words off: the game keeps play in r5 and 0 in r6 (armcc swaps them), stores bgId straight from r0, and writes
-// the spawn's stack arguments with stm/strd in another order.
-static void func_80B3C2C4(ObjGhaka* self, PlayState* play) {
-    if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_20_20)) {
-        Actor_SpawnAsChildAndCutscene(&play->actorCtx, play, ACTOR_BG_GORON_OYU, 0.0f, 25.0f, 261.0f, 0, 0, 0, 0,
-                                      self->dyna.actor.csId, self->dyna.actor.halfDaysBits, NULL, 1);
-    } else {
-        Actor_SpawnAsChildAndCutscene(&play->actorCtx, play, ACTOR_BG_GORON_OYU, 0.0f, 25.0f, 261.0f, 0, 0, 0, 1,
-                                      CS_ID_NONE, self->dyna.actor.halfDaysBits, NULL, 1);
-    }
-}
-
 void ObjGhaka_Init(Actor* thisx, PlayState* play) {
     ObjGhaka* self = (ObjGhaka*)thisx;
     s32 pad;

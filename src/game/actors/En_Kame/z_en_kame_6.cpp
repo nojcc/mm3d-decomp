@@ -18,15 +18,6 @@ static void EnKame_Thaw(EnKame* self, PlayState* play) {
     }
 }
 
-static void EnKame_SetupStruggle(EnKame* self) {
-    FUN_00515538(&self->snapperSkelAnime, ENKAME_ANIM_WIGGLE_LEGS, -3.0f);
-    self->actor.speed = 0.0f;
-    self->collider.base.acFlags |= AC_ON;
-    self->collider.base.acFlags &= ~AC_HARD;
-    self->collider.base.colMaterial = COL_MATERIAL_HIT6;
-    self->actionFunc = EnKame_Struggle;
-}
-
 void EnKame_Stunned(EnKame* self, PlayState* play) {
     if (self->stunTimer != 0) {
         self->stunTimer--;

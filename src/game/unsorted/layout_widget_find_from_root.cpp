@@ -5,6 +5,6 @@
 #include "global.h"
 #include "grezzo/class_0063ab30.h"
 
-extern "C" void* FUN_0060ade8(Unk63AB30* layout, const char* name) {
+extern "C" UiWidget* FUN_0060ade8(UiLayout* layout, const char* name) {
     return FUN_0060adf0(&layout->root, name);
 }

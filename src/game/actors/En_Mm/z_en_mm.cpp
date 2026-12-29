@@ -8,10 +8,6 @@
 
 extern "C" {
 
-static void EnMm_SetupAction(EnMm* self, EnMmActionFunc actionFunc) {
-    self->actionFunc = actionFunc;
-}
-
 void func_80965BBC(EnMm* self) {
     EnMm_SetupAction(self, func_8096611C);
     self->actor.room = -1;

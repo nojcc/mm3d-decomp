@@ -86,9 +86,8 @@ typedef struct EnDinofos {
 #define DINOFOS_JUMP_TYPE_BACKWARD 2
 #define DINOFOS_JUMP_TYPE_SLASH 3
 #define NA_SE_EN_RIZA_ATTACK 0x1000492
-#define NA_SE_EN_RIZA_YELL 0x1000762     // MM3D's: EnDinofos_IntroCutsceneYell's, where mm plays NA_SE_EN_RIZA_ATTACK
-#define NA_SE_EN_GERUDOFT_DOWN 0x10004E2 // MM3D's id
-#define NA_SE_EN_DODO_J_FIRE 0x100046A   // MM3D's id, flag folded in
+#define NA_SE_EN_RIZA_YELL 0x1000762   // MM3D's: EnDinofos_IntroCutsceneYell's, where mm plays NA_SE_EN_RIZA_ATTACK
+#define NA_SE_EN_DODO_J_FIRE 0x100046A // MM3D's id, flag folded in
 
 // mm's gDinolfosJumpAnim and gDinolfosAttackAnim, indices
 #define EN_DINOFOS_ANIM_WALK ((struct AnimationHeader*)0) // mm's gDinolfosWalkAnim
@@ -126,6 +125,33 @@ void EnDinofos_ChooseJump(EnDinofos* self, PlayState* play);                    
 void EnDinofos_Slash(EnDinofos* self, PlayState* play);                           // 0x27077C
 void EnDinofos_TurnToPlayer(EnDinofos* self, PlayState* play);                    // 0x27ED8C
 void EnDinofos_EnableBumperCollision(EnDinofos* self);                            // 0x4E6F74
+
+static inline s32 EnDinofos_IsFacingPlayer(EnDinofos* self) {
+    s16 angleToPlayer = self->actor.yawTowardsPlayer - (self->headRotY + self->actor.shape.rot.y);
+
+    if (ABS_ALT(angleToPlayer) < 0x3000) {
+        return true;
+    }
+    return false;
+}
+
+static inline void EnDinofos_SetupChooseJump(EnDinofos* self, s32 jumpType) {
+    if (jumpType == DINOFOS_JUMP_TYPE_FORWARD) {
+        FUN_00515538(&self->skelAnime, EN_DINOFOS_ANIM_JUMP, 2.0f);
+        EnDinofos_EnableBumperCollision(self);
+    } else {
+        FUN_00515538(&self->skelAnime, EN_DINOFOS_ANIM_JUMP, -1.0f);
+        if ((jumpType == DINOFOS_JUMP_TYPE_BACKWARD) || (jumpType == DINOFOS_JUMP_TYPE_SLASH)) {
+            self->bodyAndFireCollider.base.acFlags &= ~AC_ON;
+            EnDinofos_EnableBumperCollision(self);
+        }
+    }
+
+    self->actor.speed = 0.0f;
+    self->jumpType = jumpType;
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+    self->actionFunc = EnDinofos_ChooseJump;
+}
 
 #ifdef __cplusplus
 }

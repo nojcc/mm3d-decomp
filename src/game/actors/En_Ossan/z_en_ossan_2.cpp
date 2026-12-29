@@ -11,10 +11,6 @@
 
 extern "C" {
 
-static void EnOssan_SetupAction(EnOssan* self, EnOssanActionFunc action) {
-    self->actionFunc = action;
-}
-
 static void EnOssan_RotateHead(EnOssan* self, PlayState* play) {
     Player* player = GET_PLAYER(play);
 

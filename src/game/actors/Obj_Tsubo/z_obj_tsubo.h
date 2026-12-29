@@ -11,12 +11,7 @@ extern "C" {
 
 struct ObjTsubo;
 
-#define OBJ_TSUBO_P001F(thisx) ((thisx)->params & 0x1F)
 #define OBJ_TSUBO_ZROT(thisx) ((thisx)->home.rot.z)
-
-// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, src/overlays/actors/ovl_En_Sw/z_en_sw.h.
-#define ENSW_GETS_3(params) ((params & 3) & 0xFF)
-#define ENSW_GETS_3FC(params) ((params & 0xFC) >> 2) // mm reads 8 bits, MM3D 6
 
 typedef void (*ObjTsuboActionFunc)(struct ObjTsubo*, PlayState*);
 
@@ -62,6 +57,17 @@ void FUN_004ef8d4(ObjTsubo* self, PlayState* play); // 0x4EF8D4
 void FUN_004c6c98(ObjTsubo* self, PlayState* play); // 0x4C6C98
 void FUN_004efb38(ObjTsubo* self, PlayState* play); // 0x4EFB38
 void FUN_004e0a94(void);                            // 0x4E0A94, empty
+
+static inline bool func_809275C0(ObjTsubo* self, PlayState* play) {
+    s32 chestFlag = -1;
+    s32 skulltulaParams = (OBJ_TSUBO_P001F(&self->actor) << 2) | 0xFF01;
+
+    if (ENSW_GETS_3(skulltulaParams)) {
+        chestFlag = ENSW_GETS_3FC(skulltulaParams);
+    }
+
+    return (chestFlag < 0) == true || !Flags_GetTreasure(play, chestFlag);
+}
 
 #ifdef __cplusplus
 }

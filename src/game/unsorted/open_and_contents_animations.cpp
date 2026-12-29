@@ -14,7 +14,7 @@ struct Unk5B09BC {
 extern "C" {
 
 s32 FUN_005b09bc(Unk5B09BC* self) {
-    void* anim = UiLayout_FindAnim(self->layout, "open_update_anim");
+    UiAnim* anim = UiLayout_FindAnim(self->layout, "open_update_anim");
     s32 result;
     if (self->player->anim == anim) {
         result = false;
@@ -26,7 +26,7 @@ s32 FUN_005b09bc(Unk5B09BC* self) {
 }
 
 void FUN_005b39b0(Unk5B09BC* self) {
-    void* anim = UiLayout_FindAnim(self->layout, "disp_contents_anim");
+    UiAnim* anim = UiLayout_FindAnim(self->layout, "disp_contents_anim");
     if (self->player->anim != anim) {
         UiAnimPlayer_Play(self->player, anim, 0, 0.0f);
     }

@@ -26,10 +26,10 @@ struct Unk63A5D0 : Unk63A8AC, UiButtonListener {
 
     /* 0x28 */ UiLayout* unk_28; // queue 5, order 1
     /* 0x2C */ char unk_2C[0x4];
-    /* 0x30 */ void* unk_30; // what vfunc_28 plays on unk_34
+    /* 0x30 */ UiAnim* unk_30; // what vfunc_28 plays on unk_34
     /* 0x34 */ UiAnimPlayer* unk_34;
     /* 0x38 */ char unk_38[0x4];
-    /* 0x3C */ void* unk_3C; // what vfunc_28 plays on unk_40, unless it is playing it already
+    /* 0x3C */ UiAnim* unk_3C; // what vfunc_28 plays on unk_40, unless it is playing it already
     /* 0x40 */ UiAnimPlayer* unk_40;
     /* 0x44 */ char unk_44[0x18];
     /* 0x5C */ UiLayout* unk_5C[20]; // queue 5, order 2

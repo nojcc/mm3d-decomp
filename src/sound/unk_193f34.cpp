@@ -24,7 +24,7 @@ void Unk193F34::vfunc_0C() {
     unk_10 = NULL;
     unk_14 = NULL;
     unk_18 = NULL;
-    unk_AC = -1;
+    id = -1;
     unk_1C = NULL;
     unk_20 = NULL;
     pool = NULL;
@@ -88,7 +88,7 @@ void Unk193F34::vfunc_10() {
     if (unk_9B == 0 || unk_9B >= 2) {
         return;
     }
-    unk_AC = -1;
+    id = -1;
     unk_08.Release();
     unk_0C.Release();
     if (vfunc_18()) {
@@ -231,7 +231,7 @@ void Unk193F34::FUN_00130ee8() {
         if (unk_A4 != 0) {
             transform = unk_30;
         }
-        unk_1C->vfunc_08(unk_28, unk_AC, &transform);
+        unk_1C->vfunc_08(unk_28, id, &transform);
         unk_30 = transform;
     }
     if (unk_14 != NULL) {

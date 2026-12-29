@@ -312,7 +312,7 @@ extern const s32 D_0066BB4C[];       // the texture of each kind of trail (FUN_0
 struct Unk66AB3C {
     /* 0x0 */ void* unk_0;
     /* 0x4 */ struct Unk168600* unk_4;
-    /* 0x8 */ void* unk_8;
+    /* 0x8 */ struct Unk168050* unk_8;
 };
 extern struct Unk66AB3C D_0066AB3C;
 extern s32 D_00668C90[];

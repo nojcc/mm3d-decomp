@@ -214,21 +214,6 @@ void func_80A2586C(ObjIceblock* self, PlayState* play) {
     }
 }
 
-static void func_80A2541C(ObjIceblock* self, PlayState* play) {
-    Player* player = GET_PLAYER(play);
-
-    player->stateFlags2 &= ~PLAYER_STATE2_10;
-    self->dyna.pushForce = 0.0f;
-}
-
-static void func_80A23690(ObjIceblock* self) {
-    self->dyna.actor.velocity.y += self->dyna.actor.gravity;
-    if (self->dyna.actor.velocity.y < self->dyna.actor.terminalVelocity) {
-        self->dyna.actor.velocity.y = self->dyna.actor.terminalVelocity;
-    }
-    self->dyna.actor.world.pos.y += self->dyna.actor.velocity.y;
-}
-
 static void func_80A2491C(ObjIceblock* self) {
     Math_Vec3f_Copy(&self->dyna.actor.home.pos, &self->dyna.actor.world.pos);
     self->unk_278 = 0;

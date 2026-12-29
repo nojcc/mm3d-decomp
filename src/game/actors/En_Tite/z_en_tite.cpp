@@ -15,22 +15,6 @@
 
 extern "C" {
 
-static s32 func_80893B10(EnTite* self) {
-    Math_StepToF(&self->actor.velocity.y, 0.0f, 2.0f);
-    return Math_StepToF(&self->actor.world.pos.y, (self->actor.world.pos.y + self->actor.depthInWater) - 1.0f, 2.0f);
-}
-
-static void func_80893B70(EnTite* self) {
-    if (self->actor.params == ENTITE_MINUS_2) {
-        if (self->actor.bgCheckFlags & BGCHECKFLAG_WATER) {
-            self->actor.gravity = 0.0f;
-            func_80893B10(self);
-        } else {
-            self->actor.gravity = -1.0f;
-        }
-    }
-}
-
 void func_80894024(EnTite* self, PlayState* play) {
     if (SkelAnime_Update(&self->skelAnime)) {
         func_8089408C(self, play);
@@ -56,13 +40,6 @@ void func_80894454(EnTite* self, PlayState* play) {
         func_80893B70(self);
     }
 }
-static s32 func_80893ADC(EnTite* self) {
-    if ((self->actor.params == ENTITE_MINUS_2) && (self->actor.bgCheckFlags & BGCHECKFLAG_WATER)) {
-        return true;
-    }
-    return false;
-}
-
 void func_8089484C(EnTite* self) {
     FUN_00515538(&self->skelAnime, ENTITE_ANIM_000C70, -3.0f);
     if (self->actionFunc != func_80894910) {
@@ -78,14 +55,6 @@ void func_8089484C(EnTite* self) {
         Actor_PlaySfx(&self->actor, NA_SE_EN_TEKU_JUMP);
     }
     self->actionFunc = func_80894910;
-}
-
-static s32 func_80893A34(EnTite* self, PlayState* play) {
-    if ((self->actor.params == ENTITE_MINUS_2) && (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) &&
-        (SurfaceType_GetFloorType(&play->colCtx, self->actor.floorPoly, self->actor.floorBgId) == FLOOR_TYPE_5)) {
-        return true;
-    }
-    return false;
 }
 
 static void func_80893A18(EnTite* self) {
@@ -185,11 +154,6 @@ void func_80894910(EnTite* self, PlayState* play) {
     } else {
         Math_ScaledStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0x3E8);
     }
-}
-
-static void func_80894414(EnTite* self) {
-    FUN_0050f550(&self->skelAnime, ENTITE_ANIM_00069C);
-    self->actionFunc = func_80894454;
 }
 
 static void func_8089452C(EnTite* self, PlayState* play) {

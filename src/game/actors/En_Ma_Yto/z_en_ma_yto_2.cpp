@@ -90,11 +90,6 @@ void EnMaYto_DinnerStartDialogue(EnMaYto* self, PlayState* play) {
     }
 }
 
-static void EnMaYto_SetFaceExpression(EnMaYto* self, s16 overrideEyeTexIndex, s16 mouthIndex) {
-    self->overrideEyeTexIndex = overrideEyeTexIndex;
-    self->mouthTexIndex = mouthIndex;
-}
-
 #ifdef NON_MATCHING
 // 11 words off: in the first branch the game builds the zero in r2 and passes it on as is (r1 copied from it); armcc
 // builds it in ip and copies it to both r1 and r2.

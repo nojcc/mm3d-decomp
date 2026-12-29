@@ -27,7 +27,7 @@ struct Unk1D0FC4Element {
 };
 
 // About 141 words off.
-s32 Unk63D0F4::SetText(s32 textId, s32 box) {
+s32 MessageWindow::SetText(s32 textId, s32 box) {
     s8 speeds[] = { 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 3, 1 }; // the printer's speed by language
     MessageMgr* mgr = MessageMgr_Get();
     Unk63D224* set = (Unk63D224*)mgr->messageSet;
@@ -38,11 +38,11 @@ s32 Unk63D0F4::SetText(s32 textId, s32 box) {
     unk_410 = 0;
     choiceIndex = 0;
     for (i = 0; i < 5; i++) {
-        UiWidgetPlace_SetVisible(&((UiWidget*)digits[i])->place, false);
+        UiWidgetPlace_SetVisible(&digits[i]->place, false);
     }
-    UiWidget_SetVisible(&((UiWidget*)itemIcon)->place, false);
-    UiWidget_SetVisible(&((UiWidget*)branchArrow)->place, false);
-    UiWidget_SetVisible(&((UiWidget*)digitsBase)->place, false);
+    UiWidget_SetVisible(&itemIcon->place, false);
+    UiWidget_SetVisible(&branchArrow->place, false);
+    UiWidget_SetVisible(&digitsBase->place, false);
 
     this->textId = textId;
     FUN_001d86a4(mgr, printer.unk_40);

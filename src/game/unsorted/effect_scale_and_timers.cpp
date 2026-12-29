@@ -16,7 +16,6 @@ typedef struct Unk4C9B2C {
     /* 0x054 */ s16 unk_54;
     /* 0x056 */ s16 unk_56;
 } Unk4C9B2C;
-#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
 
 extern "C" {
 

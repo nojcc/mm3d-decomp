@@ -22,7 +22,7 @@ void SeqPlayerMgr::FUN_00239034(u32 seqId, s32 arg1, s32 arg2) {
     if (players[SEQ_PLAYER_BGM_MAIN].seqId == 0x100001B) {
         fadeFrames = 2;
 
-        Unk1B38E8Link link((u32*)&handles[SEQ_PLAYER_BGM_MAIN]);
+        Unk1B38E8Link link(&handles[SEQ_PLAYER_BGM_MAIN]);
 
         link.Fade(0.0001f, 2);
     }
@@ -54,7 +54,7 @@ void SeqPlayerMgr::FUN_00239034(u32 seqId, s32 arg1, s32 arg2) {
         players[SEQ_PLAYER_BGM_MAIN].unk_00 = 2;
     }
 
-    Unk1B38E8Link link((u32*)&handles[SEQ_PLAYER_FANFARE]);
+    Unk1B38E8Link link(&handles[SEQ_PLAYER_FANFARE]);
 
     if (arg2 != -1) {
         link.FUN_001d09bc(arg2, 0.0f, 0);

@@ -7,8 +7,6 @@
  */
 #include "game/actors/Obj_Kibako2/z_obj_kibako2.h"
 
-#define NA_SE_EN_STALGOLD_ROLL 0x1000642
-
 extern "C" {
 
 #ifdef NON_MATCHING

@@ -46,15 +46,6 @@ s32 EnMaYto_HasSpokenToPlayer(void) {
     return false;
 }
 
-static void EnMaYto_SetFaceExpression(EnMaYto* self, s16 overrideEyeTexIndex, s16 mouthIndex) {
-    self->overrideEyeTexIndex = overrideEyeTexIndex;
-    self->mouthTexIndex = mouthIndex;
-}
-
-static void EnMaYto_SetupPostMilkRunWaitDialogueEnd(EnMaYto* self) {
-    self->actionFunc = EnMaYto_PostMilkRunWaitDialogueEnd;
-}
-
 static void EnMaYto_SetupAfterMilkRunDialogueHandler(EnMaYto* self) {
     self->actionFunc = EnMaYto_AfterMilkRunDialogueHandler;
 }

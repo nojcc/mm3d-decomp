@@ -108,8 +108,6 @@ void EnKaizoku_Slash(EnKaizoku* self, PlayState* play);
 
 #define KAIZOKU_TALK_PLAYER_DEFEAT 3
 
-#define SUB_CAM_ID_DONE 0
-
 #define NA_SE_EN_LAST2_SHOUT 0x1000621   // SFX_FLAG folded in
 #define NA_SE_EN_PIRATE_BREATH 0x100061F // SFX_FLAG folded in
 #define NA_SE_EN_PIRATE_DEAD 0x1000602
@@ -132,6 +130,25 @@ void EnKaizoku_SpinAttack(EnKaizoku* self, PlayState* play);      // 0x37D658
 void EnKaizoku_Ready(EnKaizoku* self, PlayState* play);       // 0x56AFB0
 void EnKaizoku_SpinDodge(EnKaizoku* self, PlayState* play);   // 0x53ADAC
 void EnKaizoku_RollForward(EnKaizoku* self, PlayState* play); // 0x2A7CEC
+
+static void EnKaizoku_SetupSlashInline(EnKaizoku* self) {
+    EnKaizoku_ChangeAnim(self, KAIZOKU_ANIM_SLASH_ATTCK);
+    self->swordCollider.base.atFlags &= ~AT_BOUNCED;
+    self->actor.speed = 0.0f;
+    self->spinAttackState = 0;
+    AudioSfx_StopByPosAndId(&self->actor.world.pos, NA_SE_EN_PIRATE_BREATH);
+    self->action = KAIZOKU_ACTION_SLASH;
+    self->actionFunc = EnKaizoku_Slash;
+}
+
+static void EnKaizoku_SetupSpinAttack(EnKaizoku* self) {
+    EnKaizoku_ChangeAnim(self, KAIZOKU_ANIM_SPIN_ATTACK);
+    self->swordCollider.base.atFlags &= ~(AT_BOUNCED | AT_HIT);
+    self->actor.speed = 0.0f;
+    self->spinAttackState = 0;
+    self->action = KAIZOKU_ACTION_SPIN_ATTACK;
+    self->actionFunc = EnKaizoku_SpinAttack;
+}
 
 #ifdef __cplusplus
 }

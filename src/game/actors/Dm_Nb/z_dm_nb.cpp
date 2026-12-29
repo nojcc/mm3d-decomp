@@ -8,8 +8,6 @@
 
 extern "C" {
 
-#define CS_CMD_ACTOR_CUE_562 0x232
-
 typedef enum {
     /* 0 */ DMNB_ANIM_0,
     /* 1 */ DMNB_ANIM_MAX

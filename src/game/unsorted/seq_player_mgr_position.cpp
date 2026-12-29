@@ -7,7 +7,7 @@
 #include "unk_1b38e8.h"
 
 s32 SeqPlayerMgr::FUN_005a9954(s32 index) {
-    Unk1B38E8Link link((u32*)&handles[index]);
+    Unk1B38E8Link link(&handles[index]);
 
     return link.object != NULL ? FUN_00180404(link.object) : -1;
 }

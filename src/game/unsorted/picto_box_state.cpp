@@ -4,8 +4,6 @@
 #include "global.h"
 #include "unk_68d300.h"
 
-#define PICTO_BOX_STATE_SETUP_PHOTO 2
-
 extern "C" bool FUN_0017697c(void) {
     return D_0068D300.pictoState >= PICTO_BOX_STATE_SETUP_PHOTO;
 }

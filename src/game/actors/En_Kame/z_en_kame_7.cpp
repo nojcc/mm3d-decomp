@@ -7,15 +7,6 @@
 
 extern "C" {
 
-static void EnKame_SetupStruggle(EnKame* self) {
-    FUN_00515538(&self->snapperSkelAnime, ENKAME_ANIM_WIGGLE_LEGS, -3.0f);
-    self->actor.speed = 0.0f;
-    self->collider.base.acFlags |= AC_ON;
-    self->collider.base.acFlags &= ~AC_HARD;
-    self->collider.base.colMaterial = COL_MATERIAL_HIT6;
-    self->actionFunc = EnKame_Struggle;
-}
-
 void EnKame_Damaged(EnKame* self, PlayState* play) {
     if (SkelAnime_Update(&self->snapperSkelAnime)) {
         EnKame_SetupStruggle(self);

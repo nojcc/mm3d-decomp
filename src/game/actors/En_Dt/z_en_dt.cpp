@@ -219,21 +219,6 @@ void EnDt_TriggerMeetingNotebookEvent(EnDt* self, PlayState* play) {
     }
 }
 
-static void EnDt_UpdateHeadRotate(EnDt* self) {
-    s32 yaw = ABS_ALT(BINANG_SUB(self->actor.yawTowardsPlayer, self->actor.world.rot.y));
-
-    self->headRotTarget.y = 0;
-    if (yaw < 0x4E20) {
-        self->headRotTarget.y = BINANG_SUB(self->actor.yawTowardsPlayer, self->actor.world.rot.y);
-
-        if (self->headRotTarget.y > 0x2710) {
-            self->headRotTarget.y = 0x2710;
-        } else if (self->headRotTarget.y < -0x2710) {
-            self->headRotTarget.y = -0x2710;
-        }
-    }
-}
-
 void FUN_00442cb0(EnDt* self, PlayState* play) {
     EnDt_UpdateHeadRotate(self);
 

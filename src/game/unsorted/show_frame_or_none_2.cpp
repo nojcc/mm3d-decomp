@@ -6,16 +6,16 @@
 
 typedef struct Unk5F28C4 {
     /* 0x000 */ char unk_000[0x234];
-    /* 0x234 */ void* player;
+    /* 0x234 */ UiAnimPlayer* player;
     /* 0x238 */ char unk_238[0x50];
-    /* 0x288 */ void* anim;
+    /* 0x288 */ UiAnim* anim;
 } Unk5F28C4;
 
 typedef struct Unk5F0920 {
     /* 0x000 */ char unk_000[0x248];
-    /* 0x248 */ void* player;
+    /* 0x248 */ UiAnimPlayer* player;
     /* 0x24C */ char unk_24C[0x58];
-    /* 0x2A4 */ void* anim;
+    /* 0x2A4 */ UiAnim* anim;
 } Unk5F0920;
 
 extern "C" {

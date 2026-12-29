@@ -7,15 +7,6 @@
 
 extern "C" {
 
-static void func_80BFE65C(EnBomjima* self) {
-    self->unk_2BC = 0;
-    self->unk_2C0 = 0;
-    self->unk_2BE = 0;
-    self->unk_2A2 = 0;
-    self->unk_290 = 0;
-    self->unk_29A = 0;
-}
-
 void func_80C00234(EnBomjima* self) {
     EnBomjima_ChangeAnim(self, ENBOMJIMA_ANIM_TALK_HANDS_ON_HIPS, 1.0f);
     self->collider.dim.radius = 15.0f;

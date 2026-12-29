@@ -11,7 +11,7 @@ extern "C" {
 
 void FUN_005f9bd8(Unk5F9BD8* self) {
     if (!self->player->playing) {
-        FUN_001c1184((struct Unk1C1184*)self->player);
+        FUN_001c1184(self->player);
         UiAnimPlayer_SetFrame(self->player, 0.0f);
     }
 }

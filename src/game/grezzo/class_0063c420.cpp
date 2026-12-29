@@ -46,7 +46,7 @@ static inline u16 SlotOf(u8 index) {
 }
 
 bool FUN_005f78b4(Unk63C420* self, bool pressed, bool held, bool arg3, f32 step, f32 x, f32 y) {
-    void* table = FUN_00169074();
+    struct Unk63C7E4* table = FUN_00169074();
     bool result = arg3;
 
     for (s32 i = 0; i < 14; i++) {

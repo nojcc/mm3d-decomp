@@ -36,7 +36,7 @@ void FUN_0017e974(Unk63C974* self, s32 textId) {
 void Unk63C974::vfunc_1C(void* arg) {
     s32 i;
 
-    player = (UiAnimPlayer*)UiLayout_FindPlayer(this, "main");
+    player = UiLayout_FindPlayer(this, "main");
     for (i = 0; i < 4; i++) {
         anims[i] = UiLayout_FindAnim(this, D_00656480[i]);
     }

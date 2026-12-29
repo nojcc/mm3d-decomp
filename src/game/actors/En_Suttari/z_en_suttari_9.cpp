@@ -8,25 +8,6 @@
 
 extern "C" {
 
-static s16 EnSuttari_GetDistSqAndOrient(Path* path, s32 index, Vec3f* pos, f32* distSq) {
-    Vec3s* points;
-    f32 diffX;
-    f32 diffZ;
-
-    if (path != NULL) {
-        points = (Vec3s*)Lib_SegmentedToVirtual(path->points);
-        points = &points[index];
-        diffX = points->x - pos->x;
-        diffZ = points->z - pos->z;
-    } else {
-        diffX = 0.0f;
-        diffZ = 0.0f;
-    }
-
-    *distSq = SQ(diffX) + SQ(diffZ);
-    return RAD_TO_BINANG(Math_Atan2F_XY(diffZ, diffX));
-}
-
 static s32 EnSuttari_HasReachedPointReverse(EnSuttari* self, Path* path, s32 pointIndex) {
     Vec3s* points = (Vec3s*)Lib_SegmentedToVirtual(path->points);
     s32 count = path->count;

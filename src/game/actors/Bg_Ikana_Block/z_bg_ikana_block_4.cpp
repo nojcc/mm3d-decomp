@@ -14,21 +14,6 @@ extern "C" {
 // 30 words off, one short. The game copies this into r6 (mov r6, r4) and addresses the block through r6; armcc keeps
 // r4. The floor test also loads unk_220 and world.pos.y in the other order, as in func_80B7F290.
 
-static s32 func_80B7EDC4(BgIkanaBlock* self, PlayState* play) {
-    Vec3f pos;
-    s32 bgId;
-
-    CopyF32(&pos.x, &self->dyna.actor.world.pos.x);
-    pos.y = self->dyna.actor.world.pos.y + self->unk_220 + 40.0f;
-    CopyF32(&pos.z, &self->dyna.actor.world.pos.z);
-
-    self->dyna.actor.floorHeight =
-        BgCheck_EntityRaycastFloor5_2(play, &play->colCtx, &self->dyna.actor.floorPoly, &bgId, &self->dyna.actor, &pos);
-    self->dyna.actor.floorBgId = bgId;
-
-    return ((self->dyna.actor.world.pos.y + self->unk_220) - self->dyna.actor.floorHeight) < 2.0f;
-}
-
 static s32 func_80B7EE70(BgIkanaBlock* self, PlayState* play) {
     if (func_80B7EDC4(self, play)) {
         self->dyna.actor.world.pos.y = self->dyna.actor.floorHeight - self->unk_220;

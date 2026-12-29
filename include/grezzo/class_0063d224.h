@@ -6,6 +6,7 @@
 
 #include "global.h"
 #include "grezzo/class_0063d460.h"
+#include "grezzo/message_element_list.h"
 #include "grezzo/message_elements.h"
 #include "grezzo/unk_encoding.h"
 
@@ -22,13 +23,6 @@ struct UnkMessageParser {
     /* 0x08 */ u8 unk_08;
     /* 0x0C */ UnkEncodedString text; // what is left of it
 }; // size = 0x18
-
-// The first base of Unk63D224 and of Unk63D570 (include/grezzo/class_0063d570.h): a list of message elements.
-struct Unk63D224List {
-    virtual s32 vfunc_00();            // [0] how many
-    virtual void* vfunc_04(s32 index); // [1] one of them
-    virtual ~Unk63D224List();          // [2], [3]
-}; // size = 0x4
 
 // The second base. Its slots come after the list's four in Unk63D224's own vtable, so each is named by its offset
 // there. The addresses are the ones in Unk63D224's second vtable: its overrides, entered with this at +4.

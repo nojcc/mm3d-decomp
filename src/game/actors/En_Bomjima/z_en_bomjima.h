@@ -9,7 +9,6 @@
 extern "C" {
 #endif
 
-#define OBJECT_CS_LIMB_MAX 17
 #define BOMBER_ANIM_IDLE ((struct AnimationHeader*)18) // mm's gBomberIdleAnim, an index in MM3D
 
 #define ENBOMJIMA_GET_F(thisx) ((thisx)->params & 0xF)
@@ -20,15 +19,8 @@ extern "C" {
 #define WEEKEVENTREG_11_04 PACK_WEEKEVENTREG_FLAG(11, 0x04)
 #define WEEKEVENTREG_11_08 PACK_WEEKEVENTREG_FLAG(11, 0x08)
 #define WEEKEVENTREG_11_10 PACK_WEEKEVENTREG_FLAG(11, 0x10)
-#define WEEKEVENTREG_73_10 PACK_WEEKEVENTREG_FLAG(73, 0x10)
-#define WEEKEVENTREG_76_01 PACK_WEEKEVENTREG_FLAG(76, 0x01)
-#define WEEKEVENTREG_76_02 PACK_WEEKEVENTREG_FLAG(76, 0x02)
-#define WEEKEVENTREG_76_04 PACK_WEEKEVENTREG_FLAG(76, 0x04)
-#define WEEKEVENTREG_76_08 PACK_WEEKEVENTREG_FLAG(76, 0x08)
-#define WEEKEVENTREG_76_10 PACK_WEEKEVENTREG_FLAG(76, 0x10)
 #define WEEKEVENTREG_77_02 PACK_WEEKEVENTREG_FLAG(77, 0x02)
 #define WEEKEVENTREG_85_01 PACK_WEEKEVENTREG_FLAG(85, 0x01)
-#define WEEKEVENTREG_85_02 PACK_WEEKEVENTREG_FLAG(85, 0x02)
 
 struct EnBomjima;
 
@@ -117,6 +109,15 @@ void func_80C00234(EnBomjima* self);                                      // 0x3
 void func_80BFF52C(EnBomjima* self, PlayState* play);                     // 0x4C4084
 void func_80BFF6CC(EnBomjima* self, PlayState* play);                     // 0x4ADC74
 void func_80C00284(EnBomjima* self, PlayState* play);                     // 0x568880
+
+static inline void func_80BFE65C(EnBomjima* self) {
+    self->unk_2BC = 0;
+    self->unk_2C0 = 0;
+    self->unk_2BE = 0;
+    self->unk_2A2 = 0;
+    self->unk_290 = 0;
+    self->unk_29A = 0;
+}
 
 #ifdef __cplusplus
 }

@@ -16,7 +16,7 @@ struct Unk63C2B8 : Unk63C814 {
     virtual void vfunc_28(s32 index, s32 arg); // [10] 0x5F3E54
     virtual void vfunc_2C();                   // [11] 0: --vfe removed it
 
-    /* 0x170 */ void* slots[2];
+    /* 0x170 */ UiWidget* slots[2];
     /* 0x178 */ u8 unk_178;
 };
 

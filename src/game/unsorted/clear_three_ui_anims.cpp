@@ -5,9 +5,9 @@
 
 typedef struct Unk5F1754 {
     /* 0x0 */ char unk_0[0x230];
-    /* 0x230 */ void* playerA;
-    /* 0x234 */ void* playerC;
-    /* 0x238 */ void* playerB;
+    /* 0x230 */ UiAnimPlayer* playerA;
+    /* 0x234 */ UiAnimPlayer* playerC;
+    /* 0x238 */ UiAnimPlayer* playerB;
     /* 0x23C */ char unk_23C[0xA2];
     /* 0x2DE */ u8 unk_2DE;
 } Unk5F1754;

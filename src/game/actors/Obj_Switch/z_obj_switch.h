@@ -103,6 +103,31 @@ void FUN_0046758c(Actor* thisx, PlayState* play);                        // 0x46
 
 extern ObjSwitchDrawFunc sObjSwitchDrawFuncs[]; // 0x0068C5C8, mm's drawFunc, by the switch's type
 
+static inline void ObjSwitch_CrystalUpdateTimer(ObjSwitch* self) {
+    self->crystalAnimTimer++;
+}
+
+static inline void ObjSwitch_StopCutscene(Actor* thisx) {
+    ObjSwitch* self = (ObjSwitch*)thisx;
+
+    if (self->isPlayingCutscene) {
+        CutsceneManager_Stop(self->dyna.actor.csId);
+        self->isPlayingCutscene = false;
+    }
+}
+
+static inline void ObjSwitch_PlayFootSwitchSfx(ObjSwitch* self) {
+    if (self->sfxTimer <= 0) {
+        Actor_PlaySfx(&self->dyna.actor, NA_SE_EV_FOOT_SWITCH);
+    }
+}
+
+static inline void ObjSwitch_PlayDiamondSwitchSfx(ObjSwitch* self) {
+    if (self->sfxTimer <= 0) {
+        Actor_PlaySfx(&self->dyna.actor, NA_SE_EV_DIAMOND_SWITCH);
+    }
+}
+
 #ifdef __cplusplus
 }
 #endif

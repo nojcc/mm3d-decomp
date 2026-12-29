@@ -13,7 +13,7 @@ struct Unk63C644 : Unk63C814 {
     virtual void vfunc_1C(void* arg); // [7] 0x5F9C0C
 
     /* 0x170 */ u8 ready; // set by vfunc_1C
-    /* 0x174 */ void* player;
+    /* 0x174 */ UiAnimPlayer* player;
 };
 
 #endif

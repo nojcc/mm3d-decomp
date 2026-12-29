@@ -42,11 +42,11 @@ void UiDialogLayout::vfunc_1C(void* arg) {
 
     Unk63C814::vfunc_1C(arg);
     for (i = 0; i < 6; i++) {
-        buttons[i] = (UiDialogButton*)((UiWidget*)UiLayout_FindWidget(this, D_006564D8[i]))->layout;
+        buttons[i] = (UiDialogButton*)(UiLayout_FindWidget(this, D_006564D8[i]))->layout;
         buttons[i]->handler = this;
     }
     for (i = 0; i < 3; i++) {
-        players[i] = (UiAnimPlayer*)UiLayout_FindPlayer(this, D_006564F0[i]);
+        players[i] = UiLayout_FindPlayer(this, D_006564F0[i]);
     }
     for (i = 0; i < 22; i++) {
         anims[i] = UiLayout_FindAnim(this, D_006564FC[i]);
@@ -54,8 +54,8 @@ void UiDialogLayout::vfunc_1C(void* arg) {
     unk_214 = 0;
     unk_215 = 0;
     unk_178 = FUN_0012cae0(this, "e_message");
-    touchRect = (UiWidget*)UiLayout_FindWidget(this, "window_touch_rect_n");
-    cursor = (UiWidget*)UiLayout_FindWidget(this, "cursor_g");
+    touchRect = UiLayout_FindWidget(this, "window_touch_rect_n");
+    cursor = UiLayout_FindWidget(this, "cursor_g");
     UiAnimPlayer_Play(players[0], anims[0], 0, 0.0f);
     FUN_00161958(players[0]);
     UiAnimPlayer_Play(players[2], anims[8], 1, 0.0f);

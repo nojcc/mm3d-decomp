@@ -9,13 +9,6 @@
 
 extern "C" {
 
-static bool BgIkanaShutter_AllSwitchesPressed(BgIkanaShutter* self, PlayState* play) {
-    return Flags_GetSwitch(play, BGIKANASHUTTER_GET_SWITCH_FLAG(&self->dyna.actor)) &&
-           Flags_GetSwitch(play, BGIKANASHUTTER_GET_SWITCH_FLAG(&self->dyna.actor) + 1) &&
-           Flags_GetSwitch(play, BGIKANASHUTTER_GET_SWITCH_FLAG(&self->dyna.actor) + 2) &&
-           Flags_GetSwitch(play, BGIKANASHUTTER_GET_SWITCH_FLAG(&self->dyna.actor) + 3);
-}
-
 void func_80BD5844(BgIkanaShutter* self, PlayState* play) {
     if (BgIkanaShutter_AllSwitchesPressed(self, play)) {
         CopyF32(&self->dyna.actor.world.pos.y, &self->dyna.actor.home.pos.y);

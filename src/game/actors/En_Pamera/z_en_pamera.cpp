@@ -101,11 +101,6 @@ void func_80BD9938(EnPamera* self) {
     self->actionFunc = func_80BD994C;
 }
 
-static void func_80BD93CC(EnPamera* self, s16 arg1, s16 arg2) {
-    self->unk_310 = arg1;
-    self->unk_314 = arg2;
-}
-
 static void func_80BD9A9C(EnPamera* self) {
     self->actionFunc = EnPamera_HandleDialogue;
 }

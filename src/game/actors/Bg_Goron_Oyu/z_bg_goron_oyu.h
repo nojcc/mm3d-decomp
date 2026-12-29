@@ -25,8 +25,6 @@ typedef struct BgGoronOyu {
     /* 0x22E */ u16 unk_17E; // mm's name, after its offset there
 } BgGoronOyu;
 
-#define NA_SE_EV_WATER_LEVEL_DOWN 0x10002B4 // SFX_FLAG folded in
-
 extern Vec3f D_80B40780; // 0x0076F624, func_80B40160's static sound position
 
 void func_80B400C8(BgGoronOyu* self, PlayState* play); // 0x389B54

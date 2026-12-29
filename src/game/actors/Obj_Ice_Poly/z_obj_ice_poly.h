@@ -30,8 +30,6 @@ typedef struct ObjIcePoly {
 #define OBJICEPOLY_GET_SCALE(thisx) (((thisx)->params) & 0xFF)
 #define OBJICEPOLY_SWITCH_FLAG_NONE 0xFF
 
-#define WEEKEVENTREG_CLEARED_SNOWHEAD_TEMPLE PACK_WEEKEVENTREG_FLAG(33, 0x80)
-
 void ObjIcePoly_Init(Actor* thisx, PlayState* play);    // 0x465C6C
 void func_80931A38(ObjIcePoly* self, PlayState* play);  // 0x570634
 void ObjIcePoly_Destroy(Actor* thisx, PlayState* play); // 0x465EBC

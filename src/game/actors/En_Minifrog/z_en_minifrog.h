@@ -45,6 +45,11 @@ void EnMinifrog_ContinueChoirCutscene(EnMinifrog* self, PlayState* play); // 0x4
 void EnMinifrog_YellowFrogDialog(EnMinifrog* self, PlayState* play);      // 0x383B18
 void EnMinifrog_SetupNextFrogChoir(EnMinifrog* self, PlayState* play);    // 0x383910
 
+static inline void EnMinifrog_TurnToMissingFrog(EnMinifrog* self) {
+    Math_ScaledStepToS(&self->actor.shape.rot.y, self->actor.home.rot.y, 0x400);
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+}
+
 #ifdef __cplusplus
 }
 #endif

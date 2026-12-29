@@ -12,42 +12,21 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// About 36 words off.
-typedef struct Unk1983F8Entry {
-    /* 0x00 */ Unk1D7194* model;
-    /* 0x04 */ void* cmb;
-    /* 0x08 */ void* cmbModel;
-    /* 0x0C */ Unk79CEC0* lists[3];
-    /* 0x18 */ Unk63C030* drawers[3];
-    /* 0x24 */ Unk1F202C* samplers[3];
-} Unk1983F8Entry; // size = 0x30
-
-typedef struct Unk1983F8Group {
-    /* 0x00 */ Unk1983F8Entry entries[3];
-    /* 0x90 */ char unk_90[0x60];
-} Unk1983F8Group; // size = 0xF0
-
-typedef struct Unk1983F8 {
-    /* 0x000 */ char unk_000[0x8];
-    /* 0x008 */ Unk1983F8Group groups[1];
-} Unk1983F8;
-
-void FUN_001983f8(void* thisx, void* arg, s32 index, u8 count, s32 textureIndex, s32 cmbIndex) {
+// About 34 words off.
+void FUN_001983f8(Unk169AEC* self, ZARInfo* zarInfo, s32 index, u8 count, s32 textureIndex, s32 cmbIndex) {
     static const u32 sListDesc[3] = { 0, 1, 2 };
     static const u32 sDrawerList[3] = { 0, 1, 2 };
     static const u32 sListTexture[3] = { 0, 1, 1 };
-    Unk1983F8* self = (Unk1983F8*)thisx;
-    ZARInfo* zarInfo = (ZARInfo*)arg;
-    Unk1983F8Entry* entries = self->groups[index].entries;
+    Unk169AECPart* entries = self->groups[index].parts;
     u32 heap = FUN_001df8b8();
     u32 i;
     u32 j;
 
     for (i = 0; i < count; i++) {
-        Unk1983F8Entry* entry = &entries[i];
+        Unk169AECPart* entry = &entries[i];
 
-        entry->model = new (FUN_001df978(D_0072F7F0, sizeof(Unk1D7194), LOC_Luminary_cpp_463)) Unk1D7194();
-        entry->model->unk_000 = FUN_001da234();
+        entry->unk_00 = new (FUN_001df978(D_0072F7F0, sizeof(Unk1D7194), LOC_Luminary_cpp_463)) Unk1D7194();
+        entry->unk_00->unk_000 = FUN_001da234();
 
         for (j = 0; j <= 2; j++) {
             Unk63BADC* texture;
@@ -71,27 +50,27 @@ void FUN_001983f8(void* thisx, void* arg, s32 index, u8 count, s32 textureIndex,
 
         for (j = 0; j <= 2; j++) {
             if (j != 1) {
-                entry->drawers[j] = FUN_00167120(heap, entry->lists[sDrawerList[j]], entry->model, 1);
+                entry->unk_18[j] = FUN_00167120(heap, entry->lists[sDrawerList[j]], entry->unk_00, 1);
             } else {
-                entry->drawers[j] = FUN_001fd604(heap, entry->lists[sDrawerList[j]], entry->model, 1);
-                entry->drawers[j]->unk_248 |= 0x80000;
+                entry->unk_18[j] = FUN_001fd604(heap, entry->lists[sDrawerList[j]], entry->unk_00, 1);
+                entry->unk_18[j]->unk_248 |= 0x80000;
             }
         }
 
         entry->cmb = ZARInfo_GetCMBByIndex(zarInfo, cmbIndex + i, 1);
-        entry->cmbModel = FUN_001fd6f4(FUN_001f19e8(), entry->cmb, entry->model);
+        entry->model = FUN_001fd6f4(FUN_001f19e8(), entry->cmb, entry->unk_00);
     }
 
     for (; i < 3; i++) {
-        entries[i].model = NULL;
+        entries[i].unk_00 = NULL;
         entries[i].cmb = NULL;
-        entries[i].cmbModel = NULL;
+        entries[i].model = NULL;
         entries[i].lists[0] = NULL;
         entries[i].lists[1] = NULL;
         entries[i].lists[2] = NULL;
-        entries[i].drawers[0] = NULL;
-        entries[i].drawers[1] = NULL;
-        entries[i].drawers[2] = NULL;
+        entries[i].unk_18[0] = NULL;
+        entries[i].unk_18[1] = NULL;
+        entries[i].unk_18[2] = NULL;
         entries[i].samplers[0] = NULL;
         entries[i].samplers[1] = NULL;
         entries[i].samplers[2] = NULL;

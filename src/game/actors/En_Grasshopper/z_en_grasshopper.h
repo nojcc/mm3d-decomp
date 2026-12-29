@@ -97,8 +97,7 @@ typedef enum EnGrasshopperBankState {
     /* 1 */ DRAGONFLY_BANK_STATE_DONE
 } EnGrasshopperBankState;
 
-#define NA_SE_EN_BATTA_FLY 0x1000508       // SFX_FLAG folded in
-#define NA_SE_EV_BOMB_DROP_WATER 0x100026D // MM3D's id
+#define NA_SE_EN_BATTA_FLY 0x1000508 // SFX_FLAG folded in
 
 // mm's sAnimations and sAnimationModes, by DRAGONFLY_ANIM_*.
 extern struct AnimationHeader* sEnGrasshopperAnimations[]; // 0x0067844C, mm's sAnimations; the animations by index

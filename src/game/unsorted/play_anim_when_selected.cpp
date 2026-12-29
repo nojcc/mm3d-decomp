@@ -5,8 +5,8 @@
 
 typedef struct Unk5B3D84 {
     /* 0x000 */ char unk_000[0x5C4];
-    /* 0x5C4 */ void* player;
-    /* 0x5C8 */ void* anims[3];
+    /* 0x5C4 */ UiAnimPlayer* player;
+    /* 0x5C8 */ UiAnim* anims[3];
 } Unk5B3D84;
 
 extern "C" {

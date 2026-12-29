@@ -8,18 +8,6 @@
 
 extern "C" {
 
-static s32 func_80B83D04(BgDblueWaterfall* self, PlayState* play) {
-    s32 phi_v1;
-    s32 sp18 = BGDBLUEWATERFALL_GET_100(&self->actor);
-
-    if (Flags_GetSwitch(play, BGDBLUEWATERFALL_GET_SWITCH_FLAG(&self->actor))) {
-        phi_v1 = true;
-    } else {
-        phi_v1 = false;
-    }
-    return phi_v1 ^ sp18;
-}
-
 static s32 func_80B83D58(Actor* thisx, PlayState* play) {
     BgDblueWaterfall* self = (BgDblueWaterfall*)thisx;
 

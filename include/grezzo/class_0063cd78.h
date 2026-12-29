@@ -16,8 +16,8 @@ struct Unk63CD78 : Unk63CAA0 {
     virtual void vfunc_34();          //
     virtual void vfunc_38();          //
 
-    /* 0x1C0 */ void* player;
-    /* 0x1C4 */ void* anims[4];
+    /* 0x1C0 */ UiAnimPlayer* player;
+    /* 0x1C4 */ UiAnim* anims[4];
 }; // size = 0x1D4
 
 #endif

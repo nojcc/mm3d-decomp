@@ -5,9 +5,7 @@
 
 extern "C" {
 
-void UiAnimPlayer_Play(void* player, void* anim, s32 mode, f32 frame) {
-    UiAnimPlayer* self = (UiAnimPlayer*)player;
-
+void UiAnimPlayer_Play(UiAnimPlayer* self, UiAnim* anim, s32 mode, f32 frame) {
     self->anim = anim;
     self->mode = mode;
     UiAnimPlayer_SetFrame(self, frame);
@@ -17,9 +15,7 @@ void UiAnimPlayer_Play(void* player, void* anim, s32 mode, f32 frame) {
     self->unk_0A = true;
 }
 
-void UiAnimPlayer_SetAnim(void* player, void* anim) {
-    UiAnimPlayer* self = (UiAnimPlayer*)player;
-
+void UiAnimPlayer_SetAnim(UiAnimPlayer* self, UiAnim* anim) {
     self->anim = anim;
     UiAnimPlayer_SetFrame(self, self->frame);
     if (self->anim == NULL) {
@@ -28,9 +24,7 @@ void UiAnimPlayer_SetAnim(void* player, void* anim) {
     self->unk_0A = true;
 }
 
-void FUN_0019294c(void* player) {
-    UiAnimPlayer* self = (UiAnimPlayer*)player;
-
+void FUN_0019294c(UiAnimPlayer* self) {
     UiAnimPlayer_SetFrame(self, 0.0f);
     self->playing = false;
     self->unk_0A = true;

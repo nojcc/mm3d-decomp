@@ -8,11 +8,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// 4 words off: the game compares the cutscene's frame another way (0x332630).
-static void BgDyYoseizo_Bob(BgDyYoseizo* self, PlayState* play) {
-    self->actor.shape.yOffset = Math_SinS(play->gameplayFrames * 2.0f / 3.0f * 1000) * 15.0f;
-}
-
 void func_80A0B290(BgDyYoseizo* self, PlayState* play) {
     s32 csId;
 

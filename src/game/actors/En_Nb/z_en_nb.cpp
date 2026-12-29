@@ -76,8 +76,6 @@ void func_80BC0800(EnNb* self) {
 // into one and of 0xF3, and the timer is 30 (mm's 20).
 #define EVENTINF_42 0x42
 #define EVENTINF_43 0x43
-#define CHECK_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] & (1 << ((flag) & 0xF)))
-#define CLEAR_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] &= (u8) ~(1 << ((flag) & 0xF)))
 
 void func_80BC0EAC(EnNb* self, PlayState* play) {
     if (MsgEvent_RunScript(&self->actor, play, self->msgScript, self->msgScriptCallback, &self->msgScriptPos)) {

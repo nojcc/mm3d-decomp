@@ -10,24 +10,6 @@
 
 extern "C" {
 
-static void func_8099223C(EnWf* self) {
-    self->collider2.base.acFlags &= ~AC_ON;
-    FUN_00515538(&self->skelAnime, EN_WF_ANIM_BACKFLIP, -3.0f);
-    self->unk_2A0 = 0;
-    self->actor.speed = -6.0f;
-    self->actor.shape.rot.y = self->actor.yawTowardsPlayer;
-    self->actor.world.rot.y = self->actor.yawTowardsPlayer;
-    Actor_PlaySfx(&self->actor, NA_SE_EN_TEKU_JUMP);
-    self->actionFunc = FUN_002f7d0c;
-}
-
-static void func_80990E4C(EnWf* self, PlayState* play) {
-    if (FUN_004cfac0(&self->skelAnime, 1.0f, 2.0f / 3) && (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
-        func_80990C6C(self, play, 2);
-        Actor_PlaySfx(&self->actor, NA_SE_EN_WOLFOS_WALK);
-    }
-}
-
 void func_8099149C(EnWf* self, PlayState* play) {
     f32 sp2C;
     s32 sp28;

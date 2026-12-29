@@ -52,13 +52,6 @@ s32 func_80A24954(ObjIceblock* self, PlayState* play) {
     return sp27 != self->unk_2B0;
 }
 
-static void func_80A2541C(ObjIceblock* self, PlayState* play) {
-    Player* player = GET_PLAYER(play);
-
-    player->stateFlags2 &= ~PLAYER_STATE2_10;
-    self->dyna.pushForce = 0.0f;
-}
-
 void func_80A25C70(ObjIceblock* self, PlayState* play) {
     if (FUN_0048e104(self) != -1) {
         func_80A2541C(self, play);

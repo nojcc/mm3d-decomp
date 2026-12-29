@@ -7,9 +7,6 @@
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_Elfgrp/z_en_elfgrp.h"
 
-#define STRAY_FAIRY_PARAMS(flag, nonDungeonArea, type) \
-    ((((flag) & 0x7F) << 9) | (((nonDungeonArea) & 7) << 6) | ((type) & 0xF))
-
 extern "C" {
 
 #ifdef NON_MATCHING

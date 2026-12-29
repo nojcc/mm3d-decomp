@@ -12,10 +12,6 @@
 
 extern "C" {
 
-static void EnWeatherTag_SetupAction(EnWeatherTag* self, EnWeatherTagActionFunc actionFunc) {
-    self->actionFunc = actionFunc;
-}
-
 static void func_8096689C(EnWeatherTag* self, PlayState* play) {
     Player* player = GET_PLAYER(play);
     f32 distance;

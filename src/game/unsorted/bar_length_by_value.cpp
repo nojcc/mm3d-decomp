@@ -6,6 +6,7 @@
 
 typedef struct Unk5F84D4 {
     /* 0x000 */ UiLayout layout;
+    /* 0x16C */ u32 unk_16C;
     /* 0x170 */ char unk_170[0x4];
     /* 0x174 */ UiWidget* bar;
     /* 0x178 */ UiAnimPlayer* player;

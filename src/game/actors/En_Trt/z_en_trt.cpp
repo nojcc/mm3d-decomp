@@ -90,15 +90,6 @@ void EnTrt_TryToGiveRedPotion(EnTrt* self, PlayState* play) {
 }
 #endif
 
-static u16 EnTrt_GetItemTextId(EnTrt* self) {
-    EnGirlA* item = self->items[self->cursorIndex];
-
-    if ((item->actor.params == SI_POTION_BLUE) && !(self->flags & ENTRT_GIVEN_MUSHROOM)) {
-        return 0x880;
-    }
-    return item->actor.textId;
-}
-
 void EnTrt_LookToShelf(EnTrt* self, PlayState* play) {
     if (self->cutsceneState == ENTRT_CUTSCENESTATE_PLAYING) {
         CutsceneManager_Stop(self->csId);
@@ -257,11 +248,6 @@ void EnTrt_GiveRedPotionForKoume(EnTrt* self, PlayState* play) {
     } else {
         Actor_OfferGetItem(&self->actor, play, GI_POTION_RED_BOTTLE, 300.0f, 300.0f);
     }
-}
-
-static void EnTrt_ResetItemPosition(EnTrt* self) {
-    self->shopItemSelectedTween = 0.0f;
-    EnTrt_PositionSelectedItem(self);
 }
 
 void EnTrt_CanBuy(EnTrt* self, PlayState* play) {

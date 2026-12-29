@@ -7,8 +7,8 @@
 
 UnkWeakRef::~UnkWeakRef() {
     if (obj != NULL) {
-        if (obj->ref == this) {
-            obj->ref = NULL;
+        if (obj->unk_114 == this) {
+            obj->unk_114 = NULL;
         }
         if (obj != NULL) {
             obj = NULL;

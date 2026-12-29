@@ -293,11 +293,11 @@ void EnInsect_RunFromPlayer(EnInsect* self, PlayState* play) {
                            2000);
     } else if (playerIsClose) {
         yaw = BINANG_ROT180(self->actor.yawTowardsPlayer);
-        if ((N64_FRAMES(play->frames) & 0x10) != 0) {
-            if ((N64_FRAMES(play->frames) & 0x20) != 0) {
+        if ((STEP_30FPS(play->frames) & 0x10) != 0) {
+            if ((STEP_30FPS(play->frames) & 0x20) != 0) {
                 yaw += 0x1555;
             }
-        } else if ((N64_FRAMES(play->frames) & 0x20) != 0) {
+        } else if ((STEP_30FPS(play->frames) & 0x20) != 0) {
             yaw -= 0x1555;
         }
 

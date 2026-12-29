@@ -88,11 +88,6 @@ void EnRd_SetupIdle(EnRd* self) {
 }
 #endif
 
-static void EnRd_SetupAttemptPlayerFreeze(EnRd* self) {
-    self->action = EN_RD_ACTION_ATTEMPTING_PLAYER_STUN;
-    self->actionFunc = EnRd_AttemptPlayerFreeze;
-}
-
 static void EnRd_SetupWalkToPlayer(EnRd* self, PlayState* play) {
     f32 endFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_WALK);
 
@@ -373,16 +368,6 @@ void EnRd_Dead(EnRd* self, PlayState* play) {
 }
 
 #ifdef NON_MATCHING
-// EnRd_EndClappingOrSquattingDanceWhenPlayerIsClose, with EnRd_SetupStandUp inlined: 16 words off. The 0 stored into
-// skelAnime.unk_89 and danceEndTimer is kept in r6, where the game sets a register to 0 for each, and the actionFunc
-// stores then merge differently. MM3D ends the dance after 15 frames (mm 10).
-static void EnRd_SetupStandUp(EnRd* self) {
-    self->skelAnime.unk_89 = 0;
-    FUN_00515538(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_STAND_UP, -4.0f);
-    self->action = EN_RD_ACTION_STANDING_UP;
-    self->actionFunc = EnRd_StandUp;
-}
-
 void EnRd_EndClappingOrSquattingDanceWhenPlayerIsClose(EnRd* self, PlayState* play) {
     FUN_004cfab0(&self->skelAnime);
     if ((play->gameplayFrames & 0x5F) == 0) {

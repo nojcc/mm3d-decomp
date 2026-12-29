@@ -26,11 +26,6 @@ void EnHg_ChasePlayerWait(EnHg* self, PlayState* play) {
     }
 }
 
-static void EnHg_SetupWait(EnHg* self) {
-    FUN_0043f6ec(&self->actor, &self->skelAnime, sEnHgAnimationInfo, HG_ANIM_IDLE);
-    self->actionFunc = EnHg_Wait;
-}
-
 void EnHg_HandleCutscene(EnHg* self, PlayState* play) {
     if (Cutscene_IsCueInChannel(play, CS_CMD_ACTOR_CUE_484)) {
         s32 cueChannel = Cutscene_GetCueChannel(play, CS_CMD_ACTOR_CUE_484);

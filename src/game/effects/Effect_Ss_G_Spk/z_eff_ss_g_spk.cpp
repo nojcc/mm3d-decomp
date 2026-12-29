@@ -9,9 +9,6 @@
 #define rScale regs[9]
 #define rScaleStep regs[10]
 
-// x * 2 / 3, rounded half away from zero
-#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
-
 extern "C" {
 
 #ifdef NON_MATCHING

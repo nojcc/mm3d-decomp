@@ -4,7 +4,7 @@
 #ifndef MM3D_CLASS_0063D570_H
 #define MM3D_CLASS_0063D570_H
 
-#include "grezzo/class_0063d224.h"
+#include "grezzo/message_element_list.h"
 
 struct Unk63D570 : Unk63D224List {
     virtual ~Unk63D570();              // [2] and [3] 0

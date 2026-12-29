@@ -5,14 +5,14 @@
 
 typedef struct Unk195D60 {
     /* 0x000 */ char unk_000[0x170];
-    /* 0x170 */ void* anims[4];
-    /* 0x180 */ void* player;
+    /* 0x170 */ UiAnim* anims[4];
+    /* 0x180 */ UiAnimPlayer* player;
 } Unk195D60;
 
 typedef struct Unk5F51E8 {
     /* 0x000 */ char unk_000[0x1A0];
-    /* 0x1A0 */ void* players[10];
-    /* 0x1C8 */ void* anims[10];
+    /* 0x1A0 */ UiAnimPlayer* players[10];
+    /* 0x1C8 */ UiAnim* anims[10];
 } Unk5F51E8;
 
 extern "C" {

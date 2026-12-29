@@ -8,12 +8,12 @@
 // 14 words off: the game loads SfxStopMgr's unk_A8 before the arguments (0x5A9900), and doesn't branch round the call
 // (0x5A9928).
 void SeqPlayerMgr::FUN_005a98b0(s32 arg0, s32 arg1) {
-    FUN_0017bf64(SfxStopMgr::Get().unk_A8, (void**)&unk_4E0.sound.owner, arg0, 0);
+    FUN_0017bf64(SfxStopMgr::Get().unk_A8, &unk_4E0.sound.owner, arg0, 0);
 
-    UnkWeakRef ref((void**)&unk_4E0.sound.owner);
+    UnkWeakRef ref((SeqPlayerHandle*)&unk_4E0);
 
     if (ref.obj != NULL) {
-        FUN_0017d170(ref.obj, 7, arg1);
+        ref.obj->FUN_0017d170(7, arg1);
     }
 }
 #endif

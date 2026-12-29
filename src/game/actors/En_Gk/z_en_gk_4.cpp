@@ -31,15 +31,6 @@ static u16 func_80B50710(EnGk* self) {
     }
 }
 
-static void func_80B51398(EnGk* self, PlayState* play) {
-    s16 endFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)D_0067746C[ENGK_ANIM_9].animation);
-
-    if ((self->animIndex == ENGK_ANIM_9) && FUN_0022dc60(&self->skelAnime, endFrame, 2.0f / 3)) {
-        self->animIndex = ENGK_ANIM_10;
-        FUN_00503698(&self->skelAnime, D_0067746C, ENGK_ANIM_10);
-    }
-}
-
 void FUN_0039a838(EnGk* self, PlayState* play) {
     u8 talkState = Message_GetState(&play->msgCtx);
 

@@ -1,5 +1,5 @@
 // The class whose vtable address point is 0x63AAE8 (header at 0x63AAE0): the UiWidget factory, as Unk63AAFC
-// (include/grezzo/class_0063aafc.h) is Unk63AB30's. It constructs a UiWidget (0x13C bytes; constructor 0x5C5770) in
+// (include/grezzo/class_0063aafc.h) is UiLayout's. It constructs a UiWidget (0x13C bytes; constructor 0x5C5770) in
 // memory it is given, once the memory is large enough, and destroys one. No assert string names it.
 #ifndef MM3D_CLASS_0063AAE8_H
 #define MM3D_CLASS_0063AAE8_H

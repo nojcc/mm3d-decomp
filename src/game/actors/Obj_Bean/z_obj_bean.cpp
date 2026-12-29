@@ -81,13 +81,6 @@ static void func_80937130(ObjBean* self) {
     Actor_SetScale(&self->dyna.actor, 0.0f);
 }
 
-static void func_80938AA4(ObjBean* self) {
-    self->dyna.actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
-    self->dyna.actor.draw = func_80938E00;
-    self->unk_1B2 = 45;
-    self->actionFunc = func_80938AD8;
-}
-
 void func_80938780(ObjBean* self, PlayState* play) {
     if (CutsceneManager_IsNext(self->dyna.actor.csId, 0)) {
         CutsceneManager_StartWithPlayerCs(self->dyna.actor.csId, &self->dyna.actor);

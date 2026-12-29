@@ -9,10 +9,6 @@
 
 extern "C" {
 
-static void EnWeatherTag_SetupAction(EnWeatherTag* self, EnWeatherTagActionFunc actionFunc) {
-    self->actionFunc = actionFunc;
-}
-
 void func_80967060(EnWeatherTag* self, PlayState* play) {
     Vec3f worldPos;
     Vec3f screenPos;

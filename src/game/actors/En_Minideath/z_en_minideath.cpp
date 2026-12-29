@@ -59,32 +59,6 @@ void EnMinideath_Scatter(EnMinideath* self, PlayState* play) {
         self->timer--;
     }
 }
-static void EnMinideath_UpdateCrowdState(EnMinideath* self, s32 crowdParent) {
-    // If the state is changed to the same as before, don't update the count
-    if (self->crowdState != crowdParent) {
-        self->crowdState = crowdParent;
-
-        // Gomess params stores the number of crowding bats
-        if (crowdParent == true) {
-            self->actor.parent->params++;
-        } else {
-            self->actor.parent->params--;
-        }
-    }
-}
-
-static void EnMinideath_SetupIntro3(EnMinideath* self) {
-    s32 i;
-
-    self->actor.speed = 0.0f;
-    EnMinideath_UpdateCrowdState(self, true);
-
-    for (i = 0; i < MINIDEATH_NUM_EFFECTS; i++) {
-        self->effects[i].timer = 0;
-    }
-    self->actionFunc = EnMinideath_Intro3;
-}
-
 #ifdef NON_MATCHING
 // 8 words off: the game loads EnMinideath_SwarmFollower's own address from the literal pool, armcc makes it from the pc
 // (sub r2, pc, #180), so the pool is a word short. Grezzo: the bats' halves split at number 7 (mm 10).
@@ -238,14 +212,6 @@ void EnMinideath_Die(EnMinideath* self, PlayState* play) {
 }
 
 #ifdef NON_MATCHING
-// EnMinideath_SwarmLeader, with EnMinideath_SetupCrowdParent inlined: 5 words off, from the target's y, which the
-// game copies through r0 after loading the step's 5.0f where this goes through s0. MM3D sets the speed first.
-static void EnMinideath_SetupCrowdParent(EnMinideath* self) {
-    self->actor.speed = 0.0f;
-    self->actor.shape.rot.x = 0;
-    self->actionFunc = EnMinideath_CrowdParent;
-}
-
 void EnMinideath_SwarmLeader(EnMinideath* self, PlayState* play) {
     Vec3f target;
 

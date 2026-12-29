@@ -102,14 +102,6 @@ s32 func_80BFBE70(EnRz* self, PlayState* play) {
     return false;
 }
 
-static s32 EnRz_UpdateSkelAnime(EnRz* self, PlayState* play) {
-    if (self->animIndex < EN_RZ_ANIM_LINK_NORMAL_WAIT_FREE) {
-        return SkelAnime_Update(&self->skelAnime);
-    } else {
-        return PlayerAnimation_Update(play, &self->skelAnime);
-    }
-}
-
 static void EnRz_ChangeAnimLoopMorph(PlayState* play, EnRz* self, s16 animIndex) {
     EnRz_ChangeAnim(play, self, animIndex, ANIMMODE_LOOP, -5.0f);
 }
@@ -119,23 +111,6 @@ static void func_80BFBDFC(PlayState* play) {
         Message_BombersNotebookQueueEvent(play, BOMBERS_NOTEBOOK_EVENT_RECEIVED_ROSA_SISTERS_HP, -1);
     }
     Message_BombersNotebookQueueEvent(play, BOMBERS_NOTEBOOK_EVENT_MET_ROSA_SISTERS, -1);
-}
-
-static s32 func_80BFBFAC(EnRz* self, PlayState* play) {
-    if (self->actor.csId == CS_ID_NONE) {
-        Message_StartTextbox(play, 0x2925, &self->actor);
-        self->actionFunc = func_80BFC078;
-    } else if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
-        CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
-        CutsceneManager_Queue(self->actor.csId, 1);
-        return false;
-    } else if (CutsceneManager_IsNext(self->actor.csId, 0)) {
-        CutsceneManager_Start(self->actor.csId, &self->actor);
-        return true;
-    } else {
-        CutsceneManager_Queue(self->actor.csId, 1);
-    }
-    return false;
 }
 
 #ifdef NON_MATCHING

@@ -11,23 +11,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// 7 words off: the game passes the other copy of the actor in two calls (0x355098, 0x355130), and two instructions are
-// in the other order (0x355308).
-static void EnDt_UpdateHeadRotate(EnDt* self) {
-    s32 yaw = ABS_ALT(BINANG_SUB(self->actor.yawTowardsPlayer, self->actor.world.rot.y));
-
-    self->headRotTarget.y = 0;
-    if (yaw < 0x4E20) {
-        self->headRotTarget.y = BINANG_SUB(self->actor.yawTowardsPlayer, self->actor.world.rot.y);
-
-        if (self->headRotTarget.y > 0x2710) {
-            self->headRotTarget.y = 0x2710;
-        } else if (self->headRotTarget.y < -0x2710) {
-            self->headRotTarget.y = -0x2710;
-        }
-    }
-}
-
 void EnDt_Update(Actor* thisx, PlayState* play) {
     EnDt* self = (EnDt*)thisx;
 

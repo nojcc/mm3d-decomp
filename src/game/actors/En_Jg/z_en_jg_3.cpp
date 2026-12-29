@@ -9,7 +9,6 @@
 extern "C" {
 
 #define ACTOR_EN_S_GORO 0x1D1
-#define EN_S_GORO_GET_MAIN_TYPE(actor) ((actor)->params & 0xF)
 
 static Actor* EnJg_GetShrineGoronToFocusOn(PlayState* play, u8 focusedShrineGoronParam) {
     Actor* actorIterator = play->actorCtx.actorLists[ACTORCAT_NPC].head;

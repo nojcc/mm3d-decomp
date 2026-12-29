@@ -15,8 +15,6 @@ typedef void (*ObjSnowball2ActionFunc)(struct ObjSnowball2*, PlayState*);
 
 #define ENOBJSNOWBALL2_GET_3F(thisx) ((thisx)->params & 0x3F)
 #define ENOBJSNOWBALL2_GET_7F00(thisx) (((thisx)->params >> 8) & 0x7F)
-// mm's per-frame step at 30 frames a second: 2 / 3 of it, rounded away from zero.
-#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
 
 typedef struct ObjSnowball2 {
     /* 0x000 */ Actor actor;

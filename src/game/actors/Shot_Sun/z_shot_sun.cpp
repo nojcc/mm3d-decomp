@@ -17,13 +17,10 @@
 
 extern "C" {
 
-// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1: include/z64save.h's INV_CONTENT;
-// src/overlays/actors/ovl_En_Elf/z_en_elf.h's FAIRY_TYPE_7 and FAIRY_PARAMS, with the type's & 0xF that mm's
-// comments out; and src/overlays/actors/ovl_Item_Etcetera/z_item_etcetera.h's ITEM_ETC_ARROW_FIRE.
-#define INV_CONTENT(item) (gCommonData.save.items[gItemSlots[item]])
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1:
+// src/overlays/actors/ovl_En_Elf/z_en_elf.h's FAIRY_TYPE_7 and
+// src/overlays/actors/ovl_Item_Etcetera/z_item_etcetera.h's ITEM_ETC_ARROW_FIRE.
 #define FAIRY_TYPE_7 7
-#define FAIRY_PARAMS(type, boolParam, collectibleFlag) \
-    (((type) & 0xF) | (((boolParam) & 0x1) << 8) | ((((collectibleFlag) & 0x7F) << 9) & 0xFE00))
 #define ITEM_ETC_ARROW_FIRE 7
 
 void ShotSun_Destroy(Actor* thisx, PlayState* play) {

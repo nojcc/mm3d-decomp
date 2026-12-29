@@ -7,14 +7,6 @@
 
 extern "C" {
 
-static void func_80C012E0(EnBomjimb* self) {
-    self->unk_2C0 = 0;
-    self->unk_2AE = 0;
-    self->unk_2B0 = 0;
-    self->unk_2CC = 0;
-    self->unk_290 = 0;
-}
-
 void func_80C01494(EnBomjimb* self) {
     func_80C012E0(self);
     Math_Vec3f_Copy(&self->unk_2A0, &self->actor.world.pos);

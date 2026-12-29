@@ -7,13 +7,6 @@
 
 extern "C" {
 
-static void func_80938AA4(ObjBean* self) {
-    self->dyna.actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
-    self->dyna.actor.draw = func_80938E00;
-    self->unk_1B2 = 45;
-    self->actionFunc = func_80938AD8;
-}
-
 void func_80938A5C(ObjBean* self, PlayState* play) {
     Actor* bgActor = play->actorCtx.actorLists[ACTORCAT_BG].head;
 

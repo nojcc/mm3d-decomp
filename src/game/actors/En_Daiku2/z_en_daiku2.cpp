@@ -62,14 +62,6 @@ void func_80BE6BC0(EnDaiku2* self, PlayState* play) {
     }
 }
 
-static void func_80BE61D0(EnDaiku2* self) {
-    if ((self->pathIndex != PATH_INDEX_NONE) && (self->path != NULL)) {
-        if (!SubS_CopyPointFromPath(self->path, self->unk_25C, &self->unk_268)) {
-            Actor_Kill(&self->actor);
-        }
-    }
-}
-
 static void func_80BE6EB0(EnDaiku2* self) {
     EnDaiku2_ChangeAnim(self, ENDAIKU2_ANIM_2);
     self->unk_274 = 0;

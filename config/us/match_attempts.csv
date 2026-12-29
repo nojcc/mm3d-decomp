@@ -15240,3 +15240,11 @@ run,address,name,outcome,words_off,reason
 77,005b9014,FUN_005b9014,near_miss,2,the entry of a new file's name; two instructions are in the other order (0x5B9098)
 77,005ee0cc,Unk63C018_Ctor,near_miss,73,"the skeleton's constructor; registers and the stack frame, 0x50 bytes in the game. With the joint reference returned by a helper it came to 62, but nothing shows the game has that helper"
 77,0061bb88,FUN_0061bb88,near_miss,47,"deletes framebuffers by name, on RVCT 4.1; registers and the layout of the sorted insert (0x61BC84)"
+77,002f7c38,EnKaizoku_RollBack,match,0,"mm's EnKaizoku_RollBack, with EnKaizoku_SetupSpinAttack inlined from z_en_kaizoku.h"
+77,004f9854,FUN_004f9854,near_miss,29,"the fairy's glow, with its samplers, lists and models as typed arrays; the game copies the sampler's description through float registers"
+77,00144454,FUN_00144454,near_miss,70,"sets up the movie player, which it now takes as a MoviePlayer; registers and the size of the stack frame"
+77,001983f8,FUN_001983f8,near_miss,34,"makes up to three glow models with three draw lists each, on the class its other methods use; registers and the size of the stack frame"
+77,002598c8,func_8089F17C,near_miss,10,func_8089F014 and func_8089F0A0 come from z_en_viewer.h; the game has the dividend of playerHeightRel / unk_150 in s0
+77,00502a3c,FUN_00502a3c,near_miss,89,takes PlayState; the game does not load the flags again after each store
+77,003a5148,EnRailgibud_TurnAwayAndShakeHead,near_miss,23,EnRailgibud_SetupWalkToHome comes from z_en_railgibud.h; the game saves fewer registers
+77,003d5b2c,EnTalkGibud_AttemptPlayerFreeze,near_miss,57,EnTalkGibud_SetupWalkToPlayer comes from z_en_talk_gibud.h; the game inlines it and armcc calls it here

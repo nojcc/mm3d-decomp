@@ -12,7 +12,7 @@ struct Unk63C538 : Unk63C814 {
     virtual void vfunc_0C();          // [3] 0: --vfe removed it
     virtual void vfunc_1C(void* arg); // [7] 0x5F8788
 
-    /* 0x170 */ void* player; // vfunc_1C's "main"
+    /* 0x170 */ UiAnimPlayer* player; // vfunc_1C's "main"
 };
 
 #endif

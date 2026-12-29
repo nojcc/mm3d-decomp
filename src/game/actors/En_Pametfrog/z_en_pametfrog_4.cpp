@@ -21,19 +21,6 @@ void EnPametfrog_SetupLookAround(EnPametfrog* self) {
     self->actionFunc = EnPametfrog_LookAround;
 }
 
-static void EnPametfrog_JumpWaterEffects(EnPametfrog* self, PlayState* play) {
-    Vec3f pos;
-
-    if (self->actor.depthInWater > 0.0f) {
-        CopyF32(&pos.x, &self->actor.world.pos.x);
-        CopyF32(&pos.z, &self->actor.world.pos.z);
-        pos.y = self->actor.world.pos.y + self->actor.depthInWater;
-        EffectSsGRipple_Spawn(play, &pos, 150, 550, 0);
-        pos.y += 8.0f;
-        EffectSsGSplash_Spawn(play, &pos, NULL, NULL, 0, 550);
-    }
-}
-
 void EnPametfrog_JumpOnGround(EnPametfrog* self, PlayState* play) {
     if (FUN_0022dc60(&self->skelAnime, 1.0f, 2.0f / 3)) {
         Actor_PlaySfx(&self->actor, NA_SE_EN_FROG_JUMP);

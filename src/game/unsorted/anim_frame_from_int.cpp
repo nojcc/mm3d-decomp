@@ -5,9 +5,9 @@
 
 typedef struct Unk191E74 {
     /* 0x000 */ char unk_000[0x174];
-    /* 0x174 */ void* player;
+    /* 0x174 */ UiAnimPlayer* player;
     /* 0x178 */ char unk_178[0xC];
-    /* 0x184 */ void* anim;
+    /* 0x184 */ UiAnim* anim;
 } Unk191E74;
 
 extern "C" {

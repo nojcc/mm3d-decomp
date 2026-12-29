@@ -47,6 +47,16 @@ extern AnimationInfoS sDmAhAnimationInfo[]; // 0x00668C70, mm's sAnimationInfo; 
 void FUN_0051a454(DmAh* self, PlayState* play);        // mm's DmAh_DoNothing; an empty function, one of many alike
 void DmAh_HandleCutscene(DmAh* self, PlayState* play); // 0x51A588
 
+static inline s32 DmAh_ChangeAnim(DmAh* self, s32 animIndex) {
+    s32 didAnimChange = false;
+
+    if (self->animIndex != animIndex) {
+        self->animIndex = animIndex;
+        didAnimChange = SubS_ChangeAnimationByInfoS(&self->skelAnime, sDmAhAnimationInfo, animIndex);
+    }
+    return didAnimChange;
+}
+
 #ifdef __cplusplus
 }
 #endif

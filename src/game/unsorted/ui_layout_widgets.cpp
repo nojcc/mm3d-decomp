@@ -7,7 +7,7 @@
 
 extern "C" {
 
-void FUN_00159864(void* layout, const char** names, void** widgets, s32 count) {
+void FUN_00159864(UiLayout* layout, const char** names, UiWidget** widgets, s32 count) {
     s32 i;
 
     for (i = 0; i < count; i++) {

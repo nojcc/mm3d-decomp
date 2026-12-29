@@ -61,10 +61,6 @@ void EnBigslime_DamageGekko(EnBigslime* self, PlayState* play) {
     }
 }
 
-static void EnBigslime_GekkoSfxOutsideBigslime(EnBigslime* self, u32 sfxId) {
-    Audio_PlaySfx_AtPos(&self->gekkoProjectedPos, sfxId);
-}
-
 void EnBigslime_ThrowMinislime(EnBigslime* self, PlayState* play) {
     s16 jumpTimerStored;
 

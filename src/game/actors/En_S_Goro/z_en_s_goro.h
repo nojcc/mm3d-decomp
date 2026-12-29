@@ -40,8 +40,6 @@ typedef struct EnSGoro {
     /* 0xCE0 */ s16 powderKegPrice;
 } EnSGoro;
 
-#define EN_S_GORO_GET_MAIN_TYPE(thisx) ((thisx)->params & 0xF)
-
 #define EN_S_GORO_ACTIONFLAG_EYESOPEN (1 << 2)
 #define EN_S_GORO_ACTIONFLAG_EARSCOVERED (1 << 3)
 #define EN_S_GORO_ACTIONFLAG_ENGAGED (1 << 4)
@@ -73,6 +71,11 @@ void EnSGoro_SpringShrineGoron_Talk(EnSGoro* self, PlayState* play); // 0x29AD38
 void FUN_0029b31c(EnSGoro* self, PlayState* play);                   // 0x29B31C, mm's EnSGoro_ShopGoron_Idle
 u16 FUN_0048a758(EnSGoro* self, PlayState* play);                    // 0x48A758, mm's EnSGoro_BombshopGoron_NextTextId
 void FUN_0032f3c8(EnSGoro* self, PlayState* play);                   // 0x32F3C8
+
+static inline void EnSGoro_ChangeAnim(AnimationInfoS* info, SkelAnime* skelAnime, s32 animIndex) {
+    SubS_ChangeAnimationByInfoS(skelAnime, info, animIndex);
+    skelAnime->unk_89 = (info->animation == (AnimationHeader*)9) || (info->animation == (AnimationHeader*)5);
+}
 
 #ifdef __cplusplus
 }

@@ -121,6 +121,10 @@ void EnSob1_BombShopkeeper_EndInteraction(EnSob1* self, PlayState* play);    // 
 struct Unk2B5014;
 s32 FUN_002b5014(PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk2B5014* self); // 0x2B5014
 
+static inline void EnSob1_SetupAction(EnSob1* self, EnSob1ActionFunc action) {
+    self->actionFunc = action;
+}
+
 #ifdef __cplusplus
 }
 #endif

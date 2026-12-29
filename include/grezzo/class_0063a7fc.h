@@ -44,8 +44,8 @@ struct Unk63A7FC : Unk63A0DC, UiButtonListener {
     /* 0xA7 */ char unk_A7[0x15];
     /* 0xBC */ u16 unk_BC;
     /* 0xC0 */ UiLayout* page;
-    /* 0xC4 */ void* unk_C4;
-    /* 0xC8 */ void* unk_C8;
+    /* 0xC4 */ UiAnim* unk_C4;
+    /* 0xC8 */ UiAnim* unk_C8;
     /* 0xCC */ UiAnimPlayer* unk_CC;
 }; // size = 0xD0
 
@@ -66,7 +66,7 @@ struct MasksScreen : Unk63A7FC {
     void FindSpots() {
         MaskSpotNames names = D_00620CE8;
 
-        FUN_00159864(page, names.names, (void**)spots, 24);
+        FUN_00159864(page, names.names, spots, 24);
     }
 
     /* 0x0D0 */ UiLayout* cells[24]; // ItemScreen's cells

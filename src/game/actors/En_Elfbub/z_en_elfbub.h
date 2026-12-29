@@ -16,8 +16,6 @@ typedef void (*EnElfbubActionFunc)(struct EnElfbub*, PlayState*);
 #define ENELFBUB_GET_SWITCH_FLAG(thisx) (((thisx)->params & 0xFE00) >> 9)
 
 // From mm's z_en_elforg.h.
-#define STRAY_FAIRY_PARAMS(flag, nonDungeonArea, type) \
-    ((((flag) & 0x7F) << 9) | (((nonDungeonArea) & 7) << 6) | ((type) & 0xF))
 #define STRAY_FAIRY_AREA_CLOCK_TOWN 0
 #define STRAY_FAIRY_TYPE_BUBBLE 2
 

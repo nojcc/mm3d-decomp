@@ -27,11 +27,6 @@ static s32 EnTrt_TestEndInteraction(EnTrt* self, PlayState* play, Input* input) 
     return false;
 }
 
-static void EnTrt_ResetItemPosition(EnTrt* self) {
-    self->shopItemSelectedTween = 0.0f;
-    EnTrt_PositionSelectedItem(self);
-}
-
 void EnTrt_ContinueShopping(EnTrt* self, PlayState* play) {
     u8 talkState = Message_GetState(&play->msgCtx);
     Player* player = GET_PLAYER(play);

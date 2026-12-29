@@ -26,14 +26,6 @@ static void func_80A232C4(ObjIceblock* self, s32 arg1) {
     self->unk_26C = arg1;
 }
 
-static void func_80A23690(ObjIceblock* self) {
-    self->dyna.actor.velocity.y += self->dyna.actor.gravity;
-    if (self->dyna.actor.velocity.y < self->dyna.actor.terminalVelocity) {
-        self->dyna.actor.velocity.y = self->dyna.actor.terminalVelocity;
-    }
-    self->dyna.actor.world.pos.y += self->dyna.actor.velocity.y;
-}
-
 static void func_80A24A48(ObjIceblock* self, PlayState* play) {
     if (!(self->unk_1B0 & 0x10) && !(self->collider.base.ocFlags1 & OC1_HIT)) {
         FUN_004e9810(play, &play->colCtx.dyna, self->dyna.bgId);
@@ -60,13 +52,6 @@ static void func_80A252DC(ObjIceblock* self, s32 arg1) {
             self->unk_26E[i]--;
         }
     }
-}
-
-static void func_80A2541C(ObjIceblock* self, PlayState* play) {
-    Player* player = GET_PLAYER(play);
-
-    player->stateFlags2 &= ~PLAYER_STATE2_10;
-    self->dyna.pushForce = 0.0f;
 }
 
 static void func_80A25E3C(ObjIceblock* self) {

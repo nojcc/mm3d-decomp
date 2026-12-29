@@ -13,12 +13,9 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// About 50 words off: the game copies the sampler's description through float registers.
-void FUN_004f9854(void* arg0, PlayState* play, void* arg2, void* arg3, void* arg4, s32 arg5) {
-    Actor* actor = (Actor*)arg0;
-    Unk1F202C** samplers = (Unk1F202C**)arg2;
-    Unk79CEC0** lists = (Unk79CEC0**)arg3;
-    Unk63C030** models = (Unk63C030**)arg4;
+// About 29 words off: the game copies the sampler's description through float registers.
+void FUN_004f9854(Actor* actor, PlayState* play, Unk1F202C** samplers, Unk79CEC0** lists, Unk63C030** models,
+                  s32 arg5) {
     Unk79CEC0Desc* descs[2] = { &D_00675348, &D_00675460 };
     ZARInfo* zarInfo = FUN_001e8010(GAMEPLAY_KEEP, play);
     Unk1F1EBCDesc samplerDesc = { { 0x2601, 0x2601, 0x8370, 0x8370 }, 0, 0.0f, { 0.0f, 0.0f, 0.0f, 1.0f } };

@@ -10,20 +10,20 @@
 
 extern "C" {
 
-void* UiLayout_FindAnim(void* layout, const char* name) {
-    return FUN_00169cfc(((Unk63AB30*)layout)->unk_04, name);
+UiAnim* UiLayout_FindAnim(UiLayout* layout, const char* name) {
+    return FUN_00169cfc(layout->layoutClass, name);
 }
 
-void* UiLayout_FindWidget(void* layout, const char* name) {
-    return FUN_0013be58(&((Unk63AB30*)layout)->root, name);
+UiWidget* UiLayout_FindWidget(UiLayout* layout, const char* name) {
+    return FUN_0013be58(&layout->root, name);
 }
 
-void* FUN_001598a0(void* layout, const char* name, s32 recursive) {
-    UiWidget** entries = ((Unk63AB30*)layout)->entries;
+UiLayout* FUN_001598a0(UiLayout* layout, const char* name, s32 recursive) {
+    UiWidget** entries = layout->entries;
     s32 i;
-    void* found;
+    UiLayout* found;
 
-    for (i = 0; i < ((Unk63AB30*)layout)->entryCount; i++) {
+    for (i = 0; i < layout->entryCount; i++) {
         if (FUN_00169e74(entries[i]) == 1) {
             if (strcmp(entries[i]->name, name) == 0) {
                 return entries[i]->layout;

@@ -11,14 +11,8 @@
 
 #ifdef NON_MATCHING
 // 26 words off: registers.
-static inline void Tell(UnkWeakRef* r, s32 a, s32 b) {
-    if (r->obj != NULL) {
-        FUN_0017d170(r->obj, a, b);
-    }
-}
-
 inline void Unk7CDB30::TellPlayer(s32 i, s32 a, s32 b) {
-    UnkWeakRef ref((void**)&unk_00[i]);
+    UnkWeakRef ref(&unk_00[i]);
 
     Tell(&ref, a, b);
 }

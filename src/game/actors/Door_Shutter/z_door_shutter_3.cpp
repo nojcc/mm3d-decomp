@@ -9,34 +9,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// 3 words off, same length. The folded 1.0f - arg2 sits in s0 and unk_168 in s1; the game has them the other way
-// round, so the vcmp differs. Reversing the compare and writing the compare against 0.0f both stayed off.
-static void DoorShutter_SetupAction(DoorShutter* self, DoorShutterActionFunc actionFunc) {
-    self->actionFunc = actionFunc;
-    self->unk_167 = 0;
-}
-
-static s32 func_808A1478(DoorShutter* self, PlayState* play, f32 arg2) {
-    f32 temp = 1.0f - arg2;
-
-    if (temp == self->unk_168) {
-        if (arg2 == 1.0f) {
-            Actor_PlaySfx(&self->slidingDoor.dyna.actor, NA_SE_EV_METALDOOR_CLOSE);
-        } else {
-            Actor_PlaySfx(&self->slidingDoor.dyna.actor, NA_SE_EV_METALDOOR_OPEN);
-        }
-
-        if ((self->csId != CS_ID_NONE) && (CutsceneManager_GetCurrentCsId() == self->csId)) {
-            Player_SetCsAction(play, &self->slidingDoor.dyna.actor, PLAYER_CSACTION_1);
-        }
-    }
-
-    if (Math_StepToF(&self->unk_168, arg2, 0.2f)) {
-        return true;
-    }
-    return false;
-}
-
 void func_808A1548(DoorShutter* self, PlayState* play) {
     if (func_808A1478(self, play, 1.0f)) {
         if (Flags_GetSwitch(play, DOORSHUTTER_GET_SWITCH_FLAG(&self->slidingDoor.dyna.actor))) {

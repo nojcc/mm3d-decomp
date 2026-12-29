@@ -37,9 +37,6 @@ typedef enum EnDnhAnimation {
     /* 0 */ ENDNH_ANIM_HEAD_MOVING
 } EnDnhAnimation;
 
-#define EVENTINF_35 0x35
-#define CHECK_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] & (1 << ((flag) & 0xF)))
-
 extern AnimationInfoS sEnDnhAnimationInfo[]; // 0x00673994, mm's sAnimationInfo
 extern MsgScript D_80A51384[];               // 0x006737CC, mm's script for unk198 == 1
 extern MsgScript D_80A5138C[];               // 0x00673904, mm's script for unk198 == 2

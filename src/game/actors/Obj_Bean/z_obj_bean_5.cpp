@@ -7,15 +7,6 @@
 
 extern "C" {
 
-static void func_80937B54(ObjBean* self) {
-    Math_StepToS(&self->unk_1EE, self->unk_1F0, self->unk_1F2);
-    Math_StepToS(&self->unk_1F4, self->unk_1F6, self->unk_1F8);
-    self->unk_1FA += self->unk_1F4;
-    self->unk_1FC = 6372.0f - (Math_SinS(self->unk_1FA) * self->unk_1EE);
-    self->dyna.actor.scale.y = Math_SinS(self->unk_1FC) * 0.17434467f;
-    self->dyna.actor.scale.x = self->dyna.actor.scale.z = Math_CosS(self->unk_1FC) * 0.12207746f;
-}
-
 static void func_80937CE4(ObjBean* self) {
     self->unk_1E8 = func_80937D54;
     self->unk_1EC = FUN_001f7488(30, 4);

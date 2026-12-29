@@ -87,6 +87,15 @@ void FUN_0045b8f4(EnMaYto* self, PlayState* play);                    // 0x45B8F
 
 extern u16 sEnMaYtoCueId; // 0x0067CF14, mm's sCueId
 
+static inline void EnMaYto_SetFaceExpression(EnMaYto* self, s16 overrideEyeTexIndex, s16 mouthIndex) {
+    self->overrideEyeTexIndex = overrideEyeTexIndex;
+    self->mouthTexIndex = mouthIndex;
+}
+
+static inline void EnMaYto_SetupPostMilkRunWaitDialogueEnd(EnMaYto* self) {
+    self->actionFunc = EnMaYto_PostMilkRunWaitDialogueEnd;
+}
+
 #ifdef __cplusplus
 }
 #endif

@@ -23,10 +23,10 @@ struct Unk63A650 : Unk63A8AC {
     /* 0x2C */ char unk_2C[0x4];
     /* 0x30 */ UiAnimPlayer* unk_30;
     /* 0x34 */ char unk_34[0x4];
-    /* 0x38 */ void* unk_38; // what vfunc_28 plays on unk_30
+    /* 0x38 */ UiAnim* unk_38; // what vfunc_28 plays on unk_30
     /* 0x3C */ UiAnimPlayer* unk_3C;
     /* 0x40 */ char unk_40[0x4];
-    /* 0x44 */ void* unk_44; // what vfunc_28 plays on unk_3C, unless it is playing it already
+    /* 0x44 */ UiAnim* unk_44; // what vfunc_28 plays on unk_3C, unless it is playing it already
     /* 0x48 */ char unk_48[0x8];
     /* 0x50 */ UiLayout* unk_50[24]; // queue 5, order 2
     /* 0xB0 */ char unk_B0[0x60];

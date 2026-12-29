@@ -153,7 +153,10 @@ typedef struct EffectSsEnIceInitParams {
 typedef struct EffectBlureElement {
     /* 0x00 */ s32 state;
     /* 0x04 */ s32 timer;
-    /* 0x08 */ char unk_08[0x1C];
+    /* 0x08 */ Vec3f p1;
+    /* 0x14 */ Vec3f p2;
+    /* 0x20 */ s16 unk_20;
+    /* 0x22 */ u16 flags;
 } EffectBlureElement; // size = 0x24
 
 typedef struct EffectBlure {

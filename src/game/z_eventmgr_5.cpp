@@ -6,8 +6,6 @@
  * always 1. */
 #include "global.h"
 
-#define CS_START_1 1
-
 extern "C" {
 
 s16 CutsceneManager_StartWithPlayerCs(s16 csId, Actor* actor) {

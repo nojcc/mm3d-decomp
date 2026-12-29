@@ -6,6 +6,6 @@
 extern "C" {
 
 void FUN_00126100(Unk63C7E4* self, u32 arg) {
-    FUN_0013470c((struct Unk13470C*)&self->movie, (u32)self->unk_001C, self->unk_0020, self, arg);
+    FUN_0013470c(&self->movie, (u32)self->unk_001C, self->unk_0020, self, arg);
 }
 }

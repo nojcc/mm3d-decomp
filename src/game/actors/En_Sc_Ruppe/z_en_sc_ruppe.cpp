@@ -7,8 +7,6 @@
  * the model. */
 #include "game/actors/En_Sc_Ruppe/z_en_sc_ruppe.h"
 
-#define NA_SE_SY_GET_RUPY 0x100076F
-
 extern "C" {
 
 void func_80BD6A8C(EnScRuppe* self, PlayState* play) {

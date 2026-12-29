@@ -34,15 +34,6 @@
 
 extern "C" {
 
-static s32 EnDinofos_IsFacingPlayer(EnDinofos* self) {
-    s16 angleToPlayer = self->actor.yawTowardsPlayer - (self->headRotY + self->actor.shape.rot.y);
-
-    if (ABS_ALT(angleToPlayer) < 0x3000) {
-        return true;
-    }
-    return false;
-}
-
 void EnDinofos_EnableBumperCollision(EnDinofos* self) {
     s32 i;
 
@@ -269,7 +260,7 @@ void EnDinofos_Slash(EnDinofos* self, PlayState* play) {
     Math_ScaledStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 0x800);
     self->actor.world.rot.y = self->actor.shape.rot.y;
     if (SkelAnime_Update(&self->skelAnime)) {
-        FUN_0045189c(Effect_GetByIndex(self->effectIndex));
+        FUN_0045189c((EffectBlure*)Effect_GetByIndex(self->effectIndex));
         self->knifeCollider.base.atFlags &= ~AT_ON;
         EnDinofos_ChooseAction(self, play);
     } else if (FUN_0022dc60(&self->skelAnime, 7.0f, 2.0f / 3)) {

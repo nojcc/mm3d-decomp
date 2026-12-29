@@ -14,8 +14,8 @@ struct Unk63C35C : Unk63C814 {
 
     /* 0x170 */ u8 unk_170;
     /* 0x171 */ u8 unk_171;
-    /* 0x174 */ void* player;
-    /* 0x178 */ void* anim;
+    /* 0x174 */ UiAnimPlayer* player;
+    /* 0x178 */ UiAnim* anim;
 };
 
 #endif

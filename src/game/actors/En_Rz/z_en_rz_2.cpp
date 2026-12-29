@@ -8,31 +8,6 @@
 
 extern "C" {
 
-static s32 EnRz_UpdateSkelAnime(EnRz* self, PlayState* play) {
-    if (self->animIndex < EN_RZ_ANIM_LINK_NORMAL_WAIT_FREE) {
-        return SkelAnime_Update(&self->skelAnime);
-    } else {
-        return PlayerAnimation_Update(play, &self->skelAnime);
-    }
-}
-
-static s32 func_80BFBFAC(EnRz* self, PlayState* play) {
-    if (self->actor.csId == CS_ID_NONE) {
-        Message_StartTextbox(play, 0x2925, &self->actor);
-        self->actionFunc = func_80BFC078;
-    } else if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
-        CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
-        CutsceneManager_Queue(self->actor.csId, 1);
-        return false;
-    } else if (CutsceneManager_IsNext(self->actor.csId, 0)) {
-        CutsceneManager_Start(self->actor.csId, &self->actor);
-        return true;
-    } else {
-        CutsceneManager_Queue(self->actor.csId, 1);
-    }
-    return false;
-}
-
 void func_80BFC214(EnRz* self, PlayState* play) {
     EnRz_UpdateSkelAnime(self, play);
     if (!func_80BFBE70(self, play)) {

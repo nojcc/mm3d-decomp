@@ -7,14 +7,14 @@
 
 typedef struct Unk6025D4 {
     /* 0x000 */ char unk_000[0x170];
-    /* 0x170 */ void* player;
+    /* 0x170 */ UiAnimPlayer* player;
     /* 0x174 */ char unk_174[0x4];
-    /* 0x178 */ void* player2;
-    /* 0x17C */ void* unk_17C;
+    /* 0x178 */ UiAnimPlayer* player2;
+    /* 0x17C */ UiAnim* unk_17C;
     /* 0x180 */ char unk_180[0x4];
-    /* 0x184 */ void* unk_184;
+    /* 0x184 */ UiAnim* unk_184;
     /* 0x188 */ char unk_188[0x8];
-    /* 0x190 */ void* unk_190;
+    /* 0x190 */ UiAnim* unk_190;
 } Unk6025D4;
 
 extern "C" {

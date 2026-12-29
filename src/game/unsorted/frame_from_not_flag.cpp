@@ -4,7 +4,7 @@
 
 typedef struct Unk5F5BF0 {
     /* 0x000 */ char unk_0[0x1C0];
-    /* 0x1C0 */ void* player;
+    /* 0x1C0 */ UiAnimPlayer* player;
 } Unk5F5BF0;
 
 extern "C" {

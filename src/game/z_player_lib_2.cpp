@@ -110,10 +110,6 @@ s32 Player_InBlockingCsMode(PlayState* play, Player* player) {
 }
 
 #ifdef NON_MATCHING
-static bool Player_IsGoronOrDeku(Player* player) {
-    return (player->transformation == PLAYER_FORM_GORON) || (player->transformation == PLAYER_FORM_DEKU);
-}
-
 static s32 Player_ActionToModelGroup(Player* player, s32 itemAction) {
     s32 modelGroup = D_00691BD4[itemAction];
 

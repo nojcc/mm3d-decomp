@@ -8,8 +8,7 @@ extern "C" {
 
 #ifdef NON_MATCHING
 // About 25 words off.
-void FUN_0017f85c(void* thisx) {
-    Unk169AEC* self = (Unk169AEC*)thisx;
+void FUN_0017f85c(Unk169AEC* self) {
     void* mgr = FUN_001f19e8();
     u32 arena = FUN_001df8b8();
 
@@ -47,7 +46,7 @@ void FUN_0017f85c(void* thisx) {
                 FUN_001ee4b4(mgr, entry->model);
                 entry->model = NULL;
             }
-            entry->unk_04 = 0;
+            entry->cmb = NULL;
             for (u32 k = 0; k < 3; k++) {
                 if (entry->unk_18[k] != NULL) {
                     FUN_001b6574(arena, entry->unk_18[k]);

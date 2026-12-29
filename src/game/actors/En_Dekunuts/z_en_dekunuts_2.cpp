@@ -7,13 +7,6 @@
 
 extern "C" {
 
-static void func_808BDC9C(EnDekunuts* self) {
-    FUN_00515538(&self->skelAnime, DEKU_SCRUB_ANIM_BURROW, -5.0f);
-    self->unk_190 = 0;
-    Actor_PlaySfx(&self->actor, NA_SE_EN_NUTS_DOWN);
-    self->actionFunc = func_808BDD54;
-}
-
 void func_808BE6C4(EnDekunuts* self, PlayState* play) {
     FUN_004cfab0(&self->skelAnime);
     if (Player_GetMask(play) != PLAYER_MASK_STONE) {

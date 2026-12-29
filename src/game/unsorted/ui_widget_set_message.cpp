@@ -15,8 +15,7 @@ extern "C" {
 
 #ifdef NON_MATCHING
 // About 53 words off: the game keeps two of the style's words in float registers.
-bool UiWidget_SetMessage(void* self, void* widgetArg, s32 messageId, s32 color, s32 a, s32 b, s32 alignment) {
-    UiWidget* widget = (UiWidget*)widgetArg;
+bool UiWidget_SetMessage(UiLayout* self, UiWidget* widget, s32 messageId, s32 color, s32 a, s32 b, s32 alignment) {
     TextElement* element = (TextElement*)widget->element;
     MessageMgr* mgr = MessageMgr_Get();
     Unk63D224* set = (Unk63D224*)mgr->messageSet;

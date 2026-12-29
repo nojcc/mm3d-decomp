@@ -23,10 +23,6 @@ extern "C" {
 Color_RGBA8 sMonkeyHangingSplashPrimColor = { 255, 255, 155, 255 };
 Color_RGBA8 sMonkeyHangingSplashEnvColor = { 255, 100, 0, 255 };
 
-static void EnMnk_Monkey_SetAnim(EnMnk* self, s32 animIndex) {
-    EnMnk_Monkey_ChangeAnim(self, animIndex, ANIMMODE_LOOP, -5.0f);
-}
-
 void EnMnk_Monkey_WaitToTalkAfterSaved(EnMnk* self, PlayState* play) {
     self->actor.shape.rot.y = self->actor.yawTowardsPlayer;
     self->actor.world.rot.y = self->actor.yawTowardsPlayer;

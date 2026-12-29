@@ -95,7 +95,6 @@ void EnItem00_WaitForHeartObject(EnItem00* self, PlayState* play) {
 // and spills param20000 to the stack where this spills play, and it computes params & 0xFF at each use.
 // Item_DropCollectible2, which inlines it too: 56 words off, 6 words long. MM3D keeps play in r7 where this keeps it in
 // r9, and reaches the items, magicLevel and health through literals for gCommonData and gCommonData + 0x100.
-#define INV_CONTENT(item) (gCommonData.save.items[gItemSlots[item]])
 
 void func_800A6780(EnItem00* self, PlayState* play);
 
@@ -118,11 +117,6 @@ static s16 func_800A7650(s16 dropId) {
 
     return dropId;
 }
-
-#define FAIRY_PARAMS(type, boolParam, collectibleFlag) \
-    (((type)) | (((boolParam) & 0x1) << 8) | ((((collectibleFlag) & 0x7F) << 9) & 0xFE00))
-#define STRAY_FAIRY_PARAMS(flag, nonDungeonArea, type) \
-    ((((flag) & 0x7F) << 9) | (((nonDungeonArea) & 7) << 6) | ((type) & 0xF))
 
 Actor* Item_DropCollectible(PlayState* play, Vec3f* spawnPos, u32 params) {
     s32 pad;

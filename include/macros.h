@@ -48,5 +48,7 @@
 #define DOTXYZ(vec1, vec2) ((vec1.x) * (vec2.x) + (vec1.y) * (vec2.y) + (vec1.z) * (vec2.z))
 #define SQXYZ(vec) ((vec).x * (vec).x + (vec).y * (vec).y + (vec).z * (vec).z)
 #define SQXZ(vec) ((vec).x * (vec).x + (vec).z * (vec).z)
+// mm's step per frame at 20 frames a second as MM3D's at 30: x * 2 / 3, rounded half away from zero.
+#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
 
 #endif

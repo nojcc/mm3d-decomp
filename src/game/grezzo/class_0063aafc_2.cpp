@@ -5,5 +5,5 @@
 #include "grezzo/class_0063aafc.h"
 
 u32 Unk63AAFC::FUN_0060ad30(void* arg) {
-    return sizeof(Unk63AB30);
+    return sizeof(UiLayout);
 }

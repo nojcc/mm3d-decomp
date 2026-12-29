@@ -8,36 +8,6 @@
 
 extern "C" {
 
-#define LIGHT_BLEND_OVERRIDE_FULL_CONTROL 2
-
-static void func_8089F014(EnViewer* self, PlayState* play, f32 arg2) {
-    if (arg2 > 1.0f) {
-        arg2 = 1.0f;
-    } else if (arg2 < 0.0f) {
-        arg2 = 0.0f;
-    }
-
-    play->lightSettingOverride = 0;
-    play->lightBlendOverride = LIGHT_BLEND_OVERRIDE_FULL_CONTROL;
-    play->lightSetting = self->actor.world.rot.x;
-    play->prevLightSetting = self->actor.world.rot.z;
-    play->lightBlend = arg2;
-}
-
-static void func_8089F0A0(EnViewer* self, PlayState* play) {
-    Player* player = GET_PLAYER(play);
-
-    if ((++play->D_8089F3E4 == play->D_8089F3E0) && (play->lightSettingOverride != LIGHT_SETTING_OVERRIDE_NONE)) {
-        play->lightSettingOverride = LIGHT_SETTING_OVERRIDE_NONE;
-        play->lightBlendOverride = LIGHT_BLEND_OVERRIDE_NONE;
-        play->lightBlend = 1.0f;
-        Environment_ChangeLightSetting(play,
-                                       FUN_00220b3c(&play->colCtx, player->actor.floorPoly, player->actor.floorBgId));
-        play->lightBlend = 1.0f;
-        play->prevLightSetting = play->lightSetting;
-    }
-}
-
 #ifdef NON_MATCHING
 // 4 off, the same length. fabsf(unk_148) is in s2 and sp20.x in s1; the game has those the other way, so the
 // branch is bcs where the game has ble. Reversing the comparison compiles to the same four words.

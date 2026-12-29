@@ -38,7 +38,9 @@ typedef struct EnElf {
     /* 0x1F8 */ Unk63A3B8 skelAnime;
     /* 0x258 */ char jointTable[0x168];
     /* 0x3C0 */ char morphTable[0x168];
-    /* 0x528 */ char unk_528[0x18]; // three arguments of FUN_004f9854: at 0x528, 0x530 and 0x538
+    /* 0x528 */ struct Unk1F202C* samplers[2]; // FUN_004f9854 makes these six
+    /* 0x530 */ class Unk79CEC0* lists[2];
+    /* 0x538 */ struct Unk63C030* models[2];
     /* 0x540 */ f32 unk_540;
     /* 0x544 */ f32 unk_544;
     /* 0x548 */ Actor* unk_548;

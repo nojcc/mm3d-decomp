@@ -38,11 +38,11 @@ void Unk63C4D8::vfunc_1C(void* arg) {
     const char* animName = "bar_anim";
 
     Unk63C814::vfunc_1C(arg);
-    player = (UiAnimPlayer*)UiLayout_FindPlayer(this, playerName);
+    player = UiLayout_FindPlayer(this, playerName);
     UiAnimPlayer_Play(player, UiLayout_FindAnim(this, animName), 0, 0.0f);
     FUN_00161958(player);
-    bar = (UiWidget*)UiLayout_FindWidget(this, "bar_g");
-    CopyF32(&unk_17C.x, &((GaugeElement*)((UiWidget*)UiLayout_FindWidget(this, "gauge_size"))->element)->height);
+    bar = UiLayout_FindWidget(this, "bar_g");
+    CopyF32(&unk_17C.x, &((GaugeElement*)(UiLayout_FindWidget(this, "gauge_size"))->element)->height);
     unk_17C.y = 0.0f;
     unk_17C.z = 1.0f;
     FUN_005f84d4(this, 0.0f, 1.0f);

@@ -123,14 +123,6 @@ void func_80C02A14(EnBomjimb* self, PlayState* play) {
     }
 }
 
-static void func_80C012E0(EnBomjimb* self) {
-    self->unk_2C0 = 0;
-    self->unk_2AE = 0;
-    self->unk_2B0 = 0;
-    self->unk_2CC = 0;
-    self->unk_290 = 0;
-}
-
 static void func_80C0267C(EnBomjimb* self) {
     func_80C012E0(self);
     EnBomjimb_ChangeAnim(self, ENBOMJIMB_ANIM_DAZED, 1.0f);

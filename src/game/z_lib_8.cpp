@@ -7,8 +7,6 @@
  * counterpart of z_lib.cpp's FUN_001f7488. */
 #include "global.h"
 
-#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
-
 extern "C" {
 s32 Math_AsymStepToF(f32* pValue, f32 target, f32 incrStep, f32 decrStep) {
     f32 step = (target - *pValue >= 0.0f) ? incrStep : decrStep;

@@ -70,6 +70,13 @@ void EnRailgibud_SetupWalkToPlayer(EnRailgibud* self);                     // 0x
 // mm's EnRailgibud_GrabFail; the game has two copies of its code (FUN_00483338, EnTalkGibud's).
 void FUN_0045d990(EnRailgibud* self, PlayState* play); // 0x45D990
 
+static void EnRailgibud_SetupWalkToHome(EnRailgibud* self) {
+    SkelAnime_SetUnk89(&self->skelAnime, 0);
+    Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnRailgibudAnimationInfo, EN_RAILGIBUD_ANIM_WALK);
+    self->actor.speed = 0.4f * 2.0f / 3.0f;
+    self->actionFunc = EnRailgibud_WalkToHome;
+}
+
 #ifdef __cplusplus
 }
 #endif

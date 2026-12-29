@@ -7,7 +7,6 @@
 
 #define BIGSLIME_NUM_RING_FACES 12
 #include "game/actors/En_Pametfrog/z_en_pametfrog.h" // GEKKO_BODYPART_MAX, as mm's
-#define NA_SE_EN_FROG_JUMP 0x10005C3                 // the N64 game's 0x395B + 0xFFCC68
 #define BIGSLIME_NUM_VTX 162                         // Number of vertices
 #define BIGSLIME_RADIUS_F 1000.0f                    // Radius of reference sphere float
 
@@ -101,6 +100,10 @@ void FUN_00280734(EnBigslime* self, PlayState* play);           // 0x280734, mm'
 void FUN_0033bdf8(EnBigslime* self, PlayState* play);           // 0x33BDF8: the intro cutscene's camera
 void FUN_004ae710(EnBigslime* self);                            // 0x4AE710, mm's EnBigslime_SetupCutscene
 void EnBigslime_DamageGekko(EnBigslime* self, PlayState* play); // 0x2798D8
+}
+
+static inline void EnBigslime_GekkoSfxOutsideBigslime(EnBigslime* self, u32 sfxId) {
+    Audio_PlaySfx_AtPos(&self->gekkoProjectedPos, sfxId);
 }
 
 #endif

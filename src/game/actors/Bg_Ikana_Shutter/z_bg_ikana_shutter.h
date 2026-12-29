@@ -35,6 +35,23 @@ void BgIkanaShutter_Init(Actor* thisx, PlayState* play);              // 0x4C7E9
 
 extern InitChainEntry sBgIkanaShutterInitChain[]; // 0x65D8CC
 
+static inline bool BgIkanaShutter_AllSwitchesPressed(BgIkanaShutter* self, PlayState* play) {
+    return Flags_GetSwitch(play, BGIKANASHUTTER_GET_SWITCH_FLAG(&self->dyna.actor)) &&
+           Flags_GetSwitch(play, BGIKANASHUTTER_GET_SWITCH_FLAG(&self->dyna.actor) + 1) &&
+           Flags_GetSwitch(play, BGIKANASHUTTER_GET_SWITCH_FLAG(&self->dyna.actor) + 2) &&
+           Flags_GetSwitch(play, BGIKANASHUTTER_GET_SWITCH_FLAG(&self->dyna.actor) + 3);
+}
+
+static inline void BgIkanaShutter_SetupDoNothing(BgIkanaShutter* self) {
+    self->actionFunc = BgIkanaShutter_DoNothing;
+    self->dyna.actor.world.pos.y = self->dyna.actor.home.pos.y + -220.0f;
+}
+
+static inline void func_80BD599C(BgIkanaShutter* self) {
+    self->actionFunc = func_80BD59C4;
+    self->dyna.actor.world.pos.y = self->dyna.actor.home.pos.y + 220.0f;
+}
+
 #ifdef __cplusplus
 }
 #endif

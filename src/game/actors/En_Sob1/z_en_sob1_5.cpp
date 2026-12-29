@@ -9,10 +9,6 @@
 
 extern "C" {
 
-static void EnSob1_SetupAction(EnSob1* self, EnSob1ActionFunc action) {
-    self->actionFunc = action;
-}
-
 static s16 EnSob1_GetDistSqAndOrient(Path* path, s32 pointIndex, Vec3f* pos, f32* distSq) {
     Vec3s* points;
     f32 diffX;

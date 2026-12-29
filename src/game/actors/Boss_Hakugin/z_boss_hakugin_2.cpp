@@ -10,19 +10,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// 18 words off, the same length. The game keeps norm in r4 and the target in r5; armcc swaps them, and the
-// magnitude compare follows.
-static s32 BossHakugin_Vec3fNormalize(Vec3f* vec) {
-    f32 magnitude = Math3D_Vec3fMagnitude(vec);
-
-    if (magnitude < 0.0001f) {
-        return false;
-    }
-
-    Math_Vec3f_Scale(vec, 1.0f / magnitude);
-    return true;
-}
-
 void BossHakugin_StepVector(Vec3f* norm, Vec3f* targetNorm, f32 angleStep, f32 arg3) {
     Vec3f crossProduct;
     Vec3f result;

@@ -31,7 +31,7 @@ struct Unk63A748 {
     /* 0x02C */ char unk_02C[0x4];
     /* 0x030 */ UiAnimPlayer* unk_30;
     /* 0x034 */ char unk_034[0x4];
-    /* 0x038 */ void* unk_38; // what vfunc_28 plays on unk_30
+    /* 0x038 */ UiAnim* unk_38; // what vfunc_28 plays on unk_30
     /* 0x03C */ char unk_03C[0x10];
     /* 0x04C */ UiAnimPlayer* unk_4C;
     /* 0x050 */ Unk63C288* digits[3]; // ones, tens, hundreds

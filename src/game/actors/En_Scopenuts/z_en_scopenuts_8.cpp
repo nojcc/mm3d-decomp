@@ -6,9 +6,6 @@
 
 extern "C" {
 
-// A step scaled to 30 frames a second and rounded
-#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
-
 #ifdef NON_MATCHING
 // MM3D's: the steps are scaled by 2/3, the speed is set before unk_368 (0x32FB1C), the heights are compared the other
 // way round (0x32FB48), and the animation is passed as it was stored (0x32FB70). 11 words off: the registers of the

@@ -11,15 +11,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// 31 off, one short. armcc saves r6 and r7 and reuses that zero for the timer clear. The game saves neither and
-// materialises the zero with mov r0, #0.
-static void EnRailgibud_SetupWalkToHome(EnRailgibud* self) {
-    self->skelAnime.unk_89 = 0;
-    Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnRailgibudAnimationInfo, EN_RAILGIBUD_ANIM_WALK);
-    self->actor.speed = 0.4f * 2.0f / 3.0f;
-    self->actionFunc = EnRailgibud_WalkToHome;
-}
-
 void EnRailgibud_TurnAwayAndShakeHead(EnRailgibud* self, PlayState* play) {
     Math_SmoothStepToS(&self->actor.world.rot.y, BINANG_ROT180(self->actor.yawTowardsPlayer), 5, 0xDAC, 0xC8);
     self->actor.shape.rot.y = self->actor.world.rot.y;

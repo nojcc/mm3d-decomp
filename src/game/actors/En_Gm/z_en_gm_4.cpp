@@ -8,31 +8,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-static Actor* EnGm_FindActor(EnGm* self, PlayState* play, u8 actorCategory, s16 actorId) {
-    Actor* actorIter = NULL;
-
-    while (true) {
-        actorIter = SubS_FindActor(play, actorIter, actorCategory, actorId);
-
-        if (actorIter == NULL) {
-            break;
-        }
-
-        if ((actorIter != &self->actor) && (actorIter->update != NULL)) {
-            break;
-        }
-
-        if (actorIter->next == NULL) {
-            actorIter = NULL;
-            break;
-        }
-
-        actorIter = actorIter->next;
-    }
-
-    return actorIter;
-}
-
 // 21 words off, same size. The game's takes the category as a constant (it is only called with ACTORCAT_NPC), as armcc
 // does for a static function with its callers in the same file; that form is 4 words off.
 s32 func_8094F7D0(EnGm* self, PlayState* play, ScheduleOutput* scheduleOutput, u8 actorCategory, s16 actorId) {

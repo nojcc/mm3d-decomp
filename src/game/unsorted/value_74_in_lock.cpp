@@ -5,15 +5,15 @@
 
 extern "C" {
 
-s32 FUN_00146004(Unk146004* self) {
+s32 FUN_00146004(Unk63B5F4* self) {
     Unk146004Lock lock;
 
-    if (!self->unk_000C || !self->unk_1C18) {
+    if (!self->unk_0C || !self->tracks[0].unk_00) {
         return -1;
     }
-    if (!self->unk_0051) {
+    if (!self->unk_51) {
         return 0;
     }
-    return self->unk_0074;
+    return self->unk_74;
 }
 }

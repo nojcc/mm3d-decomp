@@ -9,11 +9,9 @@
 extern "C" {
 #endif
 
-#define SUB_CAM_ID_DONE 0
 #define ENKAKASI_ABOVE_GROUND_TYPE 2
 #define KAKASI_GET_ABOVE_GROUND(thisx) ((thisx)->params & 0x1)
 
-#define EVENTINF_17 0x17                                    // mm's
 #define WEEKEVENTREG_83_01 PACK_WEEKEVENTREG_FLAG(83, 0x01) // mm's
 
 struct EnKakasi;

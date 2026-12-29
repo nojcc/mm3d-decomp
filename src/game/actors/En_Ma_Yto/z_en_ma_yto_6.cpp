@@ -8,11 +8,6 @@
 
 extern "C" {
 
-static void EnMaYto_SetFaceExpression(EnMaYto* self, s16 overrideEyeTexIndex, s16 mouthIndex) {
-    self->overrideEyeTexIndex = overrideEyeTexIndex;
-    self->mouthTexIndex = mouthIndex;
-}
-
 static s32 EnMaYto_HasSpokenToPlayerToday(void) {
     switch (CURRENT_DAY) {
         case 1:

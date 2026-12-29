@@ -10,8 +10,8 @@ extern "C" {
 // 12 words off. The game puts the store of 0 straight after the frame-count test and the rest after it, and negates
 // the frame before it moves the frame count into s1 for FUN_00224454; armcc places the store last and moves the
 // count first (the last argument first).
-void UiAnimPlayer_SetFrame(void* player, f32 frame) {
-    UiAnimPlayer* self = (UiAnimPlayer*)player;
+void UiAnimPlayer_SetFrame(UiAnimPlayer* player, f32 frame) {
+    UiAnimPlayer* self = player;
     UiAnim* anim = (UiAnim*)self->anim;
 
     if (anim != NULL) {

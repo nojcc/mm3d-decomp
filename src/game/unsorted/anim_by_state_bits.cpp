@@ -9,9 +9,9 @@ typedef struct Unk5F7FC0 {
     /* 0x0 */ char unk_0[0x1AC];
     /* 0x1AC */ UiWidget* unk_1AC;
     /* 0x1B0 */ char unk_1B0[0x78];
-    /* 0x228 */ void* player;
+    /* 0x228 */ UiAnimPlayer* player;
     /* 0x22C */ char unk_22C[0xC];
-    /* 0x238 */ void* anim;
+    /* 0x238 */ UiAnim* anim;
 } Unk5F7FC0;
 
 extern "C" {

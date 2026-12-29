@@ -46,14 +46,6 @@ s32 FUN_00203880(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* actor) {
 }
 
 // mm's func_8082DC64.
-static inline void func_8082DC64(PlayState* play, Player* self) {
-    if ((self->subCamId != CAM_ID_NONE) && (play->cameraPtrs[self->subCamId] != NULL)) {
-        self->subCamId = CAM_ID_NONE;
-    }
-
-    self->stateFlags2 &= ~(PLAYER_STATE2_400 | PLAYER_STATE2_800);
-}
-
 void Player_CsAction_End(PlayState* play, Player* self, CsCmdActorCue* cue) {
     if (self->stateFlags1 & PLAYER_STATE1_8000000) {
         FUN_00200ab4(play, self);
@@ -270,11 +262,6 @@ s32 FUN_001eab48(PlayState* play, Player* self, f32* arg2, s32 arg3) {
 
 #ifdef NON_MATCHING
 // mm's PlayerAnimation_Change: here the skeleton's virtual change.
-static inline void PlayerAnimation_Change(PlayState* play, SkelAnime* skelAnime, s32 animIndex, f32 playSpeed,
-                                          f32 startFrame, f32 endFrame, u8 mode, f32 morphFrames) {
-    skelAnime->vfunc_1C(play, (struct AnimationHeader*)animIndex, mode, playSpeed, startFrame, endFrame, morphFrames);
-}
-
 // 5 words off: the order of the animation's arguments (0x227AD0) and the register of the 0 in
 // unk_89 (0x227AF4).
 void FUN_00227a68(Player* self, PlayState* play) {

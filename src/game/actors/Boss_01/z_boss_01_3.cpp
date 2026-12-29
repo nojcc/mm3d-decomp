@@ -5,9 +5,6 @@
  * NA_SE_EN_COMMON_WEAKENED already has SFX_FLAG folded in. */
 #include "game/actors/Boss_01/z_boss_01.h"
 
-#define TIMER_CURRENT_ACTION 0
-#define ODOLWA_WAIT_RANDOM 100
-
 extern "C" {
 
 void Boss01_Dazed(Boss01* self, PlayState* play) {

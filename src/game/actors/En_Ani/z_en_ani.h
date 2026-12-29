@@ -61,8 +61,6 @@ typedef enum AniType {
 #define NA_SE_IT_HAMMER_HIT 0x10001F1
 
 #define EVENTINF_14 0x14
-#define SET_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] |= (1 << ((flag) & 0xF)))
-#define CLEAR_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] &= (u8) ~(1 << ((flag) & 0xF)))
 
 extern InitChainEntry sEnAniInitChain[];        // 0x0066FE04, mm's sInitChain
 extern ColliderCylinderInit sEnAniCylinderInit; // 0x0066FE0C, mm's sCylinderInit

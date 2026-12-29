@@ -10,7 +10,6 @@ extern "C" {
 
 #ifdef NON_MATCHING
 #define OBJECT_COMB 0x1B9
-#define NA_SE_EN_STALGOLD_ROLL 0x1000642
 
 // About 113 words off.
 static void func_8098CEAC(ObjComb* self, PlayState* play) {

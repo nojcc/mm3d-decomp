@@ -12,22 +12,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// 23 words off, one word short.
-static s32 ObjPurify_IsPurified(ObjPurify* self) {
-    ObjPurifyInfo* info = &sObjPurifyInfo[OBJPURIFY_GET_INFO_INDEX(&self->dyna.actor)];
-
-    if (!info->isDekuCity) {
-        if (CHECK_WEEKEVENTREG(WEEKEVENTREG_12_01)) {
-            return true;
-        }
-    } else {
-        if (CHECK_WEEKEVENTREG(WEEKEVENTREG_CLEARED_WOODFALL_TEMPLE)) {
-            return true;
-        }
-    }
-    return false;
-}
-
 static void func_80A84EAC(ObjPurify* self) {
     self->actionFunc = func_80A84EC0;
 }

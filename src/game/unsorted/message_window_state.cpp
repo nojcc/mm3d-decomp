@@ -46,13 +46,13 @@ u8 FUN_001c4e2c(MessageWindow* window, MessageContext* msgCtx) {
             case 12:
                 return TEXT_STATE_EVENT;
             case 11:
-                if (window->unk_3B8 == 7 || window->unk_3B8 == 8) {
+                if (window->printer.state == 7 || window->printer.state == 8) {
                     return TEXT_STATE_INPUT_RUPEES;
                 }
-                if (window->unk_3B8 == 9) {
+                if (window->printer.state == 9) {
                     return TEXT_STATE_INPUT_BOMBER_CODE;
                 }
-                if (window->unk_3B8 == 10) {
+                if (window->printer.state == 10) {
                     return TEXT_STATE_INPUT_LOTTERY_CODE;
                 }
                 // fallthrough

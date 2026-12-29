@@ -14,7 +14,6 @@ struct EnOkuta;
 typedef void (*EnOkutaActionFunc)(struct EnOkuta*, PlayState*);
 
 #define EN_OKUTA_BODYPART_MAX 10
-#define TATL_HINT_ID_OCTOROK 0x42 // MM3D's hint id
 
 // mm's limbs (object_okuta), counted with OCTOROK_LIMB_NONE; MM3D's skeleton has no NONE limb, so its limb indices
 // are one less and its joint tables hold 15.

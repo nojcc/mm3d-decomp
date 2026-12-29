@@ -69,11 +69,6 @@ static CollisionCheckInfoInit2 sColChkInfoInit2 = {
     0, 0, 0, 0, 0x80,
 };
 
-static void EnHg_SetupWait(EnHg* self) {
-    FUN_0043f6ec(&self->actor, &self->skelAnime, sEnHgAnimationInfo, HG_ANIM_IDLE);
-    self->actionFunc = EnHg_Wait;
-}
-
 void EnHg_Init(Actor* thisx, PlayState* play) {
     EnHg* self = (EnHg*)thisx;
     s16 csId = self->actor.csId;

@@ -49,13 +49,11 @@ typedef enum EnHgAnimation {
     /* 8 */ HG_ANIM_MAX
 } EnHgAnimation;
 
-#define CS_CMD_ACTOR_CUE_483 483
 #define CS_CMD_ACTOR_CUE_484 484
 #define NA_SE_EN_HALF_REDEAD_TRANS 0x1000723           // MM3D's id
 #define NA_SE_EN_HALF_REDEAD_SURPRISE 0x1000721        // MM3D's id
 #define NA_SE_EN_HALF_REDEAD_LOOP_FLAGGED 0x1000720    // MM3D's NA_SE_EN_HALF_REDEAD_LOOP - SFX_FLAG
 #define NA_SE_EN_HALF_REDEAD_SCREAME_FLAGGED 0x1000722 // MM3D's NA_SE_EN_HALF_REDEAD_SCREAME - SFX_FLAG
-#define WEEKEVENTREG_75_20 PACK_WEEKEVENTREG_FLAG(75, 0x20)
 
 extern AnimationInfo sEnHgAnimationInfo[]; // 0x00678A38, mm's sAnimationInfo
 
@@ -67,6 +65,11 @@ void EnHg_PlayCutscene(EnHg* self, PlayState* play);    // 0x35CE68
 void EnHg_SetupChasePlayer(EnHg* self);             // 0x45A06C
 void EnHg_ChasePlayer(EnHg* self, PlayState* play); // 0x35CD58
 void FUN_002df7c0(Actor* thisx, PlayState* play);   // 0x2DF7C0, mm's EnHg_Destroy
+
+static inline void EnHg_SetupWait(EnHg* self) {
+    FUN_0043f6ec(&self->actor, &self->skelAnime, sEnHgAnimationInfo, HG_ANIM_IDLE);
+    self->actionFunc = EnHg_Wait;
+}
 
 #ifdef __cplusplus
 }

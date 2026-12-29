@@ -66,6 +66,8 @@ typedef struct Boss01 {
 
 #define ODOLWA_EFFECT_NONE 0
 #define ODOLWA_EFFECT_FALLING_BLOCK 1
+#define ODOLWA_WAIT_RANDOM 100
+#define TIMER_CURRENT_ACTION 0
 
 // MM3D's offsets: from timer on, 2 bytes after mm's.
 typedef struct OdolwaEffect {

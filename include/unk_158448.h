@@ -90,12 +90,12 @@ struct Unk158448 {
     /* 0x014 */ UiLayout* controls; // queue 5
     /* 0x018 */ UiAnimPlayer* pagePlayer;
     /* 0x01C */ UiAnimPlayer* arrowPlayer;
-    /* 0x020 */ void* inAnim;
-    /* 0x024 */ void* outAnim;
-    /* 0x028 */ void* nextAnim;
-    /* 0x02C */ void* previousAnim;
-    /* 0x030 */ void* arrowInAnim;
-    /* 0x034 */ void* arrowOutAnim;
+    /* 0x020 */ UiAnim* inAnim;
+    /* 0x024 */ UiAnim* outAnim;
+    /* 0x028 */ UiAnim* nextAnim;
+    /* 0x02C */ UiAnim* previousAnim;
+    /* 0x030 */ UiAnim* arrowInAnim;
+    /* 0x034 */ UiAnim* arrowOutAnim;
     /* 0x038 */ UiStateLayout* buttons[2]; // close (B) and next (A)
     /* 0x040 */ UiWidget* previous;
     /* 0x044 */ UiWidget* next;

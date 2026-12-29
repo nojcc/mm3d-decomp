@@ -44,7 +44,6 @@ typedef enum DoorShutterType {
 } DoorShutterType;
 
 #define DOORSHUTTER_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
-#define DOOR_GET_TRANSITION_ID(thisx) ((u16)(thisx)->params >> 10)
 
 typedef struct ShutterObjectInfo {
     /* 0x0 */ s16 objectId;
@@ -67,6 +66,32 @@ s32 func_800F22C4(s16 csId, struct Actor* actor);              // 0x43AE00
 
 #define NA_SE_EV_METALDOOR_CLOSE 0x10002B0 // SFX_FLAG folded in
 #define NA_SE_EV_METALDOOR_OPEN 0x10002AF  // SFX_FLAG folded in
+
+static inline void DoorShutter_SetupAction(DoorShutter* self, DoorShutterActionFunc actionFunc) {
+    self->actionFunc = actionFunc;
+    self->unk_167 = 0;
+}
+
+static inline s32 func_808A1478(DoorShutter* self, PlayState* play, f32 arg2) {
+    f32 temp = 1.0f - arg2;
+
+    if (temp == self->unk_168) {
+        if (arg2 == 1.0f) {
+            Actor_PlaySfx(&self->slidingDoor.dyna.actor, NA_SE_EV_METALDOOR_CLOSE);
+        } else {
+            Actor_PlaySfx(&self->slidingDoor.dyna.actor, NA_SE_EV_METALDOOR_OPEN);
+        }
+
+        if ((self->csId != CS_ID_NONE) && (CutsceneManager_GetCurrentCsId() == self->csId)) {
+            Player_SetCsAction(play, &self->slidingDoor.dyna.actor, PLAYER_CSACTION_1);
+        }
+    }
+
+    if (Math_StepToF(&self->unk_168, arg2, 0.2f)) {
+        return true;
+    }
+    return false;
+}
 
 #ifdef __cplusplus
 }

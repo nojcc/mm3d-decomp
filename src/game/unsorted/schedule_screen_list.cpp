@@ -39,12 +39,12 @@ void ScheduleScreen_ListShow(ScheduleScreen* self, UiScreenContext* context, s32
     }
 
     if (animName != NULL) {
-        void* anim = UiLayout_FindAnim(self->list, animName);
+        UiAnim* anim = UiLayout_FindAnim(self->list, animName);
 
         self->unk_248->speed = 1.0f;
         UiAnimPlayer_Play(self->unk_248, anim, 0, 0.0f);
     } else {
-        void* anim = UiLayout_FindAnim(self->list, "plate_up_anim");
+        UiAnim* anim = UiLayout_FindAnim(self->list, "plate_up_anim");
 
         UiAnimPlayer_SetAnim(self->unk_248, anim);
         FUN_0019294c(self->unk_248);

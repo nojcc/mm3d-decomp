@@ -73,6 +73,17 @@ void func_80C21468(EnHintSkb* self, PlayState* play); // 0x4E9E94
 void func_80C1FE30(EnHintSkb* self);                  // 0x45A218
 void func_80C1FF30(EnHintSkb* self);                  // 0x49DD5C
 
+static inline void func_80C1FE0C(EnHintSkb* self) {
+    self->actionFunc = func_80C1FE20;
+}
+
+static inline s32 func_80C21414(EnHintSkb* self) {
+    if (Actor_IsFacingPlayer(&self->actor, 0x11C7) && (self->actor.xzDistToPlayer < 60.0f)) {
+        return true;
+    }
+    return false;
+}
+
 #ifdef __cplusplus
 }
 #endif

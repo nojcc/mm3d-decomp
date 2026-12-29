@@ -18,8 +18,6 @@ typedef void (*EnBomjimbActionFunc)(struct EnBomjimb*, PlayState*);
 #define ENBOMJIMB_ANIM_TAUNT 15
 #define ENBOMJIMB_ANIM_CAUGHT 21
 
-#define NA_SE_EV_HUMAN_BOUND 0x10002EC // MM3D's id
-
 typedef struct EnBomjimb {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
@@ -74,6 +72,14 @@ void func_80C0250C(EnBomjimb* self);                                      // 0x4
 void EnBomjimb_ChangeAnim(EnBomjimb* self, s32 animIndex, f32 playSpeed); // 0x2F7078
 void FUN_00490b3c(EnBomjimb* self, PlayState* play);                      // 0x490B3C
 void func_80C02704(EnBomjimb* self, PlayState* play);                     // 0x278F40
+
+static inline void func_80C012E0(EnBomjimb* self) {
+    self->unk_2C0 = 0;
+    self->unk_2AE = 0;
+    self->unk_2B0 = 0;
+    self->unk_2CC = 0;
+    self->unk_290 = 0;
+}
 
 #ifdef __cplusplus
 }

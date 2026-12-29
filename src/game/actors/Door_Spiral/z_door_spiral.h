@@ -13,7 +13,6 @@ struct DoorSpiral;
 
 typedef void (*DoorSpiralActionFunc)(struct DoorSpiral*, PlayState*);
 
-#define DOOR_GET_TRANSITION_ID(thisx) ((u16)(thisx)->params >> 10)
 #define DOORSPIRAL_GET_TYPE(thisx) (((thisx)->params >> 8) & 0x3)
 #define DOORSPIRAL_GET_DIRECTION(thisx) (((thisx)->params >> 7) & 0x1)
 
@@ -45,6 +44,12 @@ void DoorSpiral_Init(Actor* thisx, PlayState* play);   // 0x41F3A4
 void func_809A2DB0(DoorSpiral* self, PlayState* play); // 0x2CE3D8
 void func_809A2FF8(DoorSpiral* self, PlayState* play); // 0x58C2FC
 void func_809A3098(DoorSpiral* self, PlayState* play); // 0x57D20C
+
+// The room test falls through into the body and branches to Actor_Kill at the end. The game branches over a
+// tail call to Actor_Kill. Reversing the comparison does not change that.
+static inline void DoorSpiral_SetupAction(DoorSpiral* self, DoorSpiralActionFunc actionFunc) {
+    self->actionFunc = actionFunc;
+}
 
 #ifdef __cplusplus
 }

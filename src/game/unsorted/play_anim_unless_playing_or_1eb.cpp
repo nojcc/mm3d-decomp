@@ -7,7 +7,7 @@ typedef struct Unk1CFA3C {
     /* 0x000 */ char unk_0[0xB4];
     /* 0x0B4 */ UiAnimPlayer* player;
     /* 0x0B8 */ char unk_B8[0x4];
-    /* 0x0BC */ void* anim;
+    /* 0x0BC */ UiAnim* anim;
     /* 0x0C0 */ char unk_C0[0x12B];
     /* 0x1EB */ bool unk_1EB;
 } Unk1CFA3C;

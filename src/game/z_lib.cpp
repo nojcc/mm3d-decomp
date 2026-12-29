@@ -20,8 +20,6 @@
  * named by address, as a second Rand_S16Offset. */
 #include "global.h"
 
-#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
-
 extern "C" {
 
 f32 Math_Vec3f_DistXZ(Vec3f* a, Vec3f* b) {

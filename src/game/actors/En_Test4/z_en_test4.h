@@ -12,9 +12,7 @@ extern "C" {
 #define THREEDAY_DAYTIME_NIGHT 0
 #define THREEDAY_DAYTIME_DAY 1
 #define SCENESEQ_MORNING 0xFE
-#define EVENTINF_17 0x17
 #define CLOCK_TIME_MINUTE (CLOCK_TIME(0, 1))
-#define SET_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] |= (1 << ((flag) & 0xF)))
 
 extern u8 DAT_00688650; // 0x00688650, mm's gSceneSeqState
 

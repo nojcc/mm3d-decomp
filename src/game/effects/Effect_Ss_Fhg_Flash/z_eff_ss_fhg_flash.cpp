@@ -18,9 +18,6 @@
 #define FHGFLASH_SHOCK_GOHT_BACK_LEFT_THIGH 2
 #define FHGFLASH_SHOCK_GOHT_MAX 7
 
-// mm's per-frame step at 30 frames a second: x * 2 / 3, rounded half away from zero
-#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
-
 extern "C" {
 
 void EffectSsFhgFlash_Update(PlayState* play, u32 index, EffectSs* self) {

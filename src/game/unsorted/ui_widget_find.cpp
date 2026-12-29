@@ -9,9 +9,9 @@
 
 extern "C" {
 
-void* FUN_0013be58(UiWidget* widget, const char* name) {
+UiWidget* FUN_0013be58(UiWidget* widget, const char* name) {
     s32 i;
-    void* found;
+    UiWidget* found;
 
     if (strcmp(widget->name, name) == 0) {
         return widget;

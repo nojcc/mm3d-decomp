@@ -13,8 +13,8 @@ struct Unk63C288 : Unk63C814 {
     virtual void vfunc_1C(void* arg); // [7] 0x5F3CE8
 
     /* 0x170 */ u8 ready; // set by vfunc_1C
-    /* 0x174 */ void* players[2];
-    /* 0x17C */ void* unk_17C[3]; // set by vfunc_1C
+    /* 0x174 */ UiAnimPlayer* players[2];
+    /* 0x17C */ UiAnim* unk_17C[3]; // set by vfunc_1C
 };
 
 extern "C" {

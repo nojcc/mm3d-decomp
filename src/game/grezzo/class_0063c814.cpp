@@ -12,12 +12,12 @@ Unk63C814::Unk63C814() {
 // 8 words off: armcc passes the Vec3f in s0-s2 and tail-calls. The game copies it onto the stack
 // first. compiler: Vec3f by value.
 void Unk63C814::vfunc_08(Vec3f v) {
-    Unk63AB30::vfunc_08(v);
+    UiLayout::vfunc_08(v);
 }
 #endif
 
 void Unk63C814::vfunc_0C() {
-    Unk63AB30::vfunc_0C();
+    UiLayout::vfunc_0C();
     unk_16C = 0;
 }
 

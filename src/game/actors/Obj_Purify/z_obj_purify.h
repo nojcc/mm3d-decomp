@@ -45,6 +45,21 @@ void func_80A85304(Actor* thisx, PlayState* play);          // 0x488870
 void func_80A85010(ObjPurify* self, PlayState* play);       // 0x3821F8
 void ObjPurify_DoNothing(ObjPurify* self, PlayState* play); // 0x340230
 
+static inline s32 ObjPurify_IsPurified(ObjPurify* self) {
+    ObjPurifyInfo* info = &sObjPurifyInfo[OBJPURIFY_GET_INFO_INDEX(&self->dyna.actor)];
+
+    if (!info->isDekuCity) {
+        if (CHECK_WEEKEVENTREG(WEEKEVENTREG_12_01)) {
+            return true;
+        }
+    } else {
+        if (CHECK_WEEKEVENTREG(WEEKEVENTREG_CLEARED_WOODFALL_TEMPLE)) {
+            return true;
+        }
+    }
+    return false;
+}
+
 #ifdef __cplusplus
 }
 #endif

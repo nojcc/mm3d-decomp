@@ -7,18 +7,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// FUN_002c09e8 is mm's EnMnk_FollowPath. About 13 words off.
-static void EnMnk_Monkey_SetAnim(EnMnk* self, s32 animIndex) {
-    EnMnk_Monkey_ChangeAnim(self, animIndex, ANIMMODE_LOOP, -5.0f);
-}
-
-static void EnMnk_PlayWalkSfx(EnMnk* self) {
-    if (FUN_0022dc60(&self->skelAnime, 1.0f, 2.0f / 3.0f)) {
-        Actor_PlaySfx(&self->actor, NA_SE_EV_MONKEY_VO_WALK);
-        Actor_PlaySfx(&self->actor, NA_SE_EV_MONKEY_WALK);
-    }
-}
-
 void EnMnk_Monkey_FollowPathAndWait(EnMnk* self, PlayState* play) {
     SkelAnime_Update(&self->skelAnime);
     if (FUN_002c09e8(self, 2) != 0) {

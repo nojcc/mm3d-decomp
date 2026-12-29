@@ -11,15 +11,6 @@
 
 extern "C" {
 
-static s32 EnSth_CanSpeakToPlayer(EnSth* self, PlayState* play) {
-    if ((self->actor.xzDistToPlayer < 100.0f) && Player_IsFacingActor(&self->actor, 0x3000, play) &&
-        Actor_IsFacingPlayer(&self->actor, 0x2000)) {
-        return true;
-    } else {
-        return false;
-    }
-}
-
 static void EnSth_GetInitialOceansideSpiderHouseText(EnSth* self, PlayState* play) {
     u16 nextTextId;
     s32 day = CURRENT_DAY - 1;

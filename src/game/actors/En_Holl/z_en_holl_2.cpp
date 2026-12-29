@@ -6,8 +6,6 @@
 
 extern "C" {
 
-#define EN_HOLL_GET_TYPE(thisx) (((thisx)->params >> 7) & 7)
-
 static inline void EnHoll_SetPlayerSide(PlayState* play, EnHoll* self, Vec3f* rel) {
     Player* player = GET_PLAYER(play);
 

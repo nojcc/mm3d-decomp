@@ -16,12 +16,7 @@ typedef void (*BgIngateActionFunc)(struct BgIngate*, PlayState*);
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h: gSaveContext.eventInf's flags, packed as
 // (byte << 4) | bit. EVENTINF_25 is set only by MM3D's func_809543D4.
 #define EVENTINF_25 0x25
-#define EVENTINF_35 0x35
-#define EVENTINF_41 0x41
-#define CHECK_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] & (1 << ((flag) & 0xF)))
-#define SET_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] |= (1 << ((flag) & 0xF)))
 
-#define ACTOR_BG_INGATE 0x77 // mm's 0xA7
 #define BGINGATE_GET_PATH_INDEX(thisx) ((thisx)->params & 0xFF)
 
 typedef struct BgIngate {

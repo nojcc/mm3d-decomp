@@ -14,13 +14,8 @@ extern "C" {
 #define ENDNS_GET_4000(thisx) ((thisx)->params & 0x4000)
 #define ENDNS_GET_8000(thisx) ((thisx)->params & 0x8000)
 
-#define WEEKEVENTREG_23_20 PACK_WEEKEVENTREG_FLAG(23, 0x20)
-
 #define EVENTINF_15 0x15
 #define EVENTINF_16 0x16
-#define CHECK_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] & (1 << ((flag) & 0xF)))
-#define SET_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] |= (1 << ((flag) & 0xF)))
-#define CLEAR_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] &= (u8) ~(1 << ((flag) & 0xF)))
 
 struct EnDns;
 

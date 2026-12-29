@@ -9,15 +9,6 @@
 
 extern "C" {
 
-static u16 EnTrt_GetItemTextId(EnTrt* self) {
-    EnGirlA* item = self->items[self->cursorIndex];
-
-    if ((item->actor.params == SI_POTION_BLUE) && !(self->flags & ENTRT_GIVEN_MUSHROOM)) {
-        return 0x880;
-    }
-    return item->actor.textId;
-}
-
 void EnTrt_CannotBuy(EnTrt* self, PlayState* play) {
     u8 talkState = Message_GetState(&play->msgCtx);
 

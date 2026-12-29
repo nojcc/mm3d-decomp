@@ -33,7 +33,6 @@ typedef struct EnHorseGameCheck {
 #define ENHORSE_4 4
 #define ENHORSE_5 5
 #define CAM_SET_FREE0 10
-#define MINIGAME_STATE_COUNTDOWN_SETUP_3 1
 
 #define ENHORSEGAMECHECK_FF_7 7
 #define ENHORSEGAMECHECK_FF_8 8

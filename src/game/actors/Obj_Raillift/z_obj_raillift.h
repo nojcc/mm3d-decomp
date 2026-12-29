@@ -26,9 +26,6 @@ typedef enum {
     /* 1 */ DEKU_FLOWER_PLATFORM
 } OBJRAILLIFT_TYPE;
 
-#define DEKU_FLOWER_PARAMS(type) (((type) << 7) & 0xFF80)
-#define DEKU_FLOWER_TYPE_PINK 0
-
 typedef struct ObjRaillift {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ ObjRailliftActionFunc actionFunc;

@@ -11,7 +11,7 @@
 struct OptionsRow {
     // Shows a choice: a frame of the plate's first player.
     void SetFrame(u8 value) {
-        UiAnimPlayer_SetFrame(layout->parts[0], value);
+        UiAnimPlayer_SetFrame(layout->players[0], value);
         frame = value;
     }
 
@@ -64,10 +64,10 @@ struct OptionsScreen : Unk63A054, UiButtonListener {
     /* 0x0CC */ UiStateLayout* tabs[6]; // Return on each page, the pages' tabs, and the Circle Pad Pro's button
     /* 0x0E4 */ UiAnimPlayer* pagePlayer;
     /* 0x0E8 */ UiAnimPlayer* unk_E8;
-    /* 0x0EC */ void* pageAnims[6];
+    /* 0x0EC */ UiAnim* pageAnims[6];
     /* 0x104 */ UiAnimPlayer* cursorPlayer;
     /* 0x108 */ char unk_108[0x4];
-    /* 0x10C */ void* cursorAnims[5];
+    /* 0x10C */ UiAnim* cursorAnims[5];
     /* 0x120 */ Unk63CD68 unk_120;
     /* 0x13C */ u8 values[OPTIONS_SCREEN_VALUE_COUNT]; // the options' working copies, by plate
     /* 0x143 */ char unk_143[0x1];

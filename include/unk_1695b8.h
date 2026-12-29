@@ -13,7 +13,8 @@ typedef struct Unk1695B8Info {
 
 typedef struct Unk1695B8 {
     /* 0x000 */ UiLayout layout;
-    /* 0x170 */ void* player;
+    /* 0x16C */ u32 unk_16C;
+    /* 0x170 */ UiAnimPlayer* player;
     /* 0x174 */ Unk1695B8Info info;
     /* 0x180 */ UiWidget* unk_180; // the widget FUN_001695b8 is given; NULL while the icon is free
 } Unk1695B8;

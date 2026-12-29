@@ -53,6 +53,10 @@ u8 FUN_0046d2f8(EnWeatherTag* self, PlayState* play, s32 a3, s32 a4, u8 lightCon
 extern f32 D_801F4E74; // 0x006886A4, mm's, which func_80966BF4 steps toward 0
 extern u8 D_801F4E30;  // 0x00688659, mm's, which func_809672DC stores as a byte
 
+static inline void EnWeatherTag_SetupAction(EnWeatherTag* self, EnWeatherTagActionFunc actionFunc) {
+    self->actionFunc = actionFunc;
+}
+
 #ifdef __cplusplus
 }
 #endif

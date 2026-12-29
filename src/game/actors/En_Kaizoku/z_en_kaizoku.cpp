@@ -275,17 +275,6 @@ void EnKaizoku_PlayerLoss(EnKaizoku* self, PlayState* play) {
     }
 }
 
-#ifdef NON_MATCHING
-// 7 words off.
-static void EnKaizoku_SetupSpinAttack(EnKaizoku* self) {
-    EnKaizoku_ChangeAnim(self, KAIZOKU_ANIM_SPIN_ATTACK);
-    self->swordCollider.base.atFlags &= ~(AT_BOUNCED | AT_HIT);
-    self->spinAttackState = 0;
-    self->action = KAIZOKU_ACTION_SPIN_ATTACK;
-    self->actionFunc = EnKaizoku_SpinAttack;
-    self->actor.speed = 0.0f;
-}
-
 void EnKaizoku_RollBack(EnKaizoku* self, PlayState* play) {
     f32 curFrame = FUN_004ab850(&self->skelAnime);
 
@@ -301,7 +290,6 @@ void EnKaizoku_RollBack(EnKaizoku* self, PlayState* play) {
         Actor_PlaySfx(&self->actor, NA_SE_EN_PIRATE_BREATH);
     }
 }
-#endif
 
 void EnKaizoku_SetupSpinDodge(EnKaizoku* self, PlayState* play) {
     Player* player = GET_PLAYER(play);
@@ -357,7 +345,7 @@ void EnKaizoku_Slash(EnKaizoku* self, PlayState* play) {
     self->actor.speed = 0.0f;
 
     if (FUN_004cfac0(&self->skelAnime, 2.0f, 2.0f / 3)) {
-        FUN_004c3660(Effect_GetByIndex(self->blureIndex));
+        FUN_004c3660((EffectBlure*)Effect_GetByIndex(self->blureIndex));
         Actor_PlaySfx(&self->actor, 0x1000600);
         self->swordState = 1;
     } else if (FUN_004cfac0(&self->skelAnime, 9.0f, 2.0f / 3)) {

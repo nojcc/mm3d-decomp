@@ -13,18 +13,6 @@
 
 extern "C" {
 
-static void EnDg_PlaySfxGrowl(EnDg* self, f32 frame) {
-    if (FUN_0022dc60(&self->skelAnime, frame, 2.0f / 3)) {
-        Actor_PlaySfx(&self->actor, NA_SE_EV_SMALL_DOG_GROAN);
-    }
-}
-
-static void EnDg_PlaySfxBark(EnDg* self, f32 frame) {
-    if (FUN_0022dc60(&self->skelAnime, frame, 2.0f / 3)) {
-        Actor_PlaySfx(&self->actor, NA_SE_EV_SMALL_DOG_BARK);
-    }
-}
-
 static void EnDg_PlaySfxAngryBark(EnDg* self, f32 frame) {
     if (FUN_0022dc60(&self->skelAnime, frame, 2.0f / 3)) {
         Actor_PlaySfx(&self->actor, NA_SE_EV_SMALL_DOG_ANG_BARK);

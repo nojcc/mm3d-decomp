@@ -8,8 +8,6 @@
  * The sound 0x1000999 has no name with evidence. */
 #include "game/actors/Boss_01/z_boss_01.h"
 
-#define TIMER_CURRENT_ACTION 0
-
 extern "C" {
 
 void FUN_002c1848(Boss01* self, PlayState* play) {

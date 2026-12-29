@@ -38,7 +38,7 @@ static void UiWidgetPlace_SetColor(UiWidgetPlace* place, const Color_RGBAf* colo
 }
 
 // About 116 words off.
-void MessageWindow_StartPrinter(Unk63D0F4* window) {
+void MessageWindow_StartPrinter(MessageWindow* window) {
     MessageMgr* mgr;
     Unk63D224* message;
 
@@ -49,19 +49,19 @@ void MessageWindow_StartPrinter(Unk63D0F4* window) {
     window->printer.unk_57 = message->unk_46;
     window->printer.instant = message->unk_48;
     UiWidget_Show(&window->root.place);
-    if (window->state != 18) {
-        window->state = 3;
+    if (window->msgLength != 18) {
+        window->msgLength = 3;
     }
-    UiWidget_SetVisible(&((UiWidget*)window->itemIcon)->place, false);
+    UiWidget_SetVisible(&window->itemIcon->place, false);
 
     if (window->itemId < 219) {
         struct UiLayout* layout;
         UiWidget* number;
         Color_RGBAf color;
 
-        UiWidget_SetVisible(&((UiWidget*)window->itemIcon)->place, true);
-        layout = ((UiWidget*)window->itemIcon)->layout;
-        number = (UiWidget*)UiLayout_FindWidget(layout, "icon_number");
+        UiWidget_SetVisible(&window->itemIcon->place, true);
+        layout = window->itemIcon->layout;
+        number = UiLayout_FindWidget(layout, "icon_number");
         UiWidget_SetVisible(&number->place, false);
         FUN_001d746c((ItemIcon*)layout, window->itemId);
 
@@ -92,7 +92,7 @@ void MessageWindow_StartPrinter(Unk63D0F4* window) {
             color.g = D_0063DCA8[index].g * (1.0f / 255.0f);
             color.b = D_0063DCA8[index].b * (1.0f / 255.0f);
         }
-        UiWidgetPlace_SetColor(&((UiWidget*)window->itemIcon)->place, &color);
+        UiWidgetPlace_SetColor(&window->itemIcon->place, &color);
     }
 
     FUN_001d7540(window, 0.0f);

@@ -32,17 +32,6 @@
 
 extern "C" {
 
-static s32 EnTest3_SetMainAction(EnTest3* self, EnTest3ActionFunc actionFunc) {
-    if (actionFunc == self->mainActionFunc) {
-        return false;
-    } else {
-        self->mainActionFunc = actionFunc;
-        self->bellTimer = 0;
-        self->scheduleResult = KAFEI_SCH_NONE;
-        return true;
-    }
-}
-
 void EnTest3_Action_GivePendant(EnTest3* self, PlayState* play) {
     if (Actor_TalkOfferAccepted(&self->player.actor, &play->state)) {
         EnTest3_SetMainAction(self, EnTest3_Action_HandleTalk);

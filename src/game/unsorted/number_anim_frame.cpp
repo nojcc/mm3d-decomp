@@ -3,14 +3,15 @@
 #include "global.h"
 
 typedef struct Unk1DD020 {
-    /* 0x000 */ char unk_000[0x170];
-    /* 0x170 */ void* player;
+    /* 0x000 */ UiLayout layout;
+    /* 0x16C */ u32 unk_16C;
+    /* 0x170 */ UiAnimPlayer* player;
 } Unk1DD020;
 
 extern "C" {
 
 void FUN_001dd020(Unk1DD020* self, s32 frame) {
-    UiAnimPlayer_SetAnim(self->player, UiLayout_FindAnim(self, "number"));
+    UiAnimPlayer_SetAnim(self->player, UiLayout_FindAnim(&self->layout, "number"));
     UiAnimPlayer_SetFrame(self->player, frame);
 }
 }

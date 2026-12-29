@@ -90,12 +90,7 @@ typedef struct EnJso2 {
 
 #define EN_JSO2_DEATH_CS_STATE_STARTED 0
 
-#define NA_SE_EN_ANSATSUSYA_ENTRY 0x100047A  // SFX_FLAG folded in
-#define NA_SE_EN_ANSATSUSYA_DASH_2 0x1000626 // SFX_FLAG folded in
-#define NA_SE_EN_ANSATSUSYA_MOVING 0x1000625 // SFX_FLAG folded in
-#define NA_SE_EN_ANSATSUSYA_CRYING 0x1000628 // SFX_FLAG folded in
-#define NA_SE_EN_ANSATSUSYA_SKIP 0x1000629   // SFX_FLAG folded in
-#define NA_SE_EN_ANSATSUSYA_FALL 0x100062C   // SFX_FLAG folded in
+#define NA_SE_EN_ANSATSUSYA_FALL 0x100062C // SFX_FLAG folded in
 
 void EnJso2_FadeAway(EnJso2* self, PlayState* play);          // 0x335C94
 void EnJso2_DashAttack(EnJso2* self, PlayState* play);        // 0x55775C
@@ -114,6 +109,16 @@ void EnJso2_Damaged(EnJso2* self, PlayState* play);           // 0x27AD18
 void EnJso2_Dead(EnJso2* self, PlayState* play);              // 0x37C4FC
 void EnJso2_DeathCutscene(EnJso2* self, PlayState* play);     // 0x2F8A50
 void EnJso2_BlowUp(EnJso2* self, PlayState* play);            // 0x551F3C
+
+static inline void EnJso2_SetupJumpBack(EnJso2* self) {
+    EnJso2_ChangeAnim(self, EN_JSO2_ANIM_JUMP_BACK);
+    self->actor.speed = 7.0f;
+    self->actor.velocity.y = 20.0f;
+    self->actor.world.rot.y = -self->actor.world.rot.y;
+    self->isTeleporting = false;
+    self->action = EN_JSO2_ACTION_JUMP_BACK;
+    self->actionFunc = EnJso2_JumpBack;
+}
 
 #ifdef __cplusplus
 }

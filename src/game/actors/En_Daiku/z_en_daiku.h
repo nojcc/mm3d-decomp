@@ -48,8 +48,6 @@ typedef struct EnDaiku {
 #define ENDAIKU_ANIM_7 7
 #define ENDAIKU_ANIM_8 8
 
-#define PATH_INDEX_NONE -1
-
 extern u16 sEnDaikuTextIds[]; // 0x00672D0C, mm's sTextIds
 
 void EnDaiku_ChangeAnim(EnDaiku* self, s32 animIndex); // 0x2F6578

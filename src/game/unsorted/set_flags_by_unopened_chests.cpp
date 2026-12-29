@@ -6,10 +6,8 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// 85 words off: the game does not load the flags again after each store.
-void FUN_00502a3c(void* a, void* b, void* c) {
-    PlayState* play = (PlayState*)a;
-
+// 89 words off: the game does not load the flags again after each store.
+void FUN_00502a3c(PlayState* play, void* b, void* c) {
     D_006890F4.flags[4].unk_1 |= 1;
     D_006890F4.flags[4].unk_2 |= 1;
     D_006890F4.flags[4].unk_3 |= 1;

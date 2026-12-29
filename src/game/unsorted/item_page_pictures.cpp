@@ -8,21 +8,9 @@
 #include "grezzo/ui_layouts.h"
 #include "grezzo/class_0063c814.h"
 
-struct Unk5F1378Part {
-    virtual void vfunc_00();
-    virtual void vfunc_04();
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28(s32 arg0);
-};
 typedef struct Unk5F1378 {
     /* 0x000 */ UiLayout layout;
+    /* 0x16C */ u32 unk_16C;
     /* 0x170 */ char unk_170[0x34];
     /* 0x1A4 */ UiWidget* unk_1A4;
     /* 0x1A8 */ UiWidget* unk_1A8;
@@ -50,8 +38,8 @@ typedef struct Unk5F1378 {
     /* 0x2A4 */ UiAnim* unk_2A4;
     /* 0x2A8 */ UiAnim* unk_2A8;
     /* 0x2AC */ char unk_2AC[0xC];
-    /* 0x2B8 */ Unk5F1378Part* unk_2B8;
-    /* 0x2BC */ Unk5F1378Part* unk_2BC;
+    /* 0x2B8 */ UiStateLayout* unk_2B8;
+    /* 0x2BC */ UiStateLayout* unk_2BC;
     /* 0x2C0 */ u8 unk_2C0;
     /* 0x2C1 */ char unk_2C1[0x1];
     /* 0x2C2 */ s16 unk_2C2;
@@ -81,13 +69,13 @@ s32 FUN_005f1378(Unk5F1378* self) {
 
 void FUN_005f1648(Unk5F1378* self, s32 frame) {
     if (frame >= 0) {
-        UiWidget_SetVisible(&((UiWidget*)UiLayout_FindWidget(self, "item_set_base01"))->place, true);
+        UiWidget_SetVisible(&(UiLayout_FindWidget(&self->layout, "item_set_base01"))->place, true);
         self->unk_2C2 = 5;
         UiWidget_SetVisible(&self->unk_1A4->place, true);
         UiAnimPlayer_SetAnim(self->unk_24C, self->unk_2A8);
         UiAnimPlayer_SetFrame(self->unk_24C, frame);
     } else {
-        UiWidget_SetVisible(&((UiWidget*)UiLayout_FindWidget(self, "item_set_base01"))->place, false);
+        UiWidget_SetVisible(&(UiLayout_FindWidget(&self->layout, "item_set_base01"))->place, false);
         self->unk_2C2 = -1;
         UiWidget_SetVisible(&self->unk_1A4->place, false);
         UiAnimPlayer_SetAnim(self->unk_24C, NULL);
@@ -103,8 +91,8 @@ void FUN_005f21b4(Unk5F1378* self, s32 animate) {
         UiAnimPlayer_SetAnim(self->unk_240, NULL);
         UiAnimPlayer_SetAnim(self->unk_244, NULL);
     }
-    self->unk_2B8->vfunc_28(0);
-    self->unk_2BC->vfunc_28(0);
+    self->unk_2B8->SetState(0);
+    self->unk_2BC->SetState(0);
     UiWidget_SetVisible(&self->unk_1D0->place, true);
     self->unk_2DF = true;
 }
@@ -118,14 +106,14 @@ void FUN_005f2320(Unk5F1378* self, s32 animate) {
         UiAnimPlayer_SetAnim(self->unk_240, NULL);
         UiAnimPlayer_SetAnim(self->unk_244, NULL);
     }
-    self->unk_2B8->vfunc_28(0);
-    self->unk_2BC->vfunc_28(0);
+    self->unk_2B8->SetState(0);
+    self->unk_2BC->SetState(0);
     UiWidget_SetVisible(&self->unk_1D4->place, true);
     self->unk_2DF = false;
 }
 
 void FUN_005f23fc(Unk5F1378* self, bool visible) {
-    UiWidget_SetVisible(&((UiWidget*)UiLayout_FindWidget(self, "item_set_base01"))->place, visible);
+    UiWidget_SetVisible(&(UiLayout_FindWidget(&self->layout, "item_set_base01"))->place, visible);
     if (visible) {
         self->unk_2C2 = 6;
         UiWidget_SetVisible(&self->unk_1A8->place, true);

@@ -88,6 +88,18 @@ void EnDg_TryPickUp(EnDg* self, PlayState* play);                               
 void EnDg_Thrown(EnDg* self, PlayState* play);                                                   // 0x2660B0
 void FUN_003f88d0(EnDg* self, PlayState* play); // 0x3F88D0: where mm has EnDg_SetupBremenMaskApproachPlayer
 
+static inline void EnDg_PlaySfxGrowl(EnDg* self, f32 frame) {
+    if (FUN_0022dc60(&self->skelAnime, frame, 2.0f / 3)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EV_SMALL_DOG_GROAN);
+    }
+}
+
+static inline void EnDg_PlaySfxBark(EnDg* self, f32 frame) {
+    if (FUN_0022dc60(&self->skelAnime, frame, 2.0f / 3)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EV_SMALL_DOG_BARK);
+    }
+}
+
 #ifdef __cplusplus
 }
 #endif

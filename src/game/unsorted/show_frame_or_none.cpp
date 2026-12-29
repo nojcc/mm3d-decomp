@@ -5,9 +5,9 @@
 
 typedef struct Unk1C1118 {
     /* 0x000 */ char unk_000[0x238];
-    /* 0x238 */ void* player;
+    /* 0x238 */ UiAnimPlayer* player;
     /* 0x23C */ char unk_23C[0x50];
-    /* 0x28C */ void* anim;
+    /* 0x28C */ UiAnim* anim;
 } Unk1C1118;
 
 extern "C" {

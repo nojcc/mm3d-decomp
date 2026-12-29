@@ -15,7 +15,6 @@ typedef void (*EnPohActionFunc)(struct EnPoh*, PlayState*);
 
 #define POE_LIMB_MAX 11    // MM3D's skeleton (EnPoh_Init); mm's has 21
 #define POE_LIMB_LANTERN 9 // mm's 18
-#define BODYPART_NONE -1
 
 typedef enum EnPohBodyPart {
     /*  0 */ POE_BODYPART_LEFT_FOREARM,
@@ -63,16 +62,12 @@ typedef struct EnPoh {
     /* 0x87C */ MtxF unk_3D8; // mm's name, after its offset there
 } EnPoh;                      // size = 0x8AC
 
-#define NA_SE_EN_STALKIDS_APPEAR 0x10004DB
 #define NA_SE_EN_PO_KANTERA 0x10004D8
-#define NA_SE_EN_PO_FLY 0x10004D9  // SFX_FLAG folded in
 #define NA_SE_EN_PO_AWAY 0x10004DA // SFX_FLAG folded in
 #ifndef NA_SE_EN_WIZ_DISAPPEAR
-#define NA_SE_EN_WIZ_DISAPPEAR 0x10004DF
 #endif
 #define TATL_HINT_ID_POE 0x44
 #define NA_SE_EN_PO_BIG_CRY 0x1000650 // SFX_FLAG folded in
-#define NA_SE_EN_PO_LAUGH 0x1000554
 #define NA_SE_EV_METAL_BOX_BOUND 0x1000336
 #define OBJECT_PO 0x1C3
 
@@ -95,6 +90,15 @@ void func_80B2CF28(EnPoh* self, PlayState* play);  // 0x27177C
 void func_80B2CAA4(EnPoh* self, PlayState* play);  // 0x56BAF8
 // The game shares this one with En_Bigpo, and func_80B2DDF8 too (EnBigpo_AdjustPoAlpha in functions.h).
 void FUN_00380010(EnPoh* self, PlayState* play); // 0x380010, mm's func_80B2E3F8
+
+static inline void func_80B2CD14(EnPoh* self) {
+    FUN_00512ba4(&self->skelAnime, 2);
+    self->skelAnime.unk_3C.playSpeed = 1.0f;
+    self->skelAnime.unk_89 = 0;
+    self->actionFunc = func_80B2CD64;
+    self->unk_18E = 0;
+    self->actor.speed = 2.0f;
+}
 
 #ifdef __cplusplus
 }

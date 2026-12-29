@@ -11,27 +11,6 @@ extern "C" {
 // sizes before it saves registers (0x503CE0).
 s32 FUN_004a7efc(Cylinderf* ca, Cylinderf* cb, f32* overlapSize, f32* centerDist); // 0x4A7EFC
 
-static s32 CollisionCheck_IsElementNotAT(ColliderElement* elem) {
-    if (!(elem->atElemFlags & ATELEM_ON)) {
-        return true;
-    }
-    return false;
-}
-
-static s32 CollisionCheck_IsElementNotAC(ColliderElement* elem) {
-    if (!(elem->acElemFlags & ACELEM_ON)) {
-        return true;
-    }
-    return false;
-}
-
-static s32 CollisionCheck_NoSharedFlags(ColliderElement* atElem, ColliderElement* acElem) {
-    if (!(atElem->atDmgInfo.dmgFlags & acElem->acDmgInfo.dmgFlags)) {
-        return true;
-    }
-    return false;
-}
-
 void CollisionCheck_AC_CylVsCyl(PlayState* play, CollisionCheckContext* colChkCtx, Collider* atCol, Collider* acCol) {
     ColliderCylinder* atCyl = (ColliderCylinder*)atCol;
     ColliderCylinder* acCyl = (ColliderCylinder*)acCol;

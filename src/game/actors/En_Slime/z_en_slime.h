@@ -54,7 +54,6 @@ typedef enum EnSlimeType {
 
 #define NA_SE_EN_SLIME_JUMP 0x1000521   // MM3D's id
 #define NA_SE_EN_SLIME_DAMAGE 0x1000522 // MM3D's id
-#define NA_SE_EN_SLIME_DEAD 0x1000526   // MM3D's id
 
 extern Vec3f sEnSlimeBubbleAccel; // 0x0079B808, mm's sBubbleAccel
 
@@ -75,6 +74,24 @@ void EnSlime_Draw(Actor* thisx, PlayState* play);                    // 0x401998
 void EnSlime_Revive(EnSlime* self, PlayState* play);                 // 0x2A8674
 void EnSlime_Stun(EnSlime* self, PlayState* play);                   // 0x565308
 void EnSlime_IceBlock(EnSlime* self, PlayState* play);               // 0x53EB30
+
+static inline void EnSlime_Blink(EnSlime* self) {
+    if (self->eyeTexIndex != EN_SLIME_EYETEX_OPEN) {
+        self->eyeTexIndex++;
+        if (self->eyeTexIndex == EN_SLIME_EYETEX_MAX) {
+            self->eyeTexIndex = EN_SLIME_EYETEX_OPEN;
+        }
+    } else if (Rand_ZeroOne() < 0.05f) {
+        self->eyeTexIndex = EN_SLIME_EYETEX_HALF;
+    }
+}
+
+static inline void EnSlime_SetupMoveToHome(EnSlime* self) {
+    self->timer = 36;
+    self->idleRotY = FUN_004e81c4(&self->actor, &self->actor.home.pos);
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+    self->actionFunc = EnSlime_MoveToHome;
+}
 
 #ifdef __cplusplus
 }

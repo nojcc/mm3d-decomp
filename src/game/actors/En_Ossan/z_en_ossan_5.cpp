@@ -13,11 +13,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// About 7 words off.
-static void EnOssan_SetupAction(EnOssan* self, EnOssanActionFunc action) {
-    self->actionFunc = action;
-}
-
 static void EnOssan_GetCutscenes(EnOssan* self, PlayState* play) {
     self->lookToShopkeeperCsId = self->actor.csId;
     self->lookToLeftShelfCsId = CutsceneManager_GetAdditionalCsId(self->lookToShopkeeperCsId);

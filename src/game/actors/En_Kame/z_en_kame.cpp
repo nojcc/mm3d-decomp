@@ -56,11 +56,6 @@ void EnKame_SetupWalk(EnKame* self) {
     self->actionFunc = EnKame_Walk;
 }
 
-static void EnKame_SetAttackSpeed(EnKame* self) {
-    self->actor.speed = self->angularVelocityY * (5.0f / 0x1D80);
-    self->actor.shape.rot.z = self->angularVelocityY * (13.0f / 118.0f);
-}
-
 void EnKame_SetupPrepareToAttack(EnKame* self) {
     if (self->actor.draw == EnKame_Draw) {
         self->actor.draw = EnKame_DrawSpikedSnapper;

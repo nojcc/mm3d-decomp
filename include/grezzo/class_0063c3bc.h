@@ -14,15 +14,15 @@ struct Unk63C3BC : Unk63C814 {
     virtual void vfunc_20();                   // [8] 0x5F5AE8
     virtual void vfunc_28(s32 index, s32 arg); // [10] 0x5F598C
 
-    /* 0x170 */ void* slots[4];
+    /* 0x170 */ UiWidget* slots[4];
     /* 0x180 */ char unk_180[0x1C];
-    /* 0x19C */ void* unk_19C; // the player "item_set_anim_player"
+    /* 0x19C */ UiAnimPlayer* unk_19C; // the player "item_set_anim_player"
     /* 0x1A0 */ char unk_1A0[0x2C];
     /* 0x1CC */ struct Unk5F6B48* unk_1CC; // FUN_005f6b48 reads its byte at +8
     /* 0x1D0 */ char unk_1D0[0x60];
     /* 0x230 */ UiWidget* unk_230;
     /* 0x234 */ char unk_234[0x4];
-    /* 0x238 */ void* layout;
+    /* 0x238 */ UiLayout* layout;
     /* 0x23C */ UiWidget* widget;
     /* 0x240 */ UiWidget* unk_240; // the widget "sche_base_anim"
     /* 0x244 */ char unk_244[0x4];

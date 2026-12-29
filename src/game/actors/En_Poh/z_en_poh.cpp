@@ -402,15 +402,6 @@ void func_80B2CD64(EnPoh* self, PlayState* play) {
 #endif
 
 #ifdef NON_MATCHING
-// Inlined in the game: func_80B2D6EC (z_en_poh_2.cpp) and func_80B2CBBC call it.
-static void func_80B2CD14(EnPoh* self) {
-    FUN_00512ba4(&self->skelAnime, 2);
-    self->skelAnime.unk_3C.playSpeed = 1.0f;
-    self->skelAnime.unk_89 = 0;
-    self->actionFunc = func_80B2CD64;
-    self->unk_18E = 0;
-    self->actor.speed = 2.0f;
-}
 #endif
 
 #ifdef NON_MATCHING

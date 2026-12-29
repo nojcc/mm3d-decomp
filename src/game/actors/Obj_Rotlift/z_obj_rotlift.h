@@ -23,14 +23,36 @@ typedef struct ObjRotlift {
 } ObjRotlift;
 
 #define OBJROTLIFT_FIRST_DEKU_FLOWER_IS_GOLD(thisx) ((thisx)->params & 0x4000)
-#define DEKU_FLOWER_PARAMS(type) (((type) << 7) & 0xFF80)
-#define DEKU_FLOWER_TYPE_PINK 0
 #define DEKU_FLOWER_TYPE_GOLD 2
 
 typedef struct ObjRotliftModelInfo {
     /* 0x0 */ s32 modelIndex;
     /* 0x4 */ s32 colHeaderIndex;
 } ObjRotliftModelInfo;
+
+static inline void ObjRotlift_MoveDekuFlowers(ObjRotlift* self) {
+    DynaPolyActor** dekuFlower = self->dekuFlowers;
+    DynaPolyActor* curDekuFlower;
+    f32 posOffset = 300.0f;
+    s32 i;
+
+    for (i = 0; i < ARRAY_COUNT(self->dekuFlowers); i++, dekuFlower++) {
+        curDekuFlower = *dekuFlower;
+
+        if (curDekuFlower->actor.update == NULL) {
+            *dekuFlower = NULL;
+        } else {
+            curDekuFlower->actor.world.pos.x =
+                self->dyna.actor.world.pos.x + posOffset * Math_SinS(self->dyna.actor.shape.rot.y);
+            curDekuFlower->actor.world.pos.y = self->dyna.actor.world.pos.y + 380.0f * self->dyna.actor.scale.y;
+            curDekuFlower->actor.world.pos.z =
+                self->dyna.actor.world.pos.z + posOffset * Math_CosS(self->dyna.actor.shape.rot.y);
+            curDekuFlower->actor.shape.rot.y = self->dyna.actor.shape.rot.y;
+        }
+
+        posOffset -= 600.0f;
+    }
+}
 
 #ifdef __cplusplus
 }

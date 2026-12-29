@@ -88,7 +88,7 @@ void OcarinaScreen_Update(OcarinaScreen* self, UiScreenContext* context) {
                 if (!FUN_005f7ff8((struct Unk5F7FF8*)self->listLayout)) {
                     self->changingPage = false;
 
-                    void* anim = UiLayout_FindAnim(self->cursor, "blink_frame_anim");
+                    UiAnim* anim = UiLayout_FindAnim(self->cursor, "blink_frame_anim");
 
                     UiAnimPlayer_Play(UiLayout_FindPlayer(self->cursor, "main"), anim, 1, 0.0f);
                 }

@@ -58,7 +58,7 @@ typedef struct ScheduleScreen {
     /* 0x078 */ struct Unk63C4D8* unk_078;        // ScheduleScreen_ListShow gives it listTop + 2
     /* 0x07C */ ScheduleScreenUnk07C* unk_07C[9]; // FUN_005aa0a0 finds the one whose unk_178 is an id
     /* 0x0A0 */ struct UiAnimPlayer* unk_0A0[36]; // four by unk_07C entry
-    /* 0x130 */ void* unk_130;                    // ScheduleScreen_CompleteEvent plays it on unk_0A0[i][2]
+    /* 0x130 */ UiAnim* unk_130;                  // ScheduleScreen_CompleteEvent plays it on unk_0A0[i][2]
     /* 0x134 */ char unk_134[0xA0];
     /* 0x1D4 */ struct UiLayout* listCursor; // _DrawList, queue 2 order 1
     /* 0x1D8 */ char unk_1D8[0x70];
@@ -93,7 +93,7 @@ typedef struct ScheduleScreen {
     /* 0x6B4 */ char unk_6B4[0xC8];
     /* 0x77C */ struct UiAnimPlayer* unk_77C; // FUN_005b3c90 plays unk_788 on it while topOverlayShown
     /* 0x780 */ char unk_780[0x8];
-    /* 0x788 */ void* unk_788;
+    /* 0x788 */ struct UiAnim* unk_788;
     /* 0x78C */ char unk_78C[0x4];
     /* 0x790 */ ScheduleScreenDrawFunc updateTop; // the update runs them
     /* 0x798 */ ScheduleScreenDrawFunc updateTouch;
@@ -468,6 +468,10 @@ void ScheduleData_Event(ScheduleEventQueue* queue, s32 kind, s32 operation, s32 
 ScheduleEventQueue* FUN_001cfcac(void);       // 0x1CFCAC: returns the queue at 0x6B7C58, built on first use
 s32 FUN_001bb178(ScheduleEventQueue* queue);  // 0x1BB178: whether it is empty
 void FUN_00112998(ScheduleEventQueue* queue); // 0x112998: empties it
+
+static inline u8 ScheduleStepLinks_Person(ScheduleStepLinks* links, s32 i) {
+    return links->people[i] != 0 ? links->people[i] - 1 : 0xFF;
+}
 
 #ifdef __cplusplus
 }

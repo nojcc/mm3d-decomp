@@ -19,10 +19,6 @@ static const u16 sBuySuccessTextIds[] = { 0x6BF, 0x6DC };
 static const u16 sCannotGetNowTextIds[] = { 0x6C0, 0x6DD };
 static const u16 sResult10TextIds[] = { 0x6DF, 0x6E0 }; // MM3D's
 
-static void EnOssan_SetupAction(EnOssan* self, EnOssanActionFunc action) {
-    self->actionFunc = action;
-}
-
 static void EnOssan_SetupBuyItemWithFanfare(PlayState* play, EnOssan* self) {
     Player* player = GET_PLAYER(play);
 

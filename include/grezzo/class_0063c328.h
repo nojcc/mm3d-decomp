@@ -15,21 +15,21 @@ struct Unk63C328 : Unk63C814 {
     virtual void vfunc_20();            // [8] 0x5F51E4
     virtual void FUN_005f50d4(s32 arg); // [10] 0x5F50D4
 
-    /* 0x170 */ void* buttons[5]; // L, R, Y, X and A
-    /* 0x184 */ void* quitButton;
-    /* 0x188 */ void* musicButton;
-    /* 0x18C */ void* widget;
+    /* 0x170 */ UiLayout* buttons[5]; // L, R, Y, X and A
+    /* 0x184 */ UiLayout* quitButton;
+    /* 0x188 */ UiLayout* musicButton;
+    /* 0x18C */ UiWidget* widget;
     /* 0x190 */ UiWidget* quitWidget;
     /* 0x194 */ UiWidget* musicWidget;
     /* 0x198 */ UiAnimPlayer* player;
-    /* 0x19C */ void* instrumentPlayer;
-    /* 0x1A0 */ void* buttonPlayers[5];
-    /* 0x1B4 */ void* inAnim;
-    /* 0x1B8 */ void* outAnim;
-    /* 0x1BC */ void* switchFromAnim;
-    /* 0x1C0 */ void* switchToAnim;
-    /* 0x1C4 */ void* instrumentAnim;
-    /* 0x1C8 */ void* blinkAnims[5];
+    /* 0x19C */ UiAnimPlayer* instrumentPlayer;
+    /* 0x1A0 */ UiAnimPlayer* buttonPlayers[5];
+    /* 0x1B4 */ UiAnim* inAnim;
+    /* 0x1B8 */ UiAnim* outAnim;
+    /* 0x1BC */ UiAnim* switchFromAnim;
+    /* 0x1C0 */ UiAnim* switchToAnim;
+    /* 0x1C4 */ UiAnim* instrumentAnim;
+    /* 0x1C8 */ UiAnim* blinkAnims[5];
 };
 
 extern "C" {

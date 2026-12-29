@@ -72,27 +72,6 @@ void CollisionCheck_OC_JntSphVsJntSph(PlayState* play, CollisionCheckContext* co
 }
 
 #ifdef NON_MATCHING
-static s32 CollisionCheck_IsElementNotAT(ColliderElement* elem) {
-    if (!(elem->atElemFlags & ATELEM_ON)) {
-        return true;
-    }
-    return false;
-}
-
-static s32 CollisionCheck_IsElementNotAC(ColliderElement* elem) {
-    if (!(elem->acElemFlags & ACELEM_ON)) {
-        return true;
-    }
-    return false;
-}
-
-static s32 CollisionCheck_NoSharedFlags(ColliderElement* atElem, ColliderElement* acElem) {
-    if (!(atElem->atDmgInfo.dmgFlags & acElem->acDmgInfo.dmgFlags)) {
-        return true;
-    }
-    return false;
-}
-
 // 5 words off, as CollisionCheck_AC_QuadVsSphere.
 void CollisionCheck_AC_SphereVsQuad(PlayState* play, CollisionCheckContext* colChkCtx, Collider* atCol,
                                     Collider* acCol) {

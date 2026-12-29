@@ -100,10 +100,6 @@ static s32 Player_IsHoldingTwoHandedWeapon(Player* player) {
     return false;
 }
 
-static bool Player_IsGoronOrDeku(Player* player) {
-    return (player->transformation == PLAYER_FORM_GORON) || (player->transformation == PLAYER_FORM_DEKU);
-}
-
 static void Player_SetModelsForHoldingShield(Player* player) {
     if (player->stateFlags1 & PLAYER_STATE1_400000) {
         if ((player->itemAction < PLAYER_IA_NONE) || (player->itemAction == player->heldItemAction)) {

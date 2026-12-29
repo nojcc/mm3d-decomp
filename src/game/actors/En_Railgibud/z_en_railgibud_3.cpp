@@ -7,16 +7,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// MM3D's: skelAnime.unk_89 is set, the walk's speed is scaled by 2/3, and the speed comes back by 0.1, mm's 0.15. 12
-// words off: two registers are the other way round (0x401260, 0x4012B0), and where the byte at 0x2D9 is stored
-// (0x401380).
-static void EnRailgibud_SetupWalkToHome(EnRailgibud* self) {
-    SkelAnime_SetUnk89(&self->skelAnime, 0);
-    Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnRailgibudAnimationInfo, EN_RAILGIBUD_ANIM_WALK);
-    self->actor.speed = 0.4f * 2.0f / 3.0f;
-    self->actionFunc = EnRailgibud_WalkToHome;
-}
-
 void EnRailgibud_Damage(EnRailgibud* self, PlayState* play) {
     if (self->actor.speed < 0.0f) {
         self->actor.speed += 0.1f;

@@ -29,10 +29,6 @@ static void BgDyYoseizo_UpdateEyes(BgDyYoseizo* self) {
     }
 }
 
-static void BgDyYoseizo_Bob(BgDyYoseizo* self, PlayState* play) {
-    self->actor.shape.yOffset = Math_SinS(play->gameplayFrames * 2.0f / 3.0f * 1000) * 15.0f;
-}
-
 static void func_80A0AFDC(BgDyYoseizo* self) {
     FUN_0046bf8c(&self->skelAnime, sBgDyYoseizoAnimations[GREATFAIRY_ANIM_SPIN_LAY_DOWN], 1.0f, 0.0f,
                  FUN_00240c08(&self->skelAnime, sBgDyYoseizoAnimations[GREATFAIRY_ANIM_SPIN_LAY_DOWN]), ANIMMODE_LOOP,

@@ -2,12 +2,13 @@
 // the class at 0x63AB30 and is the base of the classes at 0x63C138 to 0x63C288: their destructors end by calling
 // its destructor (0x5FD894), and their slot 7 calls its slot 7 (0x5FD750) first. The destructor is not defined
 // here, so no file emits its vtable.
+#include "global.h" // before the guard: global.h ends with MessageWindow, whose bases these are
 #ifndef MM3D_CLASS_0063C814_H
 #define MM3D_CLASS_0063C814_H
 
 #include "grezzo/class_0063ab30.h"
 
-struct Unk63C814 : Unk63AB30 {
+struct Unk63C814 : UiLayout {
     Unk63C814();                    // 0x5FD870
     virtual ~Unk63C814();           // [0] 0x5FD894, [1] 0 (--vfe removed the deleting one)
     virtual void vfunc_08(Vec3f v); // [2] 0x5FD538
@@ -33,14 +34,14 @@ struct UiStateLayout : Unk63C814 {
 };
 
 extern "C" {
-void* UiLayout_FindWidget(void* layout, const char* name); // 0x13BE50
-void FUN_00191df4(UiWidgetPlace* place, f32 alpha);        // 0x191DF4: UiWidgetPlace_SetAlpha
+UiWidget* UiLayout_FindWidget(UiLayout* layout, const char* name); // 0x13BE50
+void FUN_00191df4(UiWidgetPlace* place, f32 alpha);                // 0x191DF4: UiWidgetPlace_SetAlpha
 void FUN_00611c90(void* layout, const char** names, void** widgets, s32 count,
-                  s32 arg4);     // 0x611C90: the same as FUN_00159864, by a widget's own name or layout
-void FUN_0019294c(void* player); // 0x19294C
-void UiWidget_SetLayout(void* widget, void* layout);                            // 0x15120C
-void FUN_00159864(void* layout, const char** names, void** widgets, s32 count); // 0x159864
-void* FUN_001598a0(void* layout, const char* name, s32 flag);                   // 0x1598A0
+                  s32 arg4);             // 0x611C90: the same as FUN_00159864, by a widget's own name or layout
+void FUN_0019294c(UiAnimPlayer* player); // 0x19294C
+void UiWidget_SetLayout(UiWidget* widget, UiLayout* layout);                            // 0x15120C
+void FUN_00159864(UiLayout* layout, const char** names, UiWidget** widgets, s32 count); // 0x159864
+UiLayout* FUN_001598a0(UiLayout* layout, const char* name, s32 flag);                   // 0x1598A0
 }
 
 #endif

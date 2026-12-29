@@ -60,8 +60,6 @@ extern u16 sEnDaiku2TextIds[]; // 0x00672DAC, mm's sTextIds
 #define ENDAIKU2_ANIM_8 8
 #define ENDAIKU2_ANIM_10 10
 
-#define PATH_INDEX_NONE -1
-
 void EnDaiku2_ChangeAnim(EnDaiku2* self, s32 animIndex); // 0x2F6D44
 s32 func_80BE64C0(EnDaiku2* self, PlayState* play);      // 0x46C708
 void func_80BE6BC0(EnDaiku2* self, PlayState* play);     // 0x566360
@@ -73,6 +71,14 @@ void func_80BE6D40(EnDaiku2* self, PlayState* play);     // 0x2A4BFC
 void func_80BE6EF0(EnDaiku2* self, PlayState* play);     // 0x281900
 
 void EnDaiku2_Update(Actor* thisx, PlayState* play); // 0x423B04
+
+static inline void func_80BE61D0(EnDaiku2* self) {
+    if ((self->pathIndex != PATH_INDEX_NONE) && (self->path != NULL)) {
+        if (!SubS_CopyPointFromPath(self->path, self->unk_25C, &self->unk_268)) {
+            Actor_Kill(&self->actor);
+        }
+    }
+}
 
 #ifdef __cplusplus
 }

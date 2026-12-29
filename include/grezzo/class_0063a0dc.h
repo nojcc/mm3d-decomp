@@ -35,10 +35,10 @@ struct Unk63A0DC {
     virtual void vfunc_50(UiScreenContext* context, s32 column, s32 row) = 0; // [20] the cursor enters a cell
     virtual void vfunc_54(UiScreenContext* context, s32 column, s32 row) = 0; // [21] it leaves one
 
-    /* 0x04 */ UiLayout* touchBackground; // queue 4
-    /* 0x08 */ UiLayout* cursors[2];      // queue 5, cursors[i] while bit i of cursorsShown is set
-    /* 0x10 */ void* cursorPlayers[2];    // each cursor's "main" player (vfunc_08)
-    /* 0x18 */ s8 cell[2];                // the cursor's column and row; FUN_005a15b4 swaps them with unk_1A
+    /* 0x04 */ UiLayout* touchBackground;      // queue 4
+    /* 0x08 */ UiLayout* cursors[2];           // queue 5, cursors[i] while bit i of cursorsShown is set
+    /* 0x10 */ UiAnimPlayer* cursorPlayers[2]; // each cursor's "main" player (vfunc_08)
+    /* 0x18 */ s8 cell[2];                     // the cursor's column and row; FUN_005a15b4 swaps them with unk_1A
     /* 0x1A */ s8 unk_1A[2];
     /* 0x1C */ uint8_t cursorsShown;
     /* 0x1D */ uint8_t unk_1D;

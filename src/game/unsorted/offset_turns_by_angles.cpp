@@ -18,8 +18,6 @@ struct Unk40E4CC {
     /* 0x5E0 */ f32 unk_5E0;
 }; // size = 0x5E4
 
-#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
-
 extern "C" {
 
 void FUN_0040e4cc(Unk40E4CC* self) {

@@ -45,6 +45,13 @@ void func_800AE930(struct CollisionContext* colCtx, EffectTireMark* self, Vec3f*
                    struct CollisionPoly* colPoly, s32 bgId); // 0x220F20
 void func_800AEF44(EffectTireMark* self);                    // 0x215ED4
 
+static inline void EffectTireMark_InitElement(EffectTireMarkElement* elem) {
+    elem->flags = 0;
+    elem->p1.x = elem->p1.y = elem->p1.z = elem->p2.x = elem->p2.y = elem->p2.z = 0;
+    elem->life = 0;
+    elem->colPoly = NULL;
+}
+
 #ifdef __cplusplus
 }
 #endif

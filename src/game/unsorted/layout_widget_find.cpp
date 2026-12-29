@@ -15,7 +15,7 @@ static inline UiWidget* Search(UiWidget* widget, const char* name) {
     }
     for (i = 0; i < (s32)widget->childCount; i++) {
         if (widget->children[i] != NULL) {
-            found = (UiWidget*)FUN_0013be58(widget->children[i], name);
+            found = FUN_0013be58(widget->children[i], name);
             if (found != NULL) {
                 return found;
             }
@@ -26,7 +26,7 @@ static inline UiWidget* Search(UiWidget* widget, const char* name) {
 
 extern "C" {
 
-void* FUN_0060adf0(UiWidget* widget, const char* name) {
+UiWidget* FUN_0060adf0(UiWidget* widget, const char* name) {
     s32 i;
 
     if (strcmp(widget->name, name) == 0) {
@@ -34,7 +34,7 @@ void* FUN_0060adf0(UiWidget* widget, const char* name) {
     }
     for (i = 0; i < (s32)widget->childCount; i++) {
         if (widget->children[i] != NULL) {
-            void* found = Search(widget->children[i], name);
+            UiWidget* found = Search(widget->children[i], name);
             if (found != NULL) {
                 return found;
             }

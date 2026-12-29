@@ -9,9 +9,9 @@ typedef struct Unk5AF56C {
     /* 0x028 */ UiLayout* layout;
     /* 0x02C */ char unk_02C[0x700];
     /* 0x72C */ UiAnimPlayer* player;
-    /* 0x730 */ void* anim;
-    /* 0x734 */ void* nextAnim;
-    /* 0x738 */ void* player2;
+    /* 0x730 */ UiAnim* anim;
+    /* 0x734 */ UiAnim* nextAnim;
+    /* 0x738 */ UiAnimPlayer* player2;
 } Unk5AF56C;
 
 extern "C" {

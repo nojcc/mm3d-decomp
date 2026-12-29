@@ -46,9 +46,9 @@ struct Unk5FF8F0 {
     /* 0x176 */ u8 unk_176;
     /* 0x177 */ char unk_177[0x5];
     /* 0x17C */ Unk5FF8F0Part* parts[6];
-    /* 0x194 */ void* player;
+    /* 0x194 */ UiAnimPlayer* player;
     /* 0x198 */ char unk_198[0x8];
-    /* 0x1A0 */ void* anims[6];
+    /* 0x1A0 */ UiAnim* anims[6];
     /* 0x1B8 */ char unk_1B8[0x44];
     /* 0x1FC */ Unk5FF8F0Widget* widget;
     /* 0x200 */ s32 unk_200;

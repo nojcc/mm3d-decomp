@@ -6,10 +6,11 @@
 #include "z3Daudio.h"
 #include "unk_146004.h"
 
-extern "C" void FUN_001d09bc(void* sound, u32 mask, s32 frames, f32 volume); // 0x1D09BC: fades the channels in mask
+extern "C" void FUN_001d09bc(struct Unk17C7AC* sound, u32 mask, s32 frames,
+                             f32 volume); // 0x1D09BC: fades the channels in mask
 
 struct Unk1B38E8Link {
-    Unk1B38E8Link(u32* handle); // 0x1B4E8C
+    Unk1B38E8Link(SeqPlayerHandle* handle); // 0x1B4E8C
     ~Unk1B38E8Link() {
         FUN_001b4e50(this);
     }
@@ -27,9 +28,9 @@ struct Unk1B38E8Link {
             ::FUN_001d09bc(object, mask, frames, volume);
         }
     }
-    struct Unk180404* object;
+    struct Unk17C7AC* object;
 };
 
-extern "C" s32 FUN_00180404(struct Unk180404* self);
+extern "C" s32 FUN_00180404(struct Unk17C7AC* self);
 
 #endif

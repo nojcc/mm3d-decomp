@@ -64,6 +64,16 @@ extern Vec3f D_00682B38[];                                             // 0x0068
 void FUN_002e7d84(void* arg0, s32 limbIndex, MtxF* mtx, Actor* actor); // 0x2E7D84
 void FUN_002e7d5c(Actor* thisx, PlayState* play);                      // 0x2E7D5C, mm's EnSb_Destroy
 
+static inline void EnSb_SpawnBubbles(PlayState* play, EnSb* self) {
+    s32 bubbleCount;
+
+    if (self->actor.depthInWater > 0.0f) {
+        for (bubbleCount = 0; bubbleCount < 10; bubbleCount++) {
+            EffectSsBubble_Spawn(play, &self->actor.world.pos, 10.0f, 10.0f, 30.0f, 0.25f);
+        }
+    }
+}
+
 #ifdef __cplusplus
 }
 #endif

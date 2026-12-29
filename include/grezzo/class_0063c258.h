@@ -14,23 +14,23 @@ struct Unk63C258 : Unk63C814 {
 
     /* 0x170 */ char unk_170[0x1];
     /* 0x171 */ u8 unk_171; // set by vfunc_1C
-    /* 0x174 */ void* texts[2];
-    /* 0x17C */ void* placeNamePane;
-    /* 0x180 */ void* mulPlaceNamePane;
-    /* 0x184 */ void* placeNameG;
-    /* 0x188 */ void* placeNameBase;
-    /* 0x18C */ void* warpSelect;
-    /* 0x190 */ void* blackboard;
+    /* 0x174 */ UiWidget* texts[2];
+    /* 0x17C */ UiWidget* placeNamePane;
+    /* 0x180 */ UiWidget* mulPlaceNamePane;
+    /* 0x184 */ UiWidget* placeNameG;
+    /* 0x188 */ UiWidget* placeNameBase;
+    /* 0x18C */ UiWidget* warpSelect;
+    /* 0x190 */ UiWidget* blackboard;
     /* 0x194 */ void* placeNameData; // the layout "place_name_data_pane" stands for
     /* 0x198 */ UiAnimPlayer* player;
-    /* 0x19C */ void* inOutPlayer;
-    /* 0x1A0 */ void* blackPlayer;
-    /* 0x1A4 */ void* inAnim;
-    /* 0x1A8 */ void* outAnim;
-    /* 0x1AC */ void* detailMaskAnim;
-    /* 0x1B0 */ void* wholeMaskAnim;
-    /* 0x1B4 */ void* inBlackboardAnim;
-    /* 0x1B8 */ void* outBlackboardAnim;
+    /* 0x19C */ UiAnimPlayer* inOutPlayer;
+    /* 0x1A0 */ UiAnimPlayer* blackPlayer;
+    /* 0x1A4 */ UiAnim* inAnim;
+    /* 0x1A8 */ UiAnim* outAnim;
+    /* 0x1AC */ UiAnim* detailMaskAnim;
+    /* 0x1B0 */ UiAnim* wholeMaskAnim;
+    /* 0x1B4 */ UiAnim* inBlackboardAnim;
+    /* 0x1B8 */ UiAnim* outBlackboardAnim;
 };
 
 extern "C" {

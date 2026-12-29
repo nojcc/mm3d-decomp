@@ -48,11 +48,6 @@ void EnMinifrog_EndChoir(EnMinifrog* self, PlayState* play) {
     }
 }
 
-static void EnMinifrog_TurnToMissingFrog(EnMinifrog* self) {
-    Math_ScaledStepToS(&self->actor.shape.rot.y, self->actor.home.rot.y, 0x400);
-    self->actor.world.rot.y = self->actor.shape.rot.y;
-}
-
 static void EnMinifrog_SetChoirJumpState(EnMinifrog* self) {
     if (self->jumpState == 2) {
         FUN_0046bf8c(&self->skelAnime, FROG_ANIM_1, 1.0f, 0.0f, FUN_00224424(&self->skelAnime, FROG_ANIM_1),

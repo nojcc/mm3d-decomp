@@ -22,7 +22,7 @@ void Unk63C258::vfunc_1C(void* arg) {
     Unk63C814::vfunc_1C(arg);
     placeNamePane = UiLayout_FindWidget(this, "place_name_pane");
     mulPlaceNamePane = UiLayout_FindWidget(this, "mul_place_name_pane");
-    placeNameData = ((UiWidget*)UiLayout_FindWidget(this, "place_name_data_pane"))->layout;
+    placeNameData = (UiLayout_FindWidget(this, "place_name_data_pane"))->layout;
     placeNameBase = UiLayout_FindWidget(this, "place_name_base");
     placeNameG = UiLayout_FindWidget(this, "place_name_g");
     FUN_005f35b0(this, 0);
@@ -31,7 +31,7 @@ void Unk63C258::vfunc_1C(void* arg) {
     }
     warpSelect = UiLayout_FindWidget(this, "disp_warp_select");
     blackboard = UiLayout_FindWidget(this, "blackboard_g");
-    player = (UiAnimPlayer*)UiLayout_FindPlayer(this, "main");
+    player = UiLayout_FindPlayer(this, "main");
     detailMaskAnim = UiLayout_FindAnim(this, "map_detail_mask_anim");
     wholeMaskAnim = UiLayout_FindAnim(this, "map_whole_mask_anim");
     UiAnimPlayer_SetAnim(player, detailMaskAnim);
@@ -73,7 +73,6 @@ void FUN_005f3c1c(Unk63C258* self) {
 }
 
 bool FUN_005f3c34(Unk63C258* self) {
-    return ((UiAnimPlayer*)self->blackPlayer)->anim == self->inBlackboardAnim &&
-           ((UiAnimPlayer*)self->blackPlayer)->playing;
+    return (self->blackPlayer)->anim == self->inBlackboardAnim && (self->blackPlayer)->playing;
 }
 }

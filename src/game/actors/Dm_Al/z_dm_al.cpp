@@ -10,8 +10,6 @@
 
 extern "C" {
 
-#define CS_CMD_ACTOR_CUE_562 0x232
-
 static s32 DmAl_ChangeAnim(DmAl* self, s32 animIndex) {
     s32 didAnimChange = false;
 

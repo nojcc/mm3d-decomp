@@ -15,14 +15,6 @@ static InitChainEntry sInitChain[] = {
     ICHAIN_F32(cullingVolumeDistance, 1000, ICHAIN_STOP),
 };
 
-static void ElfMsg2_SetupAction(ElfMsg2* self, ElfMsg2ActionFunc actionFunc) {
-    self->actionFunc = actionFunc;
-}
-
-static s32 func_8096EE50(ElfMsg2* self) {
-    return ELFMSG2_GET_FF(&self->actor) + 0x200;
-}
-
 void ElfMsg2_Init(Actor* thisx, PlayState* play) {
     ElfMsg2* self = (ElfMsg2*)thisx;
 

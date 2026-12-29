@@ -79,18 +79,6 @@ void func_80B3C4E0(ObjGhaka* self, PlayState* play) {
 }
 
 #ifdef NON_MATCHING
-// 25 words off: the game reads halfDaysBits in each branch of the inlined func_80B3C2C4 (armcc reads it once before
-// the test) and schedules the spawn's arguments around it.
-static void func_80B3C2C4(ObjGhaka* self, PlayState* play) {
-    if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_20_20)) {
-        Actor_SpawnAsChildAndCutscene(&play->actorCtx, play, ACTOR_BG_GORON_OYU, 0.0f, 25.0f, 261.0f, 0, 0, 0, 0,
-                                      self->dyna.actor.csId, self->dyna.actor.halfDaysBits, NULL, 1);
-    } else {
-        Actor_SpawnAsChildAndCutscene(&play->actorCtx, play, ACTOR_BG_GORON_OYU, 0.0f, 25.0f, 261.0f, 0, 0, 0, 1,
-                                      CS_ID_NONE, self->dyna.actor.halfDaysBits, NULL, 1);
-    }
-}
-
 void func_80B3C624(ObjGhaka* self, PlayState* play) {
     Player* player = GET_PLAYER(play);
     s8 stepTemp = Math_StepToS(&self->unk_168, 0x64, 1);

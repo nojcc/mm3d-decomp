@@ -21,7 +21,6 @@ typedef void (*EnDtActionFunc)(struct EnDt*, PlayState*);
 #define BOMBERS_NOTEBOOK_EVENT_RECEIVED_MAYOR_HP 0x30
 #define BOMBERS_NOTEBOOK_EVENT_42 0x42
 #define BOMBERS_NOTEBOOK_PERSON_MAYOR_DOTOUR 7
-#define GI_HEART_PIECE 0x0C
 
 typedef enum {
     /* 0 */ EN_DT_NPC_STATE_DEFAULT,
@@ -77,6 +76,21 @@ void EnDt_TriggerMeetingRewardEvent(EnDt* self, PlayState* play);   // 0x2C4310
 void EnDt_TriggerMeetingNotebookEvent(EnDt* self, PlayState* play); // 0x443B7C
 void FUN_00442cb0(EnDt* self, PlayState* play);                     // 0x442CB0
 void FUN_004d1c88(EnDt* self, PlayState* play);                     // 0x4D1C88
+
+static inline void EnDt_UpdateHeadRotate(EnDt* self) {
+    s32 yaw = ABS_ALT(BINANG_SUB(self->actor.yawTowardsPlayer, self->actor.world.rot.y));
+
+    self->headRotTarget.y = 0;
+    if (yaw < 0x4E20) {
+        self->headRotTarget.y = BINANG_SUB(self->actor.yawTowardsPlayer, self->actor.world.rot.y);
+
+        if (self->headRotTarget.y > 0x2710) {
+            self->headRotTarget.y = 0x2710;
+        } else if (self->headRotTarget.y < -0x2710) {
+            self->headRotTarget.y = -0x2710;
+        }
+    }
+}
 
 #ifdef __cplusplus
 }

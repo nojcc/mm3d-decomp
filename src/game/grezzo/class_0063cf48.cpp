@@ -11,11 +11,11 @@ Unk63CF48::~Unk63CF48() {
 
 // Plays "loading" from the player "main". The game keeps both names in .data, where C would not put a literal.
 void Unk63CF48::vfunc_1C(void* arg) {
-    void* player;
-    void* anim;
+    UiAnimPlayer* player;
+    UiAnim* anim;
 
     Unk63C814::vfunc_1C(arg);
     player = UiLayout_FindPlayer(this, D_006B0B39);
-    anim = FUN_00169cfc(unk_04, D_006B0B3E);
+    anim = FUN_00169cfc(layoutClass, D_006B0B3E);
     UiAnimPlayer_Play(player, anim, 1, 0.0f);
 }

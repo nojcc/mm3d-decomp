@@ -42,9 +42,9 @@ typedef struct Unk5EF2A4 {
 
 extern "C" {
 
-void FUN_004c3660(void* p) {
+void FUN_004c3660(EffectBlure* p) {
     if (p != NULL) {
-        FUN_004e1938((Unk4E1938*)p);
+        FUN_004e1938(p);
     }
 }
 

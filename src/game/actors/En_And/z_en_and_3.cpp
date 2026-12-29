@@ -8,17 +8,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// 6 words off: the game moves the actor before the play state (0x31B47C), and one register differs.
-static s32 EnAnd_ChangeAnim(EnAnd* self, s32 animIndex) {
-    s32 didAnimChange = false;
-
-    if (self->animIndex != animIndex) {
-        self->animIndex = animIndex;
-        didAnimChange = SubS_ChangeAnimationByInfoS(&self->skelAnime, sEnAndAnimationInfo, animIndex);
-    }
-    return didAnimChange;
-}
-
 void EnAnd_Init(Actor* thisx, PlayState* play) {
     EnAnd* self = (EnAnd*)thisx;
     ZARInfo* zarInfo;

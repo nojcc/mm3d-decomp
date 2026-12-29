@@ -6,7 +6,7 @@
 extern "C" {
 
 s32 FUN_00145880(SfxPlayMgr* self, OcarinaMgrUnk00* handle, s32 sfxId) {
-    s32 ret = FUN_0017bf64(self->unk_530, (void**)handle, sfxId, 0);
+    s32 ret = FUN_0017bf64(self->unk_530, (Unk193F34**)handle, sfxId, 0);
 
     self->unk_6E8 = sfxId;
     self->unk_6E4 = 1.0f;

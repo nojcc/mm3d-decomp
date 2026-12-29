@@ -32,16 +32,6 @@ void func_80A32EA4(EnPr* self, PlayState* play) {
 }
 
 #ifdef NON_MATCHING
-// 57 off, the game's length. GET_PLAYER is the pool literal 0x20DC added to play; this computes the address
-// with an add. playSpeed is 1.5f (mm's 1.0f) and unk_20A is 600 (mm's 400).
-static void func_80A32854(EnPr* self) {
-    if (self->animIndex != ENPR_ANIM_0) {
-        EnPr_ChangeAnim(self, ENPR_ANIM_0);
-    }
-    self->unk_206 = 1;
-    self->actionFunc = func_80A3289C;
-}
-
 static void func_80A32CDC(EnPr* self) {
     EnPr_ChangeAnim(self, ENPR_ANIM_3);
     self->unk_206 = 5;

@@ -72,14 +72,11 @@ typedef struct EnPametfrog {
 #define WEEKEVENTREG_33_02 PACK_WEEKEVENTREG_FLAG(33, 0x02)
 #define NA_SE_EN_FROG_PUNCH1 0x10005C9 // MM3D's sound ids
 #define NA_SE_EN_FROG_KICK 0x10005CE
-#define NA_SE_EN_FROG_JUMP 0x10005C3
-#define NA_SE_EV_WALK_WATER 0x1000358
 #define NA_SE_EN_FROG_DEAD 0x100053E
 #define NA_SE_EN_FROG_GREET 0x10005C4
 #define NA_SE_EN_FROG_REAL 0x100053A
 #define NA_SE_EN_FROG_VOICE2 0x1000609
 #define NA_SE_EN_FROG_RUNAWAY2 0x1000614
-#define NA_SE_EN_BOMCHU_WALK 0x1000490
 #define NA_SE_EN_COMMON_FREEZE_SMALL 0x1000308 // mm's NA_SE_EV_ICE_MELT
 
 // MM3D's animations are indices (FUN_0050f550).
@@ -101,8 +98,6 @@ typedef struct EnPametfrog {
 #define GEKKO_ANIM_FALL_ON_GROUND ((struct AnimationHeader*)15)  // mm's gGekkoFallOnGroundAnim
 #define GEKKO_ANIM_LOOK_AROUND ((struct AnimationHeader*)23)     // mm's gGekkoLookAroundAnim
 #define GEKKO_ANIM_HOOK_PUNCH ((struct AnimationHeader*)25)      // mm's gGekkoHookPunchAnim
-
-#define SUB_CAM_ID_DONE 0
 
 void EnPametfrog_Init(Actor* thisx, PlayState* play);                              // 0x45CA38
 void FUN_0045ccb8(Actor* thisx, PlayState* play);                                  // 0x45CCB8
@@ -140,6 +135,19 @@ void EnPametfrog_RearOnSnapperRise(EnPametfrog* self, PlayState* play);         
 void EnPametfrog_RearOnSnapper(EnPametfrog* self, PlayState* play);                // 0x3052D0
 void EnPametfrog_RearOnSnapperWave(EnPametfrog* self, PlayState* play);            // 0x53F11C
 void EnPametfrog_SetupRearOnSnapper(EnPametfrog* self);                            // 0x4149C4
+
+static inline void EnPametfrog_JumpWaterEffects(EnPametfrog* self, PlayState* play) {
+    Vec3f pos;
+
+    if (self->actor.depthInWater > 0.0f) {
+        CopyF32(&pos.x, &self->actor.world.pos.x);
+        CopyF32(&pos.z, &self->actor.world.pos.z);
+        pos.y = self->actor.world.pos.y + self->actor.depthInWater;
+        EffectSsGRipple_Spawn(play, &pos, 150, 550, 0);
+        pos.y += 8.0f;
+        EffectSsGSplash_Spawn(play, &pos, NULL, NULL, 0, 550);
+    }
+}
 
 #ifdef __cplusplus
 }

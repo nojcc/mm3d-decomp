@@ -4,6 +4,6 @@
  * zeldaret counterpart. */
 #include "grezzo/class_0063c7e4.h"
 
-s32 FUN_00611c50(void* base, s32 index, s32 bit) {
-    return (((Unk63C7E4*)base)->flags[index] & (1 << bit)) != 0;
+s32 FUN_00611c50(Unk63C7E4* self, s32 index, s32 bit) {
+    return (self->flags[index] & (1 << bit)) != 0;
 }

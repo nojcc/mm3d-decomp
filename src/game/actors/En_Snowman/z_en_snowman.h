@@ -27,7 +27,6 @@ typedef void (*EnSnowmanActionFunc)(struct EnSnowman*, PlayState*);
 #define EENO_LIMB_RIGHT_HAND 8    // MM3D's skeleton
 #define EN_SNOWMAN_BODYPART_4 4
 #define EN_SNOWMAN_BODYPART_MAX 9
-#define BODYPART_NONE -1
 
 #define EN_SNOWMAN_DMGEFF_NONE 0x0
 #define EN_SNOWMAN_DMGEFF_STUN 0x1
@@ -79,18 +78,17 @@ typedef struct EnSnowman {
     /* 0x870 */ ColliderCylinder collider;
 } EnSnowman;
 
-#define NA_SE_EN_YMAJIN_HOLD_SNOW 0x10005AC      // MM3D's id
-#define NA_SE_EN_YMAJIN_MINI_HOLD 0x10005CF      // MM3D's id
-#define NA_SE_EN_YMAJIN_MINI_THROW 0x10005D0     // MM3D's id
-#define NA_SE_EN_YMAJIN_MOVE 0x10005D1           // MM3D's id
-#define NA_SE_EN_YMAJIN_MINI_MOVE 0x10005D2      // MM3D's id
-#define NA_SE_EN_YMAJIN_SURFACE 0x10005D3        // MM3D's id
-#define NA_SE_EN_YMAJIN_HIDE 0x10005D4           // MM3D's id
-#define NA_SE_EN_YMAJIN_SPLIT 0x10005D5          // MM3D's id
-#define NA_SE_EN_YMAJIN_THROW 0x10006B9          // MM3D's id
-#define NA_SE_EN_YMAJIN_DEAD_BREAK 0x10005D7     // MM3D's id
-#define NA_SE_EN_YMAJIN_UNITE 0x10005D6          // MM3D's id
-#define NA_SE_EV_SMALL_SNOWBALL_BROKEN 0x1000353 // MM3D's id
+#define NA_SE_EN_YMAJIN_HOLD_SNOW 0x10005AC  // MM3D's id
+#define NA_SE_EN_YMAJIN_MINI_HOLD 0x10005CF  // MM3D's id
+#define NA_SE_EN_YMAJIN_MINI_THROW 0x10005D0 // MM3D's id
+#define NA_SE_EN_YMAJIN_MOVE 0x10005D1       // MM3D's id
+#define NA_SE_EN_YMAJIN_MINI_MOVE 0x10005D2  // MM3D's id
+#define NA_SE_EN_YMAJIN_SURFACE 0x10005D3    // MM3D's id
+#define NA_SE_EN_YMAJIN_HIDE 0x10005D4       // MM3D's id
+#define NA_SE_EN_YMAJIN_SPLIT 0x10005D5      // MM3D's id
+#define NA_SE_EN_YMAJIN_THROW 0x10006B9      // MM3D's id
+#define NA_SE_EN_YMAJIN_DEAD_BREAK 0x10005D7 // MM3D's id
+#define NA_SE_EN_YMAJIN_UNITE 0x10005D6      // MM3D's id
 
 #define OBJECT_SNOWMAN 0x1C4   // MM3D's id
 #define TATL_HINT_ID_EENO 0x14 // MM3D's hint id
@@ -138,6 +136,12 @@ void EnSnowman_Destroy(Actor* thisx, PlayState* play);                          
 void EnSnowman_UpdateSnowball(Actor* thisx, PlayState* play);                     // 0x4DA944
 void EnSnowman_DrawSnowball(Actor* thisx, PlayState* play);                       // 0x4DA918
 void EnSnowman_PostLimbDraw(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx);  // 0x388CD4
+
+static inline void EnSnowman_SetupIdle(EnSnowman* self) {
+    Animation_PlayLoop(&self->skelAnime, &gEenoIdleAnim);
+    self->work.timer = 90;
+    self->actionFunc = EnSnowman_Idle;
+}
 
 #ifdef __cplusplus
 }

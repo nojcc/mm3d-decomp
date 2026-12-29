@@ -8,8 +8,6 @@
  */
 #include "game/actors/En_Horse/z_en_horse.h"
 
-#define NA_SE_EV_KID_HORSE_LAND2 0x1000281
-
 extern "C" {
 
 void func_80883F98(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {

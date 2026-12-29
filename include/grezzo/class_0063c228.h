@@ -12,7 +12,7 @@ struct Unk63C228 : Unk63C814 {
     virtual void vfunc_20();          // [8] 0x5F3350
 
     /* 0x170 */ UiAnimPlayer* players[3];
-    /* 0x17C */ void* anims[4];
+    /* 0x17C */ UiAnim* anims[4];
 };
 
 extern "C" {

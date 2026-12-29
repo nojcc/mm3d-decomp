@@ -40,6 +40,21 @@ void func_80B7F290(BgIkanaBlock* self, PlayState* play); // 0x58091C
 void func_80B7F398(BgIkanaBlock* self, PlayState* play); // 0x579320
 s32 func_80B7EB94(BgIkanaBlock* self, PlayState* play);  // 0x4FED54
 
+static inline s32 func_80B7EDC4(BgIkanaBlock* self, PlayState* play) {
+    Vec3f pos;
+    s32 bgId;
+
+    CopyF32(&pos.x, &self->dyna.actor.world.pos.x);
+    pos.y = self->dyna.actor.world.pos.y + self->unk_220 + 40.0f;
+    CopyF32(&pos.z, &self->dyna.actor.world.pos.z);
+
+    self->dyna.actor.floorHeight =
+        BgCheck_EntityRaycastFloor5_2(play, &play->colCtx, &self->dyna.actor.floorPoly, &bgId, &self->dyna.actor, &pos);
+    self->dyna.actor.floorBgId = bgId;
+
+    return ((self->dyna.actor.world.pos.y + self->unk_220) - self->dyna.actor.floorHeight) < 2.0f;
+}
+
 #ifdef __cplusplus
 }
 #endif

@@ -72,6 +72,25 @@ void EnWallmas_ReturnToCeiling(EnWallmas* self, PlayState* play);   // 0x55A89C
 void EnWallmas_Land(EnWallmas* self, PlayState* play);              // 0x55E028
 void EnWallmas_WaitToDrop(EnWallmas* self, PlayState* play);        // 0x56EDE0
 
+static inline void EnWallmas_SetupReturnToCeiling(EnWallmas* self) {
+    self->actor.speed = 0.0f;
+    self->timer = 0;
+    FUN_0046bf8c(&self->skelAnime, WALLMASTER_ANIM_JUMP_UP, 1.0f, 0.0f,
+                 FUN_00240c0c(&self->skelAnime, WALLMASTER_ANIM_JUMP_UP), ANIMMODE_ONCE, -3.0f);
+    self->actionFunc = EnWallmas_ReturnToCeiling;
+}
+
+static inline void EnWallmas_ProximityOrSwitchInit(EnWallmas* self) {
+    self->timer = 0;
+    self->actor.draw = NULL;
+    self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
+    if (WALLMASTER_GET_TYPE(&self->actor) == WALLMASTER_TYPE_PROXIMITY) {
+        self->actionFunc = EnWallmas_WaitForProximity;
+    } else {
+        self->actionFunc = EnWallmas_WaitForSwitchFlag;
+    }
+}
+
 #ifdef __cplusplus
 }
 #endif

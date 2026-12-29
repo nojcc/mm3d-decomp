@@ -24,9 +24,6 @@
  */
 #include "game/actors/Obj_Kibako/z_obj_kibako.h"
 
-// MM3D steps the spin at 30 frames a second: 2/3 of mm's step, rounded.
-#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
-
 extern "C" {
 
 static s16 sObjectIds[] = { GAMEPLAY_DANGEON_KEEP, OBJECT_KIBAKO };

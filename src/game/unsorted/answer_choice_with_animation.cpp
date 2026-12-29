@@ -16,9 +16,9 @@ struct Unk5F95D0 {
     /* 0x17A */ char unk_17A[0x226];
     /* 0x3A0 */ UiAnimPlayer* player;
     /* 0x3A4 */ char unk_3A4[4];
-    /* 0x3A8 */ void* unk_3A8;
+    /* 0x3A8 */ UiAnim* unk_3A8;
     /* 0x3AC */ char unk_3AC[8];
-    /* 0x3B4 */ void* unk_3B4;
+    /* 0x3B4 */ UiAnim* unk_3B4;
     /* 0x3B8 */ char unk_3B8[0x1C];
     /* 0x3D4 */ void* items[64];
     /* 0x4D4 */ s32 unk_4D4;

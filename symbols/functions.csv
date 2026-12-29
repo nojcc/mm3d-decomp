@@ -938,7 +938,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00161958,FUN_00161958,,,
 00161964,Play_UiUpdated,,,
 001619a0,UiLayout_Calc,,,
-00161ab4,Unk63AB30_vfunc_10,_ZN9Unk63AB308vfunc_10EPvS0_S0_fi,,
+00161ab4,UiLayout_vfunc_10,_ZN8UiLayout8vfunc_10EPvS0_S0_fi,,
 00161b6c,FUN_00161b6c,_ZN13LayoutProject12FUN_00161b6cEt,,
 00161b7c,FUN_00161b7c,,,
 00161d28,FUN_00161d28,,,
@@ -1211,7 +1211,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0017c35c,FUN_0017c35c,_ZN9Unk63B23812FUN_0017c35cEiPPhS0_,,
 0017c58c,FUN_0017c58c,_ZN9Unk63B23812FUN_0017c58cEPPhS0_j,,
 0017c668,FUN_0017c668,_ZN10UnkWeakRefD1Ev,,
-0017c69c,FUN_0017c69c,_ZN10UnkWeakRefC1EPPv,,
+0017c69c,FUN_0017c69c,_ZN10UnkWeakRefC1EP15SeqPlayerHandle,,
 0017c72c,FUN_0017c72c,,,
 0017c7ac,FUN_0017c7ac,_ZN9Unk17C7ACC1EP14Unk193F34Owner,,
 0017c978,FUN_0017c978,_ZN9Unk180420C1EPKv,,
@@ -1555,7 +1555,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001b4e1c,FUN_001b4e1c,_ZN8LinkList6InsertENS_8IteratorEP8LinkNode,,"an intrusive list's insert before a node"
 001b4e40,FUN_001b4e40,_ZN9Unk17C7AC8vfunc_1CEv,,"slot 7 of the vtable at 0x63B2A0"
 001b4e50,FUN_001b4e50,,,
-001b4e8c,FUN_001b4e8c,_ZN13Unk1B38E8LinkC1EPj,,
+001b4e8c,FUN_001b4e8c,_ZN13Unk1B38E8LinkC1EP15SeqPlayerHandle,,
 001b4f24,FUN_001b4f24,_ZN9Unk5D5F2CC1Ev,,
 001b5730,FUN_001b5730,,,
 001b5740,FUN_001b5740,_ZN9Unk63B4E4C1Ev,,
@@ -1788,7 +1788,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001d0f28,FUN_001d0f28,,,
 001d0f8c,FUN_001d0f8c,,,
 001d0fac,FUN_001d0fac,_ZN17Unk63B6C0FreeList3PopEv,,"a free list's pop: the head, unlinked"
-001d0fc4,MessageWindow_SetText,_ZN9Unk63D0F47SetTextEii,,
+001d0fc4,MessageWindow_SetText,_ZN13MessageWindow7SetTextEii,,
 001d17fc,FUN_001d17fc,,,
 001d1b6c,MessageWindow_StartPrinter,,,
 001d1dcc,FUN_001d1dcc,,,
@@ -8776,20 +8776,20 @@ vaddr,name,mangled,candidate,candidate_evidence
 005c4efc,FUN_005c4efc,,,
 005c4f00,FUN_005c4f00,_ZN9Unk63AAE812FUN_005c4f00EPvjS0_,,"slot 1 of the vtable at 0x63AAE8: constructs a UiWidget in the memory given"
 005c4f3c,FUN_005c4f3c,_ZN9Unk63AAE812FUN_005c4f3cEP8UiWidget,,"slot 2 of the vtable at 0x63AAE8: calls a UiWidget's virtual destructor; byte-identical to 0x5C4F94"
-005c4f54,FUN_005c4f54,_ZN9Unk63AAFC12FUN_005c4f54EPvjS0_,Unk63AAFC_Construct,"slot 1 of the vtable at 0x63AAFC: constructs a Unk63AB30 in the memory it is given if slot 0's size fits; the vtable at 0x63AAE8 has the same shape for a UiWidget, so the name waits"
-005c4f94,FUN_005c4f94,_ZN9Unk63AAFC12FUN_005c4f94EP9Unk63AB30,Unk63AAFC_Destroy,"slot 2 of the vtable at 0x63AAFC: calls a Unk63AB30's destructor; byte-identical to 0x5C4F3C (the 0x63AAE8 factory's), so ambiguous"
+005c4f54,FUN_005c4f54,_ZN9Unk63AAFC12FUN_005c4f54EPvjS0_,Unk63AAFC_Construct,"slot 1 of the vtable at 0x63AAFC: constructs a UiLayout in the memory it is given if slot 0's size fits; the vtable at 0x63AAE8 has the same shape for a UiWidget, so the name waits"
+005c4f94,FUN_005c4f94,_ZN9Unk63AAFC12FUN_005c4f94EP8UiLayout,Unk63AAFC_Destroy,"slot 2 of the vtable at 0x63AAFC: calls a UiLayout's destructor; byte-identical to 0x5C4F3C (the 0x63AAE8 factory's), so ambiguous"
 005c5018,FUN_005c5018,_ZN8UiWidget8vfunc_08EPS_PKc,,
 005c51b0,FUN_005c51b0,,,
 005c525c,FUN_005c525c,_ZN9Unk63AC504InitEPvS0_,,"the 0x63AC50 object's widget initialiser (a tail call on this + 4)"
 005c5264,FUN_005c5264,_ZN8UiWidget8vfunc_0CEP8UiLayoutPKc,,
-005c53ec,FUN_005c53ec,_ZN9Unk63AB308vfunc_0CEv,,
+005c53ec,FUN_005c53ec,_ZN8UiLayout8vfunc_0CEv,,
 005c5428,FUN_005c5428,_ZN8UiWidget8vfunc_10Ev,,
-005c5770,UiWidget_Ctor,_ZN8UiWidgetC1Ev,,"UiWidget's constructor, which Unk63AB30_Ctor and the UiWidget factory (0x5C4F00) call"
+005c5770,UiWidget_Ctor,_ZN8UiWidgetC1Ev,,"UiWidget's constructor, which UiLayout_Ctor and the UiWidget factory (0x5C4F00) call"
 005c57ec,FUN_005c57ec,_ZN8UiWidgetD1Ev,UiWidget_Dtor,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 5 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
-005c5810,FUN_005c5810,_ZN9Unk63AB308vfunc_08E5Vec3f,,
+005c5810,FUN_005c5810,_ZN8UiLayout8vfunc_08E5Vec3f,,
 005c58a8,FUN_005c58a8,,,
-005c5910,Unk63AB30_Ctor,_ZN9Unk63AB30C1Ev,,
-005c595c,FUN_005c595c,_ZN9Unk63AB30D1Ev,,
+005c5910,UiLayout_Ctor,_ZN8UiLayoutC1Ev,,
+005c595c,FUN_005c595c,_ZN8UiLayoutD1Ev,,
 005c5a30,FUN_005c5a30,_ZN9Unk63AB4C12FUN_005c5a30EP12Unk63AB4CSubiiii,,
 005c5b88,FUN_005c5b88,_ZN9Unk63AB4C12FUN_005c5b88Eiiiii,,"slot 2 of the vtable at 0x63AB4C"
 005c5bc8,FUN_005c5bc8,,,
@@ -9694,7 +9694,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00604098,FUN_00604098,,,
 006065d8,FUN_006065d8,,,
 006065fc,FUN_006065fc,,,
-00606620,Unk63D0F4_vfunc_1C,_ZN9Unk63D0F48vfunc_1CEPv,,
+00606620,MessageWindow_vfunc_1C,_ZN13MessageWindow8vfunc_1CEPv,,
 006069f4,FUN_006069f4,,,
 00606a58,FUN_00606a58,,,
 00606a7c,FUN_00606a7c,,,
@@ -9865,7 +9865,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0060a9a8,FUN_0060a9a8,,,
 0060ad1c,FUN_0060ad1c,,,
 0060ad28,FUN_0060ad28,_ZN9Unk63AAE812FUN_0060ad28Ev,,"slot 0 of the vtable at 0x63AAE8: returns 0x13C, the size of a UiWidget; a mov-and-return many functions share"
-0060ad30,FUN_0060ad30,_ZN9Unk63AAFC12FUN_0060ad30EPv,Unk63AAFC_GetSize,"slot 0 of the vtable at 0x63AAFC: returns 364, the size of a Unk63AB30; a mov-and-return many functions share"
+0060ad30,FUN_0060ad30,_ZN9Unk63AAFC12FUN_0060ad30EPv,Unk63AAFC_GetSize,"slot 0 of the vtable at 0x63AAFC: returns 364, the size of a UiLayout; a mov-and-return many functions share"
 0060ad38,FUN_0060ad38,,,
 0060ad44,FUN_0060ad44,,,
 0060ade8,FUN_0060ade8,,,
@@ -10185,7 +10185,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00614724,FUN_00614724,_ZThn32_N9Unk63A7FC8OnButtonEP13UiStateLayoutffbbP15UiScreenContext,,slot 2 of the vtable at 0x63A898
 00614c70,FUN_00614c70,,,
 00614f9c,FUN_00614f9c,,,
-00615018,FUN_00615018,_ZThn368_N9Unk63D0F48vfunc_00Ev,,slot 0 of the vtable at 0x63D14C
+00615018,FUN_00615018,_ZThn368_N13MessageWindow8vfunc_00Ev,,slot 0 of the vtable at 0x63D14C
 006150a8,FUN_006150a8,,,
 006150c4,FUN_006150c4,,,
 006150cc,FUN_006150cc,,,

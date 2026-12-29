@@ -12,10 +12,6 @@
 
 extern "C" {
 
-static void DoorSpiral_SetupAction(DoorSpiral* self, DoorSpiralActionFunc actionFunc) {
-    self->actionFunc = actionFunc;
-}
-
 static f32 func_809A2E08(PlayState* play, DoorSpiral* self, f32 arg2, f32 arg3, f32 arg4) {
     Player* player = GET_PLAYER(play);
     Vec3f point;

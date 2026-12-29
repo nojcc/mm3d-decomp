@@ -18,7 +18,6 @@ typedef void (*EnColManActionFunc)(struct EnColMan*, PlayState*);
 #define EN_COL_MAN_CUTSCENE_BOMB 3
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, src/overlays/actors/ovl_En_Clear_Tag/z_en_clear_tag.h.
-#define CLEAR_TAG_PARAMS(type) (type)
 #define CLEAR_TAG_SMALL_EXPLOSION 0
 
 typedef struct EnColMan {

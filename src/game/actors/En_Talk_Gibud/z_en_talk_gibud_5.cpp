@@ -9,8 +9,7 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// About 25 words off.
-static void EnTalkGibud_SetupWalkToPlayer(EnTalkGibud* self);
+// About 57 words off: the game inlines EnTalkGibud_SetupWalkToPlayer (z_en_talk_gibud.h), which armcc calls here.
 static void EnTalkGibud_TurnTowardsPlayer(EnTalkGibud* self, PlayState* play);
 
 void EnTalkGibud_AttemptPlayerFreeze(EnTalkGibud* self, PlayState* play) {
@@ -26,20 +25,6 @@ void EnTalkGibud_AttemptPlayerFreeze(EnTalkGibud* self, PlayState* play) {
     }
 
     EnTalkGibud_TurnTowardsPlayer(self, play);
-}
-
-static void EnTalkGibud_SetupWalkToPlayer(EnTalkGibud* self) {
-    self->skelAnime.unk_89 = 0;
-    Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnTalkGibudAnimationInfo, EN_TALK_GIBUD_ANIM_WALK);
-    self->actor.speed = 0.4f;
-
-    if (self->actionFunc == EnTalkGibud_AttemptPlayerFreeze) {
-        self->headShakeTimer = 120;
-    } else {
-        self->headShakeTimer = 30;
-    }
-
-    self->actionFunc = EnTalkGibud_WalkToPlayer;
 }
 
 static void EnTalkGibud_TurnTowardsPlayer(EnTalkGibud* self, PlayState* play) {

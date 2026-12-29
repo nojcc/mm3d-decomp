@@ -22,7 +22,7 @@ void* FUN_00154ff8(void* self) {
     return self;
 }
 
-void* FUN_00169b30(void* self) {
+struct Unk169AEC* FUN_00169b30(struct Unk169AEC* self) {
     FUN_0017f85c(self);
     return self;
 }

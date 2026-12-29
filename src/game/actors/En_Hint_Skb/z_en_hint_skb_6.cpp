@@ -88,10 +88,6 @@ static InitChainEntry sInitChain[] = {
     ICHAIN_F32_DIV1000(gravity, -2000, ICHAIN_STOP),
 };
 
-static void func_80C1FE0C(EnHintSkb* self) {
-    self->actionFunc = func_80C1FE20;
-}
-
 void EnHintSkb_Init(Actor* thisx, PlayState* play) {
     EnHintSkb* self = (EnHintSkb*)thisx;
 

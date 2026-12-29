@@ -11,11 +11,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-static void EnSyatekiDekunuts_SetupBurrow(EnSyatekiDekunuts* self) {
-    Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnSyatekiDekunutsAnimationInfo, SG_DEKU_ANIM_BURROW);
-    self->actionFunc = EnSyatekiDekunuts_Burrow;
-}
-
 // 8 off, two long. The burrow setup, the state test and the timer cap match. The minigame timer is reached from
 // gCommonData plus an offset, where the game loads &timerCurTimes[MINIGAME_1] from the pool.
 void EnSyatekiDekunuts_BonusLookAround(EnSyatekiDekunuts* self, PlayState* play) {

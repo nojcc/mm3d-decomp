@@ -10,7 +10,7 @@ struct Unk5AA6E4 {
     /* 0x50 */ char unk_50[8];
     /* 0x58 */ UiAnimPlayer* player;
     /* 0x5C */ char unk_5C[4];
-    /* 0x60 */ void* anim;
+    /* 0x60 */ UiAnim* anim;
 }; // size = 0x64
 
 extern "C" {

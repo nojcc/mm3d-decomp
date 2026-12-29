@@ -5,9 +5,6 @@
  * The speed steps by 1. */
 #include "game/actors/Boss_01/z_boss_01.h"
 
-#define TIMER_CURRENT_ACTION 0
-#define ODOLWA_WAIT_RANDOM 100
-
 extern "C" {
 
 void Boss01_Stunned(Boss01* self, PlayState* play) {

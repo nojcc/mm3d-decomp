@@ -10,9 +10,7 @@ extern "C" {
 
 #ifdef NON_MATCHING
 // 14 words off: registers, and the test of the mode.
-void FUN_005e4f24(void* arg, u32 mode) {
-    Unk63BBB4* self = (Unk63BBB4*)arg;
-
+void FUN_005e4f24(Unk63BBB4* self, u32 mode) {
     self->mode = mode;
 
     const Unk63BBB4MeshChunk* chunk = self->unk_04->model->meshSet->chunk;

@@ -12,8 +12,7 @@ extern "C" {
 
 #ifdef NON_MATCHING
 // About 23 words off: registers.
-void FUN_00168050(void* thisx, PlayState* play) {
-    Unk168050* self = (Unk168050*)thisx;
+void FUN_00168050(Unk168050* self, PlayState* play) {
     u32 heap = FUN_001df8b8();
 
     for (s32 i = 0; i < 2; i++) {

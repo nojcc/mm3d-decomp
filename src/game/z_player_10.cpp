@@ -99,28 +99,8 @@ typedef struct Unk219BA0 {
     /* 0xC */ s32 type;
 } Unk219BA0; // size = 0x10
 
-static void Player_AnimSfx_PlayFloor(Player* self, u32 sfxId) {
-    Player_PlaySfx(self, sfxId + self->unk_11EDC);
-}
-
-static u32 Player_GetFloorSfxByAge(Player* self, u32 sfxId) {
-    return sfxId + self->unk_11EDC + self->ageProperties->surfaceSfxIdOffset;
-}
-
 static void Player_AnimSfx_PlayFloorByAge(Player* self, u32 sfxId) {
     Player_PlaySfx(self, Player_GetFloorSfxByAge(self, sfxId));
-}
-
-static void Player_AnimSfx_PlayFloorJump(Player* self) {
-    u32 sfxId = 0x100001E;
-
-    if (self->currentBoots != PLAYER_BOOTS_ZORA_UNDERWATER) {
-        sfxId = Player_GetFloorSfxByAge(self, 0x1000011);
-        if ((self->currentMask != PLAYER_MASK_GIANT) && FUN_0020ba34(self)) {
-            Player_PlaySfx(self, 0x10001CC);
-        }
-    }
-    Player_PlaySfx(self, sfxId);
 }
 
 void FUN_00219ba0(Unk219BA0* entry, Player* player, PlayState* play) {

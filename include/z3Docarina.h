@@ -191,30 +191,22 @@ extern "C" void FUN_0011fe20(void* self, s32 arg); // 0x11FE20
 #endif
 
 #ifdef __cplusplus
-struct OcarinaMgrUnk00Owner;
+struct Unk193F34;
 
-// The first member of OcarinaMgr: a reference to an object that may point back at it from +8 or +0xC; the method
-// OcarinaMgr's destructor calls clears those and the reference.
+// The first member of OcarinaMgr: a reference to a sound's player (include/sound/player.h) that may point back at it
+// from +8 or +0xC; the method OcarinaMgr's destructor calls clears those and the reference.
 class OcarinaMgrUnk00 {
   public:
     void FUN_00155014(void); // 0x155014
 
-    /* 0x0 */ OcarinaMgrUnk00Owner* owner;
-};
-
-struct OcarinaMgrUnk00Owner {
-    /* 0x0 */ char unk_00[0x8];
-    /* 0x8 */ OcarinaMgrUnk00* unk_08;
-    /* 0xC */ OcarinaMgrUnk00* unk_0C;
-    /* 0x10 */ char unk_10[0x9C];
-    /* 0xAC */ s32 id; // -1 until it is given one
+    /* 0x0 */ Unk193F34* owner;
 };
 
 extern "C" {
-u32 FUN_0017c72c(OcarinaMgrUnk00Owner* self);  // 0x17C72C: whether unk_0C is set
-void FUN_0015500c(OcarinaMgrUnk00Owner* self); // 0x15500C: calls FUN_00155014 on unk_0C
-u32 FUN_005d41dc(OcarinaMgrUnk00Owner* self);  // 0x5D41DC: whether unk_08 is set
-void FUN_005d41d0(OcarinaMgrUnk00Owner* self); // 0x5D41D0: calls FUN_00155014 on unk_08
+u32 FUN_0017c72c(Unk193F34* self);  // 0x17C72C: whether unk_0C is set
+void FUN_0015500c(Unk193F34* self); // 0x15500C: calls FUN_00155014 on unk_0C
+u32 FUN_005d41dc(Unk193F34* self);  // 0x5D41DC: whether unk_08 is set
+void FUN_005d41d0(Unk193F34* self); // 0x5D41D0: calls FUN_00155014 on unk_08
 }
 
 // The singleton behind mm's AudioOcarina_* calls, which in MM3D call its methods: the game's COMDAT static at

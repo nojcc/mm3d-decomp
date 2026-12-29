@@ -9,14 +9,6 @@
 
 extern "C" {
 
-static s32 func_80893A34(EnTite* self, PlayState* play) {
-    if ((self->actor.params == ENTITE_MINUS_2) && (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) &&
-        (SurfaceType_GetFloorType(&play->colCtx, self->actor.floorPoly, self->actor.floorBgId) == FLOOR_TYPE_5)) {
-        return true;
-    }
-    return false;
-}
-
 static void func_80893FD0(EnTite* self) {
     FUN_0050f550(&self->skelAnime, ENTITE_ANIM_00083C);
     self->actor.velocity.y = 0.0f;

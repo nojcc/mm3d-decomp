@@ -62,10 +62,6 @@ void func_80BA311C(ObjNozoki* self, PlayState* play) {
     }
 }
 
-static void ObjNozoki_SetupAction(ObjNozoki* self, ObjNozokiActionFunc actionFunc) {
-    self->actionFunc = actionFunc;
-}
-
 void func_80BA3230(ObjNozoki* self, PlayState* play) {
     if (CHECK_WEEKEVENTREG(WEEKEVENTREG_CAN_USE_CURIOSITY_SHOP_PEEPHOLE)) {
         Actor* npc = play->actorCtx.actorLists[ACTORCAT_NPC].head;

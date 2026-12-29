@@ -67,7 +67,6 @@ void ObjTaru_Init(Actor* thisx, PlayState* play) {
 
 #ifdef NON_MATCHING
 // 17 words off: the game keeps this in r0 through the sound call and holds unk_1AC in r1; armcc reloads this.
-#define NA_SE_EN_STALGOLD_ROLL 0x1000642
 
 void ObjTaru_Update(Actor* thisx, PlayState* play) {
     ObjTaru* self = (ObjTaru*)thisx;

@@ -47,27 +47,6 @@ void EnWallmas_Die(EnWallmas* self, PlayState* play) {
 #define NA_SE_EN_FALL_AIM 0x10004F8
 #define NA_SE_EN_FALL_UP 0x10004F9
 #define NA_SE_EN_FALL_LAND 0x10004FB
-#define NA_SE_EN_FALL_WALK 0x10004FC
-#define NA_SE_EN_EXTINCT 0x10004E0
-
-static void EnWallmas_SetupReturnToCeiling(EnWallmas* self) {
-    self->actor.speed = 0.0f;
-    self->timer = 0;
-    FUN_0046bf8c(&self->skelAnime, WALLMASTER_ANIM_JUMP_UP, 1.0f, 0.0f,
-                 FUN_00240c0c(&self->skelAnime, WALLMASTER_ANIM_JUMP_UP), ANIMMODE_ONCE, -3.0f);
-    self->actionFunc = EnWallmas_ReturnToCeiling;
-}
-
-static void EnWallmas_ProximityOrSwitchInit(EnWallmas* self) {
-    self->timer = 0;
-    self->actor.draw = NULL;
-    self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
-    if (WALLMASTER_GET_TYPE(&self->actor) == WALLMASTER_TYPE_PROXIMITY) {
-        self->actionFunc = EnWallmas_WaitForProximity;
-    } else {
-        self->actionFunc = EnWallmas_WaitForSwitchFlag;
-    }
-}
 
 static void EnWallmas_SetupWalk(EnWallmas* self) {
     FUN_00516e28(&self->skelAnime, WALLMASTER_ANIM_WALK, 3.0f);

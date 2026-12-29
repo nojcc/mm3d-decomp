@@ -10,8 +10,6 @@
 extern "C" {
 #endif
 
-#define WEEKEVENTREG_85_40 PACK_WEEKEVENTREG_FLAG(85, 0x40)
-
 #define ENCOUNT4_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
 #define ENCOUNT4_GET_F000(thisx) (((thisx)->params >> 0xC) & 0xF)
 #define ENCOUNT4_SWITCH_FLAG_NONE 0x7F

@@ -14,11 +14,6 @@ static void EnPamera_ChangeAnim(EnPamera* self, s32 animIndex) {
     Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnPameraAnimationInfo, animIndex);
 }
 
-static void func_80BD93CC(EnPamera* self, s16 arg1, s16 arg2) {
-    self->unk_310 = arg1;
-    self->unk_314 = arg2;
-}
-
 void func_80BD9F3C(EnPamera* self, PlayState* play) {
     if (self->unk_31E == 1) {
         if (FUN_004cfac0(&self->skelAnime, 2.0f, 2.0f / 3.0f) || FUN_004cfac0(&self->skelAnime, 6.0f, 2.0f / 3.0f) ||

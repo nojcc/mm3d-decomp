@@ -7,12 +7,6 @@
 
 extern "C" {
 
-static void EnDg_PlaySfxGrowl(EnDg* self, f32 frame) {
-    if (FUN_0022dc60(&self->skelAnime, frame, 2.0f / 3)) {
-        Actor_PlaySfx(&self->actor, NA_SE_EV_SMALL_DOG_GROAN);
-    }
-}
-
 void EnDg_BackAwayFromGoron(EnDg* self, PlayState* play) {
     self->actor.velocity.y = 0.0f;
     self->actor.gravity = -3.0f;

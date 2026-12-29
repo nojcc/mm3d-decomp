@@ -14,7 +14,7 @@ void FUN_00158448(Unk158448* self) {
     UiWidgetPlace_SetVisible(&self->next->place, next);
 }
 void FUN_001584f8(Unk158448* self) {
-    void* books = FUN_00169074();
+    struct Unk63C7E4* books = FUN_00169074();
     bool closed = !FUN_0014649c(FUN_00169074(), self->id);
 
     if (closed) {

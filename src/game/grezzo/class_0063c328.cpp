@@ -31,8 +31,8 @@ void Unk63C328::vfunc_1C(void* arg) {
         blinkAnims[i] = UiLayout_FindAnim(this, animNames[i]);
         buttonPlayers[i] = UiLayout_FindPlayer(this, playerNames[i]);
     }
-    quitWidget = (UiWidget*)UiLayout_FindWidget(this, "btn_quit_g");
-    musicWidget = (UiWidget*)UiLayout_FindWidget(this, "btn_music_g");
+    quitWidget = UiLayout_FindWidget(this, "btn_quit_g");
+    musicWidget = UiLayout_FindWidget(this, "btn_music_g");
     quitButton = FUN_001598a0(this, "btn_quit_l", 1);
     musicButton = FUN_001598a0(this, "btn_music_l", 1);
     widget = UiLayout_FindWidget(this, "e_message_pane");
@@ -41,7 +41,7 @@ void Unk63C328::vfunc_1C(void* arg) {
     switchFromAnim = UiLayout_FindAnim(this, "switch_screen_from_anim");
     switchToAnim = UiLayout_FindAnim(this, "switch_screen_to_anim");
     instrumentAnim = UiLayout_FindAnim(this, "switch_instrument_anim");
-    player = (UiAnimPlayer*)UiLayout_FindPlayer(this, "main");
+    player = UiLayout_FindPlayer(this, "main");
     instrumentPlayer = UiLayout_FindPlayer(this, "change_inst_image_player");
     UiAnimPlayer_SetAnim(instrumentPlayer, instrumentAnim);
 }

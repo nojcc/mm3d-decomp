@@ -91,6 +91,17 @@ void FUN_00431f90(Actor* thisx, PlayState* play);      // 0x431F90, mm's EnSelln
 
 void FUN_002ecfb0(EnSellnuts* self, PlayState* play); // 0x2ECFB0, where mm sets func_80ADC034
 
+static inline s32 FUN_00315444Inline(SkelAnime* skelAnime, AnimationInfoS* animationInfo, s32 animIndex) {
+    s32 ret = SubS_ChangeAnimationByInfoS(skelAnime, animationInfo, animIndex);
+
+    if (animationInfo[animIndex].animation == (struct AnimationHeader*)14) {
+        SkelAnime_SetUnk89(skelAnime, true);
+    } else {
+        SkelAnime_SetUnk89(skelAnime, false);
+    }
+    return ret;
+}
+
 #ifdef __cplusplus
 }
 #endif

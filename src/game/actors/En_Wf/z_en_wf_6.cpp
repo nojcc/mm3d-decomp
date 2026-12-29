@@ -8,13 +8,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-static void func_80990E4C(EnWf* self, PlayState* play) {
-    if (FUN_004cfac0(&self->skelAnime, 1.0f, 2.0f / 3) && (self->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
-        func_80990C6C(self, play, 2);
-        Actor_PlaySfx(&self->actor, NA_SE_EN_WOLFOS_WALK);
-    }
-}
-
 static s32 func_80990EAC(EnWf* self) {
     ObjIcePoly* icePoly = (ObjIcePoly*)self->actor.child;
 

@@ -16,10 +16,6 @@ extern "C" {
 
 #define RELOAD_PARAMS(camera) ((camera->animState == 0) || (camera->animState == 10) || (camera->animState == 20))
 
-static f32 Camera_fabsf(f32 f) {
-    return ABS(f);
-}
-
 static s16 Camera_SetStateFlag(Camera* camera, s16 flags) {
     camera->stateFlags |= flags;
     return camera->stateFlags;

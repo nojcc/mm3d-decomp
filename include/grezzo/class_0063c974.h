@@ -19,7 +19,7 @@ struct Unk63C974 : Unk63C814 {
     virtual void vfunc_1C(void* arg);                                       // [7] 0x5FEFE4
 
     /* 0x170 */ UiAnimPlayer* player;
-    /* 0x174 */ void* anims[4];
+    /* 0x174 */ UiAnim* anims[4];
     /* 0x184 */ TextElement* texts[2];
     /* 0x18C */ u8 unk_18C;
     /* 0x190 */ s32 timer; // 60 once a message is shown

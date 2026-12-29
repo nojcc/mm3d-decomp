@@ -14,10 +14,6 @@
 
 extern "C" {
 
-static void ObjNozoki_SetupAction(ObjNozoki* self, ObjNozokiActionFunc actionFunc) {
-    self->actionFunc = actionFunc;
-}
-
 static s32 func_80BA26A8(ObjNozoki* self, PlayState* play) {
     if (self->csId < 0) {
         return true;

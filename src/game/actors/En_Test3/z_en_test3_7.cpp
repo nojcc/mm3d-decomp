@@ -17,18 +17,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// About 114 words off.
-static s32 EnTest3_SetMainAction(EnTest3* self, EnTest3ActionFunc actionFunc) {
-    if (actionFunc == self->mainActionFunc) {
-        return false;
-    } else {
-        self->mainActionFunc = actionFunc;
-        self->bellTimer = 0;
-        self->scheduleResult = KAFEI_SCH_NONE;
-        return true;
-    }
-}
-
 void EnTest3_Init(Actor* thisx, PlayState* play) {
     EnTest3* self = (EnTest3*)thisx;
     Camera* subCam;

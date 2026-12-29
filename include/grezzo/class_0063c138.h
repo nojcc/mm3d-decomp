@@ -11,9 +11,9 @@ struct Unk63C138 : Unk63C814 {
 };
 
 extern "C" {
-void* FUN_00169cfc(void* layout, const char* name); // 0x169CFC
-extern char D_006B0AF0[];                           // "main"
-extern char D_006B0AF5[];                           // "blink_ani"
+UiAnim* FUN_00169cfc(void* layoutClass, const char* name); // 0x169CFC
+extern char D_006B0AF0[];                                  // "main"
+extern char D_006B0AF5[];                                  // "blink_ani"
 }
 
 #endif

@@ -30,13 +30,6 @@ static void func_80876D28(EnDodongo* self, PlayState* play) {
     }
 }
 
-static void func_80877494(EnDodongo* self) {
-    Animation_MorphToLoop(&self->skelAnime, object_dodongo_Anim_008B1C, -4.0f);
-    self->actor.speed = self->unk_334 * 1.5f;
-    self->timer = FUN_001f7488(50, 70);
-    self->actionFunc = func_80877500;
-}
-
 static void func_80878724(EnDodongo* self) {
     FUN_00515538(&self->skelAnime, object_dodongo_Anim_0013C4, -8.0f);
     self->timer = 0;

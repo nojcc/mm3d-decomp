@@ -132,15 +132,6 @@ void EnNiw_Init(Actor* thisx, PlayState* play) {
 }
 #endif
 
-static void EnNiw_SetupRunAway(EnNiw* self) {
-    FUN_0046bf8c(&self->skelAnime, NIW_SKELANIM_RUN_AWAY, 1.0f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, NIW_SKELANIM_RUN_AWAY), ANIMMODE_LOOP, -10.0f);
-    self->isRunningRight = Rand_ZeroFloat(1.99f);
-    self->actor.speed = 4.0f;
-    self->niwState = NIW_STATE_RUNNING;
-    self->actionFunc = EnNiw_RunAway;
-}
-
 void EnNiw_UpdateRunning(EnNiw* self, PlayState* play, s32 isStormCucco) {
     f32 runningDirection;
     f32 targetRotY;

@@ -10,12 +10,12 @@ void* Unk63AAFC::FUN_005c4f54(void* mem, u32 size, void* arg) {
     if (mem == NULL || FUN_0060ad30(arg) > size) {
         return NULL;
     }
-    new (mem) Unk63AB30();
+    new (mem) UiLayout();
     return mem;
 }
 
-void Unk63AAFC::FUN_005c4f94(Unk63AB30* obj) {
+void Unk63AAFC::FUN_005c4f94(UiLayout* obj) {
     if (obj != NULL) {
-        obj->~Unk63AB30();
+        obj->~UiLayout();
     }
 }

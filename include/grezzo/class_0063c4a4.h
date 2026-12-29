@@ -15,9 +15,9 @@ struct Unk63C4A4 : Unk63C814 {
     virtual void vfunc_20();                   // [8] 0x5F839C
     virtual void vfunc_28(s32 index, s32 arg); // [10] 0x5F834C
 
-    /* 0x170 */ void* slots[6];
-    /* 0x188 */ void* detail;
-    /* 0x18C */ void* pictogram;
+    /* 0x170 */ UiWidget* slots[6];
+    /* 0x188 */ UiWidget* detail;
+    /* 0x18C */ UiWidget* pictogram;
 };
 
 #endif

@@ -13,8 +13,6 @@ struct BgIcefloe;
 
 typedef void (*BgIcefloeActionFunc)(struct BgIcefloe*, PlayState*);
 
-#define NA_SE_EV_ICE_MELT_LEVEL 0x100039A // MM3D's id
-
 typedef struct BgIcefloe {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ void* model; // MM3D's: the platform's model (FUN_001fd6f4)

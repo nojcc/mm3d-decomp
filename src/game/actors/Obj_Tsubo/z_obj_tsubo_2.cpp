@@ -45,17 +45,6 @@ static InitChainEntry sInitChain[] = {
     ICHAIN_F32(cullingVolumeDownward, 100, ICHAIN_STOP),
 };
 
-static bool func_809275C0(ObjTsubo* self, PlayState* play) {
-    s32 chestFlag = -1;
-    s32 skulltulaParams = (OBJ_TSUBO_P001F(&self->actor) << 2) | 0xFF01;
-
-    if (ENSW_GETS_3(skulltulaParams)) {
-        chestFlag = ENSW_GETS_3FC(skulltulaParams);
-    }
-
-    return (chestFlag < 0) == true || !Flags_GetTreasure(play, chestFlag);
-}
-
 static void func_80928914(ObjTsubo* self) {
     self->actionFunc = FUN_0025fa7c;
 }

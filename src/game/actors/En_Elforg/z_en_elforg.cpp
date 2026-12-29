@@ -18,27 +18,6 @@ static void func_80ACCBB8(EnElforg* self, PlayState* play) {
     play->actorCtx.flags |= ACTORCTX_FLAG_3;
 }
 
-static void EnElforg_CirclePlayer(EnElforg* self, PlayState* play) {
-    s32 pad;
-    Actor* playerActor = &GET_PLAYER(play)->actor;
-    Player* player = GET_PLAYER(play);
-    f32 orbitRadius;
-
-    SkelAnime_Update(&self->skelAnime);
-
-    if (GET_PLAYER_FORM == PLAYER_FORM_GORON) {
-        orbitRadius = 40.0f;
-    } else {
-        orbitRadius = 20.0f;
-    }
-
-    self->actor.world.pos.x = (Math_SinS(self->timer * 0x1000) * orbitRadius) + playerActor->world.pos.x;
-    self->actor.world.pos.z = (Math_CosS(self->timer * 0x1000) * orbitRadius) + playerActor->world.pos.z;
-    CopyF32(&self->actor.world.pos.y, &FUN_0022323c(player, PLAYER_BODYPART_WAIST)->y);
-
-    EnElforg_SpawnSparkles(self, play, 16);
-}
-
 static Actor* EnElforg_GetHoldingEnemy(EnElforg* self, PlayState* play) {
     Actor* enemy;
 

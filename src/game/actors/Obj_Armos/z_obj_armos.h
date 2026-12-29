@@ -13,10 +13,7 @@ struct ObjArmos;
 
 typedef void (*ObjArmosActionFunc)(struct ObjArmos*, PlayState*);
 
-#define OBJECT_AM_LIMB_MAX 5
-
 #define OBJECT_AM_ANIM_PUSHED_BACK ((AnimationHeader*)1) // mm's gArmosPushedBackAnim, an index
-#define GAMEPLAY_KEEP 1                                  // the object id
 
 #define OBJARMOS_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
 #define OBJARMOS_GET_ROTZ_7(thisx) ((thisx)->home.rot.z & 7)

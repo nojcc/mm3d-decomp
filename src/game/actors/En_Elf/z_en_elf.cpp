@@ -94,7 +94,7 @@ void EnElf_Init(Actor* thisx, PlayState* play2) {
         }
         FUN_005a9350(&self->skelAnime, 11, 0, 0.0f, FUN_0060a69c(&self->skelAnime, 11), 0.0f, 1.5f, 0.0f);
         self->skelAnime.unk_5C = 1;
-        FUN_004f9854(self, play, &self->unk_528[0], &self->unk_528[8], &self->unk_528[0x10], thisx->params != 0);
+        FUN_004f9854(thisx, play, self->samplers, self->lists, self->models, thisx->params != 0);
     }
     ActorShape_Init(&thisx->shape, 0.0f, NULL, 15.0f);
     thisx->shape.shadowAlpha = 255;

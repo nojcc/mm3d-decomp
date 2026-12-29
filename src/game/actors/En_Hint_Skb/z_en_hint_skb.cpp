@@ -27,10 +27,6 @@ void func_80C204F0(EnHintSkb* self, PlayState* play) {
     Actor_Kill(&self->actor);
 }
 
-static void func_80C1FE0C(EnHintSkb* self) {
-    self->actionFunc = func_80C1FE20;
-}
-
 static void func_80C1FE30Inline(EnHintSkb* self) {
     Actor_ChangeAnimationByInfo(&self->skelAnime, sEnHintSkbAnimationInfo, STALCHILD_HINT_ANIM_WALK);
     self->actor.speed = 1.6f;
@@ -47,13 +43,6 @@ static void func_80C1FF30Inline(EnHintSkb* self) {
     }
     self->actionFunc = func_80C1FF88;
     self->unk_FE4 = 0;
-}
-
-static s32 func_80C21414(EnHintSkb* self) {
-    if (Actor_IsFacingPlayer(&self->actor, 0x11C7) && (self->actor.xzDistToPlayer < 60.0f)) {
-        return true;
-    }
-    return false;
 }
 
 static void func_80C20484(EnHintSkb* self) {

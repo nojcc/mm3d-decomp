@@ -11,8 +11,6 @@ extern "C" {
 
 struct EnAm;
 
-#define OBJECT_AM_LIMB_MAX 5
-
 typedef enum EnAmBodyPart {
     /*  0 */ ENAM_BODYPART_0,
     /*  1 */ ENAM_BODYPART_1,

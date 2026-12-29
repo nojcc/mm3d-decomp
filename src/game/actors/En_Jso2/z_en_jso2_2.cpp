@@ -8,16 +8,6 @@
 
 extern "C" {
 
-static void EnJso2_SetupJumpBack(EnJso2* self) {
-    EnJso2_ChangeAnim(self, EN_JSO2_ANIM_JUMP_BACK);
-    self->actor.speed = 7.0f;
-    self->actor.velocity.y = 20.0f;
-    self->actor.world.rot.y = -self->actor.world.rot.y;
-    self->isTeleporting = false;
-    self->action = EN_JSO2_ACTION_JUMP_BACK;
-    self->actionFunc = EnJso2_JumpBack;
-}
-
 void EnJso2_SpinAttack(EnJso2* self, PlayState* play) {
     self->actor.shape.rot.y -= 0x1770 * 2 / 3;
     Actor_SpawnFloorDustRing(play, &self->actor, &self->actor.world.pos, self->actor.shape.shadowScale, 1, 4.0f, 300, 5,

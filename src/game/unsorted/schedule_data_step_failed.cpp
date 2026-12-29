@@ -9,10 +9,6 @@ extern "C" {
 
 #ifdef NON_MATCHING
 // About 75 words off.
-static u8 ScheduleStepLinks_Person(ScheduleStepLinks* links, s32 i) {
-    return links->people[i] != 0 ? links->people[i] - 1 : 0xFF;
-}
-
 void ScheduleData_StepFailed(ScheduleData* self, s32 step) {
     s32 i;
 

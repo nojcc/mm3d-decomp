@@ -65,9 +65,21 @@ void EnAttackNiw_AimAtPlayer(EnAttackNiw* self, PlayState* play);               
 void EnAttackNiw_EnterViewFromOffscreen(EnAttackNiw* self, PlayState* play);         // 0x3E7DFC
 void EnAttackNiw_Init(Actor* thisx, PlayState* play);                                // 0x477C7C
 
-#define ATTACK_NIW_REGULAR 0
-
 extern InitChainEntry sEnAttackNiwInitChain[]; // 0x00670300
+
+static inline s32 EnAttackNiw_IsOnScreen(EnAttackNiw* self, PlayState* play) {
+    s16 screenPosX;
+    s16 screenPosY;
+
+    Actor_SetFocus(&self->actor, self->targetHeight);
+    Actor_GetScreenPos(play, &self->actor, &screenPosX, &screenPosY);
+
+    if ((self->actor.projectedPos.z < -20.0f) || !((screenPosX >= 0) && (screenPosX <= SCREEN_WIDTH)) ||
+        (screenPosY < 0) || (screenPosY > SCREEN_HEIGHT)) {
+        return false;
+    }
+    return true;
+}
 
 #ifdef __cplusplus
 }

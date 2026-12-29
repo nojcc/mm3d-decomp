@@ -5,9 +5,9 @@
 
 typedef struct Unk5F2284 {
     /* 0x0 */ char unk_0[0x23C];
-    /* 0x23C */ void* player;
+    /* 0x23C */ UiAnimPlayer* player;
     /* 0x240 */ char unk_240[0x50];
-    /* 0x290 */ void* anim;
+    /* 0x290 */ UiAnim* anim;
 } Unk5F2284;
 
 extern "C" {

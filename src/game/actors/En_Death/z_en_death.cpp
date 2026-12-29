@@ -21,7 +21,6 @@ void EnDeath_BatSwarm(EnDeath* self, PlayState* play) {
 #ifdef NON_MATCHING
 // 8 words off: the game sets the event flag and then clears skelAnime.unk_89 in that order; armcc moves the zero
 // up and forms &skelAnime after the animation index.
-#define SET_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] |= (1 << ((flag) & 0xF)))
 
 static void EnDeath_SetupIntroCutscenePart3(EnDeath* self) {
     SET_EVENTINF(EVENTINF_INTRO_CS_WATCHED_GOMESS);

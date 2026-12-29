@@ -6,7 +6,7 @@ typedef struct Unk601F4C {
     /* 0x000 */ char unk_000[0x170];
     /* 0x170 */ u8 unk_170;
     /* 0x174 */ char unk_174[0x3C];
-    /* 0x1B0 */ void* player;
+    /* 0x1B0 */ UiAnimPlayer* player;
 } Unk601F4C;
 
 extern "C" {

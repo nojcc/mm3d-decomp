@@ -6,7 +6,6 @@
 #include "game/actors/En_Dinofos/z_en_dinofos.h"
 
 #ifndef NA_SE_EN_RIZA_WALK
-#define NA_SE_EN_RIZA_WALK 0x1000496
 #endif
 
 extern "C" {

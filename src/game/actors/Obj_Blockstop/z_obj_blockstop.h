@@ -23,8 +23,6 @@ typedef struct ObjBlockstop {
 void ObjBlockstop_CheckForBlock(ObjBlockstop* self, PlayState* play);   // 0x570E94
 void ObjBlockstop_TryPlayCutscene(ObjBlockstop* self, PlayState* play); // 0x3E7CBC
 
-#define OBJOSHIHIKI_GET_F(thisx) ((thisx)->params & 0xF)
-
 #ifdef __cplusplus
 }
 #endif

@@ -50,17 +50,6 @@ void func_80990C6C(EnWf* self, PlayState* play, s32 arg2) {
     }
 }
 
-static void func_8099223C(EnWf* self) {
-    self->collider2.base.acFlags &= ~AC_ON;
-    FUN_00515538(&self->skelAnime, EN_WF_ANIM_BACKFLIP, -3.0f);
-    self->unk_2A0 = 0;
-    self->actor.speed = -6.0f;
-    self->actor.shape.rot.y = self->actor.yawTowardsPlayer;
-    self->actor.world.rot.y = self->actor.yawTowardsPlayer;
-    Actor_PlaySfx(&self->actor, NA_SE_EN_TEKU_JUMP);
-    self->actionFunc = FUN_002f7d0c;
-}
-
 static void func_8099282C(EnWf* self) {
     self->collider2.base.acFlags |= AC_ON;
     self->collider1.base.atFlags &= ~AT_ON;

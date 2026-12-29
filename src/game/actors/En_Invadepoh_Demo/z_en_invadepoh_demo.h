@@ -30,7 +30,6 @@ typedef enum EnInvadepohDemoType {
 #define EN_INVADEPOH_DEMO_GET_SPEED(thisx) ((thisx)->shape.rot.z)
 
 #define ACTOR_EN_INVADEPOH_DEMO 0x229
-#define GAMEPLAY_KEEP 0x1
 #define OBJECT_MA1 0xB7
 #define OBJECT_COW 0x146
 #define WEEKEVENTREG_89_10 PACK_WEEKEVENTREG_FLAG(89, 0x10) // MM3D's: set as the UFO's cutscene reaches frame 1377

@@ -51,9 +51,6 @@ typedef struct EnFall {
 #define EN_FALL_TYPE(thisx) (((thisx)->params & 0xF80) >> 7)
 #define EN_FALL_TYPE_LODMOON_INVERTED_STONE_TOWER 12 // mm's EnFallType
 
-#define CLEAR_TAG_PARAMS(type) (type)
-#define CLEAR_TAG_LARGE_EXPLOSION 1
-
 void EnFall_OpenMouthMoon_Draw(Actor* thisx, PlayState* play);                                 // 0x3F9484
 void EnFall_StoppedOpenMouthMoon_PerformCutsceneActions(struct EnFall* self, PlayState* play); // 0x25A0C4
 void EnFall_MoonsTear_Draw(Actor* thisx, PlayState* play);                                     // 0x4800E8

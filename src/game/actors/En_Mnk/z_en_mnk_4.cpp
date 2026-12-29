@@ -10,10 +10,6 @@
 
 extern "C" {
 
-static void EnMnk_Monkey_SetAnim(EnMnk* self, s32 animIndex) {
-    EnMnk_Monkey_ChangeAnim(self, animIndex, ANIMMODE_LOOP, -5.0f);
-}
-
 void func_80AB92CC(EnMnk* self, PlayState* play) {
     s16 cueId = 0;
 

@@ -30,12 +30,12 @@ struct Unk63C168 : Unk63C814 {
     /* 0x20C */ UiAnimPlayer* placePlatePlayer; // "place_plate_player"
     /* 0x210 */ char unk_210[0x40];
     /* 0x250 */ UiAnimPlayer* mapInOutPlayer; // "map_inout_player"
-    /* 0x254 */ void* inAnims[2];             // "in_menu_map_anim", "in_wing_song_anim"
-    /* 0x25C */ void* outAnims[2];            // "out_menu_map_anim", "out_wing_song_anim"
-    /* 0x264 */ void* inTouchDirectAnim;      // "in_touch_direct_anim"
-    /* 0x268 */ void* outTouchDirectAnim;     // "out_touch_direct_anim"
+    /* 0x254 */ UiAnim* inAnims[2];           // "in_menu_map_anim", "in_wing_song_anim"
+    /* 0x25C */ UiAnim* outAnims[2];          // "out_menu_map_anim", "out_wing_song_anim"
+    /* 0x264 */ UiAnim* inTouchDirectAnim;    // "in_touch_direct_anim"
+    /* 0x268 */ UiAnim* outTouchDirectAnim;   // "out_touch_direct_anim"
     /* 0x26C */ char unk_26C[0x40];
-    /* 0x2AC */ void* switchPlacePlateColorAnim; // "switch_place_plate_color_anim"
+    /* 0x2AC */ UiAnim* switchPlacePlateColorAnim; // "switch_place_plate_color_anim"
     /* 0x2B0 */ char unk_2B0[0x10];
     /* 0x2C0 */ u8 unk_2C0; // 1 to start with
     /* 0x2C1 */ u8 unk_2C1;

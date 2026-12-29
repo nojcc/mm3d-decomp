@@ -7,12 +7,6 @@
 
 extern "C" {
 
-static void EnMinideath_SetupCrowdParent(EnMinideath* self) {
-    self->actor.speed = 0.0f;
-    self->actor.shape.rot.x = 0;
-    self->actionFunc = EnMinideath_CrowdParent;
-}
-
 void EnMinideath_Intro3(EnMinideath* self, PlayState* play) {
     Vec3f target;
     f32 dist;

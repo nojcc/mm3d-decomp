@@ -42,8 +42,6 @@ typedef struct EnBigpamet {
     /* 0xD38 */ EnBigpametUnkStruct unk_D38[10]; // mm's unk_308
 } EnBigpamet;
 
-#define NA_SE_EN_PAMET_CUTTER_ON 0x1000593 // SFX_FLAG folded in
-
 void func_80A28A98(EnBigpamet* self, PlayState* play);                                // 0x2C3264
 void func_80A28E40(EnBigpamet* self);                                                 // 0x444010
 void func_80A2844C(EnBigpamet* self, PlayState* play);                                // 0x560A0C

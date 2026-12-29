@@ -26,22 +26,6 @@ void func_80B723F8(EnRailSkb* self) {
     self->actor.textId = 0;
 }
 
-static void func_80B712FC(EnRailSkb* self) {
-    self->unk_3F2 = 0;
-    self->actionFunc = func_80B71314;
-}
-
-static void func_80B71488(EnRailSkb* self) {
-    self->unk_402 |= 0x40;
-    self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
-    if (self->unk_2E0 != 0) {
-        self->unk_2E4 = self->unk_2E0 - 1;
-    } else {
-        self->unk_2E4 = self->unk_2E8 - 1;
-    }
-    self->actionFunc = func_80B714D8;
-}
-
 void func_80B7123C(EnRailSkb* self, PlayState* play) {
     if (self->drawDmgEffTimer == 0) {
         self->drawDmgEffTimer = 0;

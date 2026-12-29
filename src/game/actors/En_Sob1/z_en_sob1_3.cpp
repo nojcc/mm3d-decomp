@@ -8,10 +8,6 @@
 
 extern "C" {
 
-static void EnSob1_SetupAction(EnSob1* self, EnSob1ActionFunc action) {
-    self->actionFunc = action;
-}
-
 void EnSob1_BuyItemWithFanfare(EnSob1* self, PlayState* play) {
     if (Actor_HasParent(&self->actor, play)) {
         self->actor.parent = NULL;

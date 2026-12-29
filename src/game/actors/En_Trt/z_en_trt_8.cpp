@@ -7,8 +7,6 @@
  * CutsceneManager_IsNext's second argument is 0 and CutsceneManager_Queue's is 1. */
 #include "game/actors/En_Trt/z_en_trt.h"
 
-#define NA_SE_SY_MESSAGE_PASS 0x1000784 // SFX_FLAG folded in
-
 extern "C" {
 
 #ifdef NON_MATCHING

@@ -10,24 +10,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// 2 words off: in func_80B7EDC4's return the game loads unk_220 before world.pos.y; armcc loads world.pos.y first
-// (the same with the operands swapped).
-static s32 func_80B7EDC4(BgIkanaBlock* self, PlayState* play) {
-    s32 pad;
-    Vec3f sp30;
-    s32 bgId;
-
-    CopyF32(&sp30.x, &self->dyna.actor.world.pos.x);
-    sp30.y = self->dyna.actor.world.pos.y + self->unk_220 + 40.0f;
-    CopyF32(&sp30.z, &self->dyna.actor.world.pos.z);
-
-    self->dyna.actor.floorHeight = BgCheck_EntityRaycastFloor5_2(play, &play->colCtx, &self->dyna.actor.floorPoly,
-                                                                 &bgId, &self->dyna.actor, &sp30);
-    self->dyna.actor.floorBgId = bgId;
-
-    return ((self->dyna.actor.world.pos.y + self->unk_220) - self->dyna.actor.floorHeight) < 2.0f;
-}
-
 static void func_80B7F360(BgIkanaBlock* self) {
     self->unk_22C &= ~7;
     self->unk_22C |= 4;

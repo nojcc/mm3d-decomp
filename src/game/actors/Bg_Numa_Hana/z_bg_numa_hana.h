@@ -57,6 +57,12 @@ void BgNumaHana_UpdatePetalPosRots(BgNumaHana* self);                 // 0x4EDCB
 void BgNumaHana_RaiseFlower(BgNumaHana* self, PlayState* play);       // 0x57EDE0
 void BgNumaHana_OpenedIdle(BgNumaHana* self, PlayState* play);        // 0x57EF60
 
+static inline void BgNumaHana_UpdateSettleRotation(s16* settleRotZ, s16* settleAngle, f32* settleScale, f32 scaleStep) {
+    *settleAngle += 0x21DB;
+    Math_StepToF(settleScale, 0.0f, scaleStep);
+    *settleRotZ += TRUNCF_BINANG(Math_SinS(*settleAngle) * *settleScale);
+}
+
 #ifdef __cplusplus
 }
 #endif

@@ -21,10 +21,6 @@ static s32 EnSGoro_FindGoronChild(EnSGoro* self, PlayState* play) {
     }
     return false;
 }
-static void EnSGoro_ChangeAnim(AnimationInfoS* info, SkelAnime* skelAnime, s32 animIndex) {
-    SubS_ChangeAnimationByInfoS(skelAnime, info, animIndex);
-    skelAnime->unk_89 = (info->animation == (AnimationHeader*)9) || (info->animation == (AnimationHeader*)5);
-}
 static s32 EnSGoro_CheckLullaby(EnSGoro* self, PlayState* play) {
     Player* player = GET_PLAYER(play);
 

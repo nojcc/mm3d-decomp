@@ -8,15 +8,6 @@
 
 extern "C" {
 
-static void func_80937B54(ObjBean* self) {
-    Math_StepToS(&self->unk_1EE, self->unk_1F0, self->unk_1F2);
-    Math_StepToS(&self->unk_1F4, self->unk_1F6, self->unk_1F8);
-    self->unk_1FA += self->unk_1F4;
-    self->unk_1FC = 6372.0f - (Math_SinS(self->unk_1FA) * self->unk_1EE);
-    self->dyna.actor.scale.y = Math_SinS(self->unk_1FC) * 0.17434467f;
-    self->dyna.actor.scale.x = self->dyna.actor.scale.z = Math_CosS(self->unk_1FC) * 0.12207746f;
-}
-
 #ifdef NON_MATCHING
 // 5 off, same length. The 6372 subtraction holds the constant in s2 where the game holds it in s1.
 void func_80937D54(ObjBean* self) {

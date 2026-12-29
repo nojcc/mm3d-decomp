@@ -7,14 +7,6 @@
 
 extern "C" {
 
-static void func_80C012E0(EnBomjimb* self) {
-    self->unk_2C0 = 0;
-    self->unk_2AE = 0;
-    self->unk_2B0 = 0;
-    self->unk_2CC = 0;
-    self->unk_290 = 0;
-}
-
 void func_80C0250C(EnBomjimb* self) {
     EnBomjimb_ChangeAnim(self, ENBOMJIMB_ANIM_TAUNT, 1.0f);
     self->actor.speed = 0.0f;

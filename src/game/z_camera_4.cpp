@@ -7,10 +7,6 @@
 
 extern "C" {
 
-static f32 Camera_fabsf(f32 f) {
-    return ABS(f);
-}
-
 #ifdef NON_MATCHING
 // 20 off, same length. x is held in s3 where the game uses s2, so the range test is bgt where the
 // game is bcc, and every later multiply follows that swap.

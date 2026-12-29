@@ -22,7 +22,7 @@ void Unk63C228::vfunc_1C(void* arg) {
 
     Unk63C814::vfunc_1C(arg);
     for (i = 0; i < 3; i++) {
-        players[i] = (UiAnimPlayer*)UiLayout_FindPlayer(this, D_00656564[i]);
+        players[i] = UiLayout_FindPlayer(this, D_00656564[i]);
     }
     for (i = 0; i < 4; i++) {
         anims[i] = UiLayout_FindAnim(this, D_00656570[i]);

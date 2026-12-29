@@ -23,13 +23,8 @@ typedef enum EnBigpoType {
 #define EN_BIGPO_ANIM_FLOAT ((struct AnimationHeader*)3) // mm's gBigPoeFloatAnim, an index
 #define EN_BIGPO_ANIM_AWAKEN_STRETCH 5                   // mm's gBigPoeAwakenStretchAnim, an index
 
-#define NA_SE_EN_STALKIDS_APPEAR 0x10004DB
-#define NA_SE_EN_PO_FLY 0x10004D9           // SFX_FLAG folded in
 #define EN_BIGPO_SFX_FIRES_GATHER 0x1000769 // MM3D's, as the fires start circling (stage 3); mm plays none there
 #define EN_BIGPO_SFX_WELL_APPEAR 0x10004E0  // MM3D's, as the well poe queues its cutscene; mm plays none
-
-// A step scaled from mm's 20 frames a second to MM3D's 30, rounded half away from zero.
-#define STEP_30FPS(x) (((x) > 0) ? (s32)((x) * 2.0f / 3.0f + 0.5f) : (s32)((x) * 2.0f / 3.0f - 0.5f))
 
 typedef struct EnBigpoFireEffect {
     /* 0x00 */ Vec3f pos;

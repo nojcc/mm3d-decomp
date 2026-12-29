@@ -15,10 +15,6 @@
 
 extern "C" {
 
-static void EnSob1_SetupAction(EnSob1* self, EnSob1ActionFunc action) {
-    self->actionFunc = action;
-}
-
 void EnSob1_StartShopping(PlayState* play, EnSob1* self) {
     EnSob1_SetupAction(self, EnSob1_FaceShopkeeper);
     Message_ContinueTextbox(play, sFacingShopkeeperTextIds[self->shopType]);

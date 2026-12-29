@@ -70,6 +70,11 @@ void EnSyatekiDekunuts_BonusLookAround(EnSyatekiDekunuts* self, PlayState* play)
 void EnSyatekiDekunuts_Burrow(EnSyatekiDekunuts* self, PlayState* play);          // 0x472300
 void EnSyatekiDekunuts_GameEnd(EnSyatekiDekunuts* self, PlayState* play);         // 0x3C2D28
 
+static inline void EnSyatekiDekunuts_SetupBurrow(EnSyatekiDekunuts* self) {
+    Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnSyatekiDekunutsAnimationInfo, SG_DEKU_ANIM_BURROW);
+    self->actionFunc = EnSyatekiDekunuts_Burrow;
+}
+
 #ifdef __cplusplus
 }
 #endif

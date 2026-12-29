@@ -7,9 +7,9 @@ struct Unk5F04F0 {
     /* 0x000 */ char unk_000[0x18C];
     /* 0x18C */ UiWidget* widget;
     /* 0x190 */ char unk_190[0x80];
-    /* 0x210 */ void* players[5];
+    /* 0x210 */ UiAnimPlayer* players[5];
     /* 0x224 */ char unk_224[0x48];
-    /* 0x26C */ void* anims[21];
+    /* 0x26C */ UiAnim* anims[21];
     /* 0x2C0 */ char unk_2C0[0x1];
     /* 0x2C1 */ u8 unk_2C1;
     /* 0x2C2 */ char unk_2C2[0xE];

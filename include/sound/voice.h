@@ -282,10 +282,17 @@ struct Unk63B5F4 : Unk1B5D68, Unk1D0F1C {
     /* 0x05C */ char unk_5C[0x4];
     /* 0x060 */ void* unk_60;
     /* 0x064 */ void* unk_64; // the pool its blocks come from
-    /* 0x068 */ char unk_68[0x18];
+    /* 0x068 */ char unk_68[0xC];
+    /* 0x074 */ s32 unk_74; // FUN_00146004 returns it
+    /* 0x078 */ char unk_78[0x8];
     /* 0x080 */ u8 unk_80;
     /* 0x084 */ s32 unk_84;
-    /* 0x088 */ char unk_88[0x6C];
+    /* 0x088 */ u8 unk_88;
+    /* 0x089 */ char unk_89[0x3];
+    /* 0x08C */ s32 unk_8C;
+    /* 0x090 */ char unk_90[0x8];
+    /* 0x098 */ s32 unk_98;
+    /* 0x09C */ char unk_9C[0x58];
     /* 0x0F4 */ f32 unk_F4;
     /* 0x0F8 */ u8 unk_F8;
     /* 0x0F9 */ u8 unk_F9;
@@ -406,7 +413,7 @@ struct Unk1B5E04 : Unk1B5D68, Unk63B58C, Unk1D0F1C {
     /* 0x08C */ void* callbackArg;
     /* 0x090 */ Unk63B520* tracks[16];
     /* 0x0D0 */ volatile s16 unk_D0[16]; // its variables (volatile: see Unk5D9E14Info)
-    /* 0x0F0 */ char unk_F0[0x4];
+    /* 0x0F0 */ u32 unk_F0;              // how far it has got, which FUN_00198b5c returns
     /* 0x0F4 */ Unk5D5E84 unk_F4[4];
     /* 0x134 */ Unk5D5420 unk_134[4];
     /* 0x164 */ u8 state; // as a wave's voice

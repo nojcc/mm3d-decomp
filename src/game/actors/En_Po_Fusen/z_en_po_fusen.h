@@ -13,7 +13,6 @@ struct EnPoFusen;
 
 typedef void (*EnPoFusenActionFunc)(struct EnPoFusen*, PlayState*);
 
-#define CLEAR_TAG_PARAMS(type) (type)
 #define CLEAR_TAG_POP 2
 
 typedef struct EnPoFusen {

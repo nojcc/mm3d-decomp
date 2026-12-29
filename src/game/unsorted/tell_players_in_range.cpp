@@ -6,14 +6,8 @@
 #include "unk_7cdb30.h"
 #include "unk_weak_ref.h"
 
-static inline void Tell(UnkWeakRef* r, s32 a, s32 b) {
-    if (r->obj != NULL) {
-        FUN_0017d170(r->obj, a, b);
-    }
-}
-
 inline void Unk7CDB30::TellPlayer(s32 i, s32 a, s32 b) {
-    UnkWeakRef ref((void**)&unk_00[i]);
+    UnkWeakRef ref(&unk_00[i]);
 
     Tell(&ref, a, b);
 }
@@ -44,7 +38,7 @@ void Unk7CDB30::FUN_001b4170(u8 range, s32 a, s32 b) {
         first = last;
     }
     for (s32 i = first; i <= last; i++) {
-        UnkWeakRef ref((void**)&unk_00[i]);
+        UnkWeakRef ref(&unk_00[i]);
 
         Tell(&ref, a, b);
     }

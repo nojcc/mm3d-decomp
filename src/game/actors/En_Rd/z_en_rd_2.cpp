@@ -36,18 +36,6 @@ void EnRd_TurnAwayAndShakeHead(EnRd* self, PlayState* play) {
 }
 #endif
 
-static void EnRd_SetupAttemptPlayerFreeze(EnRd* self) {
-    self->action = EN_RD_ACTION_ATTEMPTING_PLAYER_STUN;
-    self->actionFunc = EnRd_AttemptPlayerFreeze;
-}
-
-static void EnRd_SetupStandUp(EnRd* self) {
-    self->skelAnime.unk_89 = 0;
-    FUN_00515538(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_STAND_UP, -4.0f);
-    self->action = EN_RD_ACTION_STANDING_UP;
-    self->actionFunc = EnRd_StandUp;
-}
-
 #ifdef NON_MATCHING
 // 30 off, same length. The look-back change clears skelAnime.unk_89 and tails into FUN_0046bf8c. The velocity
 // and the zero written to skelAnime.unk_89 are held in different registers from the game.

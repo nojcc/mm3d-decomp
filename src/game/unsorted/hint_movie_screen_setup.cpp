@@ -45,7 +45,7 @@ void FUN_0010fe30(Unk10FE30* self) {
 
     self->fade = layoutMgr.CreateByName("Joker.FadeMask");
 
-    UiAnimPlayer* player = (UiAnimPlayer*)UiLayout_FindPlayer(self->fade, "main");
+    UiAnimPlayer* player = UiLayout_FindPlayer(self->fade, "main");
 
     UiAnimPlayer_Play(player, FUN_00169cfc(self->fade->layoutClass, "blackIn"), 0, 0.0f);
     player->speed = 3.0f;
@@ -55,7 +55,7 @@ void FUN_0010fe30(Unk10FE30* self) {
     self->unk_174 = (Unk63A7F0*)FUN_001df978(D_0072F7F0, sizeof(Unk63A7F0), LOC_z_movie_cpp_769);
     new (self->unk_174) Unk63A7F0(self);
 
-    Unk63C7E4* books = (Unk63C7E4*)FUN_00169074();
+    Unk63C7E4* books = FUN_00169074();
 
     if (!FUN_00136274(books)) {
         FUN_00126100(books, 1);

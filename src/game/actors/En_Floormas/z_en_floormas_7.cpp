@@ -7,11 +7,6 @@
 
 extern "C" {
 
-static void func_808D0C14(EnFloormas* self) {
-    FUN_00515538(&self->skelAnime, FLOORMAS_ANIM_STAND_UP, -3.0f);
-    self->actionFunc = func_808D0C58;
-}
-
 void func_808D2D30(EnFloormas* self, PlayState* play) {
     if (FUN_004cfab0(&self->skelAnime)) {
         func_808D0C14(self);

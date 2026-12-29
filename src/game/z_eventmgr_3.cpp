@@ -5,7 +5,6 @@
  * alone. sCutsceneMgr keeps mm's layout. The started-id test is `>= 0` (mm tests `> CS_ID_NONE`). */
 #include "global.h"
 
-#define CS_START_1 1
 #define CS_START_2 2
 
 extern "C" {

@@ -105,6 +105,17 @@ void FUN_00384f70(EnMnk* self, PlayState* play); // 0x384F70, mm's EnMnk_MonkeyH
 // mm's EnMnk_MonkeyHanging_ChangeAnim
 void FUN_004b0f90(EnMnk* self, s32 animIndex, u8 animMode, f32 morphFrames); // 0x4B0F90
 
+static inline void EnMnk_PlayWalkSfx(EnMnk* self) {
+    if (FUN_0022dc60(&self->skelAnime, 1.0f, 2.0f / 3.0f)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EV_MONKEY_VO_WALK);
+        Actor_PlaySfx(&self->actor, NA_SE_EV_MONKEY_WALK);
+    }
+}
+
+static void EnMnk_Monkey_SetAnim(EnMnk* self, s32 animIndex) {
+    EnMnk_Monkey_ChangeAnim(self, animIndex, ANIMMODE_LOOP, -5.0f);
+}
+
 #ifdef __cplusplus
 }
 #endif

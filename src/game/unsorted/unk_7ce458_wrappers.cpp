@@ -76,7 +76,7 @@ void FUN_00226094(Vec3f* pos, u32 sfxId) {
 // The game sets up the call's arguments first and calls with blne; armcc branches around the call. An inline helper
 // doing the NULL test gets the blne, but armcc then sets the 0 argument with movne where the game uses mov.
 u16 FUN_002b9ae4(void) {
-    UnkWeakRef ref((void**)&Unk7CE458::Get().unk_04[0].unk_18.owner);
+    UnkWeakRef ref((SeqPlayerHandle*)&Unk7CE458::Get().unk_04[0].unk_18);
     s16 value;
 
     if (ref.obj != NULL) {

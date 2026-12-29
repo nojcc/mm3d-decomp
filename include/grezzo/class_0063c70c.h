@@ -14,7 +14,7 @@ struct Unk63C70C : Unk63C814 {
     virtual void vfunc_20();          // [8] 0x5FB2A0
     virtual void vfunc_28(s32 arg);   // [10] 0x5FB26C
 
-    /* 0x170 */ void* textPane;
+    /* 0x170 */ UiWidget* textPane;
 };
 
 #endif

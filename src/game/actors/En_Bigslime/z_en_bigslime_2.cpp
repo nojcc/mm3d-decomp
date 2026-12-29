@@ -7,11 +7,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// About 10 words off: the game loads the 0 for unk_89 again (0x565D1C).
-static void EnBigslime_GekkoSfxOutsideBigslime(EnBigslime* self, u32 sfxId) {
-    Audio_PlaySfx_AtPos(&self->gekkoProjectedPos, sfxId);
-}
-
 static void EnBigslime_GekkoThaw(EnBigslime* self, PlayState* play) {
     if (self->gekkoDrawDmgEffType == ACTOR_DRAW_DMGEFF_FROZEN_NO_SFX) {
         self->gekkoDrawDmgEffType = ACTOR_DRAW_DMGEFF_FIRE;

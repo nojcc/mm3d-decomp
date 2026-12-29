@@ -13,18 +13,6 @@
 
 extern "C" {
 
-static void EnJso_SetupFallDownAndTalk(EnJso* self, PlayState* play) {
-    EnJso_ChangeAnim(self, EN_JSO_ANIM_FALL_DOWN);
-    self->textIndex = 2;
-    self->actor.colChkInfo.mass = MASS_IMMOVABLE;
-    self->actor.flags |= (ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY);
-    Actor_ChangeCategory(play, &play->actorCtx, &self->actor, ACTORCAT_NPC);
-    self->actor.flags &= ~ACTOR_FLAG_LOCK_ON_DISABLED;
-    self->actor.flags &= ~ACTOR_FLAG_FREEZE_EXCEPTION;
-    self->action = EN_JSO_ACTION_FALL_DOWN_AND_TALK;
-    self->actionFunc = EnJso_FallDownAndTalk;
-}
-
 void EnJso_Reappear(EnJso* self, PlayState* play) {
     f32 curFrame = FUN_004ab850(&self->skelAnime);
 
@@ -63,15 +51,6 @@ void EnJso_Cower(EnJso* self, PlayState* play) {
 // 2 words off: the game sets up the FUN_00224540 call's mtx argument (r1) before its src (r2), armcc the other way
 // round (as in EnJso_Slash). Here, not in z_en_jso.cpp, where its definition stops armcc inlining
 // EnJso_SetupDashAttack in EnJso_SpinBeforeAttack.
-
-static void EnJso_SetupKnockedBack(EnJso* self) {
-    EnJso_ChangeAnim(self, EN_JSO_ANIM_KNOCKED_BACK);
-    self->actor.speed = 0.0f;
-    self->bodyCollider.base.acFlags &= ~AC_HARD;
-    self->timer = 45;
-    self->action = EN_JSO_ACTION_KNOCKED_BACK;
-    self->actionFunc = EnJso_KnockedBack;
-}
 
 static void EnJso_SetupSlash(EnJso* self, PlayState* play) {
     EnJso_ChangeAnim(self, EN_JSO_ANIM_SLASH_START);

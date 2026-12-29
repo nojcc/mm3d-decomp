@@ -49,7 +49,6 @@ typedef struct EnDekunuts {
 #define DEKU_SCRUB_ANIM_IDLE ((struct AnimationHeader*)8)   // mm's gDekuScrubIdleAnim, an index
 
 #define DEKU_FLOWER_TYPE_PINK_WITH_INITIAL_BOUNCE 1
-#define DEKU_FLOWER_PARAMS(type) (((type) << 7) & 0xFF80)
 #define OBJECT_DEKUNUTS_MM3D 0x40       // MM3D's id
 #define DEKU_SCRUB_FLOWER_FRAGMENT_DL 3 // mm's gDekuScrubFlowerFragmentDL, an index
 
@@ -70,6 +69,13 @@ void func_808BD428(EnDekunuts* self);                  // 0x3BC5D0
 void func_808BD49C(EnDekunuts* self, PlayState* play); // 0x2A682C
 void func_808BE6C4(EnDekunuts* self, PlayState* play); // 0x56F3B8
 void func_808BDF60(EnDekunuts* self);                  // 0x37CADC
+
+static inline void func_808BDC9C(EnDekunuts* self) {
+    FUN_00515538(&self->skelAnime, DEKU_SCRUB_ANIM_BURROW, -5.0f);
+    self->unk_190 = 0;
+    Actor_PlaySfx(&self->actor, NA_SE_EN_NUTS_DOWN);
+    self->actionFunc = func_808BDD54;
+}
 
 #ifdef __cplusplus
 }

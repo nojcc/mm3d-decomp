@@ -40,11 +40,11 @@ void FUN_005c4d0c(void* self) {
     FUN_005c46bc(self, 2);
 }
 
-void FUN_005e5260(void* self) {
+void FUN_005e5260(struct Unk63BBB4* self) {
     FUN_005e4f24(self, 1);
 }
 
-void FUN_005eae08(void* self) {
+void FUN_005eae08(struct Unk63BCE4* self) {
     FUN_005eac24(self, 1);
 }
 

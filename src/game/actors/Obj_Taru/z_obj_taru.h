@@ -21,10 +21,6 @@ typedef void (*ObjTaruActionFunc)(struct ObjTaru*, PlayState*);
 #define OBJ_TARU_GET_80(thisx) ((thisx)->params & 0x80)
 #define OBJ_TARU_GET_8000(thisx) (((thisx)->params >> 0xF) & 1)
 
-#define OBJ_TSUBO_P001F(thisx) ((thisx)->params & 0x1F)
-#define ENSW_GETS_3(params) ((params & 3) & 0xFF)
-#define ENSW_GETS_3FC(params) ((params & 0xFC) >> 2) // mm reads 8 bits, MM3D 6
-
 typedef struct ObjTaru {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ ColliderCylinder collider;

@@ -6,14 +6,10 @@
 
 #include "grezzo/button_listener.h"
 #include "grezzo/class_0063a708.h"
+#include "grezzo/class_0063c1c8.h"
 #include "grezzo/class_00639d78.h"
 #include "grezzo/class_0063ca20.h"
 #include "grezzo/class_0063cef8.h"
-
-// One of the three files' plates (FileSelectScreen's plates).
-struct UiFilePlate : UiLayout {
-    /* 0x164 */ UiStateLayout* button;
-};
 
 struct Unk63A570 : Unk63A054, UiButtonListener {
     Unk63A570();          // 0x5BBDD4
@@ -62,7 +58,7 @@ struct Unk63A570 : Unk63A054, UiButtonListener {
     /* 0x0A4 */ UiAnimPlayer* unk_0A4;
     /* 0x0A8 */ char unk_0A8[0x4];
     /* 0x0AC */ UiAnim* unk_0AC;
-    /* 0x0B0 */ UiFilePlate* plates[3];
+    /* 0x0B0 */ Unk63C1C8* plates[3];
     /* 0x0BC */ char unk_0BC[0x424];
     /* 0x4E0 */ UiAnimPlayer* unk_4E0;
     /* 0x4E4 */ char unk_4E4[0xB4];

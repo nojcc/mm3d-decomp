@@ -922,6 +922,28 @@ typedef struct PlayerImpact {
 
 #define PLAYER_IMPACT_GORON_GROUND_POUND 0
 #define PLAYER_IMPACT_BONK 2
+// Parameters and counts more than one actor uses, from mm's headers of the actor each is named for.
+#define ATTACK_NIW_REGULAR 0                            // spawned by EnNiw
+#define BUBBLE_ANIM_DAMAGE ((struct AnimationHeader*)2) // an index
+#define BUBBLE_ANIM_FLYING ((struct AnimationHeader*)0) // mm's gBubbleFlyingAnim, an index
+#define BUBBLE_BODYPART_MAX 5
+#define CLEAR_TAG_LARGE_EXPLOSION 1
+#define CLEAR_TAG_LARGE_LIGHT_RAYS 4
+#define CLEAR_TAG_PARAMS(type) (type)
+#define DEKU_FLOWER_PARAMS(type) (((type) << 7) & 0xFF80)
+#define DEKU_FLOWER_TYPE_PINK 0
+#define DOOR_GET_TRANSITION_ID(thisx) ((u16)(thisx)->params >> 10)
+#define ENSW_GETS_3(params) ((params & 3) & 0xFF)
+#define ENSW_GETS_3FC(params) ((params & 0xFC) >> 2) // mm reads 8 bits, MM3D 6
+#define EN_S_GORO_GET_MAIN_TYPE(actor) ((actor)->params & 0xF)
+#define OBJOSHIHIKI_GET_F(thisx) ((thisx)->params & 0xF)
+#define OBJ_TSUBO_P001F(thisx) ((thisx)->params & 0x1F)
+#define SPIDER_HOUSE_TOKENS_REQUIRED 30
+#define STRAY_FAIRY_PARAMS(flag, nonDungeonArea, type) \
+    ((((flag) & 0x7F) << 9) | (((nonDungeonArea) & 7) << 6) | ((type) & 0xF))
+// mm's z_en_elf.h, with the type's & 0xF that mm's comments out.
+#define FAIRY_PARAMS(type, boolParam, collectibleFlag) \
+    (((type) & 0xF) | (((boolParam) & 0x1) << 8) | ((((collectibleFlag) & 0x7F) << 9) & 0xFE00))
 
 typedef struct ActorContext {
     /* 0x000 */ uint8_t freezeFlashTimer; // mm's actorCtx.freezeFlashTimer (Enemy_StartFinishingBlow)

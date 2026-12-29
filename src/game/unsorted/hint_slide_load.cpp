@@ -20,7 +20,7 @@ typedef struct Unk1438F0 {
 
 void FUN_001438f0(Unk1438F0* self, s32 index, s32 async) {
     char path[0x100];
-    Unk63C7E4* hint = (Unk63C7E4*)FUN_00169074();
+    Unk63C7E4* hint = FUN_00169074();
     u32 id = FUN_0015ac08(hint, index);
 
     switch (FUN_0015ac90(hint, index)) {

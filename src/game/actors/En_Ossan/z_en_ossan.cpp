@@ -29,10 +29,6 @@ void FUN_0036fed4(EnOssan* self, PlayState* play) {
         Message_ContinueTextbox(play, self->items[self->cursorIndex]->actor.textId);
     }
 }
-static void EnOssan_SetupAction(EnOssan* self, EnOssanActionFunc action) {
-    self->actionFunc = action;
-}
-
 #ifdef NON_MATCHING
 // 17 words off: the game keeps thisx and this in two registers, and the save data base in r6.
 static void EnOssan_CheckValidSpawn(EnOssan* self) {

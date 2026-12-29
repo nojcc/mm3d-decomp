@@ -61,6 +61,14 @@ extern f32 D_80A338C0[];                          // 0x681690
 #define ENPR_ANIM_0 0
 #define ENPR_ANIM_3 3
 
+static inline void func_80A32854(EnPr* self) {
+    if (self->animIndex != ENPR_ANIM_0) {
+        EnPr_ChangeAnim(self, ENPR_ANIM_0);
+    }
+    self->unk_206 = 1;
+    self->actionFunc = func_80A3289C;
+}
+
 #ifdef __cplusplus
 }
 #endif

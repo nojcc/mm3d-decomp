@@ -5,8 +5,6 @@
  * `this` is `self`. The rise is 1.7 at 30 frames a second. The water sound has SFX_FLAG folded in. */
 #include "game/actors/Bg_Iknv_Doukutu/z_bg_iknv_doukutu.h"
 
-#define NA_SE_EV_WATER_LEVEL_DOWN 0x10002B4
-
 extern "C" {
 
 void BgIknvDoukutu_FillSpring(BgIknvDoukutu* self, PlayState* play) {

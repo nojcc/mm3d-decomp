@@ -19,11 +19,11 @@ void FUN_005af5cc(ScheduleScreen* self) {
     }
 
     self->promptLayout = (UiLayout*)LayoutManager::Get().CreateByName("Joker.Main.Play.SubMenu.UpEventMap");
-    self->promptState = (UiAnimPlayer*)((Unk63C814*)self->promptLayout)->parts[0];
+    self->promptState = self->promptLayout->players[0];
 
     SchedulePromptAnims anims = D_00620FC0;
     for (s32 i = 0; i < 3; i++) {
-        self->unk_05C[i] = (UiAnim*)UiLayout_FindAnim(self->promptLayout, anims.names[i]);
+        self->unk_05C[i] = UiLayout_FindAnim(self->promptLayout, anims.names[i]);
     }
 
     UiAnimPlayer_Play(self->promptState, self->unk_05C[1], 0, self->unk_05C[1]->frameCount);

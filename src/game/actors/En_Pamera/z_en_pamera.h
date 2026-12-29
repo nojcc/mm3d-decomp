@@ -64,6 +64,11 @@ void func_80BD8F60(EnPamera* self, PlayState* play);           // 0x3D3C14
 void func_80BDA0FC(EnPamera* self, PlayState* play);           // 0x45C9D4
 void func_80BDA2E0(EnPamera* self, PlayState* play);           // 0x480B88
 
+static inline void func_80BD93CC(EnPamera* self, s16 arg1, s16 arg2) {
+    self->unk_310 = arg1;
+    self->unk_314 = arg2;
+}
+
 #ifdef __cplusplus
 }
 #endif

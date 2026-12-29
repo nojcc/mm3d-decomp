@@ -7,18 +7,6 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// MM3D's: unk_CE8 is set when the cue's animation is 5 or later. 12 words off: the
-// registers of the array's copy (0x52A9BC to 0x52A9D4).
-static s32 EnAnd_ChangeAnim(EnAnd* self, s32 animIndex) {
-    s32 didAnimChange = false;
-
-    if (self->animIndex != animIndex) {
-        self->animIndex = animIndex;
-        didAnimChange = SubS_ChangeAnimationByInfoS(&self->skelAnime, sEnAndAnimationInfo, animIndex);
-    }
-    return didAnimChange;
-}
-
 void EnAnd_HandleCutscene(EnAnd* self, PlayState* play) {
     s32 csAnimIndex[] = {
         ENAND_ANIM_0, ENAND_ANIM_1, ENAND_ANIM_2, ENAND_ANIM_3, ENAND_ANIM_5, ENAND_ANIM_7,

@@ -6,16 +6,16 @@
 
 extern "C" {
 
-bool FUN_001cdc6c(Unk146004* self, Unk1CDC6C* out) {
+bool FUN_001cdc6c(Unk63B5F4* self, Unk1CDC6C* out) {
     Unk146004Lock lock;
 
-    if (!self->unk_0051) {
+    if (!self->unk_51) {
         return false;
     }
-    out->unk_0 = self->unk_0088;
-    out->unk_4 = self->unk_0084;
-    out->unk_8 = self->unk_008C;
-    out->unk_C = self->unk_0098;
+    out->unk_0 = self->unk_88;
+    out->unk_4 = self->unk_84;
+    out->unk_8 = self->unk_8C;
+    out->unk_C = self->unk_98;
     return true;
 }
 }

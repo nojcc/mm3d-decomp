@@ -16,15 +16,15 @@ struct Unk63C198 : Unk63C814 {
 
     // Finds an animation and its player, by name, and starts it.
     void Start(UiAnimPlayer** player, const char* animName, const char* playerName) {
-        void* anim = UiLayout_FindAnim(this, animName);
+        UiAnim* anim = UiLayout_FindAnim(this, animName);
 
-        *player = (UiAnimPlayer*)UiLayout_FindPlayer(this, playerName);
+        *player = UiLayout_FindPlayer(this, playerName);
         UiAnimPlayer_Play(*player, anim, 0, 0.0f);
         FUN_0019294c(*player);
     }
 
     /* 0x170 */ UiWidget* widgets[6]; // from the chat alert to the B button, as PlayHud names them
-    /* 0x188 */ void* chatAnims[3];   // appear, idle, vanish
+    /* 0x188 */ UiAnim* chatAnims[3]; // appear, idle, vanish
     /* 0x194 */ UiAnimPlayer* chatPlayer;
     /* 0x198 */ UiAnimPlayer* buttonsPlayer;
     /* 0x19C */ u8 unk_19C;

@@ -26,11 +26,6 @@ static void EnKame_Blink(EnKame* self) {
     }
 }
 
-static void EnKame_SetAttackSpeed(EnKame* self) {
-    self->actor.speed = self->angularVelocityY * (5.0f / 0x1D80);
-    self->actor.shape.rot.z = self->angularVelocityY * (13.0f / 118.0f);
-}
-
 void EnKame_Update(Actor* thisx, PlayState* play) {
     EnKame* self = (EnKame*)thisx;
 

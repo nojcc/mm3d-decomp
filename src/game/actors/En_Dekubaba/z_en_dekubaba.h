@@ -35,7 +35,6 @@ typedef struct EnDekubaba {
 } EnDekubaba;
 
 // En_Karebaba holds its own handle to the same animation (gDekuBabaFastChompAnim).
-#define NA_SE_EN_DEKU_WAKEUP 0x100064A
 
 extern struct AnimationHeader* gEnDekubabaFastChompAnim; // 0x00673098, a handle
 extern struct AnimationHeader* gDekuBabaPauseChompAnim;  // 0x0067309C, a handle

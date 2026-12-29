@@ -162,12 +162,7 @@ typedef struct EnJso {
 #define EN_JSO_LIMB_LEFT_SWORD 4
 #define EN_JSO_LIMB_RIGHT_SWORD 6
 
-#define NA_SE_EN_ANSATSUSYA_ENTRY 0x100047A  // SFX_FLAG folded in
-#define NA_SE_EN_ANSATSUSYA_DASH_2 0x1000626 // SFX_FLAG folded in
-#define NA_SE_EN_ANSATSUSYA_MOVING 0x1000625 // SFX_FLAG folded in
-#define NA_SE_EN_ANSATSUSYA_CRYING 0x1000628 // SFX_FLAG folded in
-#define NA_SE_EN_ANSATSUSYA_SKIP 0x1000629   // SFX_FLAG folded in
-#define NA_SE_EN_ANSATSUSYA_SWORD 0x100062F  // SFX_FLAG folded in
+#define NA_SE_EN_ANSATSUSYA_SWORD 0x100062F // SFX_FLAG folded in
 
 void EnJso_Init(Actor* thisx, PlayState* play);                                   // 0x322BA8
 void EnJso_Destroy(Actor* thisx, PlayState* play);                                // 0x322F8C
@@ -192,6 +187,27 @@ void EnJso_FallDownAndTalk(EnJso* self, PlayState* play);                       
 void EnJso_TellHint(EnJso* self, PlayState* play);                                // 0x49038C
 void EnJso_BurstIntoFlames(EnJso* self, PlayState* play);                         // 0x551264
 void EnJso_PostLimbDraw(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x361C34
+
+static inline void EnJso_SetupFallDownAndTalk(EnJso* self, PlayState* play) {
+    EnJso_ChangeAnim(self, EN_JSO_ANIM_FALL_DOWN);
+    self->textIndex = 2;
+    self->actor.colChkInfo.mass = MASS_IMMOVABLE;
+    self->actor.flags |= (ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY);
+    Actor_ChangeCategory(play, &play->actorCtx, &self->actor, ACTORCAT_NPC);
+    self->actor.flags &= ~ACTOR_FLAG_LOCK_ON_DISABLED;
+    self->actor.flags &= ~ACTOR_FLAG_FREEZE_EXCEPTION;
+    self->action = EN_JSO_ACTION_FALL_DOWN_AND_TALK;
+    self->actionFunc = EnJso_FallDownAndTalk;
+}
+
+static inline void EnJso_SetupKnockedBack(EnJso* self) {
+    EnJso_ChangeAnim(self, EN_JSO_ANIM_KNOCKED_BACK);
+    self->actor.speed = 0.0f;
+    self->bodyCollider.base.acFlags &= ~AC_HARD;
+    self->timer = 45;
+    self->action = EN_JSO_ACTION_KNOCKED_BACK;
+    self->actionFunc = EnJso_KnockedBack;
+}
 
 #ifdef __cplusplus
 }

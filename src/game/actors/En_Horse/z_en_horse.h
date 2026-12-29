@@ -5,8 +5,6 @@
 
 #include "global.h"
 
-#define ACTOR_EN_HORSE 0xD
-
 #define ENHORSE_ACTION_INACTIVE 1
 #define ENHORSE_ACTION_FOLLOW_PLAYER 3
 #define ENHORSE_ACTION_MOUNTED_IDLE 7
@@ -172,6 +170,31 @@ void EnHorse_UpdateHbaAnim(EnHorse* self);                             // 0x514E
 s32 EnHorse_Spawn(EnHorse* self, PlayState* play);                     // 0x4EA2C0
 void EnHorse_SetFollowAnimation(EnHorse* self, PlayState* play);       // 0x50C348
 void EnHorse_PlayIdleAnimation(EnHorse* self, u8 anim, f32 morphFrames, f32 startFrame); // 0x515DB0
+
+static inline void func_8087C1C0(EnHorse* self) {
+    if (self->type == HORSE_TYPE_2) {
+        Audio_PlaySfx_AtPos(&self->actor.world.pos, NA_SE_EV_KID_HORSE_RUN);
+    } else {
+        Audio_PlaySfx_AtPos(&self->actor.world.pos, NA_SE_EV_HORSE_RUN);
+    }
+}
+
+static inline void EnHorse_StartMountedIdleResetAnim(EnHorse* self) {
+    SkelAnime_SetCurFrame(&self->skelAnime, 0.0f);
+    self->curFrame = 0.0f;
+    self->unk_1EC &= ~0x400;
+    EnHorse_StartMountedIdle(self);
+    self->stateFlags &= ~ENHORSE_SANDDUST_SOUND;
+}
+
+// As mm's EnHorse_StartReversing, which mm's EnHorse_StartReversingInterruptable calls after clearing the same timers.
+static inline void EnHorse_StartReversing(EnHorse* self) {
+    self->action = 15;
+    self->animIndex = ENHORSE_ANIM_WALK;
+    self->unk_F64 = 0;
+    FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], 1.5f, 0.0f,
+                 FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]), ANIMMODE_LOOP, -3.0f);
+}
 
 #ifdef __cplusplus
 }
