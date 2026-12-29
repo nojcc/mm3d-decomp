@@ -5,6 +5,9 @@
 
 #include "types.h"
 
+#define LIGHT_MODE_TIME 0
+#define LIGHT_SETTING_OVERRIDE_NONE 0xFF
+
 typedef enum SkyboxConfig {
     /* 0x00 */ SKYBOX_CONFIG_0,
     /* 0x01 */ SKYBOX_CONFIG_1,
@@ -51,10 +54,11 @@ typedef struct EnvironmentContext {
 // z_kankyo's .data. sInitSkyboxConfig is the byte at +0x12; sTimeJump is the u16 at +0x14.
 typedef struct {
     /* 0x00 */ char unk_00[0x2];
-    /* 0x02 */ u8 unk_02; // FUN_0017e63c sets it and FUN_001b8398 returns it
-    /* 0x03 */ char unk_03[0x7];
-    /* 0x0A */ u8 unk_0A; // the light setting to go back to, 0xFF none (Environment_ChangeLightSetting)
-    /* 0x0B */ char unk_0B[0x1];
+    /* 0x02 */ u8 unk_02;                     // FUN_0017e63c sets it and FUN_001b8398 returns it
+    /* 0x03 */ u8 lightConfigAfterUnderwater; // mm's gLightConfigAfterUnderwater
+    /* 0x04 */ char unk_04[0x6];
+    /* 0x0A */ u8 unk_0A;        // the light setting to go back to, 0xFF none (Environment_ChangeLightSetting)
+    /* 0x0B */ s8 unk_0B;        // mm's D_801F4F31
     /* 0x0C */ s8 isTimeStopped; // mm's sEnvIsTimeStopped, a u8 there
     /* 0x0D */ u8 unk_0D;        // Environment_ChangeLightSetting goes back to unk_0A while it is set
     /* 0x0E */ u8 unk_0E;        // FUN_0018ba88 clears it
@@ -71,5 +75,17 @@ extern KankyoStaticData sKankyoData; // 0x688648
 #ifdef __cplusplus
 }
 #endif
+
+// mm's gLightningStrike.
+typedef struct LightningStrike {
+    /* 0x00 */ u8 state;
+    /* 0x01 */ u8 flashRed;
+    /* 0x02 */ u8 flashGreen;
+    /* 0x03 */ u8 flashBlue;
+    /* 0x04 */ u8 flashAlphaTarget;
+    /* 0x08 */ f32 delayTimer;
+} LightningStrike; // size = 0xC
+
+extern "C" LightningStrike D_0079C6E0; // 0x79C6E0
 
 #endif

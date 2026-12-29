@@ -18,6 +18,7 @@ class Unk7CDB30 {
     Unk7CDB30();                               // 0x1D5318
     ~Unk7CDB30();                              // 0x1D5348
     void FUN_00179cbc(s32 arg);                // 0x179CBC
+    void FUN_00191d3c(bool arg);               // 0x191D3C
     void FUN_00191db8(s32 frames);             // 0x191DB8
     void FUN_00112d54(PlayState* play);        // 0x112D54
     void FUN_001b4170(u8 range, s32 a, s32 b); // 0x1B4170: tells each player from range's high four bits to its low

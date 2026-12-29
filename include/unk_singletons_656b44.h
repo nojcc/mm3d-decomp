@@ -7,6 +7,7 @@
 #include "grezzo/class_0063badc.h"
 #include "grezzo/class_0063c740.h"
 #include "types.h"
+#include "z3Dmath.h"
 #include "unk_17f1f4.h"
 #include "unk_79cec0.h"
 
@@ -80,6 +81,12 @@ void FUN_001114e0(Unk727970* self);                               // 0x1114E0
 void FUN_001115f8(Unk63A044* self);                               // 0x1115F8
 void FUN_0012b4f0(Unk727970* self, bool async);                   // 0x12B4F0
 void FUN_0012b5e8(Unk727970* self);                               // 0x12B5E8
+// 0x59D144: a tile of the icon texture at (x, y), with the colour r, g, b, a
+void FUN_0059d144(Unk727970* self, s32 x, s32 y, s32 width, s32 height, s32 texX, s32 texY, u32 z, f32 r, f32 g, f32 b,
+                  f32 a);
+void FUN_0059cc8c(Unk727970* self, const Vec2f* pos); // 0x59CC8C
+void FUN_0059cd1c(Unk727970* self, const Vec2f* pos); // 0x59CD1C
+void FUN_0059cdb0(Unk727970* self, const Vec2f* pos); // 0x59CDB0
 }
 
 #endif

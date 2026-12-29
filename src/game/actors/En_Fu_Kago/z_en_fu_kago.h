@@ -26,6 +26,8 @@ typedef struct EnFuKago {
 } EnFuKago;
 
 void func_80ACF9A8(EnFuKago* self, PlayState* play); // 0x3209A0
+void FUN_004b7500(EnFuKago* self, PlayState* play);  // 0x4B7500: mm's func_80ACF9FC
+void FUN_00458204(EnFuKago* self, PlayState* play);  // 0x458204: mm's func_80ACFA78
 void func_80AD0288(EnFuKago* self, PlayState* play); // 0x39907C
 void EnFuKago_Update(Actor* thisx, PlayState* play); // 0x4581D4
 void EnFuKago_Init(Actor* thisx, PlayState* play);   // 0x3FA720

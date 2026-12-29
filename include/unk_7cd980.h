@@ -8,7 +8,8 @@
 
 // Its members, as far as its constructor shows them: each has a constructor.
 struct Unk163448 {
-    Unk163448(); // 0x163448
+    Unk163448();                                             // 0x163448
+    bool FUN_0017b1a8(const struct Unk7CD980Record* record); // 0x17B1A8
 
     /* 0x00 */ char unk_00[0x58];
 };

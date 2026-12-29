@@ -56,4 +56,32 @@ void FUN_0012b4f0(Unk727970* self, bool async) {
         FUN_0012b5e8(self);
     }
 }
+
+#ifdef NON_MATCHING
+// The three draw one of the radar's icons, of 16 by 16 or 8 by 8. 2 (0x59CD1C) and 4 words off: the registers of the
+// tile's corner and size, and the order of their stores.
+void FUN_0059cc8c(Unk727970* self, const Vec2f* pos) {
+    if (self->unk_837) {
+        FUN_0059d144(self, pos->x, pos->z, 16, 16, 48, 0, 0, 1.0f, 1.0f, 1.0f, self->unk_82C);
+    } else {
+        FUN_0059d144(self, pos->x, pos->z, 8, 8, 24, 48, 0, 1.0f, 1.0f, 1.0f, self->unk_82C);
+    }
+}
+
+void FUN_0059cd1c(Unk727970* self, const Vec2f* pos) {
+    if (self->unk_837) {
+        FUN_0059d144(self, pos->x, pos->z, 16, 16, 16, 0, 0, 1.0f, 1.0f, 1.0f, self->unk_82C);
+    } else {
+        FUN_0059d144(self, pos->x, pos->z, 8, 8, 8, 48, 0, 1.0f, 1.0f, 1.0f, self->unk_82C);
+    }
+}
+
+void FUN_0059cdb0(Unk727970* self, const Vec2f* pos) {
+    if (self->unk_837) {
+        FUN_0059d144(self, pos->x, pos->z, 16, 16, 32, 0, 0, 1.0f, 1.0f, 1.0f, self->unk_82C);
+    } else {
+        FUN_0059d144(self, pos->x, pos->z, 8, 8, 16, 48, 0, 1.0f, 1.0f, 1.0f, self->unk_82C);
+    }
+}
+#endif
 }

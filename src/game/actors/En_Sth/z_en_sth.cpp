@@ -196,4 +196,27 @@ void FUN_0032a084(Actor* thisx, PlayState* play) {
 void FUN_0058909c(EnSth* self, PlayState* play) {
     FUN_004cfab0(&self->skelAnime);
 }
+
+#ifdef NON_MATCHING
+// 5 words off: the registers of params (0x3A8128) and of the 0 on the stack (0x3A8158). MM3D sets two materials'
+// colours where mm sets segments, and shows or hides joint 2 for the mask of truth.
+void EnSth_Draw(Actor* thisx, PlayState* play) {
+    EnSth* self = (EnSth*)thisx;
+
+    FUN_0020cc84(&self->skelAnime, 0, 0, 0.0f, 180.0f / 255.0f, 110.0f / 255.0f, 1.0f, 0);
+    FUN_0020cc84(&self->skelAnime, 1, 1, 90.0f / 255.0f, 110.0f / 255.0f, 130.0f / 255.0f, 1.0f, 0);
+
+    Model* model = self->skelAnime.model;
+
+    if (STH_GET_SWAMP_BODY(&self->actor)) {
+        if (self->sthFlags & STH_FLAG_DRAW_MASK_OF_TRUTH) {
+            FUN_0021aa04(model, 2);
+        } else {
+            FUN_0021aa14(model, 2);
+        }
+    }
+
+    SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_002f0b70, FUN_002bd3c0, &self->actor, 0);
+}
+#endif
 }

@@ -65,6 +65,8 @@ extern "C" {
 extern Unk162EC0 D_007C92B8;
 extern Unk19347C D_007C1704;
 extern Unk7C16F8 D_007C16F8;
+void FUN_00183c28(s32** channels, s32 count, void* arg); // 0x183C28: does nothing
+void FUN_001938f0(s32 i, SoundMixFunc func, void* arg);  // 0x1938F0
 
 u32 FUN_0017adec(Unk19347C* self);                                       // 0x17ADEC: unk_03
 bool FUN_00193008(Unk193008* self, s32 index);                           // 0x193008

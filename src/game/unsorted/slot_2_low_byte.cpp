@@ -1,18 +1,12 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_00165438 (0x165438): calls its slot 2 with its first two arguments, 0 and its third, and returns the low byte.
- * Written from the game's code. */
+/* FUN_00165438 (0x165438): calls the starter's slot 2 with the handle, the id, 0 and the start information, and returns
+ * what it returns. Written from the game's code. */
 #include "global.h"
-
-class Unk165438 {
-  public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual u32 Slot2(void* a, void* b, s32 c, void* d);
-};
+#include "unk_165438.h"
 
 extern "C" {
 
-u8 FUN_00165438(Unk165438* self, void* a, void* b, void* c) {
-    return self->Slot2(a, b, 0, c);
+Unk165438Result FUN_00165438(SeqPlayerMgrUnk3B4* player, SeqPlayerHandle* handle, s32 id, Unk165438Info* info) {
+    return player->vfunc_08(handle, id, 0, info);
 }
 }

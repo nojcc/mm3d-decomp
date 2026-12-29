@@ -46,6 +46,8 @@ s32 FUN_00166600(SoundCommandList* self, s32 wait);              // 0x166600: se
 void FUN_00166718(SoundCommandList* self, s32 batch);            // 0x166718: waits until the batch is finished
 void FUN_00194598(SoundCommandList* self);                       // 0x194598: runs the batches sent off
 void FUN_001b4f34(SoundCommand* command);                        // 0x1B4F34
+void FUN_001666bc(u8 arg0, void* arg1);                          // 0x1666BC
+bool FUN_00193b54(u8 arg0, void* arg1);                          // 0x193B54
 SoundCommand* FUN_0015ccb4(void* queue); // 0x15CCB4: takes the oldest batch from the queue, waiting for one
 void FUN_00155c90(void* self);           // 0x155C90: collects the finished command lists
 }

@@ -18,7 +18,6 @@
 extern "C" {
 
 extern const char D_006927E4[][52]; // 0x006927E4: the objects' files, by id
-void FUN_001d4614(ZARInfo* zarInfo, s32 objectId, void* data, u32 size, s32 arg4); // 0x1D4614
 
 s32 Object_GetSlot(ObjectContext* objectCtx, s16 objectId) {
     s32 i;

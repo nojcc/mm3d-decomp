@@ -4,6 +4,7 @@
 #include "grezzo/class_0063c128.h"
 #include "grezzo/class_0063d460.h"
 #include "tha.h"
+#include "unk_168600.h"
 
 // An object the class at 0x63BDA0 keeps at +0x2B4, and the object 0x1320C4 sets up at +0x60.
 struct Unk156B1C {
@@ -13,22 +14,6 @@ struct Unk156B1C {
     /* 0x0C */ u32 unk_0C;
     /* 0x10 */ u32 unk_10;
 };
-
-struct Unk168600Entry {
-    /* 0x0 */ void* unk_0;
-    /* 0x4 */ s32 id;
-};
-
-// The first of the two loaders FUN_0014ed64 makes. FUN_001682a8 fills it in from the archive of an object.
-struct Unk168600 {
-    /* 0x00 */ void* unk_00;
-    /* 0x04 */ void* unk_04;
-    /* 0x08 */ s32 count;
-    /* 0x0C */ ZARInfo* zarInfo;
-    /* 0x10 */ void* cmb;
-    /* 0x14 */ void* unk_14[3];
-    /* 0x20 */ Unk168600Entry entries[4]; // FUN_00168400 adds one for each new id
-}; // size = 0x40
 
 extern "C" {
 

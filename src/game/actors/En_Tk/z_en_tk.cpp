@@ -78,4 +78,23 @@ void func_80AEF2D8(Actor* thisx, PlayState* play) {
     Actor_UpdateBgCheckInfo(play, thisx, 10.0f, 10.0f, 0.0f, UPDBGCHECKINFO_FLAG_4);
     func_80AEC460(self);
 }
+
+#ifdef NON_MATCHING
+// 4 words off: the registers of 0 and of msgMode's address (0x2762B4). MM3D also closes the message window;
+// FUN_004e7b60 stands where mm has func_80AEDE10.
+void func_80AECA90(EnTk* self, PlayState* play) {
+    if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
+        play->msgCtx.msgMode = MSGMODE_NONE;
+        play->msgCtx.msgLength = 0;
+
+        MessageWindow* window = MessageMgr_Get()->window;
+
+        FUN_001d17fc(window, 0);
+        window->unk_428 = 255;
+        FUN_004e7b60(self, play);
+    } else if (self->actor.xzDistToPlayer < 100.0f) {
+        Actor_OfferTalk(&self->actor, play, 100.0f);
+    }
+}
+#endif
 }

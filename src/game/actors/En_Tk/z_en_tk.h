@@ -40,6 +40,8 @@ typedef struct EnTk {
     /* 0xD44 */ s32 unk_36C;
 } EnTk;
 
+void func_80AECA90(EnTk* self, PlayState* play);   // 0x27629C
+void FUN_004e7b60(EnTk* self, PlayState* play);    // 0x4E7B60, mm's func_80AEDE10
 void func_80AEE4D0(EnTk* self, PlayState* play);   // 0x3BD6C4
 void FUN_003bbc10(EnTk* self, PlayState* play);    // 0x3BBC10, mm's func_80AEE6B8
 void func_80AEF2D8(Actor* thisx, PlayState* play); // 0x4634C0

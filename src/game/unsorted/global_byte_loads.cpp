@@ -240,7 +240,7 @@ void FUN_0017e63c(uint8_t value) {
     sKankyoData.unk_02 = value;
 }
 
-uint32_t FUN_001b8398(void) {
+uint8_t FUN_001b8398(void) {
     return sKankyoData.unk_02;
 }
 

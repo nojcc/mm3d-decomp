@@ -5,6 +5,7 @@
 #define MM3D_Z_EN_JSO_H
 
 #include "global.h"
+#include "unk_17f1f4.h"
 #include "game/actors/En_Encount3/z_en_encount3.h"
 
 #ifdef __cplusplus
@@ -25,7 +26,7 @@ typedef struct EnJso {
     /* 0x0000 */ Actor actor;
     /* 0x01F8 */ SkelAnime skelAnime;
     /* 0x0284 */ SkelAnime afterimageSkelAnime[EN_JSO_AFTERIMAGE_COUNT]; // MM3D's
-    /* 0x0D74 */ void* afterimageModels[EN_JSO_AFTERIMAGE_COUNT];        // MM3D's
+    /* 0x0D74 */ Unk1D7194* afterimageModels[EN_JSO_AFTERIMAGE_COUNT];   // MM3D's
     /* 0x0DC4 */ SkelJoint jointTable[EN_JSO_LIMB_COUNT];
     /* 0x11A0 */ SkelJoint morphTable[EN_JSO_LIMB_COUNT];
     /* 0x157C */ EnJsoActionFunc actionFunc;
@@ -169,6 +170,7 @@ typedef struct EnJso {
 #define NA_SE_EN_ANSATSUSYA_SWORD 0x100062F  // SFX_FLAG folded in
 
 void EnJso_Init(Actor* thisx, PlayState* play);                                   // 0x322BA8
+void EnJso_Destroy(Actor* thisx, PlayState* play);                                // 0x322F8C
 void EnJso_Update(Actor* thisx, PlayState* play);                                 // 0x266FF0
 void EnJso_IntroCutscene(EnJso* self, PlayState* play);                           // 0x33D4FC
 void EnJso_DashAttack(EnJso* self, PlayState* play);                              // 0x557520

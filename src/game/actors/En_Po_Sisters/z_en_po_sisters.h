@@ -47,9 +47,13 @@ typedef struct EnPoSisters {
 #define POE_SISTERS_FLAG_CHECK_AC (1 << 0)
 #define POE_SISTERS_FLAG_UPDATE_SHAPE_ROT (1 << 1)
 #define POE_SISTERS_FLAG_CHECK_Z_TARGET (1 << 2)
+#define POE_SISTERS_FLAG_UPDATE_BGCHECK_INFO (1 << 4)
+#define POE_SISTERS_FLAG_MATCH_PLAYER_HEIGHT (1 << 3)
 
 void FUN_002c315c(EnPoSisters* self);                                         // 0x2C315C: mm's SetupAimlessIdleFlying
 void FUN_00379554(EnPoSisters* self, PlayState* play);                        // 0x379554: mm's SetupSpinBackToVisible
+void EnPoSisters_PoeSpawn(EnPoSisters* self, PlayState* play);                // 0x2540A4
+void FUN_00414658(EnPoSisters* self, PlayState* play);                        // 0x414658: mm's MegCloneVanish
 void FUN_00555bd4(EnPoSisters* self, PlayState* play);                        // 0x555BD4: mm's DeathStage1
 void EnPoSisters_SpinToInvis(EnPoSisters* self, PlayState* play);             // 0x2FA38C
 void EnPoSisters_MegCloneWaitForSpinBack(EnPoSisters* self, PlayState* play); // 0x3031E8

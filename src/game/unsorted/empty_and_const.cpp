@@ -73,7 +73,7 @@ void FUN_0018244c(void) {
 void FUN_00182450(void) {
 }
 
-void FUN_00183c28(void) {
+void FUN_00183c28(s32** channels, s32 count, void* arg) {
 }
 
 void FUN_0019a14c(void) {

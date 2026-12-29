@@ -62,6 +62,8 @@ void EnSth_ChangeAnim(EnSth* self, s16 animIndex);                              
 void EnSth_UpdateOceansideSpiderHouseWaitForTokens(Actor* thisx, PlayState* play); // 0x43212C
 void EnSth_Update(Actor* thisx, PlayState* play);                                  // 0x3A81A4
 void EnSth_Draw(Actor* thisx, PlayState* play);                                    // 0x3A80C8
+s32 FUN_002f0b70(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx);         // 0x2F0B70
+void FUN_002bd3c0(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx);             // 0x2BD3C0
 
 #ifdef __cplusplus
 }

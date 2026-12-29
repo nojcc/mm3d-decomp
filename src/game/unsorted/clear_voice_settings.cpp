@@ -1,28 +1,18 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_00155188 (0x155188): clears a voice's settings. Written from the game's code. */
+/* Unk155188's constructor (0x155188): clears a voice's settings. Written from the game's code. */
 #include "global.h"
+#include "unk_165438.h"
 
-struct Unk155188 {
-    u8 a, b, c, d, e;
-    u8 h[2];
-    u8 f, g, i, j;
-    u8 k[2];
-};
-
-extern "C" {
-
-Unk155188* FUN_00155188(Unk155188* self) {
-    self->a = 0;
-    self->b = 0;
-    self->c = 0;
-    self->d = 0;
-    self->e = 127;
-    self->f = 64;
-    self->g = 0;
-    self->i = 0;
-    self->j = 0;
-    memset(self->k, -1, 2);
-    *(u16*)self->h = 0;
-    return self;
-}
+Unk155188::Unk155188() {
+    unk_0 = 0;
+    unk_1 = 0;
+    unk_2 = 0;
+    unk_3 = 0;
+    unk_4 = 127;
+    unk_7 = 64;
+    unk_8 = 0;
+    unk_9 = 0;
+    unk_A = 0;
+    memset(unk_B, -1, 2);
+    *(u16*)unk_5 = 0;
 }

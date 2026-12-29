@@ -292,9 +292,9 @@ typedef struct CommonData {
     /* 0x13738 */ uint32_t seqId;          // the N64 game's gSaveContext.seqId (a u8)
     /* 0x1373C */ uint32_t ambienceId;     // the N64 game's gSaveContext.ambienceId (a u8)
     /* 0x13740 */ uint8_t buttonStatus[9]; // by EQUIP_BUTTON_*: BUTTON_ENABLED or BUTTON_DISABLED, set every frame
-    /* 0x13749 */ char unk_13749[0x1];
-    /* 0x1374A */ uint16_t nextHudVisibility; // set for a frame when the HUD is asked to change
-    /* 0x1374C */ uint16_t hudVisibility;     // HUD_VISIBILITY_*
+    /* 0x13749 */ uint8_t hudVisibilityForceButtonAlphasByStatus; // mm's gSaveContext field of this name
+    /* 0x1374A */ uint16_t nextHudVisibility;                     // set for a frame when the HUD is asked to change
+    /* 0x1374C */ uint16_t hudVisibility;                         // HUD_VISIBILITY_*
     /* 0x1374E */ uint16_t hudVisibilityTimer;
     /* 0x13750 */ char unk_13750[0x2];
     /* 0x13752 */ uint16_t mapIndex;                // mm's gSaveContext.mapIndex

@@ -4,6 +4,7 @@
  * under the lock. No assert string names the file, so the name is a placeholder. Written from the game's code. */
 #include "global.h"
 #include "grezzo/os_scoped_lock.h"
+#include "sdk/frame_list.h"
 
 typedef struct Unk19410CQueue {
     /* 0x0 */ void* head;
@@ -20,19 +21,17 @@ typedef struct Unk19410C {
 typedef struct Unk140600 {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ OsCriticalSection lock;
-    /* 0x10 */ char unk_10[0x4];
+    /* 0x10 */ Unk1669F0 unk_10;
 } Unk140600;
 
 extern "C" {
 
-s32 FUN_001561f0(void* self, s32 arg1, s32 arg2); // 0x1561F0
-
-s32 FUN_00140600(Unk140600* self, s32 arg1, s32 arg2) {
+s32 FUN_00140600(Unk140600* self, void* buffer, u32 size) {
     OsCriticalSection* lock = &self->lock;
     s32 result;
 
     FUN_00192be0(lock);
-    result = FUN_001561f0(self->unk_10, arg1, arg2);
+    result = FUN_001561f0(&self->unk_10, buffer, size);
     FUN_00192c40(lock);
     return result;
 }

@@ -23,7 +23,9 @@ struct Unk7CE458Unk04 {
     /* 0x1C */ char unk_1C[0x8];
     /* 0x24 */ u8 unk_24;
     /* 0x25 */ s8 unk_25;
-    /* 0x26 */ char unk_26[0x6];
+    /* 0x26 */ char unk_26[0x3];
+    /* 0x29 */ u8 unk_29; // Interface_SetTatlCall sets it for state 0x34
+    /* 0x2A */ char unk_2A[0x2];
 }; // size = 0x2C
 
 class Unk7CE458 {

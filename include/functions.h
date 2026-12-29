@@ -1391,7 +1391,7 @@ f32 FUN_00166898(f32 value);                                  // 0x166898
 f32 FUN_0016681c(f32 value);                                  // 0x16681C
 f32 FUN_001667fc(f32 value);                                  // 0x1667FC: a random number, not from value
 void FUN_00156100(void);                                      // 0x156100
-uint32_t FUN_001b8398(void);                                  // 0x1B8398: what FUN_0017e63c set
+uint8_t FUN_001b8398(void);                                   // 0x1B8398: what FUN_0017e63c set
 
 // 0x4C0DB8, where mm calls BgCheck_FindWaterBox
 s32 FUN_004c0db8(PlayState* play, CollisionContext* colCtx, Vec3f* pos, f32 surfaceCheckDist, WaterBox** outWaterBox,
@@ -2105,6 +2105,15 @@ void FUN_001f0548(struct PlayState* play, struct Player* player);               
 void FUN_001f1664(struct PlayState* play, struct Player* player);                // 0x1F1664: mm's func_808309CC
 s32 FUN_001f01f4(struct PlayState* play, struct Player* self); // 0x1F01F4: called where mm calls func_80847880
 void Audio_RestorePrevBgm(struct PlayState* play);             // 0x412618
+void Interface_UpdateButtonAlphasByStatus(struct PlayState* play, s16 risingAlpha);           // 0x1AE450
+void Interface_UpdateButtonAlphas(struct PlayState* play, s16 dimmingAlpha, s16 risingAlpha); // 0x1AE364
+void Interface_SetTatlCall(struct PlayState* play, u16 tatlCallState);                        // 0x21F548
+void Environment_DisableUnderwaterLights(struct PlayState* play);                             // 0x172340
+void FUN_001aef64(struct PlayState* play);                                                    // 0x1AEF64
+void FUN_00219a34(struct Player* self, s32 part, const s32* parts, u32 count);                // 0x219A34
+void FUN_0020aa38(struct Player* self, s32 part);                                             // 0x20AA38
+void FUN_0020cc84(SkelAnime* skelAnime, s8 materialIndex, s32 constantIndex, f32 r, f32 g, f32 b, f32 a,
+                  s32 arg4); // 0x20CC84: a material's constant colour
 s32 FUN_00209614(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor* actor); // 0x209614
 void FUN_0020bea8(struct PlayState* play, struct Player* player);                        // 0x20BEA8: mm's func_8082DD2C
 void FUN_00211734(struct PlayState* play, struct Player* player); // 0x211734: mm's Player_DetachHeldActor

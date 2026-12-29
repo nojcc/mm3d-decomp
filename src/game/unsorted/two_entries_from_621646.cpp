@@ -10,11 +10,11 @@ extern "C" {
 
 extern const Unk621646 D_00621646[2];
 
-void FUN_0017f804(void* self, void* arg) {
+void FUN_0017f804(Unk198690* self, ZARInfo* zarInfo) {
     u32 i;
 
     for (i = 0; i < 2; i++) {
-        FUN_001983f8(self, arg, i, D_00621646[i].a, D_00621646[i].b, D_00621646[i].c);
+        FUN_001983f8(self, zarInfo, i, D_00621646[i].a, D_00621646[i].b, D_00621646[i].c);
     }
 }
 }

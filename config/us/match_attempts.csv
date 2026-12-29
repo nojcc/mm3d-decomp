@@ -14738,3 +14738,28 @@ run,address,name,outcome,words_off,reason
 57,002f0568,EnMnk_Monkey_OverrideLimbDraw,near_miss,6,"mm's callback changes rot; MM3D's gets the limb's matrix and turns it: limb 3 about x by unk_3CC, then about z by unk_3CE; 4 forms. Same length: the registers of the turn about x's first row (0x2F05BC to 0x2F05D4). It matches with 0 and 1 in two locals of the inlined Mtx_RotateXS, which mm's Matrix_RotateXS does not have: ruled steering"
 57,00327e84,EnPrz_OverrideLimbDraw,near_miss,47,"mm's callback changes rot; MM3D's gets the limb's matrix and turns it. Limb 1 about y by unk_218; 4 forms. The game has the rotation inlined, and the shared Mtx_RotateYS calls it. It matches with an inline copy of mm's Matrix_RotateYS that loads 0.0f first, which mm's does not do and no other function here needs: ruled steering"
 57,0031a4a8,DmChar08_OverrideLimbDraw,near_miss,6,"retry (0x2EF920 matches with Mtx_RotateZS, mm's Matrix_RotateZS inline): with that helper only the place of the angle in the literal pool differs (0x31A540). mm's Matrix_RotateZF matches with two locals for 0 and 1, which neither mm's nor FUN_0022ae28 has: ruled steering"
+58,00172340,Environment_DisableUnderwaterLights,match,0,mm's Environment_DisableUnderwaterLights with a call on the object of Unk7CDB30 (0x191D3C)
+58,001ae364,Interface_UpdateButtonAlphas,match,0,"mm's Interface_UpdateButtonAlphas on eight alphas, mm's five and three of MM3D's, each clamped where it is stored"
+58,0021f548,Interface_SetTatlCall,match,0,"mm's Interface_SetTatlCall with a state 0x34, and the state kept in tatlCalling (0x21F61C)"
+58,00179b9c,FUN_00179b9c,match,0,"sends a command, checks the index (0 to 17), hands its record to FUN_0017b1a8, sends another, registers the mix function once and stops the players; no mm version"
+58,00179578,FUN_00179578,match,0,starts a sound with start information built from two constructed parts; no mm version
+58,00168520,FUN_00168520,match,0,frees an object's three parts and four models; no mm version
+58,001c2404,FUN_001c2404,match,0,"a voice's mix values, cleared after they are constructed; matches on 4.1 with hardware floats, as the sound library's other functions on Unk5D60F8, called from 0x1B57F4 and 0x1B5A40"
+58,0024c368,func_8096B104,match,0,"mm's func_8096B104 with a timer of 120, 30 for the precipitation and a delay of 751.0f; it keeps the byte FUN_001b8398 returns, a u8 (0x24C3AC to 0x24C3C4)"
+58,002540a4,EnPoSisters_PoeSpawn,match,0,"mm's EnPoSisters_PoeSpawn, which tests unk_288 for the type (0x2540E4)"
+58,003209a0,func_80ACF9A8,match,0,"mm's func_80ACF9A8 with its two helpers inlined; the center is written x, z, y (0x3209BC, 0x3209C0, 0x3209C8) and the bomb's timer is 30"
+58,00322f8c,EnJso_Destroy,match,0,"mm's EnJso_Destroy, which also frees the skeleton and the 20 afterimages (0x323014 to 0x323058)"
+58,0014056c,FUN_0014056c,match,0,"frees a frame heap if there is one; matches on 4.1, by 0x140600 and 0x1561F0 on the same object. It is not EnKakasi_SetupDialogue"
+58,0020aa38,FUN_0020aa38,near_miss,2,one part table for each transformation; 4 forms. The human table's value is loaded at +0x28 of the constants at 0x626438
+58,0059cd1c,FUN_0059cd1c,near_miss,2,"a tile of the radar's icon texture, in one of two sizes; 5 forms, one with a shared inline tile helper. Registers differ"
+58,0059cc8c,FUN_0059cc8c,near_miss,4,"a tile of the radar's icon texture, in one of two sizes; 5 forms, one with a shared inline tile helper. Registers differ"
+58,0059cdb0,FUN_0059cdb0,near_miss,4,"a tile of the radar's icon texture, in one of two sizes; 5 forms, one with a shared inline tile helper. Registers differ"
+58,001c09ac,FUN_001c09ac,near_miss,3,"whether two entries hold the sound at a position; entry pointer, indexed element, entry method and id helper tried. Registers differ"
+58,001c08d4,FUN_001c08d4,near_miss,4,"whether an entry holds the sound at any position; entry pointer, indexed element and id helper tried. Registers differ"
+58,001c07e4,FUN_001c07e4,near_miss,5,"whether an entry holds the sound at a position; entry pointer, indexed element, entry method and id helper tried. Registers differ"
+58,00228c4c,Motion_Reset,near_miss,2,"asks for a new reference, then clears the motion values one by one. Also tried: the call last, and the clears in a loop (10 off)"
+58,00160afc,FUN_00160afc,near_miss,2,"opens the sky's archive and sets its two parts; 6 forms, among them the archive opened from the stored field and a bool last argument. The order of clearing r5 and copying the size differs (0x160B04)"
+58,0031ddb0,EnDai_Destroy,near_miss,2,mm's is empty; MM3D's frees what EnDai_Init makes. 4 forms. The game has params in r1 (0x31DDB8)
+58,0027629c,func_80AECA90,near_miss,4,"mm's func_80AECA90, which also closes the message window; 5 forms, one with the close as an inline helper. The registers of 0 and msgMode's address differ (0x2762B4)"
+58,003a80c8,EnSth_Draw,near_miss,5,"mm's EnSth_Draw with material colours for segments; 4 forms. The registers of params and the stacked 0 differ (0x3A8128, 0x3A8158)"
+58,001561f0,FUN_001561f0,near_miss,2,"makes a frame heap in a buffer and adds its first frame, freeing an old one as 0x14056C does; on 4.1, with the freeing written out, as a destructor and as that call"

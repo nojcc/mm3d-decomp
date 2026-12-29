@@ -3,8 +3,13 @@
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's edits:
  * EnFuKago_Init loads its collision header through FUN_00334434(actor, play, 0) and makes its seven models with
  * FUN_001f4fec, the first with index 0 and the other six from sEnFuKagoModelIndices; the sphere's radius is a float;
- * ACTOR_EN_FU is MM3D's id. func_80ACF994 is inlined and static. */
+ * ACTOR_EN_FU is MM3D's id. func_80ACF994 is inlined and static.
+ * func_80ACF9A8 (func_80ACF8B8 and func_80ACF9DC are inlined and static): the sphere's center is written x, z, y, the
+ * order of the game's stores (0x3209BC, 0x3209C0, 0x3209C8), where mm writes x, y, z; there is no
+ * NA_SE_SY_TRE_BOX_APPEAR, and the bomb's timer is 30 (0x320A00; mm's 20).
+ * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/En_Fu_Kago/z_en_fu_kago.h"
+#include "game/actors/En_Bom/z_en_bom.h"
 
 extern "C" {
 
@@ -54,4 +59,40 @@ void EnFuKago_Init(Actor* thisx, PlayState* play) {
 }
 #endif
 
+static s32 func_80ACF8B8(EnFuKago* self, PlayState* play) {
+    CopyF32(&self->collider.dim.worldSphere.center.x, &self->dyna.actor.world.pos.x);
+    CopyF32(&self->collider.dim.worldSphere.center.z, &self->dyna.actor.world.pos.z);
+    self->collider.dim.worldSphere.center.y = self->dyna.actor.world.pos.y + 10.0f;
+
+    if (self->collider.base.ocFlags1 & OC1_HIT) {
+        self->collider.base.ocFlags1 &= ~OC1_HIT;
+
+        if (self->collider.base.oc->id == ACTOR_EN_BOM) {
+            self->dyna.actor.child = self->collider.base.oc;
+        } else if (self->collider.base.oc->id == ACTOR_PLAYER) {
+            FUN_00458204(self, play);
+            return false;
+        } else {
+            return false;
+        }
+
+        return true;
+    }
+
+    FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
+    return false;
+}
+
+static void func_80ACF9DC(EnFuKago* self) {
+    EnBom* bom = (EnBom*)self->dyna.actor.child;
+
+    bom->timer = 30;
+    self->actionFunc = FUN_004b7500;
+}
+
+void func_80ACF9A8(EnFuKago* self, PlayState* play) {
+    if (func_80ACF8B8(self, play)) {
+        func_80ACF9DC(self);
+    }
+}
 } // extern "C"

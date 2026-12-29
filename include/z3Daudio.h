@@ -105,11 +105,23 @@ struct SeqPlayerMgrUnk194 {
     /* 0x00C */ SeqPlayerMgrUnk1A0 unk_00C;
 };
 
+// What starting a sound returns, 0 for success. That it is a class of one byte is inferred: the game masks the byte
+// again in FUN_00165438 (0x165450) and in its caller (0x179640), which it does not do with a plain u8.
+struct Unk165438Result {
+    u8 unk_0;
+};
+
+// Unk63B238 (include/sound/unk_63b238.h), as this side uses it.
 struct SeqPlayerMgrUnk3B4 {
     SeqPlayerMgrUnk3B4();  // 0x130D5C
     ~SeqPlayerMgrUnk3B4(); // 0x130EC0
 
-    /* 0x000 */ char unk_000[0x118];
+    virtual void vfunc_00(); // [0] 0x130EC0
+    virtual void vfunc_04(); // [1] 0
+    // [2] 0x5D1E38: starts sound id into the handle
+    virtual Unk165438Result vfunc_08(SeqPlayerHandle* handle, s32 id, s32 arg2, struct Unk165438Info* info);
+
+    /* 0x004 */ char unk_004[0x114];
 };
 
 // What the manager keeps for each sequence player. Evidence: StopSequence (0x1DC0E0), FUN_001f5850 and FUN_001dbf14.
@@ -160,7 +172,8 @@ class SeqPlayerMgr {
     // Where mm issues SEQCMD_STOP_SEQUENCE(seqPlayerIndex, fadeOutDuration); the frames are MM3D's (30 a second).
     void StopSequence(s32 seqPlayerIndex, s32 fadeOutFrames, s32 arg3); // 0x1DC0E0
     // The methods the wrappers in unsorted/seq_player_mgr_wrappers.cpp call; what they do is not known.
-    void FUN_00179578(s32 arg);                                  // 0x179578
+    bool FUN_00179578(s32 arg);                                  // 0x179578
+    void FUN_001796e4(void);                                     // 0x1796E4
     void FUN_001796a4(s32 arg0, s32 arg1);                       // 0x1796A4
     void FUN_0019189c(void);                                     // 0x19189C
     void FUN_001b3a28(s32 arg0, Vec3f* pos, s32 arg2, f32 arg3); // 0x1B3A28
@@ -278,6 +291,10 @@ class SfxStopMgr {
     void FUN_001c1e8c(s32 frames);              // 0x1C1E8C
     void FUN_00120c18(struct PlayState* play);  // 0x120C18: updates the listener and the sounds with a position
     void FUN_00120cb8();                        // 0x120CB8
+    // Whether an entry holds sfxId and SfxPlayMgr answers for it (FUN_001cd3c0, FUN_001cd398, FUN_001cd3ac).
+    bool FUN_001c07e4(Vec3f* pos, s32 sfxId); // 0x1C07E4: at pos
+    bool FUN_001c08d4(Vec3f* pos, s32 sfxId); // 0x1C08D4: at any position
+    bool FUN_001c09ac(Vec3f* pos, s32 sfxId); // 0x1C09AC: whether two entries do, at pos
 
     /* 0x0000 */ char unk_00[0x3C];
     /* 0x003C */ char unk_3C[0x6C];        // the listener's start; FUN_00124914 moves it. It is 0x2B0 bytes
@@ -289,7 +306,15 @@ class SfxStopMgr {
     /* 0x1AC0 */ char unk_1AC0[0x64];
     s32 unk_1B24;
     s32 unk_1B28;
+    Vec3f unk_1B2C; // the position a NULL one stands for
 };
+
+// The member of SfxPlayMgr that FUN_001c66fc looks a sound up in, as far as it reads it.
+struct Unk1C66FC {
+    /* 0x0 */ char unk_0[0x4];
+    /* 0x4 */ void* unk_4; // FUN_0015a98c's argument
+    /* 0x8 */ void* unk_8; // an object whose virtual method gives the result, or NULL
+}; // size = 0xC
 
 // The singleton behind mm's Audio_PlaySfx: the game's COMDAT static at 0x7CDD68 (guard 0x6B0B48). Its name is not
 // known.
@@ -305,13 +330,23 @@ class SfxPlayMgr {
     void FUN_001bafb8(s32 frames); // 0x1BAFB8: stops the sound at +0x648
     void FUN_00135a6c(void* heap); // 0x135A6C
 
-    /* 0x000 */ char unk_000[0x648];
+    /* 0x000 */ char unk_000[0x39C];
+    /* 0x39C */ Unk1C66FC unk_39C;
+    /* 0x3A8 */ char unk_3A8[0x2A0];
     /* 0x648 */ SeqPlayerHandle unk_648;
     /* 0x64C */ char unk_64C[0x88];
     /* 0x6D4 */ u8 unk_6D4; // set until FUN_0015a330 has run (0x15A3CC); FUN_0015a3dc tests it
     /* 0x6D5 */ char unk_6D5[0x3];
     /* 0x6D8 */ f32 volume; // the Adjust Volume option's scale, set by Audio_SetVolumeSetting
 };
+
+// Each returns one bit of what FUN_001c66fc gives for sfxId.
+extern "C" {
+u32 FUN_001c66fc(Unk1C66FC* self, u32 sfxId);  // 0x1C66FC
+u32 FUN_001cd398(SfxPlayMgr* self, u32 sfxId); // 0x1CD398: 0x1000
+u32 FUN_001cd3ac(SfxPlayMgr* self, u32 sfxId); // 0x1CD3AC: 0x4000
+u32 FUN_001cd3c0(SfxPlayMgr* self, u32 sfxId); // 0x1CD3C0: 0x40000000
+}
 #endif
 
 #endif

@@ -38,6 +38,7 @@
  * the time (FUN_001c4b6c, 0x4903B8), where mm tests currentTextId for the day messages. It starts the 13th animation
  * when the fall ends, and before that sets unk_B3F6 on the 8th frame (0x4903F4 to 0x490460). A second switch, on the
  * text, sets one save flag for each hint but the Elegy's (0x4905B4 to 0x4906AC).
+ * EnJso_Destroy also frees the skeleton (0x323014) and the 20 afterimages' skeletons and models (0x323020 to 0x323058).
  */
 #include "game/actors/En_Jso/z_en_jso.h"
 #include "source_locations.h"
@@ -205,7 +206,7 @@ void EnJso_Init(Actor* thisx, PlayState* play) {
         if (model != NULL) {
             model = new (model) Unk1D7194();
         }
-        self->afterimageModels[i] = model;
+        self->afterimageModels[i] = (Unk1D7194*)model;
         *(void**)self->afterimageModels[i] = FUN_001da234();
         FUN_0046bf14(zarInfo, play, &self->afterimageSkelAnime[i], ZARInfo_GetCMBByIndex(zarInfo, 0, 1),
                      self->afterimageModels[i], OBJECT_JSO_ANIM_APPEAR,
@@ -890,4 +891,33 @@ void EnJso_ChangeAnim(EnJso* self, s32 animIndex) {
                  sAnimationModes[animIndex], morphFrames);
 }
 #endif
+
+void EnJso_Destroy(Actor* thisx, PlayState* play) {
+    EnJso* self = (EnJso*)thisx;
+
+    Collider_DestroyCylinder(play, &self->bodyCollider);
+    Collider_DestroyQuad(play, &self->rightSwordCollider);
+    Collider_DestroyQuad(play, &self->leftSwordCollider);
+
+    if ((self->actor.parent != NULL) && (self->actor.parent->update != NULL)) {
+        EnEncount3* parent = (EnEncount3*)self->actor.parent;
+
+        if (parent->actor.update != NULL) {
+            parent->child = NULL;
+            if (parent->unk14E > 0) {
+                parent->unk14E--;
+            }
+        }
+    }
+
+    Effect_Destroy(play, self->rightSwordBlureIndex);
+    Effect_Destroy(play, self->leftSwordBlureIndex);
+
+    FUN_001fd148(&self->skelAnime);
+    for (s32 i = 0; i < EN_JSO_AFTERIMAGE_COUNT; i++) {
+        FUN_001fd148(&self->afterimageSkelAnime[i]);
+        self->afterimageModels[i]->~Unk1D7194();
+        FUN_001dace8(D_0072F7F0, self->afterimageModels[i]);
+    }
+}
 }

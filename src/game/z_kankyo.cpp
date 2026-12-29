@@ -9,8 +9,10 @@
  * (mm's `>= SKYBOX_CONFIG_MAX` encodes as cmp #28), and day 1 is its own switch case (mm groups it with the default);
  * both are the game's bytes. Environment_StopTime and Environment_StartTime set sEnvIsTimeStopped, byte +0xC of
  * sKankyoData. Environment_IsSceneUpsideDown (0x18DA5C) is mm's, reading PlayState's sceneNum,
- * with its ret flag returned as the comparison itself (mm's form loads the scene into r1 and presets r0). */
+ * with its ret flag returned as the comparison itself (mm's form loads the scene into r1 and presets r0).
+ * Environment_DisableUnderwaterLights also passes false to Unk7CDB30's FUN_00191d3c (0x1723EC to 0x1723F8). */
 #include "global.h"
+#include "unk_7cdb30.h"
 
 extern "C" {
 
@@ -144,5 +146,23 @@ void Environment_StartTime(void) {
 
 s32 Environment_IsSceneUpsideDown(PlayState* play) {
     return (play->sceneNum == SCENE_F41) || (play->sceneNum == SCENE_INISIE_R);
+}
+
+void Environment_DisableUnderwaterLights(PlayState* play) {
+    if (play->lightMode == LIGHT_MODE_TIME) {
+        if (sKankyoData.unk_0B) {
+            sKankyoData.unk_0B = false;
+            play->lightConfig = sKankyoData.lightConfigAfterUnderwater;
+            play->changeLightNextConfig = sKankyoData.lightConfigAfterUnderwater;
+        }
+    } else if (sKankyoData.unk_0B) {
+        sKankyoData.unk_0B = false;
+        play->lightSetting = sKankyoData.lightConfigAfterUnderwater;
+        play->lightBlendEnabled = false;
+        play->lightSettingOverride = LIGHT_SETTING_OVERRIDE_NONE;
+        play->lightBlend = 1.0f;
+    }
+
+    Unk7CDB30::Get().FUN_00191d3c(false);
 }
 }

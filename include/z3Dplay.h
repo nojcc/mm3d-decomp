@@ -15,6 +15,7 @@
 #include "z3Dscene.h"
 #include "unk_157d20.h"
 #include "unk_198690.h"
+#include "zar_info.h"
 
 // An entrance is scene << 9 | spawn << 4 | layer; a statue's entrance has layer 0.
 #define ENTRANCE_LAYER_MASK 0xF
@@ -106,40 +107,6 @@ typedef struct GameState {
     /* 0x00 */ char unk_00[0x28];
     /* 0x28 */ Input input[1]; // the pad's; mm has four
 } GameState;                   // size = 0x94 (at least)
-
-// One file type of an object's archive; from zeldaret/oot3d (include/z3D.hpp), as ZARInfo_GetCMBByIndex reads it.
-typedef struct ZARFileTypeEntry {
-    /* 0x00 */ u32 numFiles;
-    /* 0x04 */ u32 filesListOffset;
-    /* 0x08 */ u32 typeNameOffset;
-    /* 0x0C */ u32 unk_0C;
-} ZARFileTypeEntry; // size = 0x10
-
-// An object's archive (its models, skeletons and animations by file type); zeldaret/oot3d's ZARInfo, in MM3D's
-// layout as far as ZARInfo_GetCMBByIndex reads it: the type map is longer than oot3d's and the CMB managers it
-// makes on first use are at 0x60.
-typedef struct ZARInfo {
-    /* 0x00 */ char unk_00[0x4];
-    /* 0x04 */ u8* buf; // the archive; the offsets count from here
-    /* 0x08 */ char unk_08[0x4];
-    /* 0x0C */ ZARFileTypeEntry* fileTypes;
-    /* 0x10 */ char unk_10[0x4];
-    /* 0x14 */ u32* fileOffsets;
-    /* 0x18 */ char unk_18[0x4];
-    /* 0x1C */ s32 filetypeMap[17]; // -1 for a type the archive does not have
-    /* 0x60 */ void** cmbManagers;
-    /* 0x64 */ void** unk_64; // what FUN_0022dd3c returns, indexed; filetypeMap[1]
-    /* 0x68 */ char unk_68[0x8];
-    /* 0x70 */ struct CmabResource** cmabs;  // material animations (FUN_001f269c); filetypeMap[6]
-    /* 0x74 */ CollisionHeader** colHeaders; // what FUN_0060a6f8 returns, indexed; oot3d's unk_5C at MM3D's offset
-    /* 0x78 */ char unk_78[0x8];
-    /* 0x80 */ void** unk_80; // what FUN_0019880c returns, indexed; filetypeMap[9]
-    /* 0x84 */ void** unk_84; // what FUN_0060a74c returns, indexed; filetypeMap[10]
-    /* 0x88 */ char unk_88[0x4];
-    /* 0x8C */ void** qdbPtrs; // oot3d's qdbPtrs, at MM3D's offset
-    /* 0x90 */ void** unk_90;  // what FUN_0060a778 returns, indexed; filetypeMap[13]
-    /* 0x94 */ char unk_94[0x8];
-} ZARInfo; // size = 0x9C
 
 // A loaded object; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64object.h, MM3D's size.
 typedef struct ObjectEntry {
@@ -259,6 +226,11 @@ typedef struct ActorCsCamInfo {
 
 #define FLOOR_INDEX_MAX 4 // mm's (include/z64map.h)
 
+// mm's TatlCallState (include/z64interface.h); MM3D adds 0x34.
+#define TATL_STATE_2A 0x2A
+#define TATL_STATE_2B 0x2B
+#define TATL_STATE_2C 0x2C
+
 // The HUD (mm's InterfaceContext), at PlayState+0x8428: the fields the C reads.
 typedef struct InterfaceContext {
     /* 0x000 */ char unk_000[0x220];
@@ -269,7 +241,7 @@ typedef struct InterfaceContext {
     /* 0x228 */ f32 unk_228;                          // FUN_0021fda4 clears it
     /* 0x22C */ uint16_t bButtonPlayerDoActionActive; // mm's interfaceCtx field (Inventory_GetBtnBItem)
     /* 0x22E */ s16 bButtonPlayerDoAction;            // mm's interfaceCtx field: B's word while it is active
-    /* 0x230 */ char unk_230[0x2];
+    /* 0x230 */ u16 tatlCalling; // mm's interfaceCtx.tatlCalling; MM3D keeps the TATL_STATE_* here (0x21F61C)
     /* 0x232 */ s16 bButtonInterfaceDoActionActive; // mm's interfaceCtx field (EnTrt_EndInteraction)
     /* 0x234 */ s16 bButtonInterfaceDoAction;       // mm's interfaceCtx field
     /* 0x236 */ char unk_236[0xA];
@@ -278,7 +250,14 @@ typedef struct InterfaceContext {
     /* 0x244 */ uint16_t minigameAmmo; // mm's interfaceCtx.minigameAmmo (func_808305BC)
     /* 0x246 */ char unk_246[0x4];
     /* 0x24A */ int16_t aButtonAlpha; // PlayActionIcon_Update fades the A button toward it; not run
-    /* 0x24C */ char unk_24C[0x14];
+    /* 0x24C */ int16_t bAlpha;       // mm's interfaceCtx.bAlpha (Interface_UpdateButtonAlphas)
+    /* 0x24E */ int16_t cLeftAlpha;   // mm's interfaceCtx.cLeftAlpha
+    /* 0x250 */ int16_t cDownAlpha;   // mm's interfaceCtx.cDownAlpha
+    /* 0x252 */ int16_t cRightAlpha;  // mm's interfaceCtx.cRightAlpha
+    /* 0x254 */ int16_t unk_254;      // MM3D's: dimmed with the button alphas, as are the two after it
+    /* 0x256 */ int16_t unk_256;
+    /* 0x258 */ int16_t unk_258;
+    /* 0x25A */ char unk_25A[0x6];
     /* 0x260 */ s16 dungeonSceneIndex; // mm's interfaceCtx.dungeonSceneIndex (Map_InitRoomData)
     /* 0x262 */ s16 mapRoomNum;        // mm's interfaceCtx.mapRoomNum
     /* 0x264 */ char unk_264[0x2];
@@ -370,10 +349,10 @@ typedef struct PlayState {
     /* 0x87E2 */ char unk_87E2[0x6];
     /* 0x87E8 */ Vec3s windDirection; // mm's envCtx.windDirection (EnHata_Update)
     /* 0x87EE */ char unk_87EE[0x2];
-    /* 0x87F0 */ f32 windSpeed;           // mm's envCtx.windSpeed (EnHata_Update)
-    /* 0x87F4 */ u8 numLightSettings;     // mm's envCtx.numLightSettings
-    /* 0x87F8 */ void* lightSettingsList; // mm's envCtx.lightSettingsList
-    /* 0x87FC */ char unk_87FC[0x1];
+    /* 0x87F0 */ f32 windSpeed;                // mm's envCtx.windSpeed (EnHata_Update)
+    /* 0x87F4 */ u8 numLightSettings;          // mm's envCtx.numLightSettings
+    /* 0x87F8 */ void* lightSettingsList;      // mm's envCtx.lightSettingsList
+    /* 0x87FC */ u8 lightBlendEnabled;         // mm's envCtx.lightBlendEnabled
     /* 0x87FD */ uint8_t lightSetting;         // mm's envCtx.lightSetting
     /* 0x87FE */ uint8_t prevLightSetting;     // mm's envCtx.prevLightSetting
     /* 0x87FF */ uint8_t lightSettingOverride; // mm's envCtx.lightSettingOverride
@@ -391,9 +370,9 @@ typedef struct PlayState {
     /* 0x8824 */ f32 lightBlend;             // mm's envCtx.lightBlend
     /* 0x8828 */ uint8_t lightBlendOverride; // mm's envCtx.lightBlendOverride
     /* 0x8829 */ char unk_8829[0x1];
-    /* 0x882A */ u8 unk_882A; // a bit of the room behavior command (FUN_0043aa2c)
-    /* 0x882B */ char unk_882B[0x1];
-    /* 0x882C */ u8 timeSeqState; // mm's envCtx.timeSeqState: TIMESEQ_*
+    /* 0x882A */ u8 unk_882A;       // a bit of the room behavior command (FUN_0043aa2c)
+    /* 0x882B */ u8 lightningState; // mm's envCtx.lightningState
+    /* 0x882C */ u8 timeSeqState;   // mm's envCtx.timeSeqState: TIMESEQ_*
     /* 0x882D */ char unk_882D[0x5];
     /* 0x8832 */ u8 sandstormState; // mm's envCtx.sandstormState
     /* 0x8833 */ char unk_8833[0x7];

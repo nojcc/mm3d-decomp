@@ -77,8 +77,9 @@ typedef struct MotionState {
 #ifdef __cplusplus
 extern "C" {
 #endif
-MotionState* Motion_Get(void);          // 0x1F57B8: gMotionState (0x006B1DF8), its function-local static
-void Motion_Reset(MotionState* motion); // 0x228C4C
+MotionState* Motion_Get(void);           // 0x1F57B8: gMotionState (0x006B1DF8), its function-local static
+void Motion_Reset(MotionState* motion);  // 0x228C4C
+void Motion_Update(MotionState* motion); // 0x219400
 #ifdef __cplusplus
 }
 #endif

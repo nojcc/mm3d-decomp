@@ -6,8 +6,6 @@
 
 extern "C" {
 
-void FUN_00164f98(void* a, s32 b); // 0x164F98
-
 void FUN_001669f0(Unk1669F0* self) {
     FUN_00156158(self);
     FUN_00164f98(self->unk_0, 3);

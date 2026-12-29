@@ -13,9 +13,14 @@
  * - Magic_Reset hands the main touch screen (gUiScreens[UI_SCREEN_MAIN], reached through UiScreenMgr::Get()) to
  *   FUN_001786f4 where mm resets the magic meter outline's colour;
  * - Magic_Add returns nothing and hands that screen to FUN_00223118 where mm plays NA_SE_SY_GAUGE_UP;
- * - func_001F3D5C is mm's INV_CONTENT macro as a function of its own. */
+ * - func_001F3D5C is mm's INV_CONTENT macro as a function of its own;
+ * - Interface_UpdateButtonAlphas stores each alpha back whether or not it is dimmed (0x1AE394 to 0x1AE39C), and has
+ *   three more alphas (0x1AE400 to 0x1AE444);
+ * - Interface_SetTatlCall also takes state 0x34, with a sound of its own (0x21F5C4) and a byte of Unk7CE458
+ *   (0x21F618); 0x2A plays nothing, the state itself is kept, and mm's sCUpInvisible and sCUpTimer are not here. */
 #include "global.h"
 #include "unk_68d300.h"
+#include "unk_7ce458.h"
 
 #define PICTO_BOX_STATE_OFF 0
 
@@ -175,6 +180,69 @@ void Interface_SetHudVisibility(u16 hudVisibility) {
         gCommonData.hudVisibility = hudVisibility;
         gCommonData.nextHudVisibility = hudVisibility;
         gCommonData.hudVisibilityTimer = 1;
+    }
+}
+
+void Interface_UpdateButtonAlphas(PlayState* play, s16 dimmingAlpha, s16 risingAlpha) {
+    InterfaceContext* interfaceCtx = &play->interfaceCtx;
+
+    if (gCommonData.hudVisibilityForceButtonAlphasByStatus) {
+        Interface_UpdateButtonAlphasByStatus(play, risingAlpha);
+        return;
+    }
+
+    if (interfaceCtx->bAlpha != 0) {
+        interfaceCtx->bAlpha = CLAMP_MAX(interfaceCtx->bAlpha, dimmingAlpha);
+    }
+
+    if (interfaceCtx->aButtonAlpha != 0) {
+        interfaceCtx->aButtonAlpha = CLAMP_MAX(interfaceCtx->aButtonAlpha, dimmingAlpha);
+    }
+
+    if (interfaceCtx->cLeftAlpha != 0) {
+        interfaceCtx->cLeftAlpha = CLAMP_MAX(interfaceCtx->cLeftAlpha, dimmingAlpha);
+    }
+
+    if (interfaceCtx->cDownAlpha != 0) {
+        interfaceCtx->cDownAlpha = CLAMP_MAX(interfaceCtx->cDownAlpha, dimmingAlpha);
+    }
+
+    if (interfaceCtx->cRightAlpha != 0) {
+        interfaceCtx->cRightAlpha = CLAMP_MAX(interfaceCtx->cRightAlpha, dimmingAlpha);
+    }
+
+    if (interfaceCtx->unk_254 != 0) {
+        interfaceCtx->unk_254 = CLAMP_MAX(interfaceCtx->unk_254, dimmingAlpha);
+    }
+
+    if (interfaceCtx->unk_256 != 0) {
+        interfaceCtx->unk_256 = CLAMP_MAX(interfaceCtx->unk_256, dimmingAlpha);
+    }
+
+    if (interfaceCtx->unk_258 != 0) {
+        interfaceCtx->unk_258 = CLAMP_MAX(interfaceCtx->unk_258, dimmingAlpha);
+    }
+}
+
+void Interface_SetTatlCall(PlayState* play, u16 tatlCallState) {
+    InterfaceContext* interfaceCtx = &play->interfaceCtx;
+
+    if (((tatlCallState == TATL_STATE_2A) || (tatlCallState == TATL_STATE_2B) || (tatlCallState == 0x34)) &&
+        !interfaceCtx->tatlCalling && (play->csCtx.state == CS_STATE_IDLE)) {
+        switch (tatlCallState) {
+            case TATL_STATE_2B:
+                Audio_PlaySfx(0x100083C);
+                break;
+            case 0x34:
+                Audio_PlaySfx_2(0x10007DF);
+                Unk7CE458::Get().unk_04[0].unk_29 = 1;
+                break;
+        }
+        interfaceCtx->tatlCalling = tatlCallState;
+    } else if (tatlCallState == TATL_STATE_2C) {
+        if (interfaceCtx->tatlCalling) {
+            interfaceCtx->tatlCalling = false;
+        }
     }
 }
 }
