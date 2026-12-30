@@ -56,6 +56,9 @@ typedef struct Boss01 {
     /* 0x230D */ u8 unk_230D;
     /* 0x230E */ char unk_230E[0x6];
     /* 0x2314 */ f32 unk_2314;
+    /* 0x2318 */ s32 unk_2318; // FUN_002c2cec sets it to 1 the first time it could end
+    /* 0x231C */ char unk_231C[0x38];
+    /* 0x2354 */ s32 unk_2354; // FUN_002c2cec clears it once it reaches 300
 } Boss01;
 
 // From mm's z_boss_01.c.
@@ -66,6 +69,7 @@ typedef struct Boss01 {
 
 #define ODOLWA_EFFECT_NONE 0
 #define ODOLWA_EFFECT_FALLING_BLOCK 1
+#define ODOLWA_WAIT_READY 0
 #define ODOLWA_WAIT_RANDOM 100
 #define TIMER_CURRENT_ACTION 0
 
@@ -103,6 +107,9 @@ void Boss01_JumpLand(Boss01* self, PlayState* play);                            
 void Boss01_Bug_Dead(Boss01* self, PlayState* play);                                   // 0x2C1DE8
 void FUN_0027a8c8(Boss01* self, PlayState* play);                                      // 0x27A8C8
 void FUN_002fad48(Boss01* self, PlayState* play, s32 arg2);                            // 0x2FAD48
+void FUN_002c2cec(Boss01* self, PlayState* play);                                      // 0x2C2CEC
+void FUN_002c70a4(Boss01* self, PlayState* play, s32 arg2);                            // 0x2C70A4
+void FUN_00335b70(Boss01* self, PlayState* play, s32 arg2);                            // 0x335B70
 void FUN_00280148(Boss01* self, PlayState* play);                                      // 0x280148
 
 #ifdef __cplusplus
