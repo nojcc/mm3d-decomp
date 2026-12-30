@@ -1,12 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_0059debc (0x59DEBC): makes the models of its kind. Written from the game's code. */
 #include "global.h"
-
-struct Unk59DEBC {
-    /* 0x00 */ s32 kind;
-    /* 0x04 */ void* lastModel;
-    /* 0x08 */ void* models[4];
-};
+#include "unk_59debc.h"
 
 extern "C" {
 

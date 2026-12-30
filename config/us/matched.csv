@@ -2475,6 +2475,7 @@ address,name,unit
 002cd9ec,FUN_002cd9ec,src/game/actors/Dm_Char04/z_dm_char04
 002cdae8,DmChar09_HandleCutscene,src/game/actors/Dm_Char09/z_dm_char09
 002cdd5c,EnWarpTag_CheckDungeonKeepObject,src/game/actors/En_Warp_Tag/z_en_warp_tag_3
+002cddec,EnDoor_WaitForObject,src/game/actors/En_Door/z_en_door
 002ce3d8,func_809A2DB0,src/game/actors/Door_Spiral/z_door_spiral
 002ce9a0,EnInvadepoh_Dog_Jump,src/game/actors/En_Invadepoh/z_en_invadepoh
 002cf530,func_80B32A88,src/game/actors/En_Zoraegg/z_en_zoraegg
@@ -2827,8 +2828,8 @@ address,name,unit
 0030ecc4,FUN_0030ecc4,src/game/actors/Demo_Effect/z_demo_effect_3
 0030f0cc,func_80BA0318,src/game/actors/En_Zob/z_en_zob_4
 0030f154,func_80B979DC,src/game/actors/En_Zot/z_en_zot
-0030f338,FUN_0030f338,src/game/unsorted/face_away_until_near
-0030f384,FUN_0030f384,src/game/unsorted/action_func_near_player
+0030f338,EnDoor_AjarOpen,src/game/actors/En_Door/z_en_door
+0030f384,EnDoor_AjarWait,src/game/actors/En_Door/z_en_door
 0030f744,EnSth_SwampSpiderHouseIdle,src/game/actors/En_Sth/z_en_sth_2
 0030f8d0,func_8096A2C0,src/game/actors/En_Js/z_en_js_3
 0030ff84,EnMinifrog_EndChoir,src/game/actors/En_Minifrog/z_en_minifrog
@@ -3113,6 +3114,7 @@ address,name,unit
 00341bc0,func_80B819F0,src/game/actors/Bg_Ikana_Rotaryroom/z_bg_ikana_rotaryroom
 00341d24,FUN_00341d24,src/game/actors/En_Zoraegg/z_en_zoraegg_3
 00341e58,FUN_00341e58,src/game/actors/Dm_Stk/z_dm_stk_7
+00341f54,EnDoor_AjarClose,src/game/actors/En_Door/z_en_door
 0034226c,FUN_0034226c,src/game/actors/Bg_Ikninside/z_bg_ikninside_3
 003423e0,FUN_003423e0,src/game/unsorted/step_byte_by_level
 003425f0,Player_Action_ExitGrotto,src/game/z_player

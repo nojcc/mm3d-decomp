@@ -3418,6 +3418,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002cd9ec,FUN_002cd9ec,,DmChar04_HandleCutscene,"mm's body with cue 113 + params, set as the update by the init at 0x3C6C58; the profile isn't tied to mm's actor table"
 002cdae8,DmChar09_HandleCutscene,
 002cdd5c,EnWarpTag_CheckDungeonKeepObject,,,
+002cddec,EnDoor_WaitForObject,,,
 002cdf1c,func_80BA2514,,,
 002ce19c,func_80A84EC0,,,
 002ce3d8,func_809A2DB0,,,
@@ -3913,8 +3914,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 0030f0cc,func_80BA0318,,,
 0030f154,func_80B979DC,,,
 0030f19c,func_80969748,,,
-0030f338,FUN_0030f338,,,
-0030f384,FUN_0030f384,,,
+0030f338,EnDoor_AjarOpen,,,
+0030f384,EnDoor_AjarWait,,,
 0030f454,EnSth_HandleSwampSpiderHouseConversation,,,
 0030f744,EnSth_SwampSpiderHouseIdle,,,
 0030f8d0,func_8096A2C0,,,
@@ -4291,6 +4292,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00341bc0,func_80B819F0,,,
 00341d24,FUN_00341d24,,func_80B326F4,"the body of mm's with MM3D's differences, and the action func_80B32820 sets where mm does"
 00341e58,FUN_00341e58,,,
+00341f54,EnDoor_AjarClose,,,
 0034226c,FUN_0034226c,,func_80C07230,"same logic as this counterpart; not confirmed by a caller, table or string"
 003423e0,FUN_003423e0,,,
 0034251c,func_80BD7FDC,
