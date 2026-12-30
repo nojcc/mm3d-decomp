@@ -40814,18 +40814,6 @@
       }
     },
     {
-      "name": "src/game/unsorted/unk_7cdb30_dtor",
-      "target_path": "build/us/target/src/game/unsorted/unk_7cdb30_dtor.o",
-      "base_path": "build/us/obj/src/game/unsorted/unk_7cdb30_dtor.o",
-      "metadata": {
-        "progress_categories": [
-          "game"
-        ],
-        "auto_generated": false,
-        "source_path": "src/game/unsorted/unk_7cdb30_dtor.cpp"
-      }
-    },
-    {
       "name": "src/game/unsorted/unk_7cdb30_play_ambience",
       "target_path": "build/us/target/src/game/unsorted/unk_7cdb30_play_ambience.o",
       "base_path": "build/us/obj/src/game/unsorted/unk_7cdb30_play_ambience.o",
@@ -44210,15 +44198,15 @@
       }
     },
     {
-      "name": "src/sdk/delete_textures",
-      "target_path": "build/us/target/src/sdk/delete_textures.o",
-      "base_path": "build/us/obj/src/sdk/delete_textures.o",
+      "name": "src/sdk/delete_renderbuffers",
+      "target_path": "build/us/target/src/sdk/delete_renderbuffers.o",
+      "base_path": "build/us/obj/src/sdk/delete_renderbuffers.o",
       "metadata": {
         "progress_categories": [
           "game"
         ],
         "auto_generated": false,
-        "source_path": "src/sdk/delete_textures.cpp"
+        "source_path": "src/sdk/delete_renderbuffers.cpp"
       }
     },
     {
@@ -44291,6 +44279,30 @@
         ],
         "auto_generated": false,
         "source_path": "src/sdk/frame_heap.cpp"
+      }
+    },
+    {
+      "name": "src/sdk/free_buffer_data",
+      "target_path": "build/us/target/src/sdk/free_buffer_data.o",
+      "base_path": "build/us/obj/src/sdk/free_buffer_data.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": false,
+        "source_path": "src/sdk/free_buffer_data.cpp"
+      }
+    },
+    {
+      "name": "src/sdk/free_texture_image",
+      "target_path": "build/us/target/src/sdk/free_texture_image.o",
+      "base_path": "build/us/obj/src/sdk/free_texture_image.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": false,
+        "source_path": "src/sdk/free_texture_image.cpp"
       }
     },
     {
@@ -44402,6 +44414,18 @@
       }
     },
     {
+      "name": "src/sdk/init_buffer_objects",
+      "target_path": "build/us/target/src/sdk/init_buffer_objects.o",
+      "base_path": "build/us/obj/src/sdk/init_buffer_objects.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": false,
+        "source_path": "src/sdk/init_buffer_objects.cpp"
+      }
+    },
+    {
       "name": "src/sdk/keep_exif_entry",
       "target_path": "build/us/target/src/sdk/keep_exif_entry.o",
       "base_path": "build/us/obj/src/sdk/keep_exif_entry.o",
@@ -44423,6 +44447,18 @@
         ],
         "auto_generated": false,
         "source_path": "src/sdk/locked_heap.cpp"
+      }
+    },
+    {
+      "name": "src/sdk/make_framebuffer",
+      "target_path": "build/us/target/src/sdk/make_framebuffer.o",
+      "base_path": "build/us/obj/src/sdk/make_framebuffer.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": false,
+        "source_path": "src/sdk/make_framebuffer.cpp"
       }
     },
     {
@@ -44459,6 +44495,18 @@
         ],
         "auto_generated": false,
         "source_path": "src/sdk/read_file_checked.cpp"
+      }
+    },
+    {
+      "name": "src/sdk/renderbuffer_storage",
+      "target_path": "build/us/target/src/sdk/renderbuffer_storage.o",
+      "base_path": "build/us/obj/src/sdk/renderbuffer_storage.o",
+      "metadata": {
+        "progress_categories": [
+          "game"
+        ],
+        "auto_generated": false,
+        "source_path": "src/sdk/renderbuffer_storage.cpp"
       }
     },
     {

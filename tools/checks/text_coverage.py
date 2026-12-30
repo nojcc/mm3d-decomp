@@ -101,9 +101,9 @@ def defines(source, name):
 
 def has_body(text, name):
     """True if text has name, its parameter list, a constructor's initialiser list if any, then a body brace (not a
-    semicolon)."""
+    semicolon). A destructor's name starts with ~, where \\b never matches."""
     return (
-        re.search(r"\b%s\s*\([^;{)]*(\([^)]*\)[^;{)]*)*\)\s*(const\s*)?(:[^:;{][^;{]*)?\{" % re.escape(name), text)
+        re.search(r"(?<!\w)%s\s*\([^;{)]*(\([^)]*\)[^;{)]*)*\)\s*(const\s*)?(:[^:;{][^;{]*)?\{" % re.escape(name), text)
         is not None
     )
 

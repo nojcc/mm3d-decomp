@@ -382,8 +382,8 @@ typedef struct Player {
     /* 0x209 */ u8 rightHandType; // PLAYER_MODELTYPE_*
     /* 0x20A */ u8 sheathType;    // PLAYER_MODELTYPE_*
     /* 0x20B */ u8 currentMask;   // PLAYER_MASK_*
-    /* 0x20C */ char unk_20C[0x1];
-    /* 0x20D */ u8 prevMask; // mm's
+    /* 0x20C */ s8 unk_20C;       // mm's unk_154: the item button pressed last
+    /* 0x20D */ u8 prevMask;      // mm's
     /* 0x20E */ char unk_20E[0x2];
     /* 0x210 */ void** rightHandDLists;
     /* 0x214 */ void** leftHandDLists;

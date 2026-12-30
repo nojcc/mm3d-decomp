@@ -2,11 +2,7 @@
 /* FUN_00136624 (0x136624): stores 0x1C00 through its argument, sets bit 16 and bit 12 and clears bit 13 of the word at
  * +0x770 of D_006A44E4, then hands it to FUN_00146e3c. Written from the game's code. */
 #include "global.h"
-
-typedef struct Unk136624 {
-    /* 0x000 */ char unk_000[0x770];
-    /* 0x770 */ u32 unk_770;
-} Unk136624;
+#include "unk_136624.h"
 
 extern "C" {
 

@@ -4,6 +4,9 @@
  * (0x129A04) sets a value of the bound command list. Written from the game's code. */
 #include "global.h"
 
+NngxAllocFunc D_006A3DB0 = NULL;
+NngxFreeFunc D_006A3DB4 = NULL;
+
 extern "C" {
 
 void FUN_0011be70(s32 name, void (*func)(u32 name)) {
@@ -48,11 +51,10 @@ void FUN_00129390(u32 format, s32 width, s32 height, u32 location) {
         default:
             return;
     }
-    if (buffer->data != NULL && D_006A3DB0.free != NULL) {
-        D_006A3DB0.free(buffer->location, 0x104, buffer->name, buffer->data);
+    if (buffer->data != NULL && D_006A3DB4 != NULL) {
+        D_006A3DB4(buffer->location, 0x104, buffer->name, buffer->data);
     }
-    buffer->data =
-        D_006A3DB0.alloc != NULL ? D_006A3DB0.alloc(location, 0x104, buffer->name, bytes * width * height) : NULL;
+    buffer->data = D_006A3DB0 != NULL ? D_006A3DB0(location, 0x104, buffer->name, bytes * width * height) : NULL;
     buffer->location = location;
     buffer->format = format;
     buffer->width = width;

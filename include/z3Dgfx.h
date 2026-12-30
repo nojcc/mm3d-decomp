@@ -70,12 +70,12 @@ typedef struct {
 } NngxState;
 extern NngxState gNngxState; // 0x007B2700
 
-// The functions nngx allocates and frees with.
-typedef struct {
-    /* 0x0 */ void* (*alloc)(u32 location, u32 kind, u32 name, u32 size);
-    /* 0x4 */ void (*free)(u32 location, u32 kind, u32 name, void* data);
-} NngxAllocator;
-extern NngxAllocator D_006A3DB0; // 0x006A3DB0
+// The functions nngx allocates and frees with, two variables: a file that only uses them loads the address of each
+// (0x12925C, 0x129260), and the one that defines them, src/sdk/nngx_state.cpp, reaches both from one (0x129478).
+typedef void* (*NngxAllocFunc)(u32 location, u32 kind, u32 name, u32 size);
+typedef void (*NngxFreeFunc)(u32 location, u32 kind, u32 name, void* data);
+extern NngxAllocFunc D_006A3DB0; // 0x006A3DB0
+extern NngxFreeFunc D_006A3DB4;  // 0x006A3DB4
 
 // A lock its holder can take again, as libctru's RecursiveLock (docs/frame.md "The GSP interrupt lock"): enter
 // 0x192BE0, leave 0x192C40.

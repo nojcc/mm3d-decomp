@@ -8,6 +8,7 @@
 #include "types.h"
 #include "z3Dmath.h"
 #include "z3Docarina.h"
+#include "z3Daudio.h"
 
 struct Unk7CE458Unk04 {
     ~Unk7CE458Unk04(); // 0x145D48
@@ -19,7 +20,7 @@ struct Unk7CE458Unk04 {
     /* 0x15 */ u8 unk_15;
     /* 0x16 */ u8 unk_16;
     /* 0x17 */ s8 unk_17;
-    /* 0x18 */ OcarinaMgrUnk00 unk_18; // FUN_002b9ae4 takes a UnkWeakRef to it
+    /* 0x18 */ SeqPlayerHandle unk_18; // FUN_002b9ae4 takes a UnkWeakRef to it
     /* 0x1C */ char unk_1C[0x8];
     /* 0x24 */ u8 unk_24;
     /* 0x25 */ s8 unk_25;

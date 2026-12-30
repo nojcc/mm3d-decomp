@@ -42,7 +42,9 @@ struct SeqPlayerHandle {
     SeqPlayerHandle() { // 0x130A20
         sound.owner = NULL;
     }
-    ~SeqPlayerHandle(); // 0x130A2C
+    ~SeqPlayerHandle() { // 0x130A2C
+        sound.FUN_00155014();
+    }
 
     void Stop(s32 frames) {
         if (sound.owner != NULL) {

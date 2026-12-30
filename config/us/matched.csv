@@ -210,8 +210,10 @@ address,name,unit
 00127338,FUN_00127338,src/game/unsorted/layout_at_order_index
 00127394,FUN_00127394,src/game/unsorted/layout_at_order_index
 001273b4,FUN_001273b4,src/game/unsorted/layout_entry_differs
+001282c8,FUN_001282c8,src/sdk/init_buffer_objects
 0012833c,FUN_0012833c,src/game/unsorted/store_42_then_128348
 00128564,FUN_00128564,src/game/unsorted/setup_four_parts_6a3dac
+00129154,FUN_00129154,src/sdk/renderbuffer_storage
 00129264,FUN_00129264,src/game/unsorted/call_11add0_then_entry
 00129390,FUN_00129390,src/sdk/nngx_state
 0012947c,FUN_0012947c,src/game/unsorted/global_7b2700_entry_byte
@@ -357,6 +359,7 @@ address,name,unit
 001362b0,__ARM_common_memcpy4_8,src/game/grezzo/ocarina_mgr_7
 0013653c,FUN_0013653c,src/game/unsorted/field_stores
 00136624,FUN_00136624,src/game/unsorted/set_word_770_bits
+0013664c,FUN_0013664c,src/sdk/make_framebuffer
 001366b4,FUN_001366b4,src/game/unsorted/global_take_word
 00136868,FUN_00136868,src/sdk/gl_draw_calls
 00136954,FUN_00136954,src/sdk/gl_draw_calls
@@ -502,6 +505,7 @@ address,name,unit
 00148678,FUN_00148678,src/game/unsorted/virtual_to_physical_3
 001486cc,FUN_001486cc,src/game/unsorted/global_word_add
 00148a14,FUN_00148a14,src/sdk/graphics
+00149370,FUN_00149370,src/sdk/free_texture_image
 00149508,FUN_00149508,src/game/unsorted/lock_then_14952c
 0014960c,FUN_0014960c,src/game/unsorted/pointer_inits
 0014c324,THA_AllocTailAlign16,src/game/TwoHeadArena
@@ -659,6 +663,7 @@ address,name,unit
 0015bab8,nngxRunCmdlist,src/sdk/run_command_list
 0015bb38,FUN_0015bb38,src/game/unsorted/gl_texture_format
 0015bc10,FUN_0015bc10,src/game/unsorted/objects_by_id
+0015c86c,FUN_0015c86c,src/sdk/free_buffer_data
 0015cbe8,FUN_0015cbe8,src/game/unsorted/copy_if_nonnull
 0015cbf8,FUN_0015cbf8,src/game/unsorted/copy_if_nonnull
 0015cc08,FUN_0015cc08,src/game/unsorted/fnptr_calls
@@ -1367,7 +1372,7 @@ address,name,unit
 001d3f5c,Math3D_TriLineIntersect,src/game/sys_math3d
 001d40d0,Math3D_PointRelativeToCubeEdges,src/game/sys_math3d
 001d41d4,Math3D_PointRelativeToCubeVertices,src/game/sys_math3d
-001d5348,Unk7CDB30_Dtor,src/game/unsorted/unk_7cdb30_dtor
+001d5348,Unk7CDB30_Dtor,src/game/unsorted/seq_player_mgr_dtor
 001d55ac,FUN_001d55ac,src/game/unsorted/infrared_events
 001d5ca8,FUN_001d5ca8,src/game/unsorted/byte_8_of_6b0970_sub
 001d5d00,FUN_001d5d00,src/game/unsorted/infrared_events
@@ -2616,6 +2621,7 @@ address,name,unit
 002ea864,EnMs_TalkAfterPurchase,src/game/actors/En_Ms/z_en_ms
 002ea8c0,FUN_002ea8c0,src/game/unsorted/actor_update_focus_action
 002ea8dc,FUN_002ea8dc,src/game/unsorted/unk_7ce458_wrappers
+002ea968,FUN_002ea968,src/game/unsorted/stop_music_play_sfx_a47
 002eaa88,func_80B3C4E0,src/game/actors/Obj_Ghaka/z_obj_ghaka
 002eab70,func_80B3C39C,src/game/actors/Obj_Ghaka/z_obj_ghaka
 002eac6c,FUN_002eac6c,src/game/unsorted/sway_until_timer
@@ -7384,6 +7390,7 @@ address,name,unit
 0060a7fc,FUN_0060a7fc,src/game/unsorted/entry_by_index_40
 0060a8c8,FUN_0060a8c8,src/game/grezzo/class_0063a5d0
 0060a8e0,FUN_0060a8e0,src/game/grezzo/class_0063a650
+0060a8fc,FUN_0060a8fc,src/game/grezzo/class_0063a650
 0060a9a8,FUN_0060a9a8,src/game/unsorted/bits_of_1c
 0060abc0,FUN_0060abc0,src/game/grezzo/item_screen_base_4
 0060ad1c,FUN_0060ad1c,src/game/unsorted/pooled_returns

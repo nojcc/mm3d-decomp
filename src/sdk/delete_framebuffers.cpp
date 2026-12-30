@@ -9,7 +9,7 @@
 extern "C" {
 
 #ifdef NON_MATCHING
-// About 47 words off.
+// About 41 words off.
 // The framebuffer bind, which the game also has on its own at 0x1286F0. It loads the flags' address on entry there.
 static inline void BindFramebuffer(u32 name) {
     u32* flags = (u32*)D_006A44E4;
@@ -78,8 +78,8 @@ void FUN_0061bb88(s32 count, u32* names) {
             } else {
                 prev->next = framebuffer->next;
             }
-            if (framebuffer != NULL && D_006A3DB0.free != NULL) {
-                D_006A3DB0.free(0x10000, 0x100, 0, framebuffer);
+            if (framebuffer != NULL && D_006A3DB4 != NULL) {
+                D_006A3DB4(0x10000, 0x100, 0, framebuffer);
             }
         }
     }

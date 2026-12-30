@@ -302,8 +302,10 @@ vaddr,name,mangled,candidate,candidate_evidence
 0012734c,FUN_0012734c,,,
 00127394,FUN_00127394,,,
 001273b4,FUN_001273b4,,,
+001282c8,FUN_001282c8,,,
 0012833c,FUN_0012833c,,,
 00128564,FUN_00128564,,,
+00129154,FUN_00129154,,,
 00129264,FUN_00129264,,,
 00129390,FUN_00129390,,,
 0012947c,FUN_0012947c,,,
@@ -495,6 +497,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001362b0,__ARM_common_memcpy4_8,,,
 0013653c,FUN_0013653c,,,
 00136624,FUN_00136624,,,
+0013664c,FUN_0013664c,,,
 001366b4,FUN_001366b4,,,
 00136868,FUN_00136868,,,
 00136954,FUN_00136954,,,
@@ -694,6 +697,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00148678,FUN_00148678,,,
 001486cc,FUN_001486cc,,,
 00148a14,FUN_00148a14,,,
+00149370,FUN_00149370,,,
 00149508,FUN_00149508,,,
 0014960c,FUN_0014960c,,,
 0014c21c,__aeabi_memmove4,,,
@@ -900,6 +904,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0015bab8,nngxRunCmdlist,,,
 0015bb38,FUN_0015bb38,,,
 0015bc10,FUN_0015bc10,,,
+0015c86c,FUN_0015c86c,,,
 0015c95c,CommonData_Init,,,
 0015cbe8,FUN_0015cbe8,,,
 0015cbf8,FUN_0015cbf8,,,
@@ -3615,6 +3620,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002ea864,EnMs_TalkAfterPurchase,,,
 002ea8c0,FUN_002ea8c0,,,
 002ea8dc,FUN_002ea8dc,,,
+002ea968,FUN_002ea968,,Audio_StopSequenceAtDefaultPos,"called where mm's EnMinifrog_SetupNextFrogChoir calls Audio_StopSequenceAtDefaultPos; not itself a checked claim"
 002eaa88,func_80B3C4E0,,,
 002eab70,func_80B3C39C,,,
 002eac6c,FUN_002eac6c,,,
@@ -9994,6 +10000,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0060a7fc,FUN_0060a7fc,,,
 0060a8c8,FUN_0060a8c8,_ZN9Unk63A5D08vfunc_4CEii,,"slot 19 of the vtable at 0x63A5D0: a cell's position"
 0060a8e0,FUN_0060a8e0,_ZN9Unk63A6508vfunc_4CEii,,"slot 19 of the vtable at 0x63A650: a cell's position"
+0060a8fc,FUN_0060a8fc,_ZN9Unk63A65012FUN_0060a8fcEP15UiScreenContexth,,"whether a mask's cell is lit"
 0060a9a8,FUN_0060a9a8,,,
 0060abc0,FUN_0060abc0,,,
 0060ad1c,FUN_0060ad1c,,,

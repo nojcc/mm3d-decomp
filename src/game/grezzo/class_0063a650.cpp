@@ -1,6 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* The class at vtable 0x63A650 (include/grezzo/class_0063a650.h), a screen. No assert string names the file, so the
- * name is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. */
+ * name is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. FUN_0060a8fc (0x60A8FC) tells which
+ * masks' cells are lit, where mm's KaleidoScope_DrawMaskSelect reads gMaskPlayerFormSlotRestrictions. */
 #include "grezzo/class_0063a650.h"
 
 void Unk63A650::vfunc_08() {
@@ -67,4 +68,23 @@ void Unk63A650::vfunc_28(UiScreenContext* context) {
 
 Vec3f* Unk63A650::vfunc_4C(s32 column, s32 row) {
     return &cellPositions[row][column];
+}
+
+bool Unk63A650::FUN_0060a8fc(UiScreenContext* context, u8 item) {
+    if (item == ITEM_NONE || item == ITEM_MASK_DEKU || item == ITEM_MASK_GORON || item == ITEM_MASK_ZORA ||
+        item == ITEM_MASK_FIERCE_DEITY) {
+        return false;
+    }
+    if (context->owner != NULL) {
+        PlayState* play = context->owner->gameState;
+
+        if (play != NULL && play->unk_13D == 4) {
+            Player* player = GET_PLAYER(play);
+
+            if (player->currentMask != PLAYER_MASK_NONE && GET_CUR_FORM_BTN_ITEM(player->unk_20C) == item) {
+                return false;
+            }
+        }
+    }
+    return true;
 }

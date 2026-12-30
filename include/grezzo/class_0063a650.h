@@ -17,6 +17,9 @@ struct Unk63A650 : Unk63A8AC {
     void vfunc_30(UiScreenContext* context); // [12] 0x5BD464
     void vfunc_38(UiScreenContext* context); // [14] 0x5BD288
     Vec3f* vfunc_4C(s32 column, s32 row);    // [19] 0x60A8E0
+    // 0x60A8FC: whether a mask's cell is lit: not for a transformation mask, nor, with a mask on, for the item
+    // of the button pressed last
+    bool FUN_0060a8fc(UiScreenContext* context, u8 item);
 
     /* 0x24 */ char unk_24[0x4];
     /* 0x28 */ UiLayout* unk_28; // queue 5, order 1

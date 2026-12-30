@@ -39,6 +39,15 @@ def test_constructor_with_an_initialiser_list(tmp_path):
     assert not text_coverage.defines(str(src), "_ZN3BarC1Ev")
 
 
+def test_body_of_a_destructor():
+    in_class = "    ~Foo() {\n        bar.Close();\n    }\n"
+    assert text_coverage.has_body(in_class, "~Foo")
+    assert not text_coverage.has_body("    ~Foo(); // 0x100000\n", "~Foo")
+    assert not text_coverage.has_body(in_class, "Close")
+    assert text_coverage.has_body("Foo::~Foo() {\n}\n", "Foo::~Foo")
+    assert not text_coverage.has_body("void MyFoo() {\n}\n", "Foo")
+
+
 def test_a_second_bases_copy_counts_as_its_functions(tmp_path):
     src = tmp_path / "a.cpp"
     src.write_text("void Foo::vfunc_10(s32 arg) {\n}\n\nvoid Foo::vfunc_14(s32 arg);\n")
