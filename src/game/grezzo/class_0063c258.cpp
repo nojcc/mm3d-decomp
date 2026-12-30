@@ -5,6 +5,9 @@
  * FUN_005f37d8, FUN_005f37f0, FUN_005f3be8, FUN_005f3c1c and FUN_005f3c34 are written from the game's code. */
 #include "grezzo/class_0063c258.h"
 
+Unk63C258::Unk63C258() {
+}
+
 void Unk63C258::vfunc_0C() {
 }
 

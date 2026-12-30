@@ -1478,7 +1478,6 @@ s32 FUN_0016a300(struct Unk16A300* self, void* arg);
 struct Unk1807B8;
 s32 FUN_001807b8(struct Unk1807B8* self, void* arg);
 u32 FUN_004de2d8(CollisionContext* colCtx, u32 mask);
-void* FUN_005fd870(void); // 0x5FD870: takes what its callers were given and returns the object
 s32 FUN_0060ca2c(void* self, void* arg);
 struct Unk199900;
 u32 FUN_00199900(struct Unk199900* self);
@@ -2425,7 +2424,6 @@ void* FUN_005d811c(void* block);                                                
 void FUN_005eaec0(void);                                                               // 0x5EAEC0
 void* FUN_005ec1c4(void* model);                                                       // 0x5EC1C4
 void FUN_005ed1a4(struct Unk5ED1A4* self, s32 size);                                   // 0x5ED1A4
-void* FUN_006011a0(void);                                                              // 0x6011A0
 void FUN_00609e2c(void);                                                               // 0x609E2C
 void FUN_00609e5c(void);                                                               // 0x609E5C
 s32 Map_GetDungeonSceneIndex(struct PlayState* play);                                  // 0x18EFE8

@@ -5,6 +5,9 @@
 #include "grezzo/class_0063c328.h"
 #include "grezzo/layout_names.h"
 
+Unk63C328::Unk63C328() {
+}
+
 void Unk63C328::FUN_005f50d4(s32 arg) {
     UiWidget_SetMessage(this, widget, arg, 0, 1, 0, 0);
 }

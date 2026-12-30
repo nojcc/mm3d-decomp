@@ -7,6 +7,11 @@
  * the current frame (0x2FA3CC, 0x2FA3D8); EnPoSisters_SetupAimlessIdleFlying is FUN_002c315c (z_en_po_sisters_2.cpp),
  * which the game calls out of line, EnPoSisters_SetupSpinBackToVisible is FUN_00379554, EnPoSisters_SpinBackToVisible
  * FUN_00270570 and EnPoSisters_DeathStage1 FUN_00555bd4.
+ * FUN_0024f320 is mm's EnPoSisters_Investigating with EnPoSisters_SetupSpinUp inlined. MM3D's: the color.a test with
+ * its two collider writes is in FUN_00252660 (mm's EnPoSisters_SpinUp, 0x252814) and not in SetupSpinUp, and
+ * spinupTimer is (last frame + 1) * 3 (0x24F404, 0x24F40C; mm: last frame * 3 + 3) times 3.0f / 2.0f, rounded
+ * (0x24F408 to 0x24F434). The animation is index 0 (0x24F3E0, 0x24F3F4), and FUN_00240c0c gives its last frame
+ * (0x24F400).
  * In EnPoSisters_Destroy MM3D also frees the skeleton (FUN_001fd148, 0x48121C), the model at +0xB58
  * (0x481228) and the eight model pairs at +0xB5C (0x48122C-0x481260). */
 #include "game/actors/En_Po_Sisters/z_en_po_sisters.h"
@@ -20,6 +25,37 @@ void EnPoSisters_AimlessIdleFlying2(EnPoSisters* self, PlayState* play) {
     }
 
     if ((self->idleFlyingAnimationCounter == 0) || (self->actor.xzDistToPlayer < 600.0f)) {
+        FUN_002c315c(self);
+    }
+}
+
+static void EnPoSisters_SetupSpinUp(EnPoSisters* self) {
+    Animation_MorphToLoop(&self->skelAnime, 0, -5.0f);
+    self->actor.speed = 0.0f;
+    self->spinupTimer = (FUN_00240c0c(&self->skelAnime, 0) + 1) * 3 * 3.0f / 2.0f + 0.5f;
+    self->poSisterFlags &= ~POE_SISTERS_FLAG_UPDATE_SHAPE_ROT;
+    self->actionFunc = FUN_00252660;
+}
+
+void FUN_0024f320(EnPoSisters* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+    s16 yawDiff;
+
+    FUN_004cfab0(&self->skelAnime);
+    yawDiff = self->actor.yawTowardsPlayer - player->actor.shape.rot.y;
+    Math_StepToF(&self->actor.speed, 2.0f, 0.2f);
+
+    if (yawDiff > 0x3000) {
+        Math_ScaledStepToS(&self->actor.world.rot.y, self->actor.yawTowardsPlayer + 0x3000, 0x71C);
+    } else if (yawDiff < -0x3000) {
+        Math_ScaledStepToS(&self->actor.world.rot.y, self->actor.yawTowardsPlayer - 0x3000, 0x71C);
+    } else {
+        Math_ScaledStepToS(&self->actor.world.rot.y, self->actor.yawTowardsPlayer, 0x71C);
+    }
+
+    if ((self->actor.xzDistToPlayer < 320.0f) && (fabsf(self->actor.playerHeightRel + 5.0f) < 30.0f)) {
+        EnPoSisters_SetupSpinUp(self);
+    } else if (self->actor.xzDistToPlayer > 720.0f) {
         FUN_002c315c(self);
     }
 }

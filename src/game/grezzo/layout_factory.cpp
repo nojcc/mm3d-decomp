@@ -11,28 +11,42 @@
 #include <new>
 #include "grezzo/class_0063c138.h"
 #include "grezzo/class_0063c168.h"
+#include "grezzo/class_0063c198.h"
+#include "grezzo/class_0063c1c8.h"
+#include "grezzo/class_0063c1f8.h"
 #include "grezzo/class_0063c228.h"
+#include "grezzo/class_0063c258.h"
 #include "grezzo/class_0063c288.h"
 #include "grezzo/class_0063c2b8.h"
 #include "grezzo/class_0063c2f0.h"
+#include "grezzo/class_0063c328.h"
 #include "grezzo/class_0063c35c.h"
 #include "grezzo/class_0063c38c.h"
 #include "grezzo/class_0063c3bc.h"
+#include "grezzo/class_0063c3f0.h"
+#include "grezzo/class_0063c470.h"
 #include "grezzo/class_0063c4a4.h"
 #include "grezzo/class_0063c4d8.h"
+#include "grezzo/class_0063c508.h"
 #include "grezzo/class_0063c538.h"
 #include "grezzo/class_0063c568.h"
 #include "grezzo/class_0063c598.h"
 #include "grezzo/class_0063c5f4.h"
 #include "grezzo/class_0063c644.h"
+#include "grezzo/class_0063c6a4.h"
+#include "grezzo/class_0063c6d8.h"
+#include "grezzo/class_0063c70c.h"
 #include "grezzo/class_0063c740.h"
+#include "grezzo/class_0063c770.h"
 #include "grezzo/class_0063c814.h"
 #include "grezzo/class_0063c974.h"
 #include "grezzo/class_0063caa0.h"
 #include "grezzo/class_0063cc30.h"
 #include "grezzo/class_0063cc7c.h"
+#include "grezzo/class_0063ccac.h"
 #include "grezzo/class_0063cd18.h"
 #include "grezzo/class_0063cd78.h"
+#include "grezzo/class_0063cdbc.h"
 #include "grezzo/class_0063cef8.h"
 #include "grezzo/class_0063cf48.h"
 
@@ -121,6 +135,11 @@ void* LayoutFactory::FUN_006013bc(void* memory, void* arg) {
     return memory;
 }
 
+void* LayoutFactory::FUN_006013d4(void* memory, void* arg) {
+    new (memory) Unk63C198;
+    return memory;
+}
+
 void* LayoutFactory::FUN_00601404(void* memory, void* arg) {
     new (memory) Unk63CC30;
     return memory;
@@ -131,13 +150,28 @@ void* LayoutFactory::FUN_0060141c(void* memory, void* arg) {
     return memory;
 }
 
+void* LayoutFactory::FUN_00601434(void* memory, void* arg) {
+    new (memory) Unk63C1C8;
+    return memory;
+}
+
 void* LayoutFactory::FUN_0060144c(void* memory, void* arg) {
     new (memory) Unk63CC7C();
     return memory;
 }
 
+void* LayoutFactory::FUN_00601480(void* memory, void* arg) {
+    new (memory) Unk63CCAC;
+    return memory;
+}
+
 void* LayoutFactory::FUN_00601498(void* memory, void* arg) {
     new (memory) Unk63C228;
+    return memory;
+}
+
+void* LayoutFactory::FUN_006014b0(void* memory, void* arg) {
+    new (memory) Unk63C258;
     return memory;
 }
 
@@ -153,6 +187,11 @@ void* LayoutFactory::FUN_006014e0(void* memory, void* arg) {
 
 void* LayoutFactory::FUN_006014f8(void* memory, void* arg) {
     new (memory) Unk63C2F0;
+    return memory;
+}
+
+void* LayoutFactory::FUN_00601510(void* memory, void* arg) {
+    new (memory) Unk63C328;
     return memory;
 }
 
@@ -176,8 +215,18 @@ void* LayoutFactory::FUN_0060158c(void* memory, void* arg) {
     return memory;
 }
 
+void* LayoutFactory::FUN_006015a4(void* memory, void* arg) {
+    new (memory) Unk63C3F0;
+    return memory;
+}
+
 void* LayoutFactory::FUN_006015bc(void* memory, void* arg) {
     new (memory) Unk63CD78;
+    return memory;
+}
+
+void* LayoutFactory::FUN_006015ec(void* memory, void* arg) {
+    new (memory) Unk63C470;
     return memory;
 }
 
@@ -188,6 +237,11 @@ void* LayoutFactory::FUN_00601604(void* memory, void* arg) {
 
 void* LayoutFactory::FUN_0060161c(void* memory, void* arg) {
     new (memory) Unk63C4D8;
+    return memory;
+}
+
+void* LayoutFactory::FUN_00601634(void* memory, void* arg) {
+    new (memory) Unk63C508;
     return memory;
 }
 
@@ -206,6 +260,11 @@ void* LayoutFactory::FUN_0060167c(void* memory, void* arg) {
     return memory;
 }
 
+void* LayoutFactory::FUN_00601694(void* memory, void* arg) {
+    new (memory) Unk63CDBC;
+    return memory;
+}
+
 void* LayoutFactory::FUN_006016ac(void* memory, void* arg) {
     new (memory) Unk63C5F4;
     return memory;
@@ -216,7 +275,32 @@ void* LayoutFactory::FUN_006016c4(void* memory, void* arg) {
     return memory;
 }
 
+void* LayoutFactory::FUN_006016dc(void* memory, void* arg) {
+    new (memory) Unk63C1F8;
+    return memory;
+}
+
+void* LayoutFactory::FUN_0060170c(void* memory, void* arg) {
+    new (memory) Unk63C6A4;
+    return memory;
+}
+
+void* LayoutFactory::FUN_00601724(void* memory, void* arg) {
+    new (memory) Unk63C6D8;
+    return memory;
+}
+
+void* LayoutFactory::FUN_0060173c(void* memory, void* arg) {
+    new (memory) Unk63C70C;
+    return memory;
+}
+
 void* LayoutFactory::FUN_00601754(void* memory, void* arg) {
     new (memory) Unk63C740;
+    return memory;
+}
+
+void* LayoutFactory::FUN_0060176c(void* memory, void* arg) {
+    new (memory) Unk63C770;
     return memory;
 }

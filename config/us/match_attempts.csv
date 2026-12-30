@@ -16093,3 +16093,51 @@ run,address,name,outcome,words_off,reason
 113,0045dce8,EnRecepgirl_Init,match,0,"mm's, the skeleton made from the object's archive; in src/game/actors/En_Recepgirl/z_en_recepgirl.cpp"
 113,0061c1bc,FUN_0061c1bc,match,0,retry (the table's row was split): sets or clears bit 4 of the camera's flags; in src/game/unsorted/camera_flag_144.cpp
 113,0061c1e0,FUN_0061c1e0,match,0,sets or clears bit 5 of the camera's flags; in src/game/unsorted/camera_flag_144.cpp
+113,005f9a94,Unk63C5E4::Unk63C5E4,match,0,the constructor of a cell of the class at vtable 0x63C5F4; in src/game/grezzo/class_0063c5f4.cpp
+113,0038703c,func_8095B6C8,match,0,mm's; in src/game/actors/En_Owl/z_en_owl.cpp
+113,003870c4,FUN_003870c4,near_miss,14,mm's func_8095B2F8 with func_8095B06C inlined; 3 forms. Left: the order of s0 to s3 in the inlined helper (0x3870CC) and of the load of 18.0f (0x387100); not placed
+113,002f075c,FUN_002f075c,near_miss,32,"mm's EnOwl_OverrideLimbDraw on the limb's matrix; 4 forms. The game tests actionFlags & 8 before the limb; left: the two eyebrows' cases (0x2F081C, 0x2F085C); not placed"
+113,00457410,FUN_00457410,near_miss,2,mm's func_8095D074 on a model; 3 forms. The game loads the 0 before the 1.0f of the first color call (0x4574B4); not placed
+113,005f30b0,Unk63C198::Unk63C198,match,0,retry (its class is declared in full): the constructor; in src/game/grezzo/class_0063c198.cpp
+113,005fa500,Unk63C6A4::Unk63C6A4,match,0,retry (its class is declared in full): the constructor; in src/game/grezzo/class_0063c6a4.cpp
+113,005fcdd4,Unk63C770::Unk63C770,match,0,retry (its class is declared in full): the constructor; in src/game/grezzo/class_0063c770.cpp
+113,005f31e8,Unk63C1C8::Unk63C1C8,match,0,"the constructor, now C++; moved to src/game/grezzo/class_0063c1c8.cpp"
+113,005f3310,Unk63C1F8::Unk63C1F8,match,0,"the constructor, now C++; moved to src/game/grezzo/class_0063c1f8.cpp"
+113,005f3c90,Unk63C258::Unk63C258,match,0,"the constructor, now C++; moved to src/game/grezzo/class_0063c258.cpp"
+113,005f567c,Unk63C328::Unk63C328,match,0,"the constructor, now C++; moved to src/game/grezzo/class_0063c328.cpp"
+113,005f6c80,Unk63C3F0::Unk63C3F0,match,0,"the constructor, now C++; moved to src/game/grezzo/class_0063c3f0.cpp"
+113,005f82b4,Unk63C470::Unk63C470,match,0,"the constructor, now C++; moved to src/game/grezzo/class_0063c470.cpp"
+113,005f874c,Unk63C508::Unk63C508,match,0,"the constructor, now C++; moved to src/game/grezzo/class_0063c508.cpp"
+113,005fb2e0,Unk63C70C::Unk63C70C,match,0,"the constructor, now C++; moved to src/game/grezzo/class_0063c70c.cpp"
+113,00603348,Unk63CDBC::Unk63CDBC,match,0,"the constructor, now C++; moved to src/game/grezzo/class_0063cdbc.cpp"
+113,005fb1c4,Unk63C6D8::Unk63C6D8,match,0,"the constructor, now C++; moved to src/game/grezzo/class_0063c6a4.cpp"
+113,006024d8,Unk63CCAC::Unk63CCAC,match,0,"the constructor, now C++; moved to src/game/grezzo/class_0063ccac.cpp"
+113,006013d4,LayoutFactory::FUN_006013d4,match,0,retry (its class has a C++ constructor): makes the class at vtable 0x63C198; in src/game/grezzo/layout_factory.cpp
+113,00601434,LayoutFactory::FUN_00601434,match,0,retry (its class has a C++ constructor): makes the class at vtable 0x63C1C8; in src/game/grezzo/layout_factory.cpp
+113,00601480,LayoutFactory::FUN_00601480,match,0,retry (its class has a C++ constructor): makes the class at vtable 0x63CCAC; in src/game/grezzo/layout_factory.cpp
+113,006014b0,LayoutFactory::FUN_006014b0,match,0,retry (its class has a C++ constructor): makes the class at vtable 0x63C258; in src/game/grezzo/layout_factory.cpp
+113,00601510,LayoutFactory::FUN_00601510,match,0,retry (its class has a C++ constructor): makes the class at vtable 0x63C328; in src/game/grezzo/layout_factory.cpp
+113,006015a4,LayoutFactory::FUN_006015a4,match,0,retry (its class has a C++ constructor): makes the class at vtable 0x63C3F0; in src/game/grezzo/layout_factory.cpp
+113,006015ec,LayoutFactory::FUN_006015ec,match,0,retry (its class has a C++ constructor): makes the class at vtable 0x63C470; in src/game/grezzo/layout_factory.cpp
+113,00601634,LayoutFactory::FUN_00601634,match,0,retry (its class has a C++ constructor): makes the class at vtable 0x63C508; in src/game/grezzo/layout_factory.cpp
+113,00601694,LayoutFactory::FUN_00601694,match,0,retry (its class has a C++ constructor): makes the class at vtable 0x63CDBC; in src/game/grezzo/layout_factory.cpp
+113,006016dc,LayoutFactory::FUN_006016dc,match,0,retry (its class has a C++ constructor): makes the class at vtable 0x63C1F8; in src/game/grezzo/layout_factory.cpp
+113,0060170c,LayoutFactory::FUN_0060170c,match,0,retry (its class has a C++ constructor): makes the class at vtable 0x63C6A4; in src/game/grezzo/layout_factory.cpp
+113,00601724,LayoutFactory::FUN_00601724,match,0,retry (its class has a C++ constructor): makes the class at vtable 0x63C6D8; in src/game/grezzo/layout_factory.cpp
+113,0060173c,LayoutFactory::FUN_0060173c,match,0,retry (its class has a C++ constructor): makes the class at vtable 0x63C70C; in src/game/grezzo/layout_factory.cpp
+113,0060176c,LayoutFactory::FUN_0060176c,match,0,retry (its class has a C++ constructor): makes the class at vtable 0x63C770; in src/game/grezzo/layout_factory.cpp
+113,005f9df4,FUN_005f9df4,near_miss,9,"retry (its class is declared in full): the constructor of the class at vtable 0x63C674; the game clears the pair at 0x190 with one stm, armcc with two str here (0x5F9DF4); no more forms to try; not placed"
+113,003b5504,func_80ADBAB8,match,0,"mm's, its frame counts for 30 a second; in src/game/actors/En_Sellnuts/z_en_sellnuts_10.cpp"
+113,002ba6dc,func_80ADCD3C,match,0,"mm's, with gravity set before the flags as the game does (0x2BA738, 0x2BA744); in src/game/actors/En_Sellnuts/z_en_sellnuts_10.cpp"
+113,002b2968,func_80B76C38,match,0,mm's; in src/game/actors/En_Tru_Mt/z_en_tru_mt.cpp
+113,002d6c64,func_80B76BB8,match,0,mm's; moved to src/game/actors/En_Tru_Mt/z_en_tru_mt.cpp
+113,00260fb8,FUN_00260fb8,match,0,mm's EnSsh_Drop; in src/game/actors/En_Ssh/z_en_ssh.cpp
+113,005925f0,FUN_005925f0,match,0,mm's EnSsh_Return; in src/game/actors/En_Ssh/z_en_ssh.cpp
+113,003808c8,FUN_003808c8,match,0,mm's EnBigslime_SetDynamicVtxThrowPlayer without its loop over the vertices; in src/game/actors/En_Bigslime/z_en_bigslime_6.cpp
+113,003e92d0,FUN_003e92d0,match,0,mm's EnIk_SingleHorizontalAttack; in src/game/actors/En_Ik/z_en_ik_3.cpp
+113,003ed39c,FUN_003ed39c,match,0,retry (mm's func_8088C804 is known from 0x3337F8): mm's func_8088C920; in src/game/actors/En_Elf/z_en_elf_5.cpp
+113,00412090,FUN_00412090,near_miss,3,"retry (mm's func_8088C804 is known from 0x3337F8): mm's func_8088C858. The two x of func_8088C804 are in each other's registers (0x4120B4); it matches only with the differences in locals, which nothing in the game shows; NON_MATCHING in src/game/actors/En_Elf/z_en_elf_5.cpp"
+113,003337f8,FUN_003337f8,near_miss,7,"mm's func_8088CC48; 3 forms. The values of func_8088C804 are in other registers of s1 to s3 (0x333894); it matches only with the differences in locals, which nothing in the game shows; NON_MATCHING in src/game/actors/En_Elf/z_en_elf_5.cpp"
+113,002dcf8c,FUN_002dcf8c,near_miss,7,mm's EnFsn_DeterminePrice; 3 forms. The price's address and value are in each other's registers (0x2DD008 to 0x2DD024); not placed
+113,002b42b4,FUN_002b42b4,near_miss,8,"the line test of mm's func_8088ACE0 as a function, with MM3D's checks of the actor it hits; 3 forms. The compiler keeps the store of 2 of the first branch, the game that of the material's (0x2B43BC, 0x2B43D4); not placed"
+113,0024f320,FUN_0024f320,match,0,mm's EnPoSisters_Investigating; in src/game/actors/En_Po_Sisters/z_en_po_sisters.cpp

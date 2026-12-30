@@ -1,7 +1,7 @@
 /* armcc 5.04 b82. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Takaraya/z_en_takaraya.c.
- * EnTakaraya_Destroy, in its own unit so the statics in the other units stay inlined. `this` is `self`.
+ * EnTakaraya_Destroy is kept out of the other units so the statics there stay inlined. `this` is `self`.
  * After the week-event clear it frees the skeleton and tails into FUN_001fdb54.
  * FUN_003c2d50 (0x3C2D50) and FUN_003c2e1c (0x3C2E1C) are mm's EnTakaraya_OverrideLimbDraw and
  * EnTakaraya_TransformLimbDraw. MM3D's: they turn the limb's matrix, where mm adds to rot->x and turns the current

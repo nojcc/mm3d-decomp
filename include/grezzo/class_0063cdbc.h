@@ -7,6 +7,7 @@
 #include "grezzo/class_0063cc30.h"
 
 struct Unk63CDBC : Unk63CAA0 {
+    Unk63CDBC();                      // 0x603348
     virtual ~Unk63CDBC();             // [0] 0x603360, [1] 0 (--vfe removed the deleting one)
     virtual void vfunc_08(Vec3f v);   // [2] 0x603224
     virtual void vfunc_1C(void* arg); // [7] 0x603244

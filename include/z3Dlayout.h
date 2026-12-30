@@ -713,34 +713,48 @@ struct LayoutFactory {
     virtual void vfunc_08(UiLayout* layout);                                  // [2] 0x6012BC
     virtual ~LayoutFactory();                                                 // [3] 0x126480
 
-    // 26 of the table's 45 create functions, with the layouts that name them (without Joker.Main.).
+    // 40 of the table's 45 create functions, with the layouts that name them (without Joker.Main.).
     void* FUN_006012d4(void* memory, void* arg); // 0x6012D4: EdgeText
     void* FUN_006012fc(void* memory, void* arg); // 0x6012FC: Joker.Throbber
     void* FUN_00601324(void* memory, void* arg); // 0x601324: Play.HintMovie.HintUpdateIcon
     void* FUN_0060134c(void* memory, void* arg); // 0x60134C: Telop
     void* FUN_006013a4(void* memory, void* arg); // 0x6013A4: Button
     void* FUN_006013bc(void* memory, void* arg); // 0x6013BC: Play.SubMenu.MenuMapDungeon
+    void* FUN_006013d4(void* memory, void* arg); // 0x6013D4: Play.Hud
     void* FUN_00601404(void* memory, void* arg); // 0x601404: ItemIcon
     // 0x60141C: FileSelect.FileSelect, Play.SubMenu.Menu{Item,Mask,Photo}Presen
     void* FUN_0060141c(void* memory, void* arg);
+    void* FUN_00601434(void* memory, void* arg); // 0x601434: FileSelect.FilePlate
     void* FUN_0060144c(void* memory, void* arg); // 0x60144C: Pictogram
+    void* FUN_00601480(void* memory, void* arg); // 0x601480: Joker.LocalizedLayout
     void* FUN_00601498(void* memory, void* arg); // 0x601498: Play.HintMovie.CursorHintMenu
+    void* FUN_006014b0(void* memory, void* arg); // 0x6014B0: Play.SubMenu.UpWorldMapHud
     void* FUN_006014c8(void* memory, void* arg); // 0x6014C8: Play.NumAll, NumAll
     void* FUN_006014e0(void* memory, void* arg); // 0x6014E0: Play.SubMenu.QuestPlate
     void* FUN_006014f8(void* memory, void* arg); // 0x6014F8: Play.SubMenu.LapTimeSong
+    void* FUN_00601510(void* memory, void* arg); // 0x601510: Play.Ocarina.MenuOcarina
     void* FUN_00601528(void* memory, void* arg); // 0x601528: Play.SubMenu.TextNew
     void* FUN_00601540(void* memory, void* arg); // 0x601540: OcarinaNote
     void* FUN_00601574(void* memory, void* arg); // 0x601574: Play.Perfect.Perfect
     void* FUN_0060158c(void* memory, void* arg); // 0x60158C: Play.SubMenu.MenuSchedule
+    void* FUN_006015a4(void* memory, void* arg); // 0x6015A4: Play.SubMenu.UpCollect
     void* FUN_006015bc(void* memory, void* arg); // 0x6015BC: Play.SubMenu.ChrIconButton
+    void* FUN_006015ec(void* memory, void* arg); // 0x6015EC: Play.Ocarina.MenuMusicList
     void* FUN_00601604(void* memory, void* arg); // 0x601604: Play.SubMenu.MenuQuestlist
     void* FUN_0060161c(void* memory, void* arg); // 0x60161C: Play.SubMenu.ScrollBar
+    void* FUN_00601634(void* memory, void* arg); // 0x601634: Play.SubMenu.UpCommonBG
     void* FUN_0060164c(void* memory, void* arg); // 0x60164C: Play.ChatAlert
     void* FUN_00601664(void* memory, void* arg); // 0x601664: Play.Countdown.countdown
     void* FUN_0060167c(void* memory, void* arg); // 0x60167C: SubMenuTitle
+    void* FUN_00601694(void* memory, void* arg); // 0x601694: Play.ItemIconButton, Play.SubMenu.EventIconButton
     void* FUN_006016ac(void* memory, void* arg); // 0x6016AC: Play.HintMovie.MenuHintMovieHint
     void* FUN_006016c4(void* memory, void* arg); // 0x6016C4: Play.SubMenu.ScheCharUp.ScheBaseUp
+    void* FUN_006016dc(void* memory, void* arg); // 0x6016DC: Play.BackGround
+    void* FUN_0060170c(void* memory, void* arg); // 0x60170C: Play.AActionIcon
+    void* FUN_00601724(void* memory, void* arg); // 0x601724: Play.BActionIcon
+    void* FUN_0060173c(void* memory, void* arg); // 0x60173C: Play.SubMenu.QuestCategoryPlate
     void* FUN_00601754(void* memory, void* arg); // 0x601754: Play.SubMenu.UpWorldMapBillBoardData
+    void* FUN_0060176c(void* memory, void* arg); // 0x60176C: Play.SubMenu.ScheChar{Up.ScheChr,Bottom.ScheChrBottom}
 
     /* 0x04 */ const LayoutClass* unk_4;
     /* 0x08 */ u32 unk_8;

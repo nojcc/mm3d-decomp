@@ -5,7 +5,12 @@
  * other animation first.
  * FUN_0056b5e0 is mm's EnIk_Idle, with EnIk_SetupWalk inlined: unk_E84 is stored before the action (0x56B700,
  * 0x56B708). MM3D's: it starts the music through FUN_0043f6b4 (0x56B650), sets three flags (0x56B654), makes the hit's
- * effects (0x56B6C0, 0x56B6D0) and resets the play speed (0x56B6DC); invincibilityFrames is 18 (0x56B65C; mm's 12). */
+ * effects (0x56B6C0, 0x56B6D0) and resets the play speed (0x56B6DC); invincibilityFrames is 18 (0x56B65C; mm's 12).
+ * FUN_003e92d0 (0x3E92D0) is mm's EnIk_SingleHorizontalAttack, with EnIk_SetupEndHorizontalAttack inlined. MM3D's: the
+ * swing's sound is at frame 18 (0x3E92E4; mm: 13), with a step of 2 / 3 (0x3E92DC), the axe hits from frame 18 to 23
+ * (0x3E9314, 0x3E932C; mm: 12 to 20), FUN_004d19ec reads the frame, and the last frame is that of the animation it
+ * starts, 4
+ * (0x3E9374; mm: gIronKnuckleHorizontalAttackAnim's). */
 #include "global.h"
 #include "game/actors/En_Ik/z_en_ik.h"
 
@@ -58,6 +63,29 @@ void EnIk_TakeOutAxe(EnIk* self, PlayState* play) {
 void FUN_00444140(EnIk* self, PlayState* play) {
     if (SkelAnime_Update(&self->skelAnime)) {
         EnIk_CheckActions(self, play);
+    }
+}
+
+static void EnIk_SetupEndHorizontalAttack(EnIk* self) {
+    FUN_0046bf8c(&self->skelAnime, 4, (self->drawArmorFlags) ? 2.0f : 1.0f, 0.0f, FUN_00240c08(&self->skelAnime, 4),
+                 ANIMMODE_ONCE_INTERP, -4.0f);
+    self->actionFunc = FUN_00444140;
+}
+
+void FUN_003e92d0(EnIk* self, PlayState* play) {
+    self->timer++;
+    if (FUN_0022dc60(&self->skelAnime, 18.0f, 2.0f / 3.0f)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_IRONNACK_SWING_AXE);
+    }
+    if ((FUN_004d19ec(&self->skelAnime) > 18.0f) && (FUN_004d19ec(&self->skelAnime) < 23.0f)) {
+        self->colliderQuad.base.atFlags |= AT_ON;
+    } else {
+        self->colliderQuad.base.atFlags &= ~AT_ON;
+    }
+    self->actor.shape.rot.y += self->actor.world.rot.z;
+    self->actor.world.rot.y = self->actor.shape.rot.y;
+    if (SkelAnime_Update(&self->skelAnime)) {
+        EnIk_SetupEndHorizontalAttack(self);
     }
 }
 }

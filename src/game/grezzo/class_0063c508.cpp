@@ -5,6 +5,9 @@
 #include "grezzo/class_0063c508.h"
 #include "grezzo/class_0063ceb8.h"
 
+Unk63C508::Unk63C508() {
+}
+
 Unk63C508::~Unk63C508() {
 }
 

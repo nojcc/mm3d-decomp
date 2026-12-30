@@ -5,7 +5,10 @@
  * reads the choice with Message_GetChoiceIndex where mm reads play->msgCtx.choiceIndex. func_8095AE00 is mm's body.
  * func_8095B1E4: 0x2AEA10 (mm's func_8095B254) passes it as the next action. The speed limit is 4.0f (mm's 6.0f) and
  * the step 2.0f / 3.0f (mm's 1.0f). func_8095B254 has the same limit and step (0x2AEA1C, 0x2AEA2C), unk_3EA is 9 (mm's
- * 6, 0x2AEA68), and gOwlFlyAnim is animation 1. */
+ * 6, 0x2AEA68), and gOwlFlyAnim is animation 1.
+ * func_8095B6C8 (0x38703C): gOwlUnfoldWingsAnim is animation 3 (0x38705C), and its last frame is asked of the skeleton
+ * (0x387060). FUN_003c1a0c, FUN_00315ddc, FUN_004e0434 and FUN_00418984 are where mm has func_8095C484, func_8095B650,
+ * func_8095B158 and func_8095B480. */
 #include "game/actors/En_Owl/z_en_owl.h"
 
 extern "C" {
@@ -57,5 +60,15 @@ void func_8095B254(EnOwl* self, PlayState* play) {
     }
 
     FUN_004e0434(self);
+}
+
+void func_8095B6C8(EnOwl* self, PlayState* play) {
+    if (self->actionFlags & 1) {
+        FUN_0046bf8c(self->curSkelAnime, 3, -1.0f, FUN_00240c08(self->curSkelAnime, 3), 0.0f, ANIMMODE_ONCE, 0.0f);
+        self->unk_414 = FUN_003c1a0c;
+        self->actionFunc = FUN_00315ddc;
+    }
+    FUN_004e0434(self);
+    FUN_00418984(self, play);
 }
 }

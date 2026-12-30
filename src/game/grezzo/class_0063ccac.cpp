@@ -4,5 +4,13 @@
  * vtable; --vfe removed the deleting destructor and slot 3 (symbols/vtable_zeros.csv). */
 #include "grezzo/class_0063ccac.h"
 
+Unk63CCAC::Unk63CCAC() {
+    s32 i;
+
+    for (i = 0; i < 14; i++) {
+        widgets[i] = NULL;
+    }
+}
+
 Unk63CCAC::~Unk63CCAC() {
 }

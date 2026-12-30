@@ -4,6 +4,9 @@
  * vtable; --vfe removed the deleting destructor (symbols/vtable_zeros.csv). */
 #include "grezzo/class_0063c470.h"
 
+Unk63C470::Unk63C470() {
+}
+
 void Unk63C470::vfunc_28(s32 arg) {
     UiWidget_SetMessage(this, widget, arg, 0, 1, 0, 0);
 }

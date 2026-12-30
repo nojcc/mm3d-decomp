@@ -6,6 +6,7 @@
 #include "grezzo/class_0063c814.h"
 
 struct Unk63C198 : Unk63C814 {
+    Unk63C198();                      // 0x5F30B0
     virtual ~Unk63C198();             // [0] 0x5F3114, [1] 0 (--vfe removed the deleting one)
     virtual void vfunc_08(Vec3f v);   // [2] 0x5F2968
     virtual void vfunc_0C();          // [3] 0: --vfe removed it
@@ -34,7 +35,11 @@ struct Unk63C198 : Unk63C814 {
     /* 0x1A4 */ void* eventTimer;
     /* 0x1A8 */ void* aActionIcon;
     /* 0x1AC */ void* bActionIcon;
-    /* 0x1B0 */ char unk_1B0[0x14];
+    /* 0x1B0 */ UiLayout* countdownLayout; // these four are named as in PlayHud
+    /* 0x1B4 */ u16 countdownArchiveId;    // 0xFFFF when not loaded
+    /* 0x1B8 */ UiLayout* perfectLayout;
+    /* 0x1BC */ u16 perfectArchiveId;
+    /* 0x1BE */ char unk_1BE[0x6];
     /* 0x1C4 */ UiAnimPlayer* players[17];
     /* 0x208 */ UiWidget* lastTimerGroup;
     /* 0x20C */ UiWidget* gameTimerGroup;

@@ -5,6 +5,9 @@
 #include "grezzo/class_0063c3f0.h"
 #include "grezzo/layout_names.h"
 
+Unk63C3F0::Unk63C3F0() {
+}
+
 Unk63C3F0::~Unk63C3F0() {
 }
 

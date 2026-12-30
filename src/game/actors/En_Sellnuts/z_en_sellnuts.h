@@ -77,7 +77,10 @@ extern u16 D_00682D58[]; // 0x00682D58
 extern u16 D_00682D5E[]; // 0x00682D5E
 extern u16 D_00682D6A[]; // 0x00682D6A
 
-void FUN_003b5504(EnSellnuts* self, PlayState* play);  // 0x3B5504
+void func_80ADBAB8(EnSellnuts* self, PlayState* play); // 0x3B5504
+void func_80ADBBEC(EnSellnuts* self, PlayState* play); // 0x3B5368
+void func_80ADCC04(EnSellnuts* self, PlayState* play); // 0x2ECD50
+void func_80ADCD3C(EnSellnuts* self, PlayState* play); // 0x2BA6DC
 void func_80ADB254(EnSellnuts* self, PlayState* play); // 0x2BAA30
 void FUN_002ec758(EnSellnuts* self, PlayState* play);  // 0x2EC758, where mm sets func_80ADB4F4
 void func_80ADBD64(EnSellnuts* self, PlayState* play); // 0x3B53EC

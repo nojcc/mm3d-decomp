@@ -30,6 +30,26 @@ typedef enum EnTruMtAnimation {
     /* 0x11 */ KOUME_MT_ANIM_MAX = 0x11
 } EnTruMtAnimation;
 
+struct EnTruMt;
+
+typedef void (*EnTruMtActionFunc)(struct EnTruMt*, PlayState*);
+
+typedef struct EnTruMt {
+    /* 0x000 */ Actor actor;
+    /* 0x1F8 */ EnTruMtActionFunc actionFunc;
+    /* 0x1FC */ char unk_1FC[0xDB8];
+    /* 0xFB4 */ Path* path;  // 0x52A358
+    /* 0xFB8 */ s32 unk_36C; // mm's name (0x52A364)
+    /* 0xFBC */ char unk_FBC[0x18];
+    /* 0xFD4 */ s16 unk_388;   // mm's name
+    /* 0xFD6 */ s16 unk_38A;   // mm's name
+    /* 0xFD8 */ s16 unk_38C;   // mm's name
+    /* 0xFDA */ Vec3s unk_38E; // mm's name
+} EnTruMt;
+
+void func_80B76BB8(EnTruMt* self, PlayState* play); // 0x2D6C64
+void func_80B76C38(EnTruMt* self, PlayState* play); // 0x2B2968
+
 // mm's sAnimationInfo. Not from C yet.
 extern AnimationInfoS sEnTruMtAnimationInfo[KOUME_MT_ANIM_MAX]; // 0x00686A18
 

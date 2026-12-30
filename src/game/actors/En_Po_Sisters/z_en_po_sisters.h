@@ -29,6 +29,7 @@ typedef struct EnPoSisters {
         s16 megSurroundTimer;
         s16 fleeTimer;
         s16 spinTimer;
+        s16 spinupTimer;
     };
     /* 0x290 */ union {
         s16 invisibleTimer;
@@ -63,6 +64,7 @@ void FUN_0024c268(EnPoSisters* self, PlayState* play);                        //
 void FUN_00275684(EnPoSisters* self, PlayState* play);                        // 0x275684: mm's SpinAttack
 void FUN_00379a28(EnPoSisters* self);                                         // 0x379A28: mm's SetupSpinAttack
 void FUN_002c315c(EnPoSisters* self);                                         // 0x2C315C: mm's SetupAimlessIdleFlying
+void FUN_00252660(EnPoSisters* self, PlayState* play);                        // 0x252660: mm's SpinUp
 void FUN_00379554(EnPoSisters* self, PlayState* play);                        // 0x379554: mm's SetupSpinBackToVisible
 void EnPoSisters_PoeSpawn(EnPoSisters* self, PlayState* play);                // 0x2540A4
 void FUN_00414658(EnPoSisters* self, PlayState* play);                        // 0x414658: mm's MegCloneVanish

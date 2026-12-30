@@ -6,7 +6,8 @@
  * face animations with SkelAnime_SetFaceAnimations (0x45DDAC) where mm converts its eye textures' addresses; the
  * animation is read with FUN_00610858 (mm reads skelAnime.animation) and changed by index with FUN_00515538 (mm's
  * Animation_MorphToPlayOnce). EnRecepgirl_Wait faces the player within 0x3200 (mm 0x2000) and offers talk at 90
- * (mm 60). EnRecepgirl_Talk, which calls EnRecepgirl_SetupWait out of line, is in z_en_recepgirl_2.cpp. */
+ * (mm 60), and updates the skeleton with FUN_004cfab0 (0x5701CC, mm: SkelAnime_Update). EnRecepgirl_Talk, which calls
+ * EnRecepgirl_SetupWait out of line, is in z_en_recepgirl_2.cpp. */
 #include "game/actors/En_Recepgirl/z_en_recepgirl.h"
 
 extern "C" {

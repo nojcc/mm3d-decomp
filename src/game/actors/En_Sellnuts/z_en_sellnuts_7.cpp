@@ -25,7 +25,7 @@ void FUN_0040cc58(EnSellnuts* self, PlayState* play) {
                 player->actor.textId = D_00682D5E[self->unk_33A];
                 self->unk_340 = player->actor.textId;
                 player->exchangeItemAction = itemAction;
-                self->actionFunc = FUN_003b5504;
+                self->actionFunc = func_80ADBAB8;
             } else {
                 player->actor.textId = D_00682D58[self->unk_33A];
                 self->unk_340 = player->actor.textId;

@@ -68,7 +68,8 @@ typedef struct EnElf {
     /* 0x5DA */ char unk_5DA[0x2];
     /* 0x5DC */ f32 unk_250;
     /* 0x5E0 */ f32 unk_254;
-    /* 0x5E4 */ char unk_5E4[0x4];
+    /* 0x5E4 */ s16 unk_258;
+    /* 0x5E6 */ char unk_5E6[0x2];
     /* 0x5E8 */ s16 unk_25C;
     /* 0x5EA */ s16 disappearTimer;
     /* 0x5EC */ s16 collectibleFlag;
@@ -80,6 +81,10 @@ typedef struct EnElf {
     /* 0x5F8 */ EnElfActionFunc actionFunc;
 } EnElf; // size = 0x5FC (at least)
 
+static inline void EnElf_SetupAction(EnElf* self, EnElfActionFunc actionFunc) {
+    self->actionFunc = actionFunc;
+}
+
 // The object at 0x7891D8, as far as EnElf_Init uses it.
 typedef struct Unk7891D8 {
     /* 0x00 */ char unk_00[0xEA];
@@ -89,22 +94,23 @@ typedef struct Unk7891D8 {
 extern Unk7891D8 D_007891D8;
 
 void EnElf_Init(Actor* thisx, PlayState* play);
-void FUN_00285840(EnElf* self, PlayState* play);                   // 0x285840: an action, type 0's
-void FUN_002864f4(EnElf* self, PlayState* play);                   // 0x2864F4: an action, type 3's
-void FUN_002ac780(EnElf* self, PlayState* play);                   // 0x2AC780: an action, type 1's
-void FUN_003337f8(EnElf* self, PlayState* play);                   // 0x3337F8: mm's func_8088CC48 at EnElf_Init's calls
-void FUN_00343714(EnElf* self, PlayState* play);                   // 0x343714: an action, type 5's
-void FUN_003de148(EnElf* self, PlayState* play);                   // 0x3DE148: mm's func_8088D504
-void FUN_003ed39c(EnElf* self, PlayState* play);                   // 0x3ED39C: mm's func_8088C920
-void FUN_0040e4cc(EnElf* self, PlayState* play);                   // 0x40E4CC: mm's func_8088D3EC
-void FUN_00412090(EnElf* self, PlayState* play);                   // 0x412090: mm's func_8088C858
-void FUN_0043d6e4(EnElf* self, PlayState* play);                   // 0x43D6E4: mm's func_8088D470
-void FUN_0047b16c(Actor* thisx, PlayState* play);                  // 0x47B16C: type 0's update
-void FUN_0049c7ec(EnElf* self, s32 arg1);                          // 0x49C7EC: mm's func_8088C51C at EnElf_Init's calls
-void FUN_00580ac4(EnElf* self, PlayState* play);                   // 0x580AC4: an action, type 4's
-void func_8088C9CC(EnElf* self, PlayState* play);                  // 0x411328
-void func_8088D660(EnElf* self, Vec3f* targetPos, f32 arg2);       // 0x2F199C
-void func_8088D7F8(EnElf* self, Vec3f* targetPos);                 // 0x331D10
+void FUN_00285840(EnElf* self, PlayState* play);             // 0x285840: an action, type 0's
+void FUN_002864f4(EnElf* self, PlayState* play);             // 0x2864F4: an action, type 3's
+void FUN_002ac780(EnElf* self, PlayState* play);             // 0x2AC780: an action, type 1's
+void FUN_002cea54(EnElf* self, PlayState* play);             // 0x2CEA54: the action set where mm sets func_8088DD34
+void FUN_003337f8(EnElf* self, PlayState* play);             // 0x3337F8: mm's func_8088CC48 at EnElf_Init's calls
+void FUN_00343714(EnElf* self, PlayState* play);             // 0x343714: an action, type 5's
+void FUN_003de148(EnElf* self, PlayState* play);             // 0x3DE148: mm's func_8088D504
+void FUN_003ed39c(EnElf* self, PlayState* play);             // 0x3ED39C: mm's func_8088C920
+void FUN_0040e4cc(EnElf* self, PlayState* play);             // 0x40E4CC: mm's func_8088D3EC
+void FUN_00412090(EnElf* self, PlayState* play);             // 0x412090: mm's func_8088C858
+void FUN_0043d6e4(EnElf* self, PlayState* play);             // 0x43D6E4: mm's func_8088D470
+void FUN_0047b16c(Actor* thisx, PlayState* play);            // 0x47B16C: type 0's update
+void FUN_0049c7ec(EnElf* self, s32 arg1);                    // 0x49C7EC: mm's func_8088C51C at EnElf_Init's calls
+void FUN_00580ac4(EnElf* self, PlayState* play);             // 0x580AC4: an action, type 4's
+void func_8088C9CC(EnElf* self, PlayState* play);            // 0x411328
+void func_8088D660(EnElf* self, Vec3f* targetPos, f32 arg2); // 0x2F199C
+void func_8088D7F8(EnElf* self, Vec3f* targetPos);           // 0x331D10
 void func_8088F5F4(EnElf* self, PlayState* play, s32 sparkleLife); // 0x3F9320
 
 #ifdef __cplusplus

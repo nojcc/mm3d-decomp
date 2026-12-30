@@ -56,6 +56,7 @@ void EnIk_SetupWalk(EnIk* self);                          // 0x30CBF8
 void EnIk_TakeOutAxe(EnIk* self, PlayState* play);        // 0x46C9E0
 void EnIk_VerticalAttack(EnIk* self, PlayState* play);    // 0x3BC1AC
 void FUN_00444140(EnIk* self, PlayState* play);           // 0x444140: mm's EnIk_EndHorizontalAttack
+void FUN_003e92d0(EnIk* self, PlayState* play);           // 0x3E92D0
 s32 FUN_00333f3c(EnIk* self);                             // 0x333F3C: mm's EnIk_ChooseAttack
 void EnIk_RunTowardsPlayer(EnIk* self, PlayState* play);  // 0x53FDAC
 void EnIk_WalkTowardsPlayer(EnIk* self, PlayState* play); // 0x57389C

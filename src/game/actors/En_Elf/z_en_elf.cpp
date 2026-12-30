@@ -43,10 +43,6 @@ static inline void EnElf_InitSkelAnime(Unk63A3B8* skelAnime, PlayState* play, Ac
     skelAnime->vfunc_0C(play, actor, cmbIndex, animation, jointTable, morphTable, limbCount);
 }
 
-static inline void EnElf_SetupAction(EnElf* self, EnElfActionFunc actionFunc) {
-    self->actionFunc = actionFunc;
-}
-
 static inline f32 func_8088CD3C(s32 colorFlag) {
     switch (colorFlag) {
         case 1:

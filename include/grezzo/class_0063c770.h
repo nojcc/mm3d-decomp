@@ -6,6 +6,7 @@
 #include "grezzo/class_0063c814.h"
 
 struct Unk63C770 : Unk63C814 {
+    Unk63C770();                    // 0x5FCDD4
     virtual ~Unk63C770();           // [0] 0x5FCE18, [1] 0 (--vfe removed the deleting one)
     virtual void vfunc_08(Vec3f v); // [2] 0x5FBF00
     virtual void vfunc_0C();        // [3] 0: --vfe removed it
@@ -13,7 +14,12 @@ struct Unk63C770 : Unk63C814 {
     virtual void vfunc_1C(void* arg);                                       // [7] 0x5FC0B4
     virtual void vfunc_20();                                                // [8] 0x5FBF78
 
-    /* 0x170 */ char unk_170[0x6];
+    /* 0x170 */ u8 unk_170;
+    /* 0x171 */ u8 unk_171;
+    /* 0x172 */ u8 unk_172;
+    /* 0x173 */ u8 unk_173;
+    /* 0x174 */ u8 unk_174;
+    /* 0x175 */ u8 unk_175;
     /* 0x176 */ u8 unk_176; // the frame FUN_005fbfcc gives the seal's icon
     /* 0x177 */ char unk_177[0x389];
     /* 0x500 */ void* unk_500;

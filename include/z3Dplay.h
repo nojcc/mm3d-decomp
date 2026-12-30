@@ -544,9 +544,9 @@ typedef struct PlayState {
     /* 0xCD6C */ u32 grassFragmentsFrame; // MM3D's: the next gameplayFrames FUN_00406344 allows three fragments at
     /* 0xCD70 */ s32 unk_CD70; // where MM3D keeps BgSinkaiKabe's file-level sCurrentPythonIndex, the next Deep Python's
     /* 0xCD74 */ char unk_CD74[0x8];
-    /* 0xCD7C */ s32 D_809C6100; // where MM3D keeps EnBomBowlMan's file-level D_809C6100
-    /* 0xCD80 */ s32 D_809C6104; // where MM3D keeps EnBomBowlMan's file-level D_809C6104
-    /* 0xCD84 */ char unk_CD84[0x1];
+    /* 0xCD7C */ s32 D_809C6100;               // where MM3D keeps EnBomBowlMan's file-level D_809C6100
+    /* 0xCD80 */ s32 D_809C6104;               // where MM3D keeps EnBomBowlMan's file-level D_809C6104
+    /* 0xCD84 */ u8 D_80ADD940;                // where MM3D keeps EnSellnuts's file-level D_80ADD940
     /* 0xCD85 */ u8 sIsAnyDogHeld;             // where MM3D keeps EnDg's file-level sIsAnyDogHeld
     /* 0xCD86 */ s16 sBremenMaskFollowerIndex; // mm's file-level variable of EnDg
     /* 0xCD88 */ char unk_CD88[0x4];

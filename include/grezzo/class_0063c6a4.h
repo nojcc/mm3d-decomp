@@ -6,6 +6,7 @@
 #include "grezzo/class_0063c814.h"
 
 struct Unk63C6A4 : Unk63C814 {
+    Unk63C6A4();                            // 0x5FA500
     virtual ~Unk63C6A4();                   // [0] 0x5FA544, [1] 0 (--vfe removed the deleting one)
     virtual void vfunc_08(Vec3f v);         // [2] 0x5F9E54
     virtual void vfunc_0C();                // [3] 0: --vfe removed it

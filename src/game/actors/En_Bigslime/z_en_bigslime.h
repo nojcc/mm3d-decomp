@@ -52,6 +52,7 @@ typedef struct EnBigslime {
         /* 0x0B1E */ s16 damageSpinTimer;
         /* 0x0B1E */ s16 jumpTimer;
         /* 0x0B1E */ s16 noticeTimer;
+        /* 0x0B1E */ s16 throwPlayerTimer;
         /* 0x0B1E */ s16 isInitJump;
         /* 0x0B1E */ s16 riseCounter;
     };
@@ -63,7 +64,7 @@ typedef struct EnBigslime {
     /* 0x0B2C */ s16 subCamYawGrabPlayer;
     /* 0x0B2E */ char unk_0B2E[0x4];
     /* 0x0B32 */ Vec3s gekkoRot;
-    /* 0x0B38 */ char unk_0B38[0xC];
+    /* 0x0B38 */ Vec3f gekkoPosOffset;
     /* 0x0B44 */ Vec3f gekkoProjectedPos;
     /* 0x0B50 */ Vec3f frozenPos;
     /* 0x0B5C */ Vec3f gekkoBodyPartsPos[GEKKO_BODYPART_MAX];
@@ -91,8 +92,9 @@ typedef struct EnBigslime {
 } EnBigslime;
 
 extern "C" {
-void FUN_00469940(EnBigslime* self);                  // 0x469940: where mm calls EnBigslime_SetTargetVtxToWideCone
-void FUN_0043cee0(EnBigslime* self);                  // 0x43CEE0: where mm calls EnBigslime_SetTargetVtxToThinCone
+void EnBigslime_CheckVtxWallBoundaries(EnBigslime* self); // 0x4ABC38
+void FUN_00469940(EnBigslime* self);                      // 0x469940: where mm calls EnBigslime_SetTargetVtxToWideCone
+void FUN_0043cee0(EnBigslime* self);                      // 0x43CEE0: where mm calls EnBigslime_SetTargetVtxToThinCone
 void FUN_0043d1d8(EnBigslime* self);                  // 0x43D1D8: where mm calls EnBigslime_SetTargetVtxToInverseCone
 void FUN_0055c84c(EnBigslime* self, PlayState* play); // 0x55C84C: mm's EnBigslime_SquishFlat
 void FUN_00522288(EnBigslime* self, PlayState* play); // 0x522288: mm's EnBigslime_Rise
@@ -103,6 +105,7 @@ void FUN_0037ca7c(EnBigslime* self);                                    // 0x37C
 void EnBigslime_ThrowMinislime(EnBigslime* self, PlayState* play);      // 0x3BCA4C
 void EnBigslime_CutsceneStartBattle(EnBigslime* self, PlayState* play); // 0x280678
 void FUN_00280734(EnBigslime* self, PlayState* play);           // 0x280734, mm's EnBigslime_CutsceneNoticePlayer
+void FUN_003808c8(EnBigslime* self, PlayState* play);           // 0x3808C8, mm's EnBigslime_SetDynamicVtxThrowPlayer
 void FUN_0033bdf8(EnBigslime* self, PlayState* play);           // 0x33BDF8: the intro cutscene's camera
 void FUN_004ae710(EnBigslime* self);                            // 0x4AE710, mm's EnBigslime_SetupCutscene
 void EnBigslime_DamageGekko(EnBigslime* self, PlayState* play); // 0x2798D8

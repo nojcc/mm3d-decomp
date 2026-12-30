@@ -350,6 +350,8 @@ extern "C" {
 #endif
 
 // The spawners (z_effect_soft_sprite_old_init.cpp), as far as other files call them.
+void EffectSsBlast_SpawnWhiteCustomScale(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale,
+                                         s16 scaleStep, s16 life);                                   // 0x451B10
 void EffectSsGRipple_Spawn(struct PlayState* play, Vec3f* pos, s16 radius, s16 radiusMax, s16 life); // 0x1F4CB4
 void EffectSsEnIce_Spawn(struct PlayState* play, Vec3f* pos, f32 scale, Vec3f* velocity, Vec3f* accel,
                          Color_RGBA8* primColor, Color_RGBA8* envColor, s32 life); // 0x49A5B4

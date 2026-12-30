@@ -15,6 +15,7 @@ typedef void (*EnSshActionFunc)(struct EnSsh*, PlayState*);
 
 #define SSH_ANIM_UP 1
 #define SSH_ANIM_WAIT 2
+#define SSH_ANIM_LAND 3
 #define SSH_ANIM_DROP 4
 
 typedef struct EnSsh {

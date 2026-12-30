@@ -286,13 +286,13 @@ typedef struct CommonData {
     /* 0x0368C */ int16_t magicFillTarget;
     /* 0x0368E */ int16_t magicToConsume;
     /* 0x03690 */ int16_t magicToAdd;
-    /* 0x03692 */ int16_t unk_03692;       // FUN_003be418 sets it to 320
-    /* 0x03694 */ uint16_t sunsSongState;  // SUNSSONG_*: the N64 game's gSaveContext.sunsSongState
-    /* 0x03696 */ uint16_t minigameStatus; // mm's gSaveContext.minigameStatus: 1 is active (func_808305BC)
-    /* 0x03698 */ uint16_t minigameScore;  // mm's gSaveContext.minigameScore
-    /* 0x0369A */ char unk_0369A[0x2];
-    /* 0x0369C */ int16_t powderKegTimer;     // mm's gSaveContext.powderKegTimer (EnBom_Init, EnBom_Destroy)
-    /* 0x0369E */ uint16_t nextCutsceneIndex; // the N64 game's gSaveContext.nextCutsceneIndex (DmTag)
+    /* 0x03692 */ int16_t unk_03692;            // FUN_003be418 sets it to 320
+    /* 0x03694 */ uint16_t sunsSongState;       // SUNSSONG_*: the N64 game's gSaveContext.sunsSongState
+    /* 0x03696 */ uint16_t minigameStatus;      // mm's gSaveContext.minigameStatus: 1 is active (func_808305BC)
+    /* 0x03698 */ uint16_t minigameScore;       // mm's gSaveContext.minigameScore
+    /* 0x0369A */ uint16_t minigameHiddenScore; // mm's gSaveContext.minigameHiddenScore (EnTruMt, 0x2B29CC)
+    /* 0x0369C */ int16_t powderKegTimer;       // mm's gSaveContext.powderKegTimer (EnBom_Init, EnBom_Destroy)
+    /* 0x0369E */ uint16_t nextCutsceneIndex;   // the N64 game's gSaveContext.nextCutsceneIndex (DmTag)
     /* 0x036A0 */ uint16_t unk_036A0;
     /* 0x036A2 */ uint16_t unk_036A2;           // EnTest4 writes it with save.time
     /* 0x036A4 */ uint8_t masksGivenOnMoon[27]; // mm's gSaveContext.masksGivenOnMoon, 3 bytes a child
@@ -384,6 +384,8 @@ typedef enum WeekEventRegHorseRaceState {
 #define HS_LOTTERY_GUESS 5
 #define HS_SHOOTING_GALLERY 6
 #define HS_GET_BOAT_ARCHERY_HIGH_SCORE() ((HIGH_SCORE(HS_BOAT_ARCHERY) & 0xFFFF0000) >> 0x10)
+#define HS_SET_BOAT_ARCHERY_HIGH_SCORE(score) \
+    (HIGH_SCORE(HS_BOAT_ARCHERY) = ((HIGH_SCORE(HS_BOAT_ARCHERY) & 0xFFFF) | ((u16)(score) << 0x10)))
 #define HS_GET_HORSE_BACK_BALLOON_TIME() ((s32)HIGH_SCORE(HS_HORSE_BACK_BALLOON))
 #define HS_GET_TOWN_SHOOTING_GALLERY_HIGH_SCORE() ((s32)(HIGH_SCORE(HS_SHOOTING_GALLERY) & 0xFFFF))
 // MM3D masks the score (0x413508) where mm casts it to u16
@@ -496,6 +498,9 @@ typedef enum WeekEventRegHorseRaceState {
 #define CLEAR_EVENTINF(flag) (gCommonData.save.eventInf[(flag) >> 4] &= (u8) ~(1 << ((flag) & 0xF)))
 #define EVENTINF_17 0x17 // mm's
 #define EVENTINF_35 0x35
+#define EVENTINF_36 0x36
+#define EVENTINF_37 0x37
+#define EVENTINF_40 0x40
 #define EVENTINF_41 0x41
 #define MINIGAME_STATE_COUNTDOWN_SETUP_3 1
 #define PICTO_BOX_STATE_SETUP_PHOTO 2
@@ -624,6 +629,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_RECOVERED_STOLEN_BOMB_BAG PACK_WEEKEVENTREG_FLAG(33, 0x08)
 #define WEEKEVENTREG_73_01 PACK_WEEKEVENTREG_FLAG(73, 0x01)
 #define WEEKEVENTREG_73_02 PACK_WEEKEVENTREG_FLAG(73, 0x02)
+#define WEEKEVENTREG_73_04 PACK_WEEKEVENTREG_FLAG(73, 0x04)
 #define GET_PLAYER_FORM (gCommonData.save.playerForm)
 #define CUR_FORM ((gCommonData.save.playerForm == PLAYER_FORM_HUMAN) ? 0 : gCommonData.save.playerForm)
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64save.h, with MM3D's buttons (EQUIP_BUTTON_*).
