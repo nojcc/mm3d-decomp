@@ -2586,6 +2586,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00247134,EnTrt_BeginInteraction,,,
 00247564,EnSob1_ZoraShopkeeper_Draw,,,
 0024761c,FUN_0024761c,,,
+00247828,EnZog_PostLimbDraw,,,
 00247908,FUN_00247908,,,
 00247c24,FUN_00247c24,,,
 00247c78,FUN_00247c78,,,
@@ -2814,6 +2815,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0026b50c,FUN_0026b50c,,,
 0026b514,FUN_0026b514,,,
 0026b51c,FUN_0026b51c,,,
+0026b5e4,EnZov_OverrideLimbDraw,,,
 0026b70c,FUN_0026b70c,,,
 0026b748,FUN_0026b748,,EnDoor_OverrideLimbDraw,"mm's body, but its owner is not known"
 0026b808,FUN_0026b808,,,
@@ -2936,6 +2938,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0027c49c,FUN_0027c49c,,EnPoSisters_Flee,"the body of mm's with MM3D's differences, and it sets EnPoSisters_SpinToInvis"
 0027c5e4,EnAttackNiw_FlyAway,,,
 0027c6f0,EnNiw_Held,,,
+0027cacc,func_80A76634,,,
 0027cc30,EnKnight_IgosReactToCurtains,,,
 0027cd90,FUN_0027cd90,,,
 0027cdac,func_808B0B4C,,,
@@ -4140,6 +4143,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0032bf18,EnZos_Init,,,
 0032c198,FUN_0032c198,,,
 0032c7f4,EnZot_Destroy,,,
+0032cab8,EnZow_Init,,,
 0032cc68,FUN_0032cc68,,,
 0032ce18,FUN_0032ce18,,,
 0032ce1c,FUN_0032ce1c,,,
@@ -4456,6 +4460,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00360ef0,FUN_00360ef0,,,
 00360f20,EnJs_Update,,,
 00361c34,EnJso_PostLimbDraw,,,
+00362378,EnKnight_UpdateAfterImage,,,
 003624c4,EnKusa_Init,,,
 00362780,FUN_00362780,,,
 00362894,FUN_00362894,,,
@@ -4783,6 +4788,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00391848,FUN_00391848,,,
 0039184c,FUN_0039184c,,,
 00394074,EnCha_Update,,,
+003940d8,EnCow_Draw,,,
 00395b58,FUN_00395b58,,,
 00396468,FUN_00396468,,,
 0039646c,FUN_0039646c,,,
@@ -5064,6 +5070,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003bf6f0,func_80B419B0,,,
 003bf7a0,func_808B78DC,,,
 003c0118,func_80BD5894,,,
+003c0168,EnHoll_TransparentIdle,,,
 003c02ec,DmStk_ClockTower_WaitForIntroCutsceneVersion1ToEnd,,,
 003c034c,FUN_003c034c,,,
 003c0364,func_80B9451C,,,
@@ -5292,6 +5299,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003dd0c0,func_80ADB544,,,
 003dd3ac,TGSw_Die,
 003dd494,EnTrt_UpdateCursorPos,,,
+003dd548,EnSob1_ZoraShopkeeper_Init,,,
 003dd62c,EnToto_HandleTalk_SoundCheck_WaitForPlayerToEnterSpotlight,,,
 003dd878,EnToto_SetupTalk_InitSoundCheck,,,
 003dd978,SubS_IsObjectLoaded,,,
@@ -5324,6 +5332,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 003e2cbc,FUN_003e2cbc,,,
 003e2d88,FUN_003e2d88,,,
 003e2dc8,FUN_003e2dc8,,,
+003e2df0,FUN_003e2df0,,Matrix_RotateXS,"mm's Matrix_RotateXS on a matrix of the caller's"
+003e2f04,FUN_003e2f04,,Matrix_RotateYS,"mm's Matrix_RotateYS on a matrix of the caller's"
 003e3148,FUN_003e3148,,,
 003e3648,FUN_003e3648,,,
 003e36f4,FUN_003e36f4,,,
@@ -5489,7 +5499,10 @@ vaddr,name,mangled,candidate,candidate_evidence
 003f62ac,EnBigpo_DrawMainBigpo,,,
 003f6c18,EnBomChu_Destroy,,,
 003f6c5c,EnBombers_Init,,,
+003f7078,EnBombers_OverrideLimbDraw,,,
 003f71d4,EnBomjima_Init,,,
+003f7438,EnBomjima_OverrideLimbDraw,,,
+003f7804,EnBomjimb_OverrideLimbDraw,,,
 003f7cc0,FUN_003f7cc0,,,
 003f88d0,FUN_003f88d0,,,
 003f9010,EnDodongo_Destroy,,,
@@ -5575,6 +5588,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00404c6c,FUN_00404c6c,,,
 00405818,EnWallmas_Init,,,
 00405b04,EnWallmas_Destroy,,,
+00405b5c,func_80B93DE8,,,
 0040623c,FUN_0040623c,,,
 00406344,FUN_00406344,,,
 0040636c,FUN_0040636c,,,
@@ -5611,6 +5625,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00409e04,FUN_00409e04,,ObjHunsui_Destroy,"destroy slot of the actor's profile at 0x68AE8C; ambiguous: the game has 19 functions with its code shape, and no placed caller, table or literal pool names it"
 00409e34,ObjKibako_Init,,,
 00409f54,ObjKibako_Destroy,,,
+00409f98,ObjKinoko_Init,,,
 0040a040,FUN_0040a040,,,
 0040a14c,FUN_0040a14c,,ObjKzsaku_Destroy,"byte match with this counterpart, and the destroy slot of the actor's profile (0x68B4A4); ambiguous: 19 functions of the game have this shape"
 0040a17c,FUN_0040a17c,,,
@@ -6142,7 +6157,10 @@ vaddr,name,mangled,candidate,candidate_evidence
 004520a8,func_80BEF20C,,,
 004521c4,EnAob01_Race_StartCutscene,,,
 0045229c,EnAob01_BeforeRace_RespondToPlayAgainQuestion,,,
+00453130,EnBombers_Draw,,,
+00453704,EnBomjima_Draw,,,
 00453844,EnBomjima_Update,,,
+00453c2c,EnBomjimb_Draw,,,
 00455c3c,EnClearTag_Destroy,,,
 00455cf4,EnColMan_Update,,,
 00455d64,FUN_00455d64,,,
@@ -6258,6 +6276,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0046641c,ObjKendoKanban_DoNothing,
 00466420,ObjKibako_Draw,,,
 00466498,ObjKibako_Update,,,
+00466524,ObjKinoko_Draw,,,
 00466b00,ObjMilkBin_Init,,,
 00466b88,FUN_00466b88,,ObjMilkBin_Destroy,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 27 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00466bac,FUN_00466bac,,,
@@ -6600,6 +6619,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004913c8,func_80966BF4,,,
 004914b0,EnSyatekiMan_Swamp_GiveReward,,,
 004915bc,EnInvadepoh_Dog_SetupRun,,,
+004915fc,EnHoll_VerticalIdle,,,
 0049199c,Player_Action_StartWarpSongArrive,,,"the action FUN_004c6c64 sets, which hides the player and sets stateFlags1 0x20000000 as mm's Player_StartMode_WarpSong does; it spawns Demo_Kankyo with params 0x10. FUN_004c6c64 is entry 5 of the player's start mode table at 0x6909B8"
 00491a1c,FUN_00491a1c,,func_80AACE5C,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00491a94,FUN_00491a94,,func_80AACD1C,"byte match with this counterpart, whose object id it tests for; ambiguous: the game has 6 functions with its code shape, and no placed caller, table or literal pool names it"

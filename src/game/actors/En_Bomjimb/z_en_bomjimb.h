@@ -21,7 +21,8 @@ typedef void (*EnBomjimbActionFunc)(struct EnBomjimb*, PlayState*);
 typedef struct EnBomjimb {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x8DC];
+    /* 0x284 */ char unk_284[0x6EC];
+    /* 0x970 */ FaceAnimations faceAnims; // MM3D's
     /* 0xB60 */ EnBomjimbActionFunc actionFunc;
     /* 0xB64 */ char unk_B64[0x8];
     /* 0xB6C */ s16 unk_290; // mm's name, after its offset there
@@ -55,12 +56,13 @@ typedef struct EnBomjimb {
 
 #define ENBOMJIMB_ANIM_DAZED 8
 
-void func_80C02A14(EnBomjimb* self, PlayState* play); // 0x568CFC
-void func_80C01494(EnBomjimb* self);                  // 0x30BDF8
-void func_80C014E4(EnBomjimb* self, PlayState* play); // 0x56E75C
-void FUN_00508428(EnBomjimb* self);                   // 0x508428
-void func_80C0201C(EnBomjimb* self, PlayState* play); // 0x38050C
-void func_80C02DAC(EnBomjimb* self, PlayState* play); // 0x575588
+s32 EnBomjimb_OverrideLimbDraw(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x3F7804
+void func_80C02A14(EnBomjimb* self, PlayState* play);                               // 0x568CFC
+void func_80C01494(EnBomjimb* self);                                                // 0x30BDF8
+void func_80C014E4(EnBomjimb* self, PlayState* play);                               // 0x56E75C
+void FUN_00508428(EnBomjimb* self);                                                 // 0x508428
+void func_80C0201C(EnBomjimb* self, PlayState* play);                               // 0x38050C
+void func_80C02DAC(EnBomjimb* self, PlayState* play);                               // 0x575588
 
 s32 func_80C012FC(EnBomjimb* self, PlayState* play); // 0x317890
 void FUN_004e7a50(EnBomjimb* self, PlayState* play);

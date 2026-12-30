@@ -58,18 +58,19 @@ typedef struct EnZov {
     /* 0xE14 */ EnZovActionFunc actionFunc;
 } EnZov;
 
-void func_80BD1764(EnZov* self);                                                 // 0x247F00
-s32 EnZov_ValidatePictograph(PlayState* play, Actor* thisx);                     // 0x260EB0
-void func_80BD19FC(EnZov* self, PlayState* play);                                // 0x283958
-void EnZov_ChangeAnim(EnZov* self, s16 animIndex, u8 animMode, f32 morphFrames); // 0x419384
-void func_80BD1BF0(EnZov* self, PlayState* play);                                // 0x576B30
-void func_80BD187C(EnZov* self, PlayState* play);                                // 0x585834
-void func_80BD1C84(EnZov* self, PlayState* play);                                // 0x5897F0
-void func_80BD1C38(EnZov* self, PlayState* play);                                // 0x259530
-void func_80BD1D94(EnZov* self, PlayState* play);                                // 0x247EFC
-void func_80BD1DB8(EnZov* self, PlayState* play);                                // 0x282C48
-void func_80BD1F1C(EnZov* self, PlayState* play);                                // 0x2830E0
-void EnZov_Update(Actor* thisx, PlayState* play);                                // 0x3ADC50
+void func_80BD1764(EnZov* self);                                                     // 0x247F00
+s32 EnZov_ValidatePictograph(PlayState* play, Actor* thisx);                         // 0x260EB0
+s32 EnZov_OverrideLimbDraw(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x26B5E4
+void func_80BD19FC(EnZov* self, PlayState* play);                                    // 0x283958
+void EnZov_ChangeAnim(EnZov* self, s16 animIndex, u8 animMode, f32 morphFrames);     // 0x419384
+void func_80BD1BF0(EnZov* self, PlayState* play);                                    // 0x576B30
+void func_80BD187C(EnZov* self, PlayState* play);                                    // 0x585834
+void func_80BD1C84(EnZov* self, PlayState* play);                                    // 0x5897F0
+void func_80BD1C38(EnZov* self, PlayState* play);                                    // 0x259530
+void func_80BD1D94(EnZov* self, PlayState* play);                                    // 0x247EFC
+void func_80BD1DB8(EnZov* self, PlayState* play);                                    // 0x282C48
+void func_80BD1F1C(EnZov* self, PlayState* play);                                    // 0x2830E0
+void EnZov_Update(Actor* thisx, PlayState* play);                                    // 0x3ADC50
 
 #ifdef __cplusplus
 }

@@ -5,8 +5,9 @@
  * EnFamos_SetupChase is static and inlined; it sets world.rot.y before hoverTimer (0x5221C4, 0x55832C), mm after it.
  * FUN_0048ff38 (0x48FF38) is mm's EnFamos_SetupAttackAim; FUN_0050f550 is Animation_PlayOnce.
  * EnFamos_AttackRebound (0x522094): MM3D rises at up to 10 (mm's 5), attacks again from 50 above its base height if the
- * player is near and the floor allows it (0x5220F0 to 0x522198), and chases from 100 above, with the height first in
- * the test (0x5221AC). mm chases from the base height, or at a ceiling, which the game doesn't test.
+ * player is within 180 (0x522124) and the floor allows it (0x5220F0 to 0x522198): it changes to animation 0 at its last
+ * frame (FUN_0046bf8c, 0x52214C to 0x52218C), stops and calls FUN_003798e8. It chases from 100 above, with the height
+ * first in the test (0x5221AC). mm chases from the base height, or at a ceiling, which the game doesn't test.
  * FUN_005582bc (0x5582BC) is where mm has EnFamos_Alert: the same flying sounds, and EnFamos_SetupChase at its end.
  * MM3D drops mm's countdown and sine bob: it speeds up to 10 (0x5582F8 to 0x558304) and chases once 100 above its base
  * height (0x558308 to 0x558338), without mm's reset of world.pos.y to baseHeight. Below that it attacks when the player

@@ -46,7 +46,7 @@ void EnBombers_Init(Actor* thisx, PlayState* play) {
     FUN_004c3b88(self->zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(self->zarInfo, 0, 1), self->actor.unk_17C,
                  ENBOMBERS_SKEL_ANIM_IDLE, self->jointTable, self->morphTable, OBJECT_CS_LIMB_MAX);
     self->actor.unk_020[0] |= 8;
-    SkelAnime_SetFaceAnimations(self->faceAnims, &self->skelAnime, 0, 1, -1);
+    SkelAnime_SetFaceAnimations(&self->faceAnims, &self->skelAnime, 0, 1, -1);
 
     EnBombersData* data = (EnBombersData*)FUN_0060a720(self->zarInfo, 0);
     self->unk_B7C = data->count;

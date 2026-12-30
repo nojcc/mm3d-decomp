@@ -30,7 +30,9 @@ typedef struct EnKnight {
     /* 0x20E */ s16 strafeMaxStep;
     /* 0x210 */ char unk_210[0x12];
     /* 0x222 */ s16 yawToPlayer;
-    /* 0x224 */ char unk_224[0x10];
+    /* 0x224 */ char unk_224[0x8];
+    /* 0x22C */ f32 bodyAlpha;
+    /* 0x230 */ char unk_230[0x4];
     /* 0x234 */ s16 neckYaw;
     /* 0x236 */ s16 neckYawTarget;
     /* 0x238 */ s16 neckRoll;
@@ -65,6 +67,16 @@ typedef struct EnKnight {
     /* 0x13D0 */ char unk_13D0[0x34];
     /* 0x1404 */ u32 attackSfx;
 } EnKnight;
+
+// mm's EnKnightParam (z_en_knight.h).
+typedef enum {
+    /*   0 */ EN_KNIGHT_PARAM_IGOS_MAIN = 0,
+    /*  35 */ EN_KNIGHT_PARAM_OTHERS = 35,
+    /* 100 */ EN_KNIGHT_PARAM_IGOS_HEAD = 100,
+    /* 200 */ EN_KNIGHT_PARAM_KNIGHT_BODY_AFTERIMAGE = 200,
+    /* 201 */ EN_KNIGHT_PARAM_IGOS_BODY_AFTERIMAGE,
+    /* 202 */ EN_KNIGHT_PARAM_IGOS_HEAD_AFTERIMAGE
+} EnKnightParam;
 
 // mm's KnightCloseCurtainAction (z_en_knight.h).
 #define KNIGHT_CLOSE_CURTAIN_ACTION_0 0

@@ -4,10 +4,13 @@
 #define MM3D_Z_EN_ZOW_H
 
 #include "global.h"
+#include "game/actors/En_Zo/z_en_zo.h" // ZORA_LIMB_MAX
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+extern ColliderCylinderInit sEnZowCylinderInit; // 0x00687B54, mm's sCylinderInit
 
 struct EnZow;
 
@@ -27,11 +30,16 @@ typedef struct EnZowStruct {
 
 typedef struct EnZow {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x4];
+    /* 0x1F8 */ ZARInfo* zarInfo; // MM3D's: the object's archive, for the skeleton
     /* 0x1FC */ SkelAnime skelAnime;
-    /* 0x288 */ char unk_288[0xAD6];
+    /* 0x288 */ ColliderCylinder collider;
+    /* 0x2E0 */ SkelJoint jointTable[ZORA_LIMB_MAX];
+    /* 0x724 */ SkelJoint morphTable[ZORA_LIMB_MAX];
+    /* 0xB68 */ FaceAnimations faceAnims; // MM3D's
+    /* 0xD58 */ char unk_D58[0x4];
+    /* 0xD5C */ s16 animIndex;
     /* 0xD5E */ u16 unk_2CA;
-    /* 0xD60 */ char unk_D60[0x2];
+    /* 0xD60 */ s16 unk_2CC;
     /* 0xD62 */ s16 unk_2CE; // mm's unk_2CE
     /* 0xD64 */ EnZowStruct unk_2D0[15];
     /* 0x10AC */ EnZowActionFunc actionFunc;

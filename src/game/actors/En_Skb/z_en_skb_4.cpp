@@ -5,11 +5,11 @@
  * (0x683318 to 0x683324). `this` is `self`, and mm's static vectors are built on first use, so they are Vec3fCtor
  * (0x4A4F98, 0x2AF9DC). Matrix_MultZero uses CopyF32.
  * MM3D's EnSkb_PostLimbDraw gets the limb's matrix, which Collider_UpdateSpheres takes too (0x2AFA10), and sets the
- * ribcage's focus point, which mm sets in EnSkb_OverrideLimbDraw, as the first arm of the chain that makes the parts,
- * so the ribcage makes none (0x2AFA14 to 0x2AFA6C). The parts are made by FUN_004a27b4, which also takes the limb, the
- * matrix, 0 and unk_FE0, and FUN_00224540 is Matrix_MultVec3f on the limb's matrix. MM3D's limbs have other numbers: 17
- * is the ribcage, 18 the head and 20 the jaw, and the damage effect's are 1, 3, 4, 5, 7, 8, 9, 26, 27, 28, 22, 23 and
- * 24. */
+ * focus point from limb 17, where mm sets it from the ribcage in EnSkb_OverrideLimbDraw, as the first arm of the chain
+ * that makes the parts, so limb 17 makes none (0x2AFA14 to 0x2AFA6C). The parts are made by FUN_004a27b4, which also
+ * takes the limb, the matrix, 0 and unk_FE0, and FUN_00224540 is Matrix_MultVec3f on the limb's matrix. MM3D's limbs
+ * have other numbers: 18 is where mm has the head and 20 where it has the jaw, and the damage effect's are 1, 3, 4, 5,
+ * 7, 8, 9, 26, 27, 28, 22, 23 and 24. */
 #include "game/actors/En_Skb/z_en_skb.h"
 
 extern "C" {

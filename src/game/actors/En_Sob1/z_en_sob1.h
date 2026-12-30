@@ -5,6 +5,7 @@
 
 #include "global.h"
 #include "game/actors/En_GirlA/z_en_girla.h"
+#include "game/actors/En_Zo/z_en_zo.h" // ZORA_LIMB_MAX
 
 #ifdef __cplusplus
 // The entries of D_00683870; mm's names. FUN_0036fc14 loads entry 1 (0x36FD78).
@@ -39,7 +40,8 @@ typedef struct EnSob1 {
     /* 0x1F8 */ SkelAnime skelAnime;
     /* 0x284 */ EnSob1ActionFunc actionFunc;
     /* 0x288 */ EnSob1ActionFunc prevActionFunc; // the browsing function to go back to
-    /* 0x28C */ char unk_28C[0x5C];
+    /* 0x28C */ EnSob1ActionFunc changeObjectFunc;
+    /* 0x290 */ char unk_290[0x58];
     /* 0x2E8 */ Path* path;
     /* 0x2EC */ s32 waypoint;
     /* 0x2F0 */ s16 delayTimer;
@@ -49,7 +51,9 @@ typedef struct EnSob1 {
     /* 0x2F5 */ char unk_2F5[0x1];
     /* 0x2F6 */ s16 unk_2F6; // the angle FUN_00318768 turns limb 9 by
     /* 0x2F8 */ s16 headRotTarget;
-    /* 0x2FA */ char unk_2FA[0x8F2];
+    /* 0x2FA */ char unk_2FA[0x2];
+    /* 0x2FC */ SkelJoint jointTable[22];
+    /* 0x774 */ SkelJoint morphTable[22];
     /* 0xBEC */ s16 eyeTexIndex;
     /* 0xBEE */ s16 blinkTimer;
     /* 0xBF0 */ EnSob1BlinkFunc blinkFunc;
@@ -101,6 +105,7 @@ typedef enum EnSob1ShopType {
 s32 FUN_00318768(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx);          // 0x318768
 void FUN_003b75b8(PlayState* play, Model** models, Vec3f* pos, u8 draw, f32 scale); // 0x3B75B8
 void FUN_004b9bdc(PlayState* play, EnSob1* self);                                   // 0x4B9BDC
+void EnSob1_ZoraShopkeeper_Init(EnSob1* self, PlayState* play);                     // 0x3DD548
 void EnSob1_ZoraShopkeeper_Draw(Actor* thisx, PlayState* play);                     // 0x247564
 
 void EnSob1_Walk(EnSob1* self, PlayState* play);               // 0x2EAD1C

@@ -3,7 +3,11 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Dno/z_en_dno.c.
  * Function body unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and the reach of the item offer,
  * which is 120.0f in MM3D (60.0f in mm). func_80A71B68 is mm's body: the Sonata quest bit is gBitFlags[6] and the
- * week-event test is byte 27, mask 1. */
+ * week-event test is byte 27, mask 1.
+ * EnDno_Update's calls that take the whole actor take thisx. MM3D's func_80A73408 (static: inlined) stores the cue id
+ * once it changes, compares it the other way round, and checks the end frame with FUN_004cfac0; EnDno_Update updates
+ * the skeleton with FUN_004cfab0, calls FUN_002130a4 where mm calls CollisionCheck_SetOC, drops Actor_SetFocus and
+ * clears the race's switch flag while the player has PLAYER_STATE1_1. */
 #include "game/actors/En_Dno/z_en_dno.h"
 
 extern "C" {
@@ -112,11 +116,6 @@ s32 EnDno_ActorPathing_UpdateActorInfo(PlayState* play, ActorPathing* actorPath)
 }
 #endif
 
-#ifdef NON_MATCHING
-// 11 words off: armcc swaps r7 and r8 (&animIndex and the cue's channel slot) and orders the moves before the
-// actionFunc call differently. MM3D's func_80A73408 (static: inlined) stores the cue id once it changes, compares it
-// the other way round, and checks the end frame with FUN_004cfac0; EnDno_Update drops Actor_SetFocus and clears the
-// race's switch flag while the player has PLAYER_STATE1_1.
 static void func_80A73408(EnDno* self, PlayState* play) {
     s32 nextAnimIndex;
     u8 changeAnim = true;
@@ -170,13 +169,12 @@ void EnDno_Update(Actor* thisx, PlayState* play) {
     func_80A73408(self, play);
     self->actionFunc(self, play);
     if (self->unk_3B0 & 4) {
-        Actor_UpdateBgCheckInfo(play, &self->actor, 0.0f, 0.0f, 0.0f, UPDBGCHECKINFO_FLAG_4);
+        Actor_UpdateBgCheckInfo(play, thisx, 0.0f, 0.0f, 0.0f, UPDBGCHECKINFO_FLAG_4);
     }
-    Collider_UpdateCylinder(&self->actor, &self->collider);
+    Collider_UpdateCylinder(thisx, &self->collider);
     FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
     if (GET_PLAYER(play)->stateFlags1 & PLAYER_STATE1_1) {
         Flags_UnsetSwitch(play, EN_DNO_GET_RACE_STARTED_SWITCH_FLAG(&self->actor));
     }
 }
-#endif
 }

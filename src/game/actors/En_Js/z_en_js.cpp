@@ -10,6 +10,7 @@
  * white (transitionType 3, unk_C535 0), and pauses the message with FUN_00606b1c(MessageMgr_Get()->window, 1)
  * where mm sets msgLength 0 and respawnFlag -2. func_8096933C and func_80969494 are static: MM3D inlines them.
  * func_8096971C (0x5872B8) updates the skeleton with FUN_004cfab0, MM3D's SkelAnime_Update copy.
+ * EnJs_Update's calls that take the whole actor take thisx; it calls FUN_002130a4 where mm calls CollisionCheck_SetOC.
  */
 #include "game/actors/En_Js/z_en_js.h"
 #include "grezzo/class_0063a0dc.h"
@@ -93,18 +94,17 @@ void func_8096A1E8(EnJs* self, PlayState* play) {
         Actor_OfferTalkExchange(&self->actor, play, 1000.0f, 1000.0f, PLAYER_IA_MINUS1);
     }
 }
+#endif
 
-// 10 words off: MM3D loads csIdIndex into a register of its own for each csIdList[csIdIndex] read; here it reuses the
-// argument register, which moves the address arithmetic.
 void EnJs_Update(Actor* thisx, PlayState* play) {
     s32 pad;
     EnJs* self = (EnJs*)thisx;
 
-    Collider_UpdateCylinder(&self->actor, &self->collider);
+    Collider_UpdateCylinder(thisx, &self->collider);
     FUN_002130a4(play, &play->colChkCtx, &self->collider.base);
 
-    Actor_MoveWithGravity(&self->actor);
-    Actor_UpdateBgCheckInfo(play, &self->actor, 40.0f, 25.0f, 40.0f, UPDBGCHECKINFO_FLAG_1 | UPDBGCHECKINFO_FLAG_4);
+    Actor_MoveWithGravity(thisx);
+    Actor_UpdateBgCheckInfo(play, thisx, 40.0f, 25.0f, 40.0f, UPDBGCHECKINFO_FLAG_1 | UPDBGCHECKINFO_FLAG_4);
 
     self->actionFunc(self, play);
 
@@ -113,13 +113,12 @@ void EnJs_Update(Actor* thisx, PlayState* play) {
             CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
             CutsceneManager_Queue(self->csIdList[self->csIdIndex], 1);
         } else if (CutsceneManager_IsNext(self->csIdList[self->csIdIndex], 0)) {
-            CutsceneManager_Start(self->csIdList[self->csIdIndex], &self->actor);
+            CutsceneManager_Start(self->csIdList[self->csIdIndex], thisx);
         } else {
             CutsceneManager_Queue(self->csIdList[self->csIdIndex], 1);
         }
     }
 }
-#endif
 
 static s32 func_8096933C(s32 arg0) {
     s32 sp1C;

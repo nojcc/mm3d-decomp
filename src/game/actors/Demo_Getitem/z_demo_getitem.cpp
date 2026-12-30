@@ -1,20 +1,13 @@
-/* armcc 5.04 b82. NON_MATCHING: see the functions. */
+/* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Demo_Getitem/z_demo_getitem.c.
- * DemoGetitem_Init. `this` is `self`. A missing object (slot < 0) is the else of `slot >= 0`, which is mm's
- * `slot <= OBJECT_SLOT_NONE` with the branches reversed. The draw ids, cue types and object ids are the tables at
- * 0x66893C, 0x668940 and 0x668938. DemoGetitem_PerformCutsceneActions multiplies the gameplay frame by 0x29B, and the
- * yaw step is 0x29B, both mm's 1000. The position step is FUN_003f1b20. */
+ * DemoGetitem_Init. `this` is `self`; the calls that take the whole actor take thisx. The missing-object test is
+ * `slot < 0` (0x4501F4, `cmp r0, #0`), where mm has `slot <= OBJECT_SLOT_NONE`. The draw ids, cue types and object
+ * ids are the tables at 0x66893C, 0x668940 and 0x668938. DemoGetitem_PerformCutsceneActions multiplies the gameplay
+ * frame by 0x29B, and the yaw step is 0x29B, both mm's 1000. The position step is FUN_003f1b20. */
 #include "game/actors/Demo_Getitem/z_demo_getitem.h"
 
 extern "C" {
-
-#ifdef NON_MATCHING
-// 6 words off, same length. The draw-id and cue-type tables are loaded around the action store; the game loads
-// the action, the draw ids and the cue types first, then stores the action.
-extern s16 sDemoGetitemObjectIds[];
-extern u16 sDemoGetitemDrawIds[];
-extern u16 sDemoGetitemCueTypes[];
 
 void DemoGetitem_Init(Actor* thisx, PlayState* play) {
     s32 objectSlot;
@@ -26,19 +19,19 @@ void DemoGetitem_Init(Actor* thisx, PlayState* play) {
         itemIndex = DEMOGETITEM_ITEM_SWORD_GREAT_FAIRY;
     }
 
-    Actor_SetScale(&self->actor, 0.25f);
+    Actor_SetScale(thisx, 0.25f);
     self->actionFunc = DemoGetitem_Wait;
     self->getItemDrawId = sDemoGetitemDrawIds[itemIndex];
     self->cueType = sDemoGetitemCueTypes[itemIndex];
 
     objectSlot = Object_GetSlot(&play->objectCtx, sDemoGetitemObjectIds[itemIndex]);
-    if (objectSlot >= 0) {
-        self->objectSlot = objectSlot;
-    } else {
-        Actor_Kill(&self->actor);
+    if (objectSlot < 0) {
+        Actor_Kill(thisx);
+        return;
     }
+
+    self->objectSlot = objectSlot;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 7 words off, same length. `self` and `play` are saved in the other order, so the frame multiply's operands are

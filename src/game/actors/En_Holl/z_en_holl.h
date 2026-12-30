@@ -37,6 +37,19 @@ typedef enum EnHollPlayerSide {
     /* 1 */ EN_HOLL_BELOW
 } EnHollPlayerSide;
 
+// Transparent halls (mm's; EnHoll_TransparentIdle).
+#define EN_HOLL_BOTTOM_DEFAULT -50.0f
+#define EN_HOLL_HALFWIDTH_TRANSPARENT 200.0f
+#define EN_HOLL_TOP_DEFAULT 200.0f
+#define EN_HOLL_TOP_PIRATE 280.0f
+#define EN_HOLL_ACTIVATION_PLANE_DISTANCE 100.0f
+#define EN_HOLL_LOADING_PLANE_DISTANCE 50.0f
+
+typedef enum EnHollSides {
+    /* 0 */ EN_HOLL_BEHIND,
+    /* 1 */ EN_HOLL_BEFORE
+} EnHollSides;
+
 typedef struct EnHoll {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ s8 type;
@@ -51,6 +64,8 @@ extern EnHollActionFunc sEnHollActionFuncs[]; // 0x678FF4, mm's sActionFuncs
 
 void EnHoll_RoomTransitionIdle(EnHoll* self, PlayState* play);  // 0x384EE8
 void EnHoll_VerticalBgCoverIdle(EnHoll* self, PlayState* play); // 0x415B0C
+void EnHoll_VerticalIdle(EnHoll* self, PlayState* play);        // 0x4915FC
+void EnHoll_TransparentIdle(EnHoll* self, PlayState* play);     // 0x3C0168
 
 #ifdef __cplusplus
 }

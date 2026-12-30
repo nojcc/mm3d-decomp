@@ -735,9 +735,11 @@ ZARInfo* FUN_00222240(s32 slot, struct PlayState* play);        // 0x222240: the
 struct Unk63BADC* FUN_001fe7d8(ZARInfo* zarInfo, s32 index);    // 0x1FE7D8
 void FUN_0022d578(MtxF* mtx, Vec3f* axis, f32 angle); // 0x22D578 (Matrix_RotateAxisF into a matrix of the caller's)
 // The SDK's table-based arctangent of y / x, cosine and sine, with angles in 128ths of pi (En_Pametfrog).
-f32 FUN_001ee31c(f32 y, f32 x);                       // 0x1EE31C
-f32 FUN_0022d688(f32 idx);                            // 0x22D688
-f32 FUN_001ee2a0(f32 idx);                            // 0x1EE2A0
+f32 FUN_001ee31c(f32 y, f32 x); // 0x1EE31C
+f32 FUN_0022d688(f32 idx);      // 0x22D688
+f32 FUN_001ee2a0(f32 idx);      // 0x1EE2A0
+// The sine and cosine of a binary angle at once, from the table Math_SinU and Math_CosU read.
+void FUN_001fe8c0(f32* sin, f32* cos, u16 angle);     // 0x1FE8C0
 f32 FUN_0022de58(f32 x);                              // 0x22DE58 (mm's Math_FAcosF where EnBomChu calls it)
 void FUN_0043f6b4(struct PlayState* play, u32 seqId); // 0x43F6B4
 void FUN_004b4e44(struct PlayState* play, Vec3f* pos, s32 duration, u32 sfxId); // 0x4B4E44
@@ -889,8 +891,13 @@ void FUN_001f1090(struct PlayState* play, struct LightContext* lightCtx,
 void FUN_00226094(Vec3f* pos, u32 sfxId);  // 0x226094: Audio_PlaySfx_AtPos's twin, where mm calls AudioSfx_PlaySfx
 s32 FUN_0050f448(struct Actor* actor, struct PlayState* play, SkelAnime* skelAnime, s32 skeleton, s32 animation,
                  SkelJoint* jointTable, SkelJoint* morphTable, s32 limbCount, s32 arg8,
-                 s32 arg9); // 0x50F448: ObjKibako's skeleton setup (bank 1)
-s32 SubS_FillCutscenesList(struct Actor* actor, s16 csIdList[], s16 numCutscenes); // 0x333BDC
+                 s32 arg9);             // 0x50F448: ObjKibako's skeleton setup (bank 1)
+f32* FUN_002411ec(f32* dest, f32* src); // 0x2411EC: copies nine floats and returns dest
+// Gives FUN_0050f448 the slots of objects arg8 and arg9.
+s32 FUN_005083a8(struct Actor* actor, struct PlayState* play, SkelAnime* skelAnime, s32 skeleton, s32 animation,
+                 SkelJoint* jointTable, SkelJoint* morphTable, s32 limbCount, s32 arg8, s32 arg9); // 0x5083A8
+void FUN_002ea848(void);                                                                           // 0x2EA848: empty
+s32 SubS_FillCutscenesList(struct Actor* actor, s16 csIdList[], s16 numCutscenes);                 // 0x333BDC
 s32 SubS_ActorPathing_Update(struct PlayState* play, struct ActorPathing* actorPath,
                              ActorPathingComputeFunc computePointInfoFunc, ActorPathingUpdateFunc updateActorInfoFunc,
                              ActorPathingUpdateFunc moveFunc, ActorPathingUpdateFunc setNextPointFunc); // 0x2BF97C
@@ -903,9 +910,11 @@ s32 func_801242B4(struct Player* player);  // 0x21B87C
 void FUN_005f2988(struct PlayHud* self);   // 0x5F2988: MM3D's; EnFu_Init passes it PlayState.unk_CCC4
 void FUN_003db6a8(void);                   // 0x3DB6A8: where mm's func_80962F4C calls Audio_StopSubBgm
 void FUN_002d3304(struct PlayState* play,
-                  s16 perfectLettersType);       // 0x2D3304: mm's Interface_SetPerfectLetters (func_80962F4C)
-void FUN_00208e4c(void** model);                 // 0x208E4C: frees the model at *model (EnFu_Destroy's ten)
-void FUN_0021e974(MtxF* mtx, s32 mode, f32 rad); // 0x21E974 (where mm's EnFu_OverrideLimbDraw calls Matrix_RotateXS)
+                  s16 perfectLettersType);         // 0x2D3304: mm's Interface_SetPerfectLetters (func_80962F4C)
+void FUN_00208e4c(void** model);                   // 0x208E4C: frees the model at *model (EnFu_Destroy's ten)
+void FUN_003e2df0(MtxF* mtx, u16 angle, s32 mode); // 0x3E2DF0 (Matrix_RotateXS on a matrix of the caller's)
+void FUN_003e2f04(MtxF* mtx, u16 angle, s32 mode); // 0x3E2F04 (Matrix_RotateYS on a matrix of the caller's)
+void FUN_0021e974(MtxF* mtx, s32 mode, f32 rad);   // 0x21E974 (where mm's EnFu_OverrideLimbDraw calls Matrix_RotateXS)
 void EffectSsDeadDb_Spawn(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, Color_RGBA8* prim,
                           Color_RGBA8* env, s16 scale, s16 scaleStep, s32 life);                      // 0x31B3A0
 struct Actor* func_800BC270(struct PlayState* play, struct Actor* actor, f32 distance, u32 dmgFlags); // 0x498CE0

@@ -8,7 +8,10 @@
  * randomAngleChangeTimer 150 and its test against 75, where mm has 3, 50, 100 and 50), and on the first landing
  * MM3D stores the wing rotations, targetRotX and targetRotY before the gravity and the two timers.
  * EnAttackNiw_AnimateWingHead (NON_MATCHING) ends after the switch (mm's Math_ApproachF calls are not in it) and its
- * timers are x1.5 (5, 3, 8; the random one Rand_ZeroFloat(30.0f) times 3.0f / 2.0f, not rounded). */
+ * timers are x1.5 (5, 3, 8; the random one Rand_ZeroFloat(30.0f) times 3.0f / 2.0f, not rounded).
+ * EnAttackNiw_Init's calls that take the whole actor take thisx. MM3D makes the skeleton with FUN_00222064 (9 limbs),
+ * sets bit 3 of unk_020[0], and ends by changing to animation 2 over animation 5's last frame (FUN_0046bf8c,
+ * FUN_00240c08). */
 #include "game/actors/En_Attack_Niw/z_en_attack_niw.h"
 
 extern "C" {
@@ -152,35 +155,29 @@ void EnAttackNiw_AnimateWingHead(EnAttackNiw* self, PlayState* play, s16 animInd
 }
 #endif
 
-#ifdef NON_MATCHING
-// 7 words off: armcc holds the unk_020 byte in r2 and params in r1 where the game uses r1 and r0. MM3D makes the
-// skeleton with FUN_00222064 (9 limbs), sets bit 3 of unk_020[0], and ends by changing to animation 2 over animation
-// 5's last frame (FUN_0046bf8c, FUN_00240c08).
 void EnAttackNiw_Init(Actor* thisx, PlayState* play) {
     EnAttackNiw* self = (EnAttackNiw*)thisx;
 
-    Actor_ProcessInitChain(&self->actor, sEnAttackNiwInitChain);
+    Actor_ProcessInitChain(thisx, sEnAttackNiwInitChain);
     ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 25.0f);
-    FUN_00222064(&self->actor, play, &self->skelAnime, 0, 0, self->jointTable, self->morphTable, 9);
+    FUN_00222064(thisx, play, &self->skelAnime, 0, 0, self->jointTable, self->morphTable, 9);
     self->actor.unk_020[0] |= 8;
 
     if (self->actor.params < 0) {
         self->actor.params = ATTACK_NIW_REGULAR;
     }
 
-    Actor_SetScale(&self->actor, 0.01f);
+    Actor_SetScale(thisx, 0.01f);
     self->actor.gravity = 0.0f;
 
     self->randomTargetCenterOffset.x = Rand_CenteredFloat(100.0f);
     self->randomTargetCenterOffset.y = Rand_CenteredFloat(10.0f);
     self->randomTargetCenterOffset.z = Rand_CenteredFloat(100.0f);
 
-    Actor_SetScale(&self->actor, 0.01f);
+    Actor_SetScale(thisx, 0.01f);
     self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
     self->actor.shape.rot.y = self->actor.world.rot.y = (Rand_ZeroOne() - 0.5f) * 60000.0f;
     self->actionFunc = EnAttackNiw_EnterViewFromOffscreen;
-    FUN_0046bf8c(&self->skelAnime, NIW_ANIM_PECKING_AND_WAVING, 1.0f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, NIW_ANIM_PECKING_SLOW_FORFLAPPING), ANIMMODE_LOOP, -10.0f);
+    FUN_0046bf8c(&self->skelAnime, 2, 1.0f, 0.0f, FUN_00240c08(&self->skelAnime, 5), ANIMMODE_LOOP, -10.0f);
 }
-#endif
 }

@@ -57,8 +57,8 @@ void FUN_005ef4b0(Unk5EF31C* self) {
         }
     }
     if (self->unk_08 != NULL) {
-        FUN_001c449c(self->unk_08);
-        FUN_001c4514(self->unk_08);
+        self->unk_08->FUN_001c449c();
+        self->unk_08->~Unk79CEC0();
         FUN_001dace8(D_0072F7F0, self->unk_08);
         self->unk_08 = NULL;
     }
@@ -112,8 +112,8 @@ void FUN_005ef93c(Unk5EF79C* self) {
         }
     }
     if (self->unk_08 != NULL) {
-        FUN_001c449c(self->unk_08);
-        FUN_001c4514(self->unk_08);
+        self->unk_08->FUN_001c449c();
+        self->unk_08->~Unk79CEC0();
         FUN_001dace8(D_0072F7F0, self->unk_08);
         self->unk_08 = NULL;
     }

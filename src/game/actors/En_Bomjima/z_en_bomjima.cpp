@@ -155,7 +155,7 @@ void EnBomjima_Init(Actor* thisx, PlayState* play) {
     FUN_004c3b88(self->zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(self->zarInfo, 0, 1), self->actor.unk_17C,
                  BOMBER_ANIM_IDLE, self->jointTable, self->morphTable, OBJECT_CS_LIMB_MAX);
     self->actor.unk_020[0] |= 8;
-    SkelAnime_SetFaceAnimations(self->faceAnims, &self->skelAnime, 0, 1, -1);
+    SkelAnime_SetFaceAnimations(&self->faceAnims, &self->skelAnime, 0, 1, -1);
     Collider_InitAndSetCylinder(play, &self->collider, thisx, &sEnBomjimaCylinderInit);
     CLEAR_WEEKEVENTREG(WEEKEVENTREG_83_04);
     self->unk_2E6 = ENBOMJIMA_GET_F0(thisx);

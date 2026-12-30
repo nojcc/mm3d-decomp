@@ -25,7 +25,8 @@ typedef struct EnZog {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x5C];
     /* 0x254 */ SkelAnime skelAnime;
-    /* 0x2E0 */ char unk_2E0[0x9B4];
+    /* 0x2E0 */ char unk_2E0[0x9A8];
+    /* 0xC88 */ Vec3f unk_C88; // not in mm; EnZog_PostLimbDraw puts the origin of limb 0 here
     /* 0xC94 */ Vec3f unk_C94; // not in mm; func_80B93310 reads it where mm reads actor.focus.pos
     /* 0xCA0 */ u8 unk_CA0;    // not in mm; func_80B94A00 clears it
     /* 0xCA1 */ char unk_CA1[0x3];
@@ -52,11 +53,13 @@ typedef struct EnZog {
     /* 0xCEA */ s16 unk_CEA;
 } EnZog;
 
-void func_80B93310(Actor* thisx, struct Lights* mapper, PlayState* play); // 0x49507C
-s32 func_80B93BE0(EnZog* self, PlayState* play);                          // 0x331DDC
-void func_80B94470(EnZog* self, PlayState* play);                         // 0x25E920
-void func_80B94A00(EnZog* self, PlayState* play);                         // 0x590898
-void func_80B94D0C(EnZog* self, PlayState* play);                         // 0x58564C
+void func_80B93DE8(Vec3f* arg0, PlayState* play, s32 arg2);                  // 0x405B5C
+void EnZog_PostLimbDraw(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x247828
+void func_80B93310(Actor* thisx, struct Lights* mapper, PlayState* play);    // 0x49507C
+s32 func_80B93BE0(EnZog* self, PlayState* play);                             // 0x331DDC
+void func_80B94470(EnZog* self, PlayState* play);                            // 0x25E920
+void func_80B94A00(EnZog* self, PlayState* play);                            // 0x590898
+void func_80B94D0C(EnZog* self, PlayState* play);                            // 0x58564C
 
 void func_80B93A48(EnZog* self, PlayState* play); // 0x2EEBDC
 void func_80B9451C(EnZog* self, PlayState* play); // 0x3C0364

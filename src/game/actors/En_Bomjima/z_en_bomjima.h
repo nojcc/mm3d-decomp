@@ -47,8 +47,8 @@ typedef struct EnBomjima {
     /* 0x5F8 */ SkelJoint morphTable[OBJECT_CS_LIMB_MAX];
     /* 0x96C */ ZARInfo* zarInfo; // MM3D's: the object's archive (Actor_GetObjectZARInfo), for the skeleton
     /* 0x970 */ EnBomjimaActionFunc actionFunc;
-    /* 0x974 */ char faceAnims[0x1F0]; // MM3D's: set up by SkelAnime_SetFaceAnimations from skelAnime
-    /* 0xB64 */ s16 unk_288;           // mm's names, after their offsets there
+    /* 0x974 */ FaceAnimations faceAnims; // MM3D's: set up by SkelAnime_SetFaceAnimations from skelAnime
+    /* 0xB64 */ s16 unk_288;              // mm's names, after their offsets there
     /* 0xB66 */ s16 unk_28A;
     /* 0xB68 */ char unk_B68[0x2];
     /* 0xB6A */ s16 unk_28E;
@@ -77,7 +77,7 @@ typedef struct EnBomjima {
     /* 0xBBA */ s16 cutsceneEnded;
     /* 0xBBC */ s16 unk_2E0; // the blink's frame
     /* 0xBBE */ s16 unk_2E2; // frames to the next blink
-    /* 0xBC0 */ s16 unk_2E4;
+    /* 0xBC0 */ s16 unk_2E4; // the bandana: 0 is the red one
     /* 0xBC2 */ s16 unk_2E6;
     /* 0xBC4 */ s16 unk_2E8; // mm's names, after their offsets there
     /* 0xBC6 */ s16 unk_2EA;
@@ -96,23 +96,24 @@ extern u16 D_80C00A8C[];                            // 0x0067197A
 extern u16 D_80C00A54[];                            // 0x006719BC
 extern u16 D_80C00A70[];                            // 0x006719D6
 
-void EnBomjima_ChangeAnim(EnBomjima* self, s32 animIndex, f32 playSpeed); // 0x2F6FD8
-void func_80BFEA94(EnBomjima* self, PlayState* play);                     // 0x37B208
-void func_80BFFD48(EnBomjima* self, PlayState* play);                     // 0x4D2444
-void func_80BFF03C(EnBomjima* self, PlayState* play);                     // 0x3E5590
-void func_80BFF174(EnBomjima* self, PlayState* play);                     // 0x4D1D6C
-void func_80BFF9B0(EnBomjima* self, PlayState* play);                     // 0x4D2340
-void func_80BFFB40(EnBomjima* self, PlayState* play);                     // 0x4FF230
-void func_80BFFBC4(EnBomjima* self, PlayState* play);                     // 0x4DFE98
-void func_80BFFE48(EnBomjima* self, PlayState* play);                     // 0x4FF2AC
-void func_80BFFF54(EnBomjima* self, PlayState* play);                     // 0x503720
-void EnBomjima_Update(Actor* thisx, PlayState* play);                     // 0x453844
-void func_80BFEB1C(EnBomjima* self);                                      // 0x4ADCF0
-void func_80BFEB64(EnBomjima* self, PlayState* play);                     // 0x3E5698
-void func_80C00234(EnBomjima* self);                                      // 0x30A17C
-void func_80BFF52C(EnBomjima* self, PlayState* play);                     // 0x4C4084
-void func_80BFF6CC(EnBomjima* self, PlayState* play);                     // 0x4ADC74
-void func_80C00284(EnBomjima* self, PlayState* play);                     // 0x568880
+s32 EnBomjima_OverrideLimbDraw(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x3F7438
+void EnBomjima_ChangeAnim(EnBomjima* self, s32 animIndex, f32 playSpeed);           // 0x2F6FD8
+void func_80BFEA94(EnBomjima* self, PlayState* play);                               // 0x37B208
+void func_80BFFD48(EnBomjima* self, PlayState* play);                               // 0x4D2444
+void func_80BFF03C(EnBomjima* self, PlayState* play);                               // 0x3E5590
+void func_80BFF174(EnBomjima* self, PlayState* play);                               // 0x4D1D6C
+void func_80BFF9B0(EnBomjima* self, PlayState* play);                               // 0x4D2340
+void func_80BFFB40(EnBomjima* self, PlayState* play);                               // 0x4FF230
+void func_80BFFBC4(EnBomjima* self, PlayState* play);                               // 0x4DFE98
+void func_80BFFE48(EnBomjima* self, PlayState* play);                               // 0x4FF2AC
+void func_80BFFF54(EnBomjima* self, PlayState* play);                               // 0x503720
+void EnBomjima_Update(Actor* thisx, PlayState* play);                               // 0x453844
+void func_80BFEB1C(EnBomjima* self);                                                // 0x4ADCF0
+void func_80BFEB64(EnBomjima* self, PlayState* play);                               // 0x3E5698
+void func_80C00234(EnBomjima* self);                                                // 0x30A17C
+void func_80BFF52C(EnBomjima* self, PlayState* play);                               // 0x4C4084
+void func_80BFF6CC(EnBomjima* self, PlayState* play);                               // 0x4ADC74
+void func_80C00284(EnBomjima* self, PlayState* play);                               // 0x568880
 
 static inline void func_80BFE65C(EnBomjima* self) {
     self->unk_2BC = 0;

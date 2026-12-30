@@ -44,7 +44,7 @@ typedef struct EnBombers {
     /* 0x96C */ struct ZARInfo* zarInfo;
     /* 0x970 */ EnBombersUnk970* unk_970;
     /* 0x974 */ EnBombersUnk970* unk_974;
-    /* 0x978 */ char faceAnims[0x1F0];
+    /* 0x978 */ FaceAnimations faceAnims;
     /* 0xB68 */ EnBombersActionFunc actionFunc;
     /* 0xB6C */ s16 headRotZ;
     /* 0xB6E */ s16 headRotX;
@@ -57,7 +57,9 @@ typedef struct EnBombers {
     /* 0xB8C */ s16 npcState;
     /* 0xB8E */ char unk_B8E[0xE];
     /* 0xB9C */ f32 animEndFrame;
-    /* 0xBA0 */ char unk_BA0[0x8];
+    /* 0xBA0 */ char unk_BA0[0x4];
+    /* 0xBA4 */ s16 eyeIndex;
+    /* 0xBA6 */ char unk_BA6[0x2];
     /* 0xBA8 */ s16 type;
     /* 0xBAA */ s16 number;
     /* 0xBAC */ s16 action;
@@ -72,12 +74,14 @@ typedef struct EnBombers {
 void* FUN_0060a720(struct ZARInfo* zarInfo, u32 index);                                 // 0x60A720
 u32 FUN_004f950c(EnBombers* self, PlayState* play, EnBombersUnk970** entries, s32 max); // 0x4F950C
 
-void EnBombers_ChangeAnim(EnBombers* self, s32 animIndex, f32 playSpeed); // 0x2F6F4C
-void FUN_0030bdb8(EnBombers* self);                                       // 0x30BDB8: mm's EnBombers_SetupNpcBehavior
-void EnBombers_SetupSitting(EnBombers* self);                             // 0x443890
-void EnBombers_TalkWhileSitting(EnBombers* self, PlayState* play);        // 0x46C7EC
-void EnBombers_Sitting(EnBombers* self, PlayState* play);                 // 0x335AE4
-void FUN_004eebf4(EnBombers* self, PlayState* play);                      // 0x4EEBF4, MM3D's action
+s32 EnBombers_OverrideLimbDraw(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x3F7078
+void FUN_004ca890(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx);              // 0x4CA890: the PostLimbDraw
+void EnBombers_ChangeAnim(EnBombers* self, s32 animIndex, f32 playSpeed);           // 0x2F6F4C
+void FUN_0030bdb8(EnBombers* self);                                // 0x30BDB8: mm's EnBombers_SetupNpcBehavior
+void EnBombers_SetupSitting(EnBombers* self);                      // 0x443890
+void EnBombers_TalkWhileSitting(EnBombers* self, PlayState* play); // 0x46C7EC
+void EnBombers_Sitting(EnBombers* self, PlayState* play);          // 0x335AE4
+void FUN_004eebf4(EnBombers* self, PlayState* play);               // 0x4EEBF4, MM3D's action
 
 #ifdef __cplusplus
 }

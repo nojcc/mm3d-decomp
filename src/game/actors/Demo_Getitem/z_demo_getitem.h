@@ -30,6 +30,10 @@ typedef struct DemoGetitem {
     /* 0x204 */ void* model; // MM3D's
 } DemoGetitem;               // size = 0x208
 
+extern s16 sDemoGetitemObjectIds[]; // 0x668938
+extern u16 sDemoGetitemDrawIds[];   // 0x66893C
+extern u16 sDemoGetitemCueTypes[];  // 0x668940
+
 void DemoGetitem_Wait(DemoGetitem* self, PlayState* play);                   // 0x25F178
 void DemoGetitem_Init(Actor* thisx, PlayState* play);                        // 0x450184
 void DemoGetitem_Draw(Actor* thisx, PlayState* play);                        // 0x498E70

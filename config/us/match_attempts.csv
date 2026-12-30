@@ -16141,3 +16141,40 @@ run,address,name,outcome,words_off,reason
 113,002dcf8c,FUN_002dcf8c,near_miss,7,mm's EnFsn_DeterminePrice; 3 forms. The price's address and value are in each other's registers (0x2DD008 to 0x2DD024); not placed
 113,002b42b4,FUN_002b42b4,near_miss,8,"the line test of mm's func_8088ACE0 as a function, with MM3D's checks of the actor it hits; 3 forms. The compiler keeps the store of 2 of the first branch, the game that of the material's (0x2B43BC, 0x2B43D4); not placed"
 113,0024f320,FUN_0024f320,match,0,mm's EnPoSisters_Investigating; in src/game/actors/En_Po_Sisters/z_en_po_sisters.cpp
+113,0054aa94,Actor_TrackPlayer,match,0,"mm's; two of its three vector copies are CopyVec3f; in src/game/code_800E8EA0.cpp"
+114,003dd548,EnSob1_ZoraShopkeeper_Init,match,0,"mm's, with MM3D's skeleton from two objects; in src/game/actors/En_Sob1/z_en_sob1_8.cpp"
+114,0032cab8,EnZow_Init,match,0,"mm's, with MM3D's skeleton and face animations; in src/game/actors/En_Zow/z_en_zow_4.cpp"
+114,003c0d3c,func_80BDD570,match,0,mm's; in src/game/actors/En_Zow/z_en_zow_4.cpp
+114,00405b5c,func_80B93DE8,match,0,mm's; in src/game/actors/En_Zog/z_en_zog_4.cpp
+114,00362378,EnKnight_UpdateAfterImage,match,0,"mm's, with MM3D's choice of the next animation; in src/game/actors/En_Knight/z_en_knight_10.cpp"
+114,003e2df0,FUN_003e2df0,match,0,mm's Matrix_RotateXS on a matrix of the caller's; in src/game/unsorted/mtxf_rotate_xs.cpp
+114,0027cacc,func_80A76634,match,0,mm's; in src/game/actors/En_Prz/z_en_prz_4.cpp
+114,0026b5e4,EnZov_OverrideLimbDraw,match,0,mm's on MM3D's limb matrix; in src/game/actors/En_Zov/z_en_zov_6.cpp
+114,003940d8,EnCow_Draw,match,0,"mm's EnCow_Draw, with the tail's joints copied into the cow's skeleton; in src/game/actors/En_Cow/z_en_cow_2.cpp"
+114,003e2f04,FUN_003e2f04,near_miss,10,"mm's Matrix_RotateYS on a matrix of the caller's; 4 forms. The game copies the cosine through a core register (0x3E2F40, 0x3E2F48, 0x3E2F6C); NON_MATCHING in src/game/unsorted/mtxf_rotate_xs.cpp"
+114,003e3024,FUN_003e3024,near_miss,29,"the powder keg's fuse, from mm's EnBom_DrawKeg; 3 forms. The game calls and returns at three places where armcc makes tail calls (0x3E30AC, 0x3E30E8, 0x3E3104); NON_MATCHING in src/game/actors/En_Bom/z_en_bom_2.cpp"
+114,00374f64,FUN_00374f64,near_miss,29,"as FUN_003e3024, with 360 frames a segment; 3 forms. The game's calls at 0x374FEC, 0x375028 and 0x375044 aren't tail calls; NON_MATCHING in src/game/actors/En_Bom/z_en_bom_2.cpp"
+114,004915fc,EnHoll_VerticalIdle,near_miss,5,"mm's, with MM3D's room test; 6 forms. The game reads the list's address after it has the index (0x491680); NON_MATCHING in src/game/actors/En_Holl/z_en_holl.cpp"
+114,003c0168,EnHoll_TransparentIdle,near_miss,23,"mm's, with MM3D's half width in the Deku Palace; 4 forms. Registers, and the order of the room's and the entry's addresses (0x3C0230); NON_MATCHING in src/game/actors/En_Holl/z_en_holl.cpp"
+114,00409f98,ObjKinoko_Init,near_miss,23,"mm's, with MM3D's eight spores; 3 forms. The registers of the loop and of the height (0x409FA0 to 0x409FBC); NON_MATCHING in src/game/actors/Obj_Kinoko/z_obj_kinoko.cpp"
+114,00466524,ObjKinoko_Draw,near_miss,47,MM3D's draw of the spores; 3 forms. The game also stores the colours before they are divided by 255 (0x4665AC to 0x4665E4); NON_MATCHING in src/game/actors/Obj_Kinoko/z_obj_kinoko.cpp
+114,00247828,EnZog_PostLimbDraw,near_miss,15,"mm's, with MM3D's one limb; 3 forms. The registers of mtx, thisx and the statics' address (0x247830 to 0x247840); NON_MATCHING in src/game/actors/En_Zog/z_en_zog_4.cpp"
+114,004ed80c,EnSyatekiDekunuts_OverrideLimbDraw,near_miss,4,mm's on MM3D's limb matrix; 3 forms. The two constants of the turn are loaded in another order (0x4ED834 to 0x4ED848); not placed
+114,003ee838,EnSyatekiDekunuts_WaitForSignal,near_miss,56,"mm's, with its frame count for 30 a second; 3 forms. The game copies the position as one (0x3EE8F8), armcc in pieces; not placed"
+114,003b9cb8,EnPr2_OverrideLimbDraw,near_miss,6,mm's on MM3D's limb matrix; 4 forms. Two registers of the turn are swapped (0x3B9D1C to 0x3B9D60); not placed
+114,00268538,EnPr2_Draw,near_miss,13,"mm's, with material colours for its segments; 3 forms. The order of the two divisions by 255 (0x2685D4 to 0x26860C); not placed"
+114,00268934,EnPrz_Draw,near_miss,18,"mm's, with material colours for its segments; 5 forms. The order of the two divisions by 255 and of a constant (0x26894C, 0x268984); not placed"
+114,0038fac0,FUN_0038fac0,near_miss,18,"mm's EnArrow_Destroy, with what MM3D frees by the arrow's type; 3 forms. The game copies play to a second register before that block (0x38FB14); not placed"
+115,00453130,EnBombers_Draw,match,0,"mm's, with face animations and a material colour for its segments; in src/game/actors/En_Bombers/z_en_bombers_6.cpp"
+115,00453c2c,EnBomjimb_Draw,match,0,"mm's, as EnBombers_Draw; in src/game/actors/En_Bomjimb/z_en_bomjimb_8.cpp"
+115,00453704,EnBomjima_Draw,match,0,"mm's, as EnBombers_Draw; in src/game/actors/En_Bomjima/z_en_bomjima_9.cpp"
+115,003f7078,EnBombers_OverrideLimbDraw,near_miss,16,"mm's on MM3D's limb matrix; 3 forms. The registers of the turns' constants, and the order of the second turn's loads (0x3F7098, 0x3F717C); not placed"
+115,003f7804,EnBomjimb_OverrideLimbDraw,near_miss,16,"mm's, as EnBombers_OverrideLimbDraw; 3 forms. The same registers and loads (0x3F7824, 0x3F7908); not placed"
+115,004a790c,ItemBHeart_Update,match,0,retry (the matched EnBomBowlMan_Draw gives whole-actor calls thisx): mm's; in src/game/actors/Item_B_Heart/z_item_b_heart.cpp
+115,00450184,DemoGetitem_Init,match,0,retry (the matched EnBomBowlMan_Draw gives whole-actor calls thisx): mm's; in src/game/actors/Demo_Getitem/z_demo_getitem.cpp
+115,00477c7c,EnAttackNiw_Init,match,0,"retry (the matched EnBomBowlMan_Draw gives whole-actor calls thisx): mm's, with MM3D's skeleton and last animation; in src/game/actors/En_Attack_Niw/z_en_attack_niw.cpp"
+115,002b3378,func_80BC00AC,match,0,retry (the matched EnBomBowlMan_Draw gives whole-actor calls thisx): mm's; in src/game/actors/En_Nb/z_en_nb_2.cpp
+115,00324ed8,EnMm3_Init,match,0,"retry (the matched EnBomBowlMan_Draw gives whole-actor calls thisx): mm's, with MM3D's skeleton and world.pos.y copied earlier; in src/game/actors/En_Mm3/z_en_mm3.cpp"
+115,003cd554,EnElfbub_Init,match,0,"retry (the matched EnBomBowlMan_Draw gives whole-actor calls thisx): mm's, with the bubble's model; in src/game/actors/En_Elfbub/z_en_elfbub.cpp"
+115,00396960,EnDno_Update,match,0,"retry (the matched EnBomBowlMan_Draw gives whole-actor calls thisx): mm's, with MM3D's cue test; in src/game/actors/En_Dno/z_en_dno.cpp"
+115,00360f20,EnJs_Update,match,0,retry (the matched EnBomBowlMan_Draw gives whole-actor calls thisx): mm's; in src/game/actors/En_Js/z_en_js.cpp
