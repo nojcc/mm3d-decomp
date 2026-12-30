@@ -66,7 +66,7 @@ void FUN_001da138(Unk1DA138* self) {
 }
 
 void FUN_00491be4(EnInvadepoh* self) {
-    if (self->unk_EA0) {
+    if (self->isAnimFinished) {
         FUN_00491bf8(self);
     }
 }

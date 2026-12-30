@@ -2472,6 +2472,7 @@ address,name,unit
 002cdae8,DmChar09_HandleCutscene,src/game/actors/Dm_Char09/z_dm_char09
 002cdd5c,EnWarpTag_CheckDungeonKeepObject,src/game/actors/En_Warp_Tag/z_en_warp_tag_3
 002ce3d8,func_809A2DB0,src/game/actors/Door_Spiral/z_door_spiral
+002ce9a0,EnInvadepoh_Dog_Jump,src/game/actors/En_Invadepoh/z_en_invadepoh
 002cf530,func_80B32A88,src/game/actors/En_Zoraegg/z_en_zoraegg
 002cf5b0,FUN_002cf5b0,src/game/actors/En_Zoraegg/z_en_zoraegg
 002cf5d0,EnElforg_ClockTownFairyCollected,src/game/actors/En_Elforg/z_en_elforg
@@ -3855,6 +3856,7 @@ address,name,unit
 003e8170,FUN_003e8170,src/game/unsorted/stop_weather_out_of_range
 003e86d8,func_809C59A4,src/game/actors/En_Bom_Bowl_Man/z_en_bom_bowl_man_4
 003e8714,Boss07_Mask_SetupIdle,src/game/actors/Boss_07/z_boss_07_6
+003e8a24,FUN_003e8a24,src/game/unsorted/animation_5_then_3e8a74
 003e8d2c,EnKakasi_RisingOutOfGround,src/game/actors/En_Kakasi/z_en_kakasi
 003e8e44,EnKaizoku_SetupPlayerLoss,src/game/actors/En_Kaizoku/z_en_kaizoku
 003e8ef4,EnAttackNiw_AimAtPlayer,src/game/actors/En_Attack_Niw/z_en_attack_niw
@@ -3866,6 +3868,7 @@ address,name,unit
 003ea538,ObjTokeidai_Counterweight_Collapse,src/game/actors/Obj_Tokeidai/z_obj_tokeidai_5
 003ea574,ObjTokeidai_TowerClock_OpenedIdle,src/game/actors/Obj_Tokeidai/z_obj_tokeidai
 003ea5dc,ObjLightSwitch_SetupFade,src/game/actors/Obj_Lightswitch/z_obj_lightswitch
+003ea8b0,EnInvadepoh_Dog_Walk,src/game/actors/En_Invadepoh/z_en_invadepoh
 003eab38,FUN_003eab38,src/game/actors/Bg_Numa_Hana/z_bg_numa_hana_3
 003eb3fc,EnDoor_OpenScheduleActor,src/game/actors/En_Door/z_en_door
 003eb540,FUN_003eb540,src/game/unsorted/cutscene_then_delete_collision
@@ -4765,6 +4768,7 @@ address,name,unit
 00491340,func_80966D20,src/game/actors/En_Weather_Tag/z_en_weather_tag_3
 004913c8,func_80966BF4,src/game/actors/En_Weather_Tag/z_en_weather_tag
 004914b0,EnSyatekiMan_Swamp_GiveReward,src/game/actors/En_Syateki_Man/z_en_syateki_man
+004915bc,EnInvadepoh_Dog_SetupRun,src/game/actors/En_Invadepoh/z_en_invadepoh
 0049199c,Player_Action_StartWarpSongArrive,src/game/z_player
 00491a1c,FUN_00491a1c,src/game/actors/Dm_Char05/z_dm_char05_2
 00491a94,FUN_00491a94,src/game/actors/Dm_Char05/z_dm_char05
@@ -4953,6 +4957,7 @@ address,name,unit
 004aef90,FUN_004aef90,src/game/unsorted/start_moving_to_random_offset
 004af59c,BossHakugin_SetupWait,src/game/actors/Boss_Hakugin/z_boss_hakugin
 004af9b4,FUN_004af9b4,src/game/actors/En_Weather_Tag/z_en_weather_tag_3
+004afadc,EnInvadepoh_Dog_SetupWalk,src/game/actors/En_Invadepoh/z_en_invadepoh
 004afcdc,FUN_004afcdc,src/game/unsorted/address_float_halfword_stores
 004affb4,MsgEvent_AwaitTextJump,src/game/z_msgevent
 004b001c,MsgEvent_CheckOnDay,src/game/z_msgevent

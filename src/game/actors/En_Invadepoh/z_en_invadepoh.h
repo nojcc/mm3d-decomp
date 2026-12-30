@@ -53,14 +53,14 @@ struct EnInvadepoh;
 typedef void (*EnInvadepohActionFunc)(struct EnInvadepoh*, PlayState*);
 
 // mm's EnInvadepoh as MM3D lays it out, as far as the functions here read it. Each field
-// declared here from timer to silentRomaniStareState is 0xC10 above its place in mm.
+// declared here from timer to silentRomaniStareState is 0xC10 above its place in mm; dogTargetPoint is 0xC58 above.
 typedef struct EnInvadepoh {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
     /* 0x1FC */ SkelAnime skelAnime;
     /* 0x288 */ char unk_288[0xA28];
     /* 0xCB0 */ FaceAnimations faceAnims; // MM3D's
-    /* 0xEA0 */ u8 unk_EA0;
+    /* 0xEA0 */ s8 isAnimFinished;        // what FUN_004cfab0 returns (0x501FD0's 0x502068)
     /* 0xEA1 */ char unk_EA1[0x3];
     /* 0xEA4 */ ColliderCylinder collider;
     /* 0xEFC */ EnInvadepohActionFunc actionFunc;
@@ -69,22 +69,41 @@ typedef struct EnInvadepoh {
     /* 0xF04 */ s8 objectSlot;
     /* 0xF05 */ char unk_F05[0xF];
     /* 0xF14 */ s16 angle;
-    /* 0xF16 */ char unk_F16[0x1E];
+    /* 0xF16 */ char unk_F16[0x2];
+    /* 0xF18 */ s8 endPoint;
+    /* 0xF19 */ s8 currentPoint;
+    /* 0xF1A */ s8 pathStep;
+    /* 0xF1B */ char unk_F1B[0x19];
     /* 0xF34 */ EnInvadepohModelInfo modelInfo;
     /* 0xF80 */ s16 shapeAngularVelocityY;
     /* 0xF82 */ char unk_F82[0x2];
     /* 0xF84 */ s8 silentRomaniStareState; // SILENT_ROMANI_STARE_STATE_*
-} EnInvadepoh;
+    /* 0xF85 */ char unk_F85[0x8F];
+    /* 0x1014 */ s8 dogTargetPoint; // (0x3EA968)
+    /* 0x1015 */ char unk_1015[0x3];
+} EnInvadepoh; // size = 0x1018 (0x679F44, in the profile)
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void FUN_0033440c(EnInvadepoh* self, PlayState* play); // 0x33440C, mm's EnInvadepoh_Romani_Destroy
-void FUN_00445cb8(EnInvadepoh* self, PlayState* play); // 0x445CB8, mm's EnInvadepoh_SilentRomani_Idle
-void FUN_004d2f84(EnInvadepoh* self);                  // 0x4D2F84, mm's EnInvadepoh_SilentRomani_SetupIdle
-void FUN_004915bc(EnInvadepoh* self);                  // 0x4915BC: animation 3, then the action 0x3BEB18
-void FUN_004af9b8(EnInvadepoh* self, PlayState* play); // 0x4AF9B8
+void FUN_0033440c(EnInvadepoh* self, PlayState* play);         // 0x33440C, mm's EnInvadepoh_Romani_Destroy
+void FUN_00445cb8(EnInvadepoh* self, PlayState* play);         // 0x445CB8, mm's EnInvadepoh_SilentRomani_Idle
+void FUN_004d2f84(EnInvadepoh* self);                          // 0x4D2F84, mm's EnInvadepoh_SilentRomani_SetupIdle
+void EnInvadepoh_Dog_SetupWalk(EnInvadepoh* self);             // 0x4AFADC
+void EnInvadepoh_Dog_Walk(EnInvadepoh* self, PlayState* play); // 0x3EA8B0
+void EnInvadepoh_Dog_SetupRun(EnInvadepoh* self);              // 0x4915BC
+void FUN_003beb18(EnInvadepoh* self, PlayState* play);         // 0x3BEB18, mm's EnInvadepoh_Dog_Run
+void FUN_004af9b8(EnInvadepoh* self, PlayState* play);         // 0x4AF9B8, mm's EnInvadepoh_Dog_Bark
+void EnInvadepoh_Dog_Jump(EnInvadepoh* self, PlayState* play); // 0x2CE9A0
+s32 FUN_00508088(EnInvadepoh* self, PlayState* play);          // 0x508088, mm's EnInvadepoh_Dog_MoveAlongPath
+
+// mm's; the game has it only inlined (0x2CE9BC, 0x4AFA0C).
+static inline void EnInvadepoh_Dog_Move(EnInvadepoh* self, PlayState* play) {
+    Actor_MoveWithGravity(&self->actor);
+    Actor_UpdateBgCheckInfo(play, &self->actor, 30.0f, 15.0f, 0.0f, UPDBGCHECKINFO_FLAG_1 | UPDBGCHECKINFO_FLAG_4);
+    Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.world.rot.y, 3, 0x1F40, 0x64);
+}
 
 #ifdef __cplusplus
 }
@@ -92,7 +111,13 @@ void FUN_004af9b8(EnInvadepoh* self, PlayState* play); // 0x4AF9B8
 
 typedef void (*EnInvadepohFaceAnimFunc)(EnInvadepohFaceAnimInfo*, EnInvadepohFaceAnimBase**);
 
-extern Actor* D_00679F78; // the actor FUN_004e2d64 stores each frame (0x4E2DA8)
+// The file's own data from 0x679F58. Six functions reach it from there (0x4AFABC and 0x4E2F7C among them).
+typedef struct EnInvadepohStatics {
+    /* 0x00 */ char unk_00[0x20];               // D_00679F64 is part of it
+    /* 0x20 */ EnInvadepoh* closestAlienThreat; // mm's sClosestAlienThreat, set each frame (0x4E2DA8)
+} EnInvadepohStatics;
+
+extern EnInvadepohStatics D_00679F58;
 
 extern EnInvadepohFaceAnimFunc D_0067A0A0[]; // mm's sFaceAnimUpdateFuncs, by the animation's type
 

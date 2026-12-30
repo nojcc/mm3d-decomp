@@ -3417,6 +3417,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002cdf1c,func_80BA2514,,,
 002ce19c,func_80A84EC0,,,
 002ce3d8,func_809A2DB0,,,
+002ce9a0,EnInvadepoh_Dog_Jump,,,
 002cf09c,func_80A2586C,,,
 002cf2ac,func_80A25994,,,
 002cf3f8,func_80A25AA8,,,
@@ -4989,6 +4990,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003bdf74,ObjTokeidai_ExteriorGear_Collapse,,,
 003bdffc,func_80B41ACC,,,
 003be310,DmStk_ClockTower_Idle,,,
+003beb18,FUN_003beb18,,EnInvadepoh_Dog_Run,"mm's body: the same steps, constants and sounds at MM3D's offsets (read, not matched); EnInvadepoh_Dog_SetupRun sets it as the action"
 003bed64,FUN_003bed64,,func_80C0AD44,"Bg_Iknin_Susceil: sets the action function func_80C0AD64, as only func_80C0AD44 does in mm"
 003bed80,FUN_003bed80,,,
 003bedb4,func_80A3A398,,,
@@ -5293,6 +5295,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003e8170,FUN_003e8170,,,
 003e86d8,func_809C59A4,,,
 003e8714,Boss07_Mask_SetupIdle,,,
+003e8a24,FUN_003e8a24,,,
 003e8d2c,EnKakasi_RisingOutOfGround,,,
 003e8e44,EnKaizoku_SetupPlayerLoss,,,
 003e8ef4,EnAttackNiw_AimAtPlayer,,,
@@ -5311,6 +5314,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003ea538,ObjTokeidai_Counterweight_Collapse,,,
 003ea574,ObjTokeidai_TowerClock_OpenedIdle,,,
 003ea5dc,ObjLightSwitch_SetupFade,,,
+003ea8b0,EnInvadepoh_Dog_Walk,,,
 003ea9dc,func_80B32820,,,
 003eaaec,FUN_003eaaec,,,
 003eab38,FUN_003eab38,,,
@@ -6517,6 +6521,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00491340,func_80966D20,,,
 004913c8,func_80966BF4,,,
 004914b0,EnSyatekiMan_Swamp_GiveReward,,,
+004915bc,EnInvadepoh_Dog_SetupRun,,,
 0049199c,Player_Action_StartWarpSongArrive,,,"the action FUN_004c6c64 sets, which hides the player and sets stateFlags1 0x20000000 as mm's Player_StartMode_WarpSong does; it spawns Demo_Kankyo with params 0x10. FUN_004c6c64 is entry 5 of the player's start mode table at 0x6909B8"
 00491a1c,FUN_00491a1c,,func_80AACE5C,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00491a94,FUN_00491a94,,func_80AACD1C,"byte match with this counterpart, whose object id it tests for; ambiguous: the game has 6 functions with its code shape, and no placed caller, table or literal pool names it"
@@ -6772,7 +6777,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 004aef90,FUN_004aef90,,,
 004af59c,BossHakugin_SetupWait,,,
 004af9b4,FUN_004af9b4,,,
-004af9b8,FUN_004af9b8,,,
+004af9b8,FUN_004af9b8,,EnInvadepoh_Dog_Bark,"mm's body (5 words off, not matched); the action after FUN_003beb18, as in mm"
+004afadc,EnInvadepoh_Dog_SetupWalk,,,
 004afcdc,FUN_004afcdc,,,
 004affb4,MsgEvent_AwaitTextJump,,,
 004b001c,MsgEvent_CheckOnDay,,,
@@ -7569,6 +7575,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00507c54,FUN_00507c54,,,
 00507dd4,FUN_00507dd4,,,
 00507e14,FUN_00507e14,,Player_CsAnim_PlayLoopNormalAdjustedOnceFinished,"the body of mm's with four sounds more, called where mm's Player_CsAction_19 calls it"
+00508088,FUN_00508088,,EnInvadepoh_Dog_MoveAlongPath,"mm's body (read, not matched); EnInvadepoh_Dog_Walk calls it where mm does"
 00508328,func_005081C8,,,
 00508428,FUN_00508428,,,
 00508484,FUN_00508484,,,

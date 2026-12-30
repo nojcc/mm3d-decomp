@@ -6,7 +6,12 @@
  * FUN_0033440c is mm's EnInvadepoh_Romani_Destroy: entries 4, 5, 7, 8 and 9 of the destroy table at 0x67A170 (called
  * by 0x45A318), its places in mm's sDestroyFuncs. MM3D also destroys the FaceAnimations at +0xCB0 (FUN_001fdb54).
  * FUN_004d2f84 is mm's EnInvadepoh_SilentRomani_SetupIdle, with FUN_001f7488 for Rand_S16Offset and the animation
- * given by index (0x4D3084). */
+ * given by index (0x4D3084).
+ * The dog's functions: EnInvadepoh_Dog_SetupWalk (0x4AFADC), EnInvadepoh_Dog_Walk (0x3EA8B0), EnInvadepoh_Dog_SetupRun
+ * (0x4915BC) and EnInvadepoh_Dog_Jump (0x2CE9A0). MM3D gives the animations by index (6 at 0x4AFAE8, 3 at
+ * 0x4915C8). FUN_001f7488 stands for Rand_S16Offset, with the base and range scaled by 1.5 (the game's Rand_S16Offset
+ * is at 0x15E850), and FUN_004cfac0 is Animation_OnFrame with the play speed. EnInvadepoh_Dog_SetPathPointToNext and
+ * EnInvadepoh_Dog_PlayWalkSfx are static here: the game has them only inlined (0x3EA8EC, 0x3EA91C). */
 #include "game/actors/En_Invadepoh/z_en_invadepoh.h"
 
 extern "C" {
@@ -96,5 +101,62 @@ void FUN_004d2f84(EnInvadepoh* self) {
 
     Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)5, -10.0f);
     self->actionFunc = FUN_00445cb8;
+}
+
+static inline void EnInvadepoh_Dog_SetPathPointToNext(EnInvadepoh* self) {
+    self->currentPoint += self->pathStep;
+
+    if (self->currentPoint >= self->endPoint) {
+        self->currentPoint = 0;
+    } else if (self->currentPoint < 0) {
+        self->currentPoint = self->endPoint - 1;
+    }
+}
+
+static inline void EnInvadepoh_Dog_PlayWalkSfx(EnInvadepoh* self) {
+    if (FUN_004cfac0(&self->skelAnime, 1.0f, 2.0f / 3) || FUN_004cfac0(&self->skelAnime, 7.0f, 2.0f / 3)) {
+        Actor_PlaySfx(&self->actor, NA_SE_EV_MONKEY_WALK);
+    }
+}
+
+void EnInvadepoh_Dog_SetupWalk(EnInvadepoh* self) {
+    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)6, -6.0f);
+    self->timer = FUN_001f7488(50, 80);
+    self->actionFunc = EnInvadepoh_Dog_Walk;
+}
+
+void EnInvadepoh_Dog_Walk(EnInvadepoh* self, PlayState* play) {
+    Math_StepToF(&self->actor.speed, 1.1f, 0.5f);
+
+    if (FUN_00508088(self, play)) {
+        EnInvadepoh_Dog_SetPathPointToNext(self);
+    }
+
+    EnInvadepoh_Dog_PlayWalkSfx(self);
+
+    if (self->dogTargetPoint >= 0) {
+        self->timer = 0;
+    }
+
+    if (self->timer > 0) {
+        self->timer--;
+    } else {
+        EnInvadepoh_Dog_SetupRun(self);
+    }
+}
+
+void EnInvadepoh_Dog_SetupRun(EnInvadepoh* self) {
+    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)3, -6.0f);
+    self->timer = FUN_001f7488(50, 200);
+    self->actionFunc = FUN_003beb18;
+}
+
+void EnInvadepoh_Dog_Jump(EnInvadepoh* self, PlayState* play) {
+    Math_StepToF(&self->actor.speed, 0.5f, 1.0f);
+    EnInvadepoh_Dog_Move(self, play);
+
+    if (self->isAnimFinished) {
+        EnInvadepoh_Dog_SetupRun(self);
+    }
 }
 }
