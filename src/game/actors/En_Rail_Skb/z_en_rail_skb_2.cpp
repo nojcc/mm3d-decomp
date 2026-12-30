@@ -9,7 +9,7 @@ extern "C" {
 void FUN_0045d368(EnRailSkb* self) {
     self->unk_3F2 = 0;
     if (self->actionFunc != func_80B716A8) {
-        Actor_ChangeAnimationByInfo(&self->skelAnime, &sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_0);
+        Actor_ChangeAnimationByInfo(&self->skelAnime, sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_0);
     }
     self->actionFunc = func_80B70FF8;
 }

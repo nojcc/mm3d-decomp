@@ -13,6 +13,12 @@ struct EnRailSkb;
 
 typedef void (*EnRailSkbActionFunc)(struct EnRailSkb*, PlayState*);
 
+#define ENRAILSKB_GET_PATH_INDEX(thisx) (((thisx)->params >> 8) & 0xFF)
+#define ENRAILSKB_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0xFF)
+
+#define STALCHILD_LIMB_MAX 29     // mm has 20
+#define ENRAILSKB_BODYPART_MAX 14 // mm's enum EnRailSkbBodyPart
+
 #define ENRAILSKB_ANIM_0 0
 #define ENRAILSKB_ANIM_1 1
 #define ENRAILSKB_ANIM_2 2
@@ -23,22 +29,26 @@ typedef void (*EnRailSkbActionFunc)(struct EnRailSkb*, PlayState*);
 typedef struct EnRailSkb {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ ColliderJntSph collider;
-    /* 0x218 */ char unk_218[0xA4];
+    /* 0x218 */ ColliderJntSphElement colliderElements[2];
+    /* 0x2B8 */ ZARInfo* zarInfo; // MM3D's: its object's archive
     /* 0x2BC */ SkelAnime skelAnime;
     /* 0x348 */ EnRailSkbActionFunc actionFunc;
     /* 0x34C */ DynaPolyActor* unk_22C; // mm's ObjHakaisi*
     /* 0x350 */ Vec3s* pathPoints;
-    /* 0x354 */ Vec3f bodyPartsPos[14];
+    /* 0x354 */ Vec3f bodyPartsPos[ENRAILSKB_BODYPART_MAX];
     /* 0x3FC */ s32 bodyPartsCount;
     /* 0x400 */ s32 unk_2E0; // mm's names, after their offsets there
     /* 0x404 */ s32 unk_2E4;
     /* 0x408 */ s32 unk_2E8;
     /* 0x40C */ f32 drawDmgEffAlpha;
     /* 0x410 */ f32 drawDmgEffScale;
-    /* 0x414 */ char unk_414[0xBD4];
+    /* 0x414 */ SkelJoint jointTable[STALCHILD_LIMB_MAX];
+    /* 0x9F8 */ SkelJoint morphTable[STALCHILD_LIMB_MAX];
+    /* 0xFDC */ char unk_FDC[0xC]; // mm's unk3E4
     /* 0xFE8 */ s16 drawDmgEffTimer;
     /* 0xFEA */ s16 unk_3F2;
-    /* 0xFEC */ char unk_FEC[0x4];
+    /* 0xFEC */ s16 unk_3F4;
+    /* 0xFEE */ s16 unk_3F6;
     /* 0xFF0 */ s16 unk_3F8;
     /* 0xFF2 */ s16 unk_3FA;
     /* 0xFF4 */ s16 unk_3FC;
@@ -46,13 +56,14 @@ typedef struct EnRailSkb {
     /* 0xFF8 */ u16 unk_400;
     /* 0xFFA */ u8 unk_402;
     /* 0xFFB */ u8 drawDmgEffType;
-    /* 0xFFC */ char unk_FFC[0x4];
-    /* 0x1000 */ s32 unk_1000; // MM3D's own; func_80B71354 clears it
+    /* 0xFFC */ Actor* unk_FFC; // FUN_004a27b4 keeps the actor it spawns for the body parts here (0x4A283C)
+    /* 0x1000 */ s32 unk_1000;  // MM3D's own; func_80B71354 clears it
 } EnRailSkb;
 
 // mm's sAnimationInfo in z_en_rail_skb.c.
-extern struct AnimationInfo sEnRailSkbAnimationInfo; // 0x0068221C
+extern AnimationInfo sEnRailSkbAnimationInfo[]; // 0x0068221C
 
+void EnRailSkb_Init(Actor* thisx, PlayState* play);             // 0x4308C0
 void func_80B71314(EnRailSkb* self, PlayState* play);           // 0x3D4320
 void func_80B714D8(EnRailSkb* self, PlayState* play);           // 0x364A58
 void func_80B7123C(EnRailSkb* self, PlayState* play);           // 0x430C6C
@@ -95,6 +106,14 @@ static inline void func_80B71488(EnRailSkb* self) {
         self->unk_2E4 = self->unk_2E8 - 1;
     }
     self->actionFunc = func_80B714D8;
+}
+
+static inline void func_80B70FA0(EnRailSkb* self) {
+    self->unk_3F2 = 0;
+    if (self->actionFunc != func_80B716A8) {
+        Actor_ChangeAnimationByInfo(&self->skelAnime, sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_0);
+    }
+    self->actionFunc = func_80B70FF8;
 }
 
 #ifdef __cplusplus

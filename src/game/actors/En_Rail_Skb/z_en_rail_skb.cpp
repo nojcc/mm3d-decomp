@@ -33,7 +33,7 @@ void func_80B7123C(EnRailSkb* self, PlayState* play) {
         self->drawDmgEffAlpha = 0.0f;
         if (self->actor.colChkInfo.health != 0) {
             Actor_SetColorFilter(&self->actor, COLORFILTER_COLORFLAG_RED, 160, COLORFILTER_BUFFLAG_OPA, 21);
-            Actor_ChangeAnimationByInfo(&self->skelAnime, &sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_3);
+            Actor_ChangeAnimationByInfo(&self->skelAnime, sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_3);
             Actor_PlaySfx(&self->actor, NA_SE_EN_STALKID_DAMAGE);
             self->unk_402 |= 1;
             func_80B712FC(self);
@@ -46,7 +46,7 @@ void func_80B7123C(EnRailSkb* self, PlayState* play) {
 
 static void func_80B71A08(EnRailSkb* self) {
     Actor_PlaySfx(&self->actor, NA_SE_EN_STALKID_ATTACK);
-    Actor_ChangeAnimationByInfo(&self->skelAnime, &sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_2);
+    Actor_ChangeAnimationByInfo(&self->skelAnime, sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_2);
     self->actionFunc = func_80B71A58;
 }
 
@@ -92,14 +92,6 @@ void func_80B71EA8(EnRailSkb* self, PlayState* play) {
     }
 }
 
-static void func_80B70FA0(EnRailSkb* self) {
-    self->unk_3F2 = 0;
-    if (self->actionFunc != func_80B716A8) {
-        Actor_ChangeAnimationByInfo(&self->skelAnime, &sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_0);
-    }
-    self->actionFunc = func_80B70FF8;
-}
-
 void func_80B710E4(EnRailSkb* self, PlayState* play) {
     if (self->actor.colorFilterTimer == 0) {
         func_80B70FA0(self);
@@ -115,7 +107,7 @@ static void func_80B7151C(EnRailSkb* self) {
     self->actor.draw = EnRailSkb_Draw;
     self->actor.shape.shadowAlpha = 0;
     self->actor.shape.rot.y = self->actor.world.rot.y;
-    Actor_ChangeAnimationByInfo(&self->skelAnime, &sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_1);
+    Actor_ChangeAnimationByInfo(&self->skelAnime, sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_1);
     self->actionFunc = func_80B715AC;
 }
 
@@ -142,7 +134,7 @@ void func_80B71DF0(EnRailSkb* self) {
         self->drawDmgEffTimer = 0;
     }
 
-    Actor_ChangeAnimationByInfo(&self->skelAnime, &sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_11);
+    Actor_ChangeAnimationByInfo(&self->skelAnime, sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_11);
     self->actionFunc = func_80B71EA8;
 }
 
@@ -151,16 +143,16 @@ void func_80B71DF0(EnRailSkb* self) {
 void FUN_004e3b8c(EnRailSkb* self) {
     self->unk_3FE = 0;
     if (self->actionFunc != func_80B70FF8) {
-        Actor_ChangeAnimationByInfo(&self->skelAnime, &sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_0);
+        Actor_ChangeAnimationByInfo(&self->skelAnime, sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_0);
     }
     self->actionFunc = func_80B716A8;
 }
 
 static void func_80B71354(EnRailSkb* self) {
     if (self->actionFunc != FUN_004a3690) {
-        Actor_ChangeAnimationByInfo(&self->skelAnime, &sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_2);
+        Actor_ChangeAnimationByInfo(&self->skelAnime, sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_2);
     } else {
-        Actor_ChangeAnimationByInfo(&self->skelAnime, &sEnRailSkbAnimationInfo, 15);
+        Actor_ChangeAnimationByInfo(&self->skelAnime, sEnRailSkbAnimationInfo, 15);
     }
     self->unk_1000 = 0;
     self->actionFunc = func_80B713A4;
@@ -353,7 +345,7 @@ void func_80B716A8(EnRailSkb* self, PlayState* play) {
             Message_StartTextbox(play, 0x13F5, &self->actor);
             self->unk_400 = 0x13F5;
         }
-        Actor_ChangeAnimationByInfo(&self->skelAnime, &sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_12);
+        Actor_ChangeAnimationByInfo(&self->skelAnime, sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_12);
         FUN_004bb81c(self);
     } else if ((self->actor.xzDistToPlayer < 100.0f) && !(self->collider.base.acFlags & AC_HIT)) {
         Actor_OfferTalk(&self->actor, play, 100.0f);

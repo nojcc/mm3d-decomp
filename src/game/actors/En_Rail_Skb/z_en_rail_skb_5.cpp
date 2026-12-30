@@ -16,7 +16,7 @@ void func_80B7114C(EnRailSkb* self, PlayState* play) {
         self->drawDmgEffAlpha = 0.0f;
         if (self->actor.colChkInfo.health != 0) {
             Actor_SetColorFilter(&self->actor, COLORFILTER_COLORFLAG_RED, 160, COLORFILTER_BUFFLAG_OPA, 21);
-            Actor_ChangeAnimationByInfo(&self->skelAnime, &sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_3);
+            Actor_ChangeAnimationByInfo(&self->skelAnime, sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_3);
             Actor_PlaySfx(&self->actor, NA_SE_EN_STALKID_DAMAGE);
             self->unk_402 |= 1;
             func_80B712FC(self);

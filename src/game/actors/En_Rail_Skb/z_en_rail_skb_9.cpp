@@ -25,10 +25,10 @@ void EnRailSkb_PostLimbDraw(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* th
 
             FUN_00224540(&self->actor.focus.pos, mtx, &sp24);
         } else if ((limbIndex == 18) && (self->unk_402 & 1) && !(self->unk_402 & 2)) {
-            FUN_004a27b4(&self->actor, play, 1, limbIndex, mtx, 0, self->unk_FFC);
+            FUN_004a27b4(&self->actor, play, 1, limbIndex, mtx, 0, &self->unk_FFC);
             self->unk_402 |= 2;
         } else if ((self->unk_402 & 0x40) && ((limbIndex != 18) || !(self->unk_402 & 1)) && (limbIndex != 20)) {
-            FUN_004a27b4(&self->actor, play, 1, limbIndex, mtx, 0, self->unk_FFC);
+            FUN_004a27b4(&self->actor, play, 1, limbIndex, mtx, 0, &self->unk_FFC);
         }
 
         if (self->drawDmgEffTimer != 0) {

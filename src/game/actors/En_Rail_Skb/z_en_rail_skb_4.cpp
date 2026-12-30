@@ -13,7 +13,7 @@ extern "C" {
 // 2 words off, same length. The hoisted mov of 15 and the add of the timer's base are swapped.
 static void func_80B71B6C(EnRailSkb* self) {
     self->unk_3F2 = 15;
-    Actor_ChangeAnimationByInfo(&self->skelAnime, &sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_0);
+    Actor_ChangeAnimationByInfo(&self->skelAnime, sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_0);
     self->actionFunc = func_80B71BB8;
 }
 
@@ -22,7 +22,7 @@ void func_80B71A58(EnRailSkb* self, PlayState* play) {
 
     if (FUN_0022dc60(&self->skelAnime, self->skelAnime.unk_3C.endFrame, 2.0f / 3)) {
         Actor_PlaySfx(&self->actor, NA_SE_EN_STALKID_ATTACK);
-        Actor_ChangeAnimationByInfo(&self->skelAnime, &sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_2);
+        Actor_ChangeAnimationByInfo(&self->skelAnime, sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_2);
         if (self->unk_22C->actor.colChkInfo.health > self->unk_2E8) {
             self->unk_22C->actor.colChkInfo.health--;
         } else {

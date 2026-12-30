@@ -13,6 +13,8 @@ struct EnSkb;
 
 typedef void (*EnSkbActionFunc)(struct EnSkb*, PlayState*);
 
+#define ENSKB_BODYPART_MAX 14 // mm's enum EnSkbBodyPart
+
 typedef struct EnSkb {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ char unk_1F8[0x4];
@@ -20,9 +22,13 @@ typedef struct EnSkb {
     /* 0x288 */ ColliderJntSph collider;
     /* 0x2A8 */ char unk_2A8[0xA0];
     /* 0x348 */ EnSkbActionFunc actionFunc;
-    /* 0x34C */ char unk_34C[0xC7C];
+    /* 0x34C */ char unk_34C[0x8];
+    /* 0x354 */ Vec3f bodyPartsPos[ENSKB_BODYPART_MAX];
+    /* 0x3FC */ s32 bodyPartsCount;
+    /* 0x400 */ char unk_400[0xBC8];
     /* 0xFC8 */ s16 unk_FC8; // mm's unk_3D0
-    /* 0xFCA */ char unk_FCA[0x6];
+    /* 0xFCA */ s16 drawDmgEffTimer;
+    /* 0xFCC */ char unk_FCC[0x4];
     /* 0xFD0 */ s16 unk_FD0; // mm's unk_3D8
     /* 0xFD2 */ char unk_FD2[0x2];
     /* 0xFD4 */ s16 unk_FD4; // mm's unk_3DC
@@ -30,7 +36,8 @@ typedef struct EnSkb {
     /* 0xFD8 */ s16 unk_FD8; // mm's unk_3E0
     /* 0xFDA */ s16 unk_FDA; // mm's unk_3E2
     /* 0xFDC */ char unk_FDC[0x3];
-    /* 0xFDF */ u8 blinkTimer; // FUN_002e7fa8 counts it
+    /* 0xFDF */ u8 blinkTimer;  // FUN_002e7fa8 counts it
+    /* 0xFE0 */ Actor* unk_FE0; // FUN_004a27b4 keeps the actor it spawns for the body parts here (0x4A283C)
 } EnSkb;
 
 void FUN_002e7fa8(EnSkb* self, PlayState* play);                // 0x2E7FA8, mm's func_80995190
@@ -47,6 +54,9 @@ void func_80994DA8(EnSkb* self, PlayState* play);               // 0x2EEDC0
 void func_809960AC(EnSkb* self, PlayState* play);               // 0x2B7124
 void func_80996284(EnSkb* self, PlayState* play);               // 0x268D44
 void FUN_00367d50(EnSkb* self, PlayState* play);                // 0x367D50, mm's func_809964A0
+
+void func_80996BEC(EnSkb* self, PlayState* play);                                 // 0x4A4F74
+void EnSkb_PostLimbDraw(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x2AF9B0
 
 #ifdef __cplusplus
 }

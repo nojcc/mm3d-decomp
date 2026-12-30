@@ -78,7 +78,7 @@ static void func_80B70D24(EnRailSkb* self, PlayState* play) {
 }
 
 static void func_80B71910(EnRailSkb* self) {
-    Actor_ChangeAnimationByInfo(&self->skelAnime, &sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_0);
+    Actor_ChangeAnimationByInfo(&self->skelAnime, sEnRailSkbAnimationInfo, ENRAILSKB_ANIM_0);
     self->actionFunc = func_80B71954;
 }
 

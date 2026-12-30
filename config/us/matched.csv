@@ -2355,6 +2355,7 @@ address,name,unit
 002af264,Quake_CallbackType2,src/game/z_quake
 002af714,FUN_002af714,src/game/unsorted/global_byte_loads
 002af84c,FUN_002af84c,src/game/unsorted/vector_of_length_and_angles
+002af9b0,EnSkb_PostLimbDraw,src/game/actors/En_Skb/z_en_skb_4
 002b1564,EnInvadepohDemo_Ufo_FollowPath,src/game/actors/En_Invadepoh_Demo/z_en_invadepoh_demo
 002b15f8,EnSsh_Land,src/game/actors/En_Ssh/z_en_ssh
 002b16b8,func_80BACE4C,src/game/actors/En_Suttari/z_en_suttari_6
@@ -2416,6 +2417,7 @@ address,name,unit
 002bba3c,FUN_002bba3c,src/game/unsorted/focus_at_limb_point
 002bc46c,FUN_002bc46c,src/game/unsorted/limb_matrix_callbacks
 002bc4a4,FUN_002bc4a4,src/game/unsorted/post_limb_draw_translation
+002bc4c8,EnHintSkb_PostLimbDraw,src/game/actors/En_Hint_Skb/z_en_hint_skb_7
 002bc998,FUN_002bc998,src/game/unsorted/post_limb_draw_translation
 002bca38,FUN_002bca38,src/game/unsorted/empty_and_const
 002bcc60,FUN_002bcc60,src/game/unsorted/post_limb_draw_translation
@@ -4919,6 +4921,7 @@ address,name,unit
 004a4b80,FUN_004a4b80,src/game/unsorted/draw_model_matrix_copy
 004a4bc8,EnScopecrow_Draw,src/game/actors/En_Scopecrow/z_en_scopecrow
 004a4c64,EnScopenuts_Draw,src/game/actors/En_Scopenuts/z_en_scopenuts_7
+004a4f74,func_80996BEC,src/game/actors/En_Skb/z_en_skb_4
 004a50b4,FUN_004a50b4,src/game/unsorted/speed_zero_then_3d5438
 004a5320,FUN_004a5320,src/game/actors/En_Stop_Heishi/z_en_stop_heishi
 004a57a8,FUN_004a57a8,src/game/unsorted/clear_bit_then_skeleton
@@ -5424,11 +5427,13 @@ address,name,unit
 004e9940,EffectSsGRipple_Update,src/game/effects/Effect_Ss_G_Ripple/z_eff_ss_g_ripple
 004e9b8c,EffectSsGSplash_Update,src/game/effects/Effect_Ss_G_Splash/z_eff_ss_g_splash
 004e9e5c,EnGinkoMan_SetupIdle,src/game/actors/En_Ginko_Man/z_en_ginko_man_2
+004e9e94,func_80C21468,src/game/actors/En_Hint_Skb/z_en_hint_skb_7
 004ea1a0,EnHorse_UpdateIngoRace,src/game/actors/En_Horse/z_en_horse_3
 004ea634,EnHorseGameCheck_Destroy,src/game/actors/En_Horse_Game_Check/z_en_horse_game_check_2
 004ea67c,EnInvadepohDemo_Draw,src/game/actors/En_Invadepoh_Demo/z_en_invadepoh_demo
 004ea754,EnMaYto_AfterMilkRunInit,src/game/actors/En_Ma_Yto/z_en_ma_yto
 004eaa5c,func_80BD8CCC,src/game/actors/En_Pamera/z_en_pamera_8
+004eaaa8,func_80B726B4,src/game/actors/En_Rail_Skb/z_en_rail_skb_10
 004eaf34,FUN_004eaf34,src/game/unsorted/destroy_model_arrays
 004eaf94,FUN_004eaf94,src/game/unsorted/kill_when_5ca_is_11
 004eb9a8,FUN_004eb9a8,src/game/unsorted/address_float_halfword_stores
