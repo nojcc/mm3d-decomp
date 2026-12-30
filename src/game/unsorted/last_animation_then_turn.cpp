@@ -6,8 +6,7 @@
 extern "C" {
 
 void FUN_00379554(EnPoSisters* self, PlayState* play) {
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)5, 1.5f, 0.0f,
-                 FUN_00240c0c(&self->skelAnime, (struct AnimationHeader*)5), ANIMMODE_ONCE, -3.0f);
+    FUN_0046bf8c(&self->skelAnime, 5, 1.5f, 0.0f, FUN_00240c0c(&self->skelAnime, 5), ANIMMODE_ONCE, -3.0f);
     if (self->unk_288 == 0) {
         self->megDistToPlayer = 110.0f;
         FUN_004196cc(self, play);

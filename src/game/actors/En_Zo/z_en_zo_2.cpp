@@ -19,11 +19,11 @@ static s32 EnZo_ChangeAnim(SkelAnime* skelAnime, s16 animIndex) {
         didChange = true;
         endFrame = sEnZoAnimationInfo[animIndex].frameCount;
         if (endFrame < 0) {
-            endFrame = FUN_00240c08(skelAnime, (struct AnimationHeader*)sEnZoAnimationInfo[animIndex].animation);
+            endFrame = FUN_00240c08(skelAnime, sEnZoAnimationInfo[animIndex].animation);
         }
-        FUN_0046bf8c(skelAnime, (struct AnimationHeader*)sEnZoAnimationInfo[animIndex].animation,
-                     sEnZoAnimationInfo[animIndex].playSpeed, sEnZoAnimationInfo[animIndex].startFrame, endFrame,
-                     sEnZoAnimationInfo[animIndex].mode, sEnZoAnimationInfo[animIndex].morphFrames);
+        FUN_0046bf8c(skelAnime, sEnZoAnimationInfo[animIndex].animation, sEnZoAnimationInfo[animIndex].playSpeed,
+                     sEnZoAnimationInfo[animIndex].startFrame, endFrame, sEnZoAnimationInfo[animIndex].mode,
+                     sEnZoAnimationInfo[animIndex].morphFrames);
     }
     return didChange;
 }
@@ -35,7 +35,7 @@ void EnZo_Init(Actor* thisx, PlayState* play) {
     ActorShape_Init(&self->actor.shape, 0.0f, NULL, 0.0f);
     self->zarInfo = Actor_GetObjectZARInfo(thisx, play);
     FUN_004c3b88(self->zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(self->zarInfo, 0, 1), self->actor.unk_17C,
-                 (struct AnimationHeader*)-1, self->jointTable, self->morphTable, ZORA_LIMB_MAX);
+                 -1, self->jointTable, self->morphTable, ZORA_LIMB_MAX);
     self->actor.unk_020[0] |= 8;
     EnZo_ChangeAnim(&self->skelAnime, ENZO_ANIM_IDLE);
 

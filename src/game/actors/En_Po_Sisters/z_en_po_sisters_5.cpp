@@ -9,8 +9,7 @@
 extern "C" {
 
 static void EnPoSisters_SetupSpinToInvis(EnPoSisters* self) {
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)5, 1.5f, 0.0f,
-                 FUN_00240c0c(&self->skelAnime, (struct AnimationHeader*)5), ANIMMODE_ONCE, -3.0f);
+    FUN_0046bf8c(&self->skelAnime, 5, 1.5f, 0.0f, FUN_00240c0c(&self->skelAnime, 5), ANIMMODE_ONCE, -3.0f);
     self->actor.speed = 0.0f;
     self->invisibleTimer = 150;
     self->actor.world.rot.y = self->actor.shape.rot.y;

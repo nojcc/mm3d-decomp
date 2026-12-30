@@ -51,8 +51,7 @@ static s16 sDropTables[] = {
 };
 
 // mm's gSkullFishSwimAnim, gSkullFishAttackAnim and gSkullFishDieAnim, by index.
-static struct AnimationHeader* sAnimations[3] = { (struct AnimationHeader*)8, (struct AnimationHeader*)7,
-                                                  (struct AnimationHeader*)6 };
+static s32 sAnimations[3] = { 8, 7, 6 };
 // The play speeds.
 static f32 D_006817DC[3] = { 1.5f, 1.5f, 1.0f };
 // The morph frames.
@@ -72,8 +71,8 @@ void EnPr2_Init(Actor* thisx, PlayState* play) {
     self->actor.colChkInfo.damageTable = &sDamageTable;
 
     zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
-    FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
-                 (struct AnimationHeader*)8, self->jointTable, self->morphTable, 4);
+    FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C, 8,
+                 self->jointTable, self->morphTable, 4);
     self->skelAnime.unk_3C.playSpeed = 1.5f;
     self->skelAnime.unk_89 = 1;
     self->actor.unk_020[0] |= 8;
@@ -184,7 +183,7 @@ void EnPr2_SetupDie(EnPr2* self) {
     if (self->type < PR2_TYPE_BROKEN) {
         EnPr2_ChangeAnim(self, PR2_ANIM_DIE);
     } else {
-        FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)6, 0.0f, 0.0f, 0.0f, ANIMMODE_ONCE, 0.0f);
+        FUN_0046bf8c(&self->skelAnime, 6, 0.0f, 0.0f, 0.0f, ANIMMODE_ONCE, 0.0f);
         SkelAnime_SetUnk89(&self->skelAnime, false);
         self->mainTimer = FUN_001f7488(20, 30);
         self->targetZRot = 0x4000;

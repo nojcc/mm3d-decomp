@@ -7,13 +7,13 @@
 #include "global.h"
 
 struct PlayerSkelAnime : SkelAnime {
-    PlayerSkelAnime();                                                        // 0x223D74
-    virtual void vfunc_14();                                                  // [5] 0x1FD144
-    virtual struct CsabResource* vfunc_18(struct AnimationHeader* animation); // [6] 0x21B430
-    virtual void vfunc_1C(struct PlayState* play, struct AnimationHeader* animation, uint8_t mode, float playSpeed,
-                          float startFrame, float endFrame, float morphFrames);                    // [7] 0x22D3B4
-    virtual int32_t vfunc_20(struct PlayState* play);                                              // [8] 0x229154
-    virtual void vfunc_30(struct AnimationHeader* animation, uint8_t limbCount, SkelJoint* table); // [12] 0x223A44
+    PlayerSkelAnime();                                    // 0x223D74
+    virtual void vfunc_14();                              // [5] 0x1FD144
+    virtual struct CsabResource* vfunc_18(s32 animation); // [6] 0x21B430
+    virtual void vfunc_1C(struct PlayState* play, s32 animation, uint8_t mode, float playSpeed, float startFrame,
+                          float endFrame, float morphFrames);                  // [7] 0x22D3B4
+    virtual int32_t vfunc_20(struct PlayState* play);                          // [8] 0x229154
+    virtual void vfunc_30(s32 animation, uint8_t limbCount, SkelJoint* table); // [12] 0x223A44
 
     /* 0x8C */ Player* player;
     /* 0x90 */ SkelJoint* unk_90; // slot 10 (0x5B62B4) returns it

@@ -24,7 +24,7 @@ extern "C" {
 void FUN_0035930c(Unk35930C* self, PlayState* play) {
     s16 curFrame = self->skelAnime.unk_3C.curFrame;
 
-    s32 lastFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)D_0067746C[self->animIndex].animation) - 1;
+    s32 lastFrame = FUN_00240c08(&self->skelAnime, D_0067746C[self->animIndex].animation) - 1;
 
     if (curFrame == lastFrame) {
         FUN_0049a2e8(play, 20.0f, &self->actor.home.pos);

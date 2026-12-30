@@ -20,8 +20,8 @@ typedef enum EnBigpoType {
     /* 5 */ BIG_POE_TYPE_UNK5 = 5
 } EnBigpoType;
 
-#define EN_BIGPO_ANIM_FLOAT ((struct AnimationHeader*)3) // mm's gBigPoeFloatAnim, an index
-#define EN_BIGPO_ANIM_AWAKEN_STRETCH 5                   // mm's gBigPoeAwakenStretchAnim, an index
+#define EN_BIGPO_ANIM_FLOAT 3          // mm's gBigPoeFloatAnim, an index
+#define EN_BIGPO_ANIM_AWAKEN_STRETCH 5 // mm's gBigPoeAwakenStretchAnim, an index
 
 #define EN_BIGPO_SFX_FIRES_GATHER 0x1000769 // MM3D's, as the fires start circling (stage 3); mm plays none there
 #define EN_BIGPO_SFX_WELL_APPEAR 0x10004E0  // MM3D's, as the well poe queues its cutscene; mm plays none

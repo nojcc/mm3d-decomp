@@ -27,7 +27,7 @@ void EnKnight_JumpAttack(EnKnight* self, PlayState* play) {
         if (self->unk_10C4 != 0) {
             anim = 26;
         }
-        FUN_00515538(&self->skelAnime, (struct AnimationHeader*)anim, 0.0f);
+        FUN_00515538(&self->skelAnime, anim, 0.0f);
         Actor_PlaySfx(&self->actor, self->attackSfx);
         self->animEndFrame = 1000.0f;
     }

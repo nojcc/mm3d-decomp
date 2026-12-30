@@ -76,7 +76,7 @@ static s32 EnRd_ShouldNotDance(PlayState* play) {
 void EnRd_SetupIdle(EnRd* self) {
     self->skelAnime.unk_89 = 0;
     if (EN_RD_GET_TYPE(&self->actor) != EN_RD_TYPE_CRYING) {
-        Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_IDLE, -6.0f);
+        Animation_MorphToLoop(&self->skelAnime, EN_RD_ANIM_IDLE, -6.0f);
     } else {
         FUN_00512ba4(&self->skelAnime, EN_RD_ANIM_SOBBING);
     }
@@ -90,11 +90,10 @@ void EnRd_SetupIdle(EnRd* self) {
 #endif
 
 static void EnRd_SetupWalkToPlayer(EnRd* self, PlayState* play) {
-    f32 endFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_WALK);
+    f32 endFrame = FUN_00240c08(&self->skelAnime, EN_RD_ANIM_WALK);
 
     SkelAnime_SetUnk89(&self->skelAnime, 0);
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_WALK, 1.0f, 4.0f, endFrame, ANIMMODE_LOOP_INTERP,
-                 -4.0f);
+    FUN_0046bf8c(&self->skelAnime, EN_RD_ANIM_WALK, 1.0f, 4.0f, endFrame, ANIMMODE_LOOP_INTERP, -4.0f);
     self->actor.speed = 0.4f;
     self->action = EN_RD_ACTION_WALKING_TO_PLAYER_OR_RELEASING_GRAB;
     self->actionFunc = EnRd_WalkToPlayer;
@@ -119,7 +118,7 @@ void EnRd_AttemptPlayerFreeze(EnRd* self, PlayState* play) {
 // for each.
 void FUN_00482660(EnRd* self) {
     self->skelAnime.unk_89 = 0;
-    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)19, -6.0f);
+    Animation_MorphToLoop(&self->skelAnime, 19, -6.0f);
     self->action = EN_RD_ACTION_CLAPPING_DANCE;
     self->animationJudderTimer = ((Rand_ZeroOne() * 10.0f) + 5.0f) * 3.0f / 2.0f + 0.5f;
     self->danceEndTimer = 0;
@@ -134,7 +133,7 @@ void FUN_00482660(EnRd* self) {
 // for each.
 void FUN_004bb83c(EnRd* self) {
     self->skelAnime.unk_89 = 0;
-    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)20, -6.0f);
+    Animation_MorphToLoop(&self->skelAnime, 20, -6.0f);
     self->action = EN_RD_ACTION_CLAPPING_DANCE;
     self->animationJudderTimer = ((Rand_ZeroOne() * 10.0f) + 5.0f) * 3.0f / 2.0f + 0.5f;
     self->danceEndTimer = 0;
@@ -164,8 +163,7 @@ void FUN_003656d0(EnRd* self, PlayState* play) {
             self->actor.hintId = TATL_HINT_ID_REDEAD;
         }
         self->skelAnime.unk_89 = 0;
-        FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_LOOK_BACK, 0.0f, 0.0f, 19.0f, ANIMMODE_ONCE,
-                     -10.0f);
+        FUN_0046bf8c(&self->skelAnime, EN_RD_ANIM_LOOK_BACK, 0.0f, 0.0f, 19.0f, ANIMMODE_ONCE, -10.0f);
         self->actionFunc = EnRd_EndClappingOrSquattingDanceWhenPlayerIsClose;
     }
 
@@ -204,8 +202,7 @@ void FUN_003d49ac(EnRd* self, PlayState* play) {
             self->actor.hintId = TATL_HINT_ID_REDEAD;
         }
         self->skelAnime.unk_89 = 0;
-        FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_LOOK_BACK, 0.0f, 0.0f, 19.0f, ANIMMODE_ONCE,
-                     -10.0f);
+        FUN_0046bf8c(&self->skelAnime, EN_RD_ANIM_LOOK_BACK, 0.0f, 0.0f, 19.0f, ANIMMODE_ONCE, -10.0f);
         self->actionFunc = EnRd_EndClappingOrSquattingDanceWhenPlayerIsClose;
     }
 
@@ -291,9 +288,8 @@ void FUN_002e6f40(EnRd* self, PlayState* play) {
 // 0 stored into skelAnime.unk_89 in the inlined EnRd_SetupCrouch is kept in r5, where the game sets r1 to 0 for it.
 static void EnRd_SetupCrouch(EnRd* self) {
     self->skelAnime.unk_89 = 0;
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_STAND_UP, -1.0f,
-                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_STAND_UP), 0.0f, ANIMMODE_ONCE,
-                 -4.0f);
+    FUN_0046bf8c(&self->skelAnime, EN_RD_ANIM_STAND_UP, -1.0f, FUN_00240c08(&self->skelAnime, EN_RD_ANIM_STAND_UP),
+                 0.0f, ANIMMODE_ONCE, -4.0f);
     self->action = EN_RD_ACTION_CROUCHING;
     self->actionFunc = FUN_002e6f40;
 }

@@ -68,7 +68,7 @@ static inline s32 Player_Anim_PlayLoopOnceFinished(PlayState* play, Player* self
 }
 
 void FUN_001e5c90(Player* self, PlayState* play) {
-    if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)213) {
+    if (self->skelAnime.unk_3C.animation == 213) {
         if (PlayerAnimation_Update(play, &self->skelAnime)) {
             FUN_0022ad20(self);
             FUN_00226e64(play, self, D_0068E024[31][self->modelAnimType], -6.0f);

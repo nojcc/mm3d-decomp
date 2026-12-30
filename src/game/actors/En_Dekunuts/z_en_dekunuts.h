@@ -39,16 +39,16 @@ typedef struct EnDekunuts {
     /* 0x714 */ ColliderCylinder collider;
 } EnDekunuts;
 
-#define DEKU_SCRUB_ANIM_BURROW ((struct AnimationHeader*)2) // mm's gDekuScrubBurrowAnim, an index
-#define DEKU_SCRUB_ANIM_SPIT ((struct AnimationHeader*)0)   // mm's gDekuScrubSpitAnim, an index
-#define DEKU_SCRUB_ANIM_DAMAGE ((struct AnimationHeader*)1) // mm's gDekuScrubDamageAnim, an index
-#define DEKU_SCRUB_ANIM_DIE ((struct AnimationHeader*)3)    // mm's gDekuScrubDieAnim, an index
-#define DEKU_SCRUB_ANIM_DAMAGE_LAST_FRAME 21                // mm's Animation_GetLastFrame(&gDekuScrubDamageAnim)
-#define DEKU_SCRUB_ANIM_RUN 9                               // mm's gDekuScrubRunAnim, an index
-#define DEKU_SCRUB_ANIM_LOOK_AROUND 5                       // mm's gDekuScrubLookAroundAnim, an index
-#define DEKU_SCRUB_ANIM_UP ((struct AnimationHeader*)6)     // mm's gDekuScrubUpAnim, an index
-#define DEKU_SCRUB_ANIM_PANTING 7                           // mm's gDekuScrubPantingAnim, an index
-#define DEKU_SCRUB_ANIM_IDLE ((struct AnimationHeader*)8)   // mm's gDekuScrubIdleAnim, an index
+#define DEKU_SCRUB_ANIM_BURROW 2             // mm's gDekuScrubBurrowAnim, an index
+#define DEKU_SCRUB_ANIM_SPIT 0               // mm's gDekuScrubSpitAnim, an index
+#define DEKU_SCRUB_ANIM_DAMAGE 1             // mm's gDekuScrubDamageAnim, an index
+#define DEKU_SCRUB_ANIM_DIE 3                // mm's gDekuScrubDieAnim, an index
+#define DEKU_SCRUB_ANIM_DAMAGE_LAST_FRAME 21 // mm's Animation_GetLastFrame(&gDekuScrubDamageAnim)
+#define DEKU_SCRUB_ANIM_RUN 9                // mm's gDekuScrubRunAnim, an index
+#define DEKU_SCRUB_ANIM_LOOK_AROUND 5        // mm's gDekuScrubLookAroundAnim, an index
+#define DEKU_SCRUB_ANIM_UP 6                 // mm's gDekuScrubUpAnim, an index
+#define DEKU_SCRUB_ANIM_PANTING 7            // mm's gDekuScrubPantingAnim, an index
+#define DEKU_SCRUB_ANIM_IDLE 8               // mm's gDekuScrubIdleAnim, an index
 
 #define DEKU_FLOWER_TYPE_PINK_WITH_INITIAL_BOUNCE 1
 #define OBJECT_DEKUNUTS_MM3D 0x40       // MM3D's id

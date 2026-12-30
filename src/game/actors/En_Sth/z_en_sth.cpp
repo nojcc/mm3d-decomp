@@ -148,9 +148,8 @@ void EnSth_HandlePanicConversation(EnSth* self, PlayState* play) {
 
 void EnSth_ChangeAnim(EnSth* self, s16 animIndex) {
     if ((animIndex > STH_ANIM_NONE) && (animIndex < STH_ANIM_MAX) && (animIndex != self->animIndex)) {
-        FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)sEnSthAnimations[animIndex], 1.0f, 0.0f,
-                     FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)sEnSthAnimations[animIndex]),
-                     ANIMMODE_LOOP, -5.0f);
+        FUN_0046bf8c(&self->skelAnime, sEnSthAnimations[animIndex], 1.0f, 0.0f,
+                     FUN_00240c08(&self->skelAnime, sEnSthAnimations[animIndex]), ANIMMODE_LOOP, -5.0f);
         self->animIndex = animIndex;
     }
 }

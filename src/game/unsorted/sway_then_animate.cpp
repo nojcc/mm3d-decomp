@@ -13,8 +13,7 @@ void FUN_0037837c(EnOwl* self) {
     } else {
         self->unk_414 = FUN_00411e94;
         self->unk_3EA = 9;
-        FUN_0046bf8c(self->curSkelAnime, (struct AnimationHeader*)1, 1.0f, 0.0f,
-                     FUN_00240c08(self->curSkelAnime, (struct AnimationHeader*)1), 2, 5.0f);
+        FUN_0046bf8c(self->curSkelAnime, 1, 1.0f, 0.0f, FUN_00240c08(self->curSkelAnime, 1), 2, 5.0f);
     }
 }
 }

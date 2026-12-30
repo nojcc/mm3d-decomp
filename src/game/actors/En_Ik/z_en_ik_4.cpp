@@ -8,7 +8,7 @@
 extern "C" {
 
 static void EnIk_SetupRun(EnIk* self) {
-    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)9, -4.0f);
+    Animation_MorphToLoop(&self->skelAnime, 9, -4.0f);
     Actor_PlaySfx(&self->actor, NA_SE_EN_TWINROBA_SHOOT_VOICE);
     self->actor.speed = 2.5f;
     self->actor.world.rot.y = self->actor.shape.rot.y;

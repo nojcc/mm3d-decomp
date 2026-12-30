@@ -446,16 +446,16 @@ void ObjUm_PostMilkRunStartCs(ObjUm* self, PlayState* play) {
 
 #ifdef NON_MATCHING
 typedef struct struct_80B7C25C {
-    /* 0x0 */ AnimationHeader* anim;
+    /* 0x0 */ s32 anim;
     /* 0x4 */ s32 doesMove; // `true` if the animation is intended to be used while the actor is moving
 } struct_80B7C25C;          // size = 0x8
 
 static struct_80B7C25C sUmAnims[] = {
-    { gUmTrotAnim, true },           // OBJ_UM_ANIM_TROT
-    { gUmGallopAnim, true },         // OBJ_UM_ANIM_GALLOP
-    { gUmIdleAnim, false },          // OBJ_UM_ANIM_IDLE
-    { (AnimationHeader*)-1, false }, // OBJ_UM_ANIM_3, mm's NULL
-    { gUmLookBackAnim, false },      // OBJ_UM_ANIM_LOOK_BACK
+    { gUmTrotAnim, true },      // OBJ_UM_ANIM_TROT
+    { gUmGallopAnim, true },    // OBJ_UM_ANIM_GALLOP
+    { gUmIdleAnim, false },     // OBJ_UM_ANIM_IDLE
+    { -1, false },              // OBJ_UM_ANIM_3, mm's NULL
+    { gUmLookBackAnim, false }, // OBJ_UM_ANIM_LOOK_BACK
 };
 
 void ObjUm_ChangeAnim(ObjUm* self, PlayState* play, s32 animIndex) {

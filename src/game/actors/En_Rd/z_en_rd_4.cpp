@@ -8,8 +8,7 @@ extern "C" {
 
 void FUN_0045da5c(EnRd* self) {
     SkelAnime_SetUnk89(&self->skelAnime, 1);
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)16, 1.5f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)16), 0, -6.0f);
+    FUN_0046bf8c(&self->skelAnime, 16, 1.5f, 0.0f, FUN_00240c08(&self->skelAnime, 16), 0, -6.0f);
     self->action = 16;
     self->animationJudderTimer = (Rand_ZeroOne() * 10.0f + 5.0f) * 3.0f * 0.5f + 0.5f;
     self->actor.speed = 0.0f;
@@ -18,8 +17,7 @@ void FUN_0045da5c(EnRd* self) {
 
 void FUN_0045dc20(EnRd* self) {
     SkelAnime_SetUnk89(&self->skelAnime, 1);
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)17, 1.5f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)17), 0, -6.0f);
+    FUN_0046bf8c(&self->skelAnime, 17, 1.5f, 0.0f, FUN_00240c08(&self->skelAnime, 17), 0, -6.0f);
     self->action = 15;
     self->animationJudderTimer = (Rand_ZeroOne() * 10.0f + 5.0f) * 3.0f * 0.5f + 0.5f;
     self->actor.speed = 0.0f;

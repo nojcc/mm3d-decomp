@@ -268,9 +268,10 @@ typedef struct CsabResource {
 // What SkelAnime plays, its object at +0x3C: SkelAnime's update (0x238518) and its steps keep this address in a
 // register and read the fields from it. The field names are mm's SkelAnime's; mm has them in SkelAnime itself.
 typedef struct SkelAnimeUnk3C {
-    /* 0x00 */ struct AnimationHeader* animation; // the playing animation, an index for most (EnDinofos_JumpSlash)
-    /* 0x04 */ float morphWeight;                 // 1 when a morph starts; the update takes morphRate off it
-    /* 0x08 */ float morphRate;                   // 1 / morphFrames
+    // MM3D passes an index into the skeleton's animation list, where mm passes a pointer.
+    /* 0x00 */ s32 animation;     // the playing animation
+    /* 0x04 */ float morphWeight; // 1 when a morph starts; the update takes morphRate off it
+    /* 0x08 */ float morphRate;   // 1 / morphFrames
     /* 0x0C */ float curFrame;
     /* 0x10 */ float playSpeed;  // EnNeoReeba_SetupSink's 2.0f
     /* 0x14 */ float startFrame; // what func_808CC820 (EnVm) sets curFrame back to, as mm's sets it to startFrame
@@ -304,23 +305,21 @@ typedef struct SkelAnime {
     virtual void vfunc_04(); // [1] 0 in the vtable: --vfe removed it
     // [2] to [4] make the model and, where a table is NULL, the joint tables: [2] 0x228C84 starts an animation through
     // slot 7, [3] 0x5A45AC through FUN_0046bf8c (none for -1), [4] 0x228E00 has no CMB manager to keep.
-    virtual void vfunc_08(struct ZARInfo* zarInfo, struct PlayState* play, void* cmb, void* arg3,
-                          struct AnimationHeader* animation, uint8_t arg5, SkelJoint* jointTable,
-                          SkelJoint* morphTable);
-    virtual void vfunc_0C(struct ZARInfo* zarInfo, struct PlayState* play, void* cmb, void* arg3,
-                          struct AnimationHeader* animation, SkelJoint* jointTable, SkelJoint* morphTable,
-                          int32_t limbCount);
-    virtual void vfunc_10(struct ZARInfo* zarInfo, struct PlayState* play, void* cmb, struct AnimationHeader* animation,
-                          uint8_t arg4, SkelJoint* jointTable, SkelJoint* morphTable);
-    virtual void vfunc_14();                                                  // [5] 0x1FD148 (FUN_001fd148): frees it
-    virtual struct CsabResource* vfunc_18(struct AnimationHeader* animation); // [6] 0x60A678: the animation by index
-    virtual void vfunc_1C(struct PlayState* play, struct AnimationHeader* animation, uint8_t mode, float playSpeed,
-                          float startFrame, float endFrame, float morphFrames); // [7] 0x1FD1DC: changes the animation
+    virtual void vfunc_08(struct ZARInfo* zarInfo, struct PlayState* play, void* cmb, void* arg3, s32 animation,
+                          uint8_t arg5, SkelJoint* jointTable, SkelJoint* morphTable);
+    virtual void vfunc_0C(struct ZARInfo* zarInfo, struct PlayState* play, void* cmb, void* arg3, s32 animation,
+                          SkelJoint* jointTable, SkelJoint* morphTable, int32_t limbCount);
+    virtual void vfunc_10(struct ZARInfo* zarInfo, struct PlayState* play, void* cmb, s32 animation, uint8_t arg4,
+                          SkelJoint* jointTable, SkelJoint* morphTable);
+    virtual void vfunc_14();                              // [5] 0x1FD148 (FUN_001fd148): frees it
+    virtual struct CsabResource* vfunc_18(s32 animation); // [6] 0x60A678: the animation by index
+    virtual void vfunc_1C(struct PlayState* play, s32 animation, uint8_t mode, float playSpeed, float startFrame,
+                          float endFrame, float morphFrames); // [7] 0x1FD1DC: changes the animation
     virtual int32_t vfunc_20(struct PlayState* play); // [8] 0x238518: the update; whether the animation has ended
     virtual SkelJoint* vfunc_24();                    // [9] 0x5A4754: jointTable
     virtual SkelJoint* vfunc_28();                    // [10] 0x5A475C: jointTable
     virtual SkelJoint* vfunc_2C();                    // [11] 0x5A4764: morphTable
-    virtual void vfunc_30(struct AnimationHeader* animation, uint8_t limbCount, SkelJoint* table); // [12] 0x5A4800
+    virtual void vfunc_30(s32 animation, uint8_t limbCount, SkelJoint* table); // [12] 0x5A4800
 
     /* 0x04 */ struct ZARInfo* zarInfo; // the skeleton's object's archive (SkelAnime_SetFaceAnimations)
     /* 0x08 */ void* cmb;               // the CMB manager its model is made from
@@ -389,14 +388,11 @@ typedef enum AnimationTaper {
     /*  1 */ ANIMTAPER_ACCEL
 } AnimationTaper;
 
-// A skeleton animation; its layout is not read yet.
-struct AnimationHeader;
-
 // One entry of an actor's animation table for Actor_ChangeAnimationByInfo; from zeldaret/mm (CC0-1.0), commit
 // c632c7afa7c1, include/z64animation.h. mm's mode is a u8. MM3D's is wider: the game cuts it to a byte when it passes
 // it (0x2CD900 and 0x2CD90C, 0x2F4A78 and 0x2F4A84). An s32 gives that code; an enum of the same size isn't ruled out.
 typedef struct AnimationInfo {
-    /* 0x00 */ struct AnimationHeader* animation;
+    /* 0x00 */ s32 animation;
     /* 0x04 */ f32 playSpeed;
     /* 0x08 */ f32 startFrame;
     /* 0x0C */ f32 frameCount;
@@ -407,7 +403,7 @@ typedef struct AnimationInfo {
 // The short form of AnimationInfo, for SubS_ChangeAnimationByInfoS and FUN_00315444; from zeldaret/mm (CC0-1.0),
 // commit c632c7afa7c1, include/z64animation.h.
 typedef struct AnimationInfoS {
-    /* 0x00 */ struct AnimationHeader* animation;
+    /* 0x00 */ s32 animation;
     /* 0x04 */ f32 playSpeed;
     /* 0x08 */ s16 startFrame;
     /* 0x0A */ s16 endFrame;
@@ -418,7 +414,7 @@ typedef struct AnimationInfoS {
 // An animation table entry for SubS_ChangeAnimationBySpeedInfo; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64animation.h.
 typedef struct AnimationSpeedInfo {
-    /* 0x0 */ struct AnimationHeader* animation;
+    /* 0x0 */ s32 animation;
     /* 0x4 */ f32 playSpeed;
     /* 0x8 */ u8 mode;
     /* 0xC */ f32 morphFrames;
@@ -926,9 +922,9 @@ typedef struct PlayerImpact {
 #define PLAYER_IMPACT_GORON_GROUND_POUND 0
 #define PLAYER_IMPACT_BONK 2
 // Parameters and counts more than one actor uses, from mm's headers of the actor each is named for.
-#define ATTACK_NIW_REGULAR 0                            // spawned by EnNiw
-#define BUBBLE_ANIM_DAMAGE ((struct AnimationHeader*)2) // an index
-#define BUBBLE_ANIM_FLYING ((struct AnimationHeader*)0) // mm's gBubbleFlyingAnim, an index
+#define ATTACK_NIW_REGULAR 0 // spawned by EnNiw
+#define BUBBLE_ANIM_DAMAGE 2 // an index
+#define BUBBLE_ANIM_FLYING 0 // mm's gBubbleFlyingAnim, an index
 #define BUBBLE_BODYPART_MAX 5
 #define CLEAR_TAG_LARGE_EXPLOSION 1
 #define CLEAR_TAG_LARGE_LIGHT_RAYS 4

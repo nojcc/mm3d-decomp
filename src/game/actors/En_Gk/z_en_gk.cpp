@@ -19,7 +19,7 @@ void func_80B525E0(EnGk* self, PlayState* play) {
 }
 
 void FUN_00322344(EnGk* self, PlayState* play) {
-    FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)D_0067746C[self->animIndex].animation);
+    FUN_00240c08(&self->skelAnime, D_0067746C[self->animIndex].animation);
 
     switch (self->animIndex) {
         case ENGK_ANIM_0:

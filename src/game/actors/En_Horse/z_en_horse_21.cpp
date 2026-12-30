@@ -13,8 +13,7 @@ extern "C" {
 void func_808844E0(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {
     Cutscene_ActorTranslateAndYaw(&self->actor, play, self->cueChannel);
     if (SkelAnime_Update(&self->skelAnime)) {
-        FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)20, 1.0f, 0.0f,
-                     FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)20), ANIMMODE_ONCE, 0.0f);
+        FUN_0046bf8c(&self->skelAnime, 20, 1.0f, 0.0f, FUN_00240c08(&self->skelAnime, 20), ANIMMODE_ONCE, 0.0f);
         func_8087C1C0(self);
     } else if (FUN_0022dc60(&self->skelAnime, 10.0f, 2.0f / 3.0f) ||
                FUN_0022dc60(&self->skelAnime, 20.0f, 2.0f / 3.0f)) {

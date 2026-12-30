@@ -96,18 +96,18 @@ typedef struct EnSnowman {
 #define ACTOR_EN_SNOWMAN 0x176 // mm's 0x1E6
 
 // mm's gEenoEmergeAnim as the index that MM3D's Animation_GetLastFrame (FUN_00240c08) takes.
-#define EENO_ANIM_EMERGE ((struct AnimationHeader*)6)
+#define EENO_ANIM_EMERGE 6
 
-extern struct AnimationHeader* gEenoEmergeAnim;              // 0x006250E4, a handle
-extern struct AnimationHeader* gEenoIdleAnim;                // 0x006250E8, a handle
-extern struct AnimationHeader* gEenoLargeSnowballCreateAnim; // 0x006250EC, a handle
-extern struct AnimationHeader* gEenoLargeSnowballThrowAnim;  // 0x006250F0, a handle
-extern struct AnimationHeader* gEenoSmallSnowballCreateAnim; // 0x006250F4, a handle
-extern struct AnimationHeader* gEenoThrowAnim;               // 0x006250F8, a handle
-extern struct AnimationHeader* gEenoSnowPileMoveAnim;        // 0x00625100, a handle
+extern s32 gEenoEmergeAnim;              // 0x006250E4, a handle
+extern s32 gEenoIdleAnim;                // 0x006250E8, a handle
+extern s32 gEenoLargeSnowballCreateAnim; // 0x006250EC, a handle
+extern s32 gEenoLargeSnowballThrowAnim;  // 0x006250F0, a handle
+extern s32 gEenoSmallSnowballCreateAnim; // 0x006250F4, a handle
+extern s32 gEenoThrowAnim;               // 0x006250F8, a handle
+extern s32 gEenoSnowPileMoveAnim;        // 0x00625100, a handle
 
 // mm's gEenoSnowPileMoveAnim as the index EnSnowman_Init gives FUN_004c3b88.
-#define EENO_SNOW_PILE_ANIM_MOVE ((struct AnimationHeader*)3)
+#define EENO_SNOW_PILE_ANIM_MOVE 3
 
 void EnSnowman_ThrowSnowball(EnSnowman* self, PlayState* play);                   // 0x2732DC
 void EnSnowman_SetupSplitDoNothing(EnSnowman* self);                              // 0x336400

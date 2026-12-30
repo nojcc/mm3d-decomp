@@ -18,8 +18,7 @@ void Boss01_Damaged(Boss01* self, PlayState* play) {
     FUN_004cfab0(&self->skelAnime);
     Math_ApproachZeroF(&self->actor.speed, 1.0f, 1.0f);
     if (FUN_004cfac0(&self->skelAnime, self->animEndFrame, 2.0f / 3.0f)) {
-        Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)ODOLWA_ANIM_DAMAGED_LOOP,
-                              self->animMorphFrames2);
+        Animation_MorphToLoop(&self->skelAnime, ODOLWA_ANIM_DAMAGED_LOOP, self->animMorphFrames2);
         self->animEndFrame = 1000.0f;
         self->skelAnime.unk_89 = 0;
     }

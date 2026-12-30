@@ -51,7 +51,7 @@ void func_8095B254(EnOwl* self, PlayState* play) {
     }
 
     if (self->actionFlags & 1) {
-        FUN_004b9d20(self, func_8095B1E4, FUN_00411e94, &self->skelAnimeFlying, (struct AnimationHeader*)1, 0.0f);
+        FUN_004b9d20(self, func_8095B1E4, FUN_00411e94, &self->skelAnimeFlying, 1, 0.0f);
         self->unk_3EA = 9;
         self->actor.flags |= ACTOR_FLAG_DRAW_CULLING_DISABLED;
     }

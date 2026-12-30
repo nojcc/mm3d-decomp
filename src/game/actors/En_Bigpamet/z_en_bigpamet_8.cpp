@@ -5,7 +5,7 @@
  * `this` is `self`. The rear-up is animation index 1, morphing in over 2 frames. */
 #include "game/actors/En_Bigpamet/z_en_bigpamet.h"
 
-#define EN_BIGPAMET_ANIM_REAR_UP ((struct AnimationHeader*)1)
+#define EN_BIGPAMET_ANIM_REAR_UP 1
 
 extern "C" {
 

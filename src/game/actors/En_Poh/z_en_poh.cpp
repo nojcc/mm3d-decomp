@@ -133,7 +133,7 @@ static Vec3f D_80B2F734[] = {
 static inline void func_80B2D0E8(EnPoh* self) {
     self->unk_197 = 0;
     self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
-    FUN_00516e28(&self->skelAnime, (struct AnimationHeader*)1, 0.0f);
+    FUN_00516e28(&self->skelAnime, 1, 0.0f);
     self->skelAnime.unk_3C.playSpeed = 1.0f;
     self->skelAnime.unk_89 = 0;
     self->actionFunc = func_80B2D140;
@@ -156,8 +156,7 @@ void EnPoh_Init(Actor* thisx, PlayState* play) {
     self->lightNode = FUN_001e77c4(play, &play->lightCtx, &self->lightInfo);
     FUN_0032d59c(&self->lightInfo, self->actor.home.pos.x, self->actor.home.pos.y, self->actor.home.pos.z, 255, 255,
                  255, 0, 8);
-    FUN_004e7848(&self->actor, play, &self->skelAnime, NULL, (struct AnimationHeader*)2, self->jointTable,
-                 self->morphTable, POE_LIMB_MAX);
+    FUN_004e7848(&self->actor, play, &self->skelAnime, NULL, 2, self->jointTable, self->morphTable, POE_LIMB_MAX);
     self->lantern->materialAnim->SetAnim(
         FUN_001f269c(FUN_001f4fec(&self->actor, play, &self->model, 1, &self->lantern, 3, NULL), 1));
     self->lantern->materialAnim->SetLoop(true);
@@ -361,7 +360,7 @@ void func_80B2DD2C(EnPoh* self, PlayState* play) {
 // func_80B2CD64: near miss, 2 off: the speed's 0.0f in the inlined func_80B2CEC8 is made in s1 where the game uses
 // s0.
 static void func_80B2CEC8(EnPoh* self) {
-    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)3, -6.0f);
+    Animation_MorphToLoop(&self->skelAnime, 3, -6.0f);
     self->skelAnime.unk_3C.playSpeed = 1.5f;
     self->skelAnime.unk_89 = 1;
     self->unk_18E = 18;
@@ -487,7 +486,7 @@ static void func_80B2D2C0(EnPoh* self) {
 }
 
 static void func_80B2DAD0(EnPoh* self) {
-    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)5, -5.0f);
+    Animation_MorphToLoop(&self->skelAnime, 5, -5.0f);
     self->skelAnime.unk_3C.playSpeed = 1.0f;
     self->skelAnime.unk_89 = 0;
     self->actor.speed = 5.0f;

@@ -15,7 +15,7 @@ typedef void (*EnJgActionFunc)(struct EnJg*, PlayState*);
 
 #define GORON_ELDER_LIMB_MAX 29
 
-#define GORON_ELDER_IDLE_ANIM ((struct AnimationHeader*)14) // mm's gGoronElderIdleAnim, an index
+#define GORON_ELDER_IDLE_ANIM 14 // mm's gGoronElderIdleAnim, an index
 
 #define EN_JG_IS_IN_GORON_SHRINE(thisx) ((thisx)->params & 0x1)
 #define EN_JG_GET_PATH_INDEX(thisx) (((thisx)->params & 0xFC00) >> 10)

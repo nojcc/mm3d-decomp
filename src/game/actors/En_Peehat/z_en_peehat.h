@@ -58,10 +58,10 @@ typedef struct EnPeehat {
 extern InitChainEntry sEnPeehatInitChain[];                         // 0x006802F8, mm's sInitChain
 extern struct ColliderTrisElementInit sEnPeehatTrisElementsInit[2]; // 0x00680344, mm's sTrisElementsInit
 
-#define OBJECT_PH_ANIM_000844 ((struct AnimationHeader*)3) // mm's object_ph_Anim_000844, an index
-#define OBJECT_PH_ANIM_0009C4 ((struct AnimationHeader*)0) // mm's object_ph_Anim_0009C4, an index
-#define OBJECT_PH_ANIM_000350 ((struct AnimationHeader*)1) // mm's object_ph_Anim_000350, an index
-#define OBJECT_PH_ANIM_0005C4 2                            // mm's object_ph_Anim_0005C4, an index
+#define OBJECT_PH_ANIM_000844 3 // mm's object_ph_Anim_000844, an index
+#define OBJECT_PH_ANIM_0009C4 0 // mm's object_ph_Anim_0009C4, an index
+#define OBJECT_PH_ANIM_000350 1 // mm's object_ph_Anim_000350, an index
+#define OBJECT_PH_ANIM_0005C4 2 // mm's object_ph_Anim_0005C4, an index
 
 void func_80897A94(EnPeehat* self, PlayState* play); // 0x2C658C
 void func_80898338(EnPeehat* self, PlayState* play); // 0x252CB4

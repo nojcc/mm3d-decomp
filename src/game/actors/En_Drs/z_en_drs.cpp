@@ -23,8 +23,8 @@ void EnDrs_Setup(EnDrs* self, PlayState* play) {
     if ((self->moonMaskObjectSlot >= 0) && SubS_IsObjectLoaded(self->moonMaskObjectSlot, play)) {
         ActorShape_Init(&self->actor.shape, 0.0f, NULL, 0.0f);
         zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
-        FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
-                     (struct AnimationHeader*)-1, self->jointTable, self->morphTable, WEDDING_DRESS_MANNEQUIN_LIMB_MAX);
+        FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C, -1,
+                     self->jointTable, self->morphTable, WEDDING_DRESS_MANNEQUIN_LIMB_MAX);
         SubS_ChangeAnimationByInfoS(&self->skelAnime, sEnDrsAnimationInfo, WEDDING_DRESS_MANNEQUIN_ANIM_IDLE);
         Collider_InitAndSetCylinder(play, &self->collider, &self->actor, &sEnDrsCylinderInit);
         CollisionCheck_SetInfo2(&self->actor.colChkInfo, DamageTable_Get(0x16), &sEnDrsColChkInfoInit);

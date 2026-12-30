@@ -40,7 +40,7 @@ typedef struct EnHgo {
 #define TALK_FLAG_HAS_SPOKEN_WITH_GIBDO_MASK (1 << 2)
 
 // The skeleton's animations, by index.
-#define HGO_SKELANIM_ARMS_FOLDED ((struct AnimationHeader*)8) // mm's gPamelasFatherArmsFoldedAnim, in EnHgo_Init
+#define HGO_SKELANIM_ARMS_FOLDED 8 // mm's gPamelasFatherArmsFoldedAnim, in EnHgo_Init
 
 typedef enum {
     /* 0 */ HGO_ANIM_ARMS_FOLDED

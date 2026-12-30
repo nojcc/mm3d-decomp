@@ -14,7 +14,7 @@ struct EnVm;
 typedef void (*EnVmActionFunc)(struct EnVm*, PlayState*);
 
 // MM3D's skeleton animations are indices; mm's gBeamosAnim is the first.
-#define ENVM_ANIM_BEAMOS ((struct AnimationHeader*)0)
+#define ENVM_ANIM_BEAMOS 0
 
 typedef struct EnVm {
     /* 0x000 */ Actor actor;

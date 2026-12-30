@@ -31,10 +31,10 @@ void FUN_00507e14(PlayState* play, Player* self, s32 animIndex) {
         self->av2.actionVar2 = 1;
     }
 
-    if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)408) {
+    if (self->skelAnime.unk_3C.animation == 408) {
         FUN_002316ec(self, D_0068FD80);
     }
-    if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)844) {
+    if (self->skelAnime.unk_3C.animation == 844) {
         if (FUN_0022dc60(&self->skelAnime, 1.0f, PLAYER_ANIM_ADJUSTED_SPEED)) {
             Audio_PlaySfx_AtPos(&self->actor.world.pos, 0x1000434);
         }
@@ -42,13 +42,13 @@ void FUN_00507e14(PlayState* play, Player* self, s32 animIndex) {
             Audio_PlaySfx_AtPos(&self->actor.world.pos, 0x100000B);
         }
     }
-    if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)839) {
+    if (self->skelAnime.unk_3C.animation == 839) {
         if (FUN_0022dc60(&self->skelAnime, 10.0f, PLAYER_ANIM_ADJUSTED_SPEED) ||
             FUN_0022dc60(&self->skelAnime, 14.0f, PLAYER_ANIM_ADJUSTED_SPEED)) {
             Audio_PlaySfx_AtPos(&self->actor.world.pos, 0x100000B);
         }
     }
-    if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)532) {
+    if (self->skelAnime.unk_3C.animation == 532) {
         if (FUN_0022dc60(&self->skelAnime, 14.0f, PLAYER_ANIM_ADJUSTED_SPEED)) {
             Audio_PlaySfx_AtPos(&self->actor.world.pos, 0x100043A);
         }

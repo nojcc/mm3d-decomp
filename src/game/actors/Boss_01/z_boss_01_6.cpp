@@ -25,7 +25,7 @@ void Boss01_Jump(Boss01* self, PlayState* play) {
     if (self->shouldPerformFallingSlash != 4) {
         Math_ApproachS(&self->actor.world.rot.y, self->actor.yawTowardsPlayer, 5, 0x1000);
     } else if ((self->actor.velocity.y < -5.0f) && (self->prevJumpVelocityY >= -5.0f)) {
-        FUN_00515538(&self->skelAnime, (struct AnimationHeader*)ODOLWA_ANIM_FALLING_SLASH, self->animMorphFrames1);
+        FUN_00515538(&self->skelAnime, ODOLWA_ANIM_FALLING_SLASH, self->animMorphFrames1);
         self->skelAnime.unk_89 = 0;
         Actor_PlaySfx(&self->actor, NA_SE_EN_MIBOSS_SWORD_OLD);
     }
@@ -33,7 +33,7 @@ void Boss01_Jump(Boss01* self, PlayState* play) {
     if ((self->actor.velocity.y < 0.0f) && (self->actor.world.pos.y < 40.0f)) {
         self->prevActionFunc = self->actionFunc;
         self->actionFunc = Boss01_JumpLand;
-        FUN_00515538(&self->skelAnime, (struct AnimationHeader*)ODOLWA_ANIM_CROUCH, self->animMorphFrames1);
+        FUN_00515538(&self->skelAnime, ODOLWA_ANIM_CROUCH, self->animMorphFrames1);
         self->skelAnime.unk_89 = 0;
         self->timers[0] = 8;
         self->landedFromJump = false;

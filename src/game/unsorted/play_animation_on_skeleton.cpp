@@ -5,8 +5,8 @@
 
 extern "C" {
 
-void FUN_004b9d20(EnOwl* self, EnOwlActionFunc actionFunc, EnOwlFunc unkFunc, SkelAnime* skelAnime,
-                  struct AnimationHeader* animation, f32 morphFrames) {
+void FUN_004b9d20(EnOwl* self, EnOwlActionFunc actionFunc, EnOwlFunc unkFunc, SkelAnime* skelAnime, s32 animation,
+                  f32 morphFrames) {
     self->curSkelAnime = skelAnime;
     FUN_0046bf8c(self->curSkelAnime, animation, 1.0f, 0.0f, FUN_00240c08(self->curSkelAnime, animation), 2,
                  morphFrames);

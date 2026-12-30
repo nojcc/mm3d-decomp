@@ -20,8 +20,7 @@ void EnInvadepohDemo_Cow_WaitForObject(EnInvadepohDemo* self, PlayState* play) {
         self->actionFunc = EnInvadepohDemo_SelectCueAction;
         self->zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
         FUN_004c3b88(self->zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(self->zarInfo, 1, 1),
-                     self->actor.unk_17C, (struct AnimationHeader*)1, (SkelJoint*)self->jointTable,
-                     (SkelJoint*)self->morphTable, 10);
+                     self->actor.unk_17C, 1, (SkelJoint*)self->jointTable, (SkelJoint*)self->morphTable, 10);
         FUN_00512ba4(&self->skelAnime, 1);
         FUN_0021aa14(self->skelAnime.model, 1);
     }
@@ -38,8 +37,7 @@ void EnInvadepohDemo_Romani_WaitForObject(EnInvadepohDemo* self, PlayState* play
         self->actionFunc = EnInvadepohDemo_SelectCueAction;
         self->zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
         FUN_004c3b88(self->zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(self->zarInfo, 0, 1),
-                     self->actor.unk_17C, (struct AnimationHeader*)8, (SkelJoint*)self->jointTable,
-                     (SkelJoint*)self->morphTable, 25);
+                     self->actor.unk_17C, 8, (SkelJoint*)self->jointTable, (SkelJoint*)self->morphTable, 25);
         FUN_00512ba4(&self->skelAnime, 8);
         FUN_0021aa14(self->skelAnime.model, 2);
         FUN_0021aa04(self->skelAnime.model, 4);

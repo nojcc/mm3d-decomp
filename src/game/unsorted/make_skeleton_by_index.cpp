@@ -9,8 +9,7 @@
 #ifdef NON_MATCHING
 // 45 words off each: the arguments are kept in other registers.
 static inline s32 SetupSkelAnime(ZARInfo* zarInfo, PlayState* play, SkelAnime* skelAnime, void* cmb, void* arg4,
-                                 struct AnimationHeader* animation, SkelJoint* jointTable, SkelJoint* morphTable,
-                                 s32 limbCount) {
+                                 s32 animation, SkelJoint* jointTable, SkelJoint* morphTable, s32 limbCount) {
     new (skelAnime) SkelAnime();
     skelAnime->vfunc_0C(zarInfo, play, cmb, arg4, animation, jointTable, morphTable, limbCount);
     return 0;
@@ -23,11 +22,10 @@ s32 FUN_00222064(Actor* actor, PlayState* play, SkelAnime* skelAnime, s32 skelet
     ZARInfo* zarInfo = Actor_GetObjectZARInfo(actor, play);
     void* cmb = ZARInfo_GetCMBByIndex(zarInfo, skeleton, 1);
 
-    return SetupSkelAnime(zarInfo, play, skelAnime, cmb, actor->unk_17C, (struct AnimationHeader*)animation, jointTable,
-                          morphTable, limbCount);
+    return SetupSkelAnime(zarInfo, play, skelAnime, cmb, actor->unk_17C, animation, jointTable, morphTable, limbCount);
 }
 
-s32 FUN_004e7848(Actor* actor, PlayState* play, SkelAnime* skelAnime, void* skeleton, struct AnimationHeader* animation,
+s32 FUN_004e7848(Actor* actor, PlayState* play, SkelAnime* skelAnime, void* skeleton, s32 animation,
                  SkelJoint* jointTable, SkelJoint* morphTable, s32 limbCount) {
     ZARInfo* zarInfo = Actor_GetObjectZARInfo(actor, play);
     void* cmb = ZARInfo_GetCMBByIndex(zarInfo, (s32)skeleton, 1);

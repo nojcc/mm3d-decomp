@@ -48,9 +48,9 @@ void func_8095B1E4(EnOwl* self, PlayState* play); // 0x2D32C0
 void func_8095B254(EnOwl* self, PlayState* play); // 0x2AEA10
 void FUN_0037837c(EnOwl* self);                   // 0x37837C: mm's func_8095C258
 void FUN_00411e94(EnOwl* self);                   // 0x411E94: mm's func_8095C328
-void FUN_004b9d20(EnOwl* self, EnOwlActionFunc actionFunc, EnOwlFunc unkFunc, SkelAnime* skelAnime,
-                  struct AnimationHeader* animation, f32 morphFrames); // 0x4B9D20: mm's EnOwl_ChangeMode
-void FUN_004e0434(EnOwl* self);                                        // 0x4E0434: mm's func_8095B158
+void FUN_004b9d20(EnOwl* self, EnOwlActionFunc actionFunc, EnOwlFunc unkFunc, SkelAnime* skelAnime, s32 animation,
+                  f32 morphFrames); // 0x4B9D20: mm's EnOwl_ChangeMode
+void FUN_004e0434(EnOwl* self);     // 0x4E0434: mm's func_8095B158
 
 #ifdef __cplusplus
 }

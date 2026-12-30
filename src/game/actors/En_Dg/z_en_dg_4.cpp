@@ -29,7 +29,7 @@ void EnDg_Thrown(EnDg* self, PlayState* play) {
         }
     }
 
-    if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)11) {
+    if (self->skelAnime.unk_3C.animation == 11) {
         if (self->skelAnime.unk_3C.curFrame >= self->skelAnime.unk_3C.endFrame) {
             self->grabState = DOG_GRAB_STATE_NONE;
             EnDg_SetupIdleMove(self, play);

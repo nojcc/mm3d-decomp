@@ -114,7 +114,7 @@ void EnGg_Init(Actor* thisx, PlayState* play) {
     self->actor.bgCheckFlags |= 0x400;
     ZARInfo* zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
     FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
-                 (struct AnimationHeader*)ENGG_SKEL_ANIM_IDLE, self->jointTable, self->morphTable, OBJECT_GG_LIMB_MAX);
+                 ENGG_SKEL_ANIM_IDLE, self->jointTable, self->morphTable, OBJECT_GG_LIMB_MAX);
     SkelAnime_SetFaceAnimations(self->faceAnims, &self->skelAnime, 0, -1, -1);
     self->actor.unk_020[0] |= 8;
     self->unk_A94 = FUN_0020b054(FUN_001f1398(), play, 0x6A, 4, self->actor.id, 1);

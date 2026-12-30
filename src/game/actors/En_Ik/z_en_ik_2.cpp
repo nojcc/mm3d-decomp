@@ -8,8 +8,7 @@ extern "C" {
 
 static inline void EnIk_SetupBlock(EnIk* self) {
     self->actor.speed = 0.0f;
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)6, 2.0f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)6), 2, -2.0f);
+    FUN_0046bf8c(&self->skelAnime, 6, 2.0f, 0.0f, FUN_00240c08(&self->skelAnime, 6), 2, -2.0f);
     self->timer = 30;
     self->actionFunc = EnIk_Block;
 }

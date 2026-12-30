@@ -15,8 +15,8 @@ void EnDnq_Init(Actor* thisx, PlayState* play) {
 
     ActorShape_Init(&self->actor.shape, 0.0f, NULL, 14.0f);
     zarInfo = Actor_GetObjectZARInfo(thisx, play);
-    FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
-                 (struct AnimationHeader*)-1, self->jointTable, self->morphTable, DEKU_KING_LIMB_MAX);
+    FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C, -1,
+                 self->jointTable, self->morphTable, DEKU_KING_LIMB_MAX);
     self->animIndex = -1;
     FUN_002b4f14(self, 0);
     Collider_InitAndSetCylinder(play, &self->collider, thisx, &sEnDnqCylinderInit);

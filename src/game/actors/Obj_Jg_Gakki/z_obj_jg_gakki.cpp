@@ -18,8 +18,8 @@ void ObjJgGakki_Init(Actor* thisx, PlayState* play) {
 
     ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 24.0f);
     zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
-    FUN_0046bf14(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 1, 1), self->actor.unk_17C,
-                 (struct AnimationHeader*)-1, NULL, NULL, 0);
+    FUN_0046bf14(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 1, 1), self->actor.unk_17C, -1, NULL,
+                 NULL, 0);
     endFrame = FUN_00240c08(&self->skelAnime, OBJ_JG_GAKKI_ANIM_TAKE_OUT);
 
     if (((play->sceneNum == SCENE_SPOT00) && (gCommonData.sceneLayer == 7)) && (play->csCtx.scriptIndex == 0)) {

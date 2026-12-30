@@ -25,8 +25,8 @@ void EnNwc_LoadNiwSkeleton(EnNwc* self, PlayState* play) {
         ZARInfo* zarInfo = &Object_GetLoadedEntry(play, self->niwObjectSlot)->zarInfo;
 
         self->niwSkeleton.zarInfo = zarInfo;
-        FUN_004c3b88(zarInfo, play, &self->niwSkeleton, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
-                     (struct AnimationHeader*)0, self->jointTable, self->morphTable, NIW_LIMB_MAX);
+        FUN_004c3b88(zarInfo, play, &self->niwSkeleton, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C, 0,
+                     self->jointTable, self->morphTable, NIW_LIMB_MAX);
         FUN_0046bf8c(&self->niwSkeleton, NIW_SKELANIM_IDLE, 1.0f, 0.0f,
                      FUN_00240c08(&self->niwSkeleton, NIW_SKELANIM_IDLE), ANIMMODE_LOOP, -5.0f);
 

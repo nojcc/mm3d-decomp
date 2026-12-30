@@ -9,19 +9,19 @@
 
 #ifdef NON_MATCHING
 // 1 word off: the game reads the flags once for the last pair of tests, where this reads them twice.
-void PlayerSkelAnime::vfunc_1C(PlayState* play, AnimationHeader* animation, uint8_t mode, float playSpeed,
-                               float startFrame, float endFrame, float morphFrames) {
+void PlayerSkelAnime::vfunc_1C(PlayState* play, s32 animation, uint8_t mode, float playSpeed, float startFrame,
+                               float endFrame, float morphFrames) {
     Player* player = this->player;
 
     unk_98 = false;
     SkelAnime::vfunc_1C(play, animation, mode, playSpeed, startFrame, endFrame, morphFrames);
     if (player == NULL || player->currentMask != PLAYER_MASK_GIANT) {
-        unk_94 = FUN_0022dd70(this, (u32)animation);
+        unk_94 = FUN_0022dd70(this, animation);
         return;
     }
 
     u32 prev = unk_94;
-    u32 next = FUN_0022dd70(this, (u32)animation);
+    u32 next = FUN_0022dd70(this, animation);
 
     if (unk_3C.update != 3 && unk_3C.morphWeight != 0.0f) {
         if (!(prev & 0x80000000)) {
@@ -70,5 +70,5 @@ s32 PlayerSkelAnime::vfunc_20(PlayState* play) {
 }
 
 extern "C" u32 FUN_0022dd68(PlayerSkelAnime* skelAnime) {
-    return FUN_0022dd70(skelAnime, (u32)skelAnime->unk_3C.animation);
+    return FUN_0022dd70(skelAnime, skelAnime->unk_3C.animation);
 }

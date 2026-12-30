@@ -15,26 +15,24 @@ void EnFish2_ChangeAnim(EnFish2* self, s32 animIndex) {
     f32 startFrame;
 
     self->animIndex = animIndex;
-    self->animEndFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)sEnFish2Animations[animIndex]);
+    self->animEndFrame = FUN_00240c08(&self->skelAnime, sEnFish2Animations[animIndex]);
 
     startFrame = 0.0f;
     if (self->animIndex == FISH2_ANIM_3) {
-        startFrame =
-            FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)sEnFish2Animations[self->animIndex]) - 21.0f;
+        startFrame = FUN_00240c08(&self->skelAnime, sEnFish2Animations[self->animIndex]) - 21.0f;
     }
 
     if (self->animIndex == FISH2_ANIM_2) {
-        self->animEndFrame =
-            FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)sEnFish2Animations[self->animIndex]) - 21.0f;
+        self->animEndFrame = FUN_00240c08(&self->skelAnime, sEnFish2Animations[self->animIndex]) - 21.0f;
     }
 
     if (sEnFish2Animations[self->animIndex] == FISH2_SKEL_ANIM_0013AC) {
-        FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)sEnFish2Animations[self->animIndex], 1.5f, startFrame,
-                     self->animEndFrame, sEnFish2AnimationModes[self->animIndex], -2.0f);
+        FUN_0046bf8c(&self->skelAnime, sEnFish2Animations[self->animIndex], 1.5f, startFrame, self->animEndFrame,
+                     sEnFish2AnimationModes[self->animIndex], -2.0f);
         SkelAnime_SetUnk89(&self->skelAnime, 1);
     } else {
-        FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)sEnFish2Animations[self->animIndex], 1.0f, startFrame,
-                     self->animEndFrame, sEnFish2AnimationModes[self->animIndex], -2.0f);
+        FUN_0046bf8c(&self->skelAnime, sEnFish2Animations[self->animIndex], 1.0f, startFrame, self->animEndFrame,
+                     sEnFish2AnimationModes[self->animIndex], -2.0f);
         SkelAnime_SetUnk89(&self->skelAnime, 0);
     }
 }

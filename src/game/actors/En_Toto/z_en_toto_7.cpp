@@ -5,7 +5,7 @@
 extern "C" {
 
 void FUN_002ad390(EnToto* self, PlayState* play) {
-    AnimationHeader* anim = ENTOTO_ANIM_IDLE_STANDING;
+    s32 anim = ENTOTO_ANIM_IDLE_STANDING;
 
     if (play->sceneNum == SCENE_SONCHONOIE) {
         anim = ENTOTO_ANIM_IDLE_SITTING;

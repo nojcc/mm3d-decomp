@@ -19,7 +19,7 @@ void EnZos_Init(Actor* thisx, PlayState* play) {
     self->actor.colChkInfo.mass = MASS_IMMOVABLE;
     self->zarInfo = Actor_GetObjectZARInfo(thisx, play);
     FUN_004c3b88(self->zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(self->zarInfo, 0, 1), self->actor.unk_17C,
-                 (struct AnimationHeader*)-1, self->jointTable, self->morphTable, EVAN_LIMB_MAX);
+                 -1, self->jointTable, self->morphTable, EVAN_LIMB_MAX);
     FUN_00512ba4(&self->skelAnime, 8);
     SkelAnime_SetFaceAnimations(self->faceAnims, &self->skelAnime, 0, -1, -1);
     self->model = FUN_001fd6f4(FUN_001f19e8(), ZARInfo_GetCMBByIndex(self->zarInfo, 1, 1), self->actor.unk_17C);

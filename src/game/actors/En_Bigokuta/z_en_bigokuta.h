@@ -60,10 +60,10 @@ typedef struct EnBigokuta {
     /* 0xB7C */ ColliderCylinder bodyCollider;
 } EnBigokuta; // size = 0xBD4
 
-extern void* gBigOctoSkel;                                 // 0x00670ED4, a handle
-extern struct AnimationHeader* gBigOctoRiseOutOfWaterAnim; // 0x00670ED8, a handle
-extern struct AnimationHeader* gBigOctoDeathAnim;          // 0x00670EDC, a handle
-extern struct AnimationHeader* gBigOctoIdleAnim;           // 0x00670EE0, a handle
+extern void* gBigOctoSkel;             // 0x00670ED4, a handle
+extern s32 gBigOctoRiseOutOfWaterAnim; // 0x00670ED8, a handle
+extern s32 gBigOctoDeathAnim;          // 0x00670EDC, a handle
+extern s32 gBigOctoIdleAnim;           // 0x00670EE0, a handle
 
 void EnBigokuta_Init(Actor* thisx, PlayState* play);                                 // 0x42247C
 void EnBigokuta_Destroy(Actor* thisx, PlayState* play);                              // 0x422648

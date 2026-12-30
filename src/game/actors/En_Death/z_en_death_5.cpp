@@ -55,7 +55,7 @@ static s32 EnDeath_ProjectileApproaching(EnDeath* self, PlayState* play) {
 
 static void EnDeath_SetupBlockProjectile(EnDeath* self) {
     SkelAnime_SetUnk89(&self->skelAnime, true);
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)8, 1.5f, 0.0f, 0.0f, ANIMMODE_LOOP, -3.0f);
+    FUN_0046bf8c(&self->skelAnime, 8, 1.5f, 0.0f, 0.0f, ANIMMODE_LOOP, -3.0f);
     self->weaponColliderLastUpdateTime = 46;
     self->actionTimer = 45;
     self->actor.speed = 0.0f;
@@ -67,7 +67,7 @@ static void EnDeath_SetupBlockProjectile(EnDeath* self) {
 
 static void EnDeath_SetupSwingAttack(EnDeath* self) {
     SkelAnime_SetUnk89(&self->skelAnime, false);
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)0, 1.0f, 0.0f, 10.0f, ANIMMODE_ONCE, -3.0f);
+    FUN_0046bf8c(&self->skelAnime, 0, 1.0f, 0.0f, 10.0f, ANIMMODE_ONCE, -3.0f);
     self->actor.speed = 8.0f;
     self->actionTimer = 0;
     self->floatTimer = 0;
@@ -80,7 +80,7 @@ static void EnDeath_SetupStartBatSwarm(EnDeath* self) {
 
     Actor_PlaySfx(&self->actor, 0x1000719);
     SkelAnime_SetUnk89(&self->skelAnime, false);
-    FUN_00515538(&self->skelAnime, (struct AnimationHeader*)1, 5.0f);
+    FUN_00515538(&self->skelAnime, 1, 5.0f);
     self->actor.speed = 0.0f;
 
     for (i = 0; i < ARRAY_COUNT(self->miniDeaths); i++) {
@@ -94,7 +94,7 @@ static void EnDeath_SetupStartBatSwarm(EnDeath* self) {
 static void EnDeath_SetupSpinAttack(EnDeath* self) {
     if (self->actionFunc != FUN_0025197c) {
         SkelAnime_SetUnk89(&self->skelAnime, true);
-        FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)8, 1.5f, 0.0f, 0.0f, ANIMMODE_LOOP, -3.0f);
+        FUN_0046bf8c(&self->skelAnime, 8, 1.5f, 0.0f, 0.0f, ANIMMODE_LOOP, -3.0f);
         self->numScytheAfterImages = -3;
         self->actionTimer = 0;
         self->weaponColliderLastUpdateTime = -1;
@@ -114,9 +114,9 @@ void EnDeath_ApproachPlayer(EnDeath* self, PlayState* play) {
     FUN_004cfab0(&self->skelAnime);
     Math_SmoothStepToS(&self->actor.shape.rot.y, self->actor.yawTowardsPlayer, 8, 0x1000, 0x100);
     if (FUN_0022dc60(&self->skelAnime, SkelAnime_GetEndFrame(&self->skelAnime), 2.0f / 3.0f) &&
-        self->skelAnime.unk_3C.animation == (struct AnimationHeader*)10) {
+        self->skelAnime.unk_3C.animation == 10) {
         SkelAnime_SetUnk89(&self->skelAnime, false);
-        Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)6, 10.0f);
+        Animation_MorphToLoop(&self->skelAnime, 6, 10.0f);
     }
 
     if (self->actionTimer > 0) {

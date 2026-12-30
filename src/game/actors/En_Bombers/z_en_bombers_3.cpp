@@ -26,10 +26,10 @@ static const u8 sEnBombersAnimationModes[ENBOMBERS_ANIM_MAX] = {
 // reloads that store into s2, and writes skelAnime.unk_89 with strbgt/strble. An if/else compiles to the same strb.
 void EnBombers_ChangeAnim(EnBombers* self, s32 animIndex, f32 playSpeed) {
     self->animIndex = animIndex;
-    self->animEndFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)sEnBombersAnimations[animIndex]);
+    self->animEndFrame = FUN_00240c08(&self->skelAnime, sEnBombersAnimations[animIndex]);
     self->skelAnime.unk_89 = playSpeed > 1.0f;
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)sEnBombersAnimations[self->animIndex], playSpeed, 0.0f,
-                 self->animEndFrame, sEnBombersAnimationModes[self->animIndex], -10.0f);
+    FUN_0046bf8c(&self->skelAnime, sEnBombersAnimations[self->animIndex], playSpeed, 0.0f, self->animEndFrame,
+                 sEnBombersAnimationModes[self->animIndex], -10.0f);
 }
 #endif
 }

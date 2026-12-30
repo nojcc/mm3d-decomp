@@ -34,9 +34,8 @@ void EnFamos_AttackRebound(EnFamos* self, PlayState* play) {
         surfaceType = FUN_004de2c0(&play->colCtx, self->actor.floorPoly, self->actor.floorBgId);
         if ((self->actor.xzDistToPlayer < 180.0f) && (self->actor.floorHeight > BGCHECK_Y_MIN) &&
             ((surfaceType != 12) && (surfaceType != 13))) {
-            FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)0, 1.0f,
-                         FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)0),
-                         FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)0), ANIMMODE_ONCE, -3.0f);
+            FUN_0046bf8c(&self->skelAnime, 0, 1.0f, FUN_00240c08(&self->skelAnime, 0),
+                         FUN_00240c08(&self->skelAnime, 0), ANIMMODE_ONCE, -3.0f);
             self->actor.speed = 0.0f;
             FUN_003798e8(self);
         }

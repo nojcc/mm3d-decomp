@@ -53,7 +53,7 @@ static void EnFirefly_SetupFlyAway(EnFirefly* self) {
     self->timer = 225;
     self->pitchTarget = 0x954;
     FUN_004f7144(&self->skelAnime, 1.0f);
-    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)0, -2.0f);
+    Animation_MorphToLoop(&self->skelAnime, 0, -2.0f);
     self->actionFunc = EnFirefly_FlyAway;
 }
 
@@ -159,7 +159,7 @@ void EnFirefly_Stunned(EnFirefly* self, PlayState* play) {
                 self->auraType = KEESE_AURA_ICE;
             }
 
-            Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)0, -2.0f);
+            Animation_MorphToLoop(&self->skelAnime, 0, -2.0f);
             EnFirefly_SetupFlyIdle(self);
         }
     } else {

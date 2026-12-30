@@ -71,7 +71,7 @@ u16 FUN_003b93f4(EnGk* self, PlayState* play);  // 0x3B93F4, mm's func_80B50410
 void FUN_0039a838(EnGk* self, PlayState* play); // 0x39A838, mm's func_80B51B40
 
 static inline void func_80B51398(EnGk* self, PlayState* play) {
-    s16 endFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)D_0067746C[ENGK_ANIM_9].animation);
+    s16 endFrame = FUN_00240c08(&self->skelAnime, D_0067746C[ENGK_ANIM_9].animation);
 
     if ((self->animIndex == ENGK_ANIM_9) && FUN_0022dc60(&self->skelAnime, endFrame, 2.0f / 3)) {
         self->animIndex = ENGK_ANIM_10;

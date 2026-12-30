@@ -64,13 +64,13 @@ typedef struct EnOkuta {
 } EnOkuta;                     // size = 0x99C
 
 // The skeleton and the animations are handles, z_en_okuta.cpp's first data, in this order.
-extern void* gOctorokSkel;                         // 0x0067F940
-extern struct AnimationHeader* gOctorokShootAnim;  // 0x0067F944
-extern struct AnimationHeader* gOctorokDieAnim;    // 0x0067F948
-extern struct AnimationHeader* gOctorokHideAnim;   // 0x0067F94C
-extern struct AnimationHeader* gOctorokFloatAnim;  // 0x0067F950
-extern struct AnimationHeader* gOctorokAppearAnim; // 0x0067F954
-extern struct AnimationHeader* gOctorokHitAnim;    // 0x0067F958
+extern void* gOctorokSkel;     // 0x0067F940
+extern s32 gOctorokShootAnim;  // 0x0067F944
+extern s32 gOctorokDieAnim;    // 0x0067F948
+extern s32 gOctorokHideAnim;   // 0x0067F94C
+extern s32 gOctorokFloatAnim;  // 0x0067F950
+extern s32 gOctorokAppearAnim; // 0x0067F954
+extern s32 gOctorokHitAnim;    // 0x0067F958
 
 void EnOkuta_Update(Actor* thisx, PlayState* play);            // 0x3FF220
 void EnOkuta_Draw(Actor* thisx, PlayState* play);              // 0x3FF068

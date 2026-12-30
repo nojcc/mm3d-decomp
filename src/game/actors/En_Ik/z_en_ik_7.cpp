@@ -15,14 +15,14 @@
 extern "C" {
 
 void EnIk_SetupIdle(EnIk* self) {
-    f32 endFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)4);
+    f32 endFrame = FUN_00240c08(&self->skelAnime, 4);
 
     if (self->drawArmorFlags != 0) {
         self->timer = 15;
     } else {
         self->timer = 0;
     }
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)4, 1.0f, endFrame, endFrame, ANIMMODE_ONCE, self->timer);
+    FUN_0046bf8c(&self->skelAnime, 4, 1.0f, endFrame, endFrame, ANIMMODE_ONCE, self->timer);
     self->actor.speed = 0.0f;
     self->actionFunc = FUN_0056b5e0;
 }
@@ -36,9 +36,9 @@ static void EnIk_SetupReactToAttack(EnIk* self, s32 arg1) {
     self->actor.speed = 6.0f;
     yawDiff = (self->actor.world.rot.y - self->actor.shape.rot.y) + 0x8000;
     if (ABS_ALT(yawDiff) <= 0x4000) {
-        FUN_00515538(&self->skelAnime, (struct AnimationHeader*)8, -4.0f);
+        FUN_00515538(&self->skelAnime, 8, -4.0f);
     } else {
-        FUN_00515538(&self->skelAnime, (struct AnimationHeader*)5, -4.0f);
+        FUN_00515538(&self->skelAnime, 5, -4.0f);
     }
     self->actionFunc = EnIk_ReactToAttack;
 }
@@ -63,7 +63,7 @@ void EnIk_ReactToAttack(EnIk* self, PlayState* play) {
 
 static void EnIk_SetupDie(EnIk* self) {
     self->actor.speed = 0.0f;
-    FUN_00515538(&self->skelAnime, (struct AnimationHeader*)7, -4.0f);
+    FUN_00515538(&self->skelAnime, 7, -4.0f);
     self->timer = 36;
     Actor_PlaySfx(&self->actor, 0x1000741);
     self->actionFunc = FUN_00553be0;

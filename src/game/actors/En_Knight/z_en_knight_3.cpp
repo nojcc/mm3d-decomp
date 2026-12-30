@@ -25,8 +25,8 @@ void EnKnight_SetupJumpAttack(EnKnight* self, PlayState* play) {
         if (self->unk_10C4 != 0) {
             anim = 25;
         }
-        FUN_00515538(&self->skelAnime, (struct AnimationHeader*)anim, -3.0f);
-        self->animEndFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)anim);
+        FUN_00515538(&self->skelAnime, anim, -3.0f);
+        self->animEndFrame = FUN_00240c08(&self->skelAnime, anim);
         self->actionFunc = EnKnight_JumpAttack;
         FUN_00226120(&mtx, MTXMODE_NEW, BINANG_TO_RAD(self->yawToPlayer));
         Mtx_MultVecZ(&mtx, KREG(49) + 7.0f, &translation);

@@ -80,24 +80,24 @@ typedef struct EnPametfrog {
 #define NA_SE_EN_COMMON_FREEZE_SMALL 0x1000308 // mm's NA_SE_EV_ICE_MELT
 
 // MM3D's animations are indices (FUN_0050f550).
-#define GEKKO_ANIM_FULL_FIST_PUMP ((struct AnimationHeader*)3)   // mm's gGekkoFullFistPumpAnim
-#define GEKKO_ANIM_STANDING_IDLE ((struct AnimationHeader*)16)   // mm's gGekkoStandingIdleAnim
-#define GEKKO_ANIM_JUMP_ON_SNAPPER ((struct AnimationHeader*)17) // mm's gGekkoJumpOnSnapperAnim
-#define GEKKO_ANIM_QUICK_FIST_PUMP ((struct AnimationHeader*)18) // mm's gGekkoQuickFistPumpAnim
-#define GEKKO_ANIM_SQUEEZE ((struct AnimationHeader*)19)         // mm's gGekkoSqueezeAnim
-#define GEKKO_ANIM_LAND_ON_SNAPPER ((struct AnimationHeader*)20) // mm's gGekkoLandOnSnapperAnim
-#define GEKKO_ANIM_WIGGLE ((struct AnimationHeader*)21)          // mm's gGekkoWiggleAnim
-#define GEKKO_ANIM_WINDUP_PUNCH ((struct AnimationHeader*)0)     // mm's gGekkoWindupPunchAnim
-#define GEKKO_ANIM_BOXING_STANCE ((struct AnimationHeader*)2)    // mm's gGekkoBoxingStanceAnim
-#define GEKKO_ANIM_CALL ((struct AnimationHeader*)5)             // mm's gGekkoCallAnim
-#define GEKKO_ANIM_FALL_IN_AIR ((struct AnimationHeader*)7)      // mm's gGekkoFallInAirAnim
-#define GEKKO_ANIM_RECOVER ((struct AnimationHeader*)11)         // mm's gGekkoRecoverAnim
-#define GEKKO_ANIM_JAB_PUNCH ((struct AnimationHeader*)12)       // mm's gGekkoJabPunchAnim
-#define GEKKO_ANIM_JUMP_FORWARD ((struct AnimationHeader*)13)    // mm's gGekkoJumpForwardAnim
-#define GEKKO_ANIM_KICK ((struct AnimationHeader*)14)            // mm's gGekkoKickAnim
-#define GEKKO_ANIM_FALL_ON_GROUND ((struct AnimationHeader*)15)  // mm's gGekkoFallOnGroundAnim
-#define GEKKO_ANIM_LOOK_AROUND ((struct AnimationHeader*)23)     // mm's gGekkoLookAroundAnim
-#define GEKKO_ANIM_HOOK_PUNCH ((struct AnimationHeader*)25)      // mm's gGekkoHookPunchAnim
+#define GEKKO_ANIM_FULL_FIST_PUMP 3   // mm's gGekkoFullFistPumpAnim
+#define GEKKO_ANIM_STANDING_IDLE 16   // mm's gGekkoStandingIdleAnim
+#define GEKKO_ANIM_JUMP_ON_SNAPPER 17 // mm's gGekkoJumpOnSnapperAnim
+#define GEKKO_ANIM_QUICK_FIST_PUMP 18 // mm's gGekkoQuickFistPumpAnim
+#define GEKKO_ANIM_SQUEEZE 19         // mm's gGekkoSqueezeAnim
+#define GEKKO_ANIM_LAND_ON_SNAPPER 20 // mm's gGekkoLandOnSnapperAnim
+#define GEKKO_ANIM_WIGGLE 21          // mm's gGekkoWiggleAnim
+#define GEKKO_ANIM_WINDUP_PUNCH 0     // mm's gGekkoWindupPunchAnim
+#define GEKKO_ANIM_BOXING_STANCE 2    // mm's gGekkoBoxingStanceAnim
+#define GEKKO_ANIM_CALL 5             // mm's gGekkoCallAnim
+#define GEKKO_ANIM_FALL_IN_AIR 7      // mm's gGekkoFallInAirAnim
+#define GEKKO_ANIM_RECOVER 11         // mm's gGekkoRecoverAnim
+#define GEKKO_ANIM_JAB_PUNCH 12       // mm's gGekkoJabPunchAnim
+#define GEKKO_ANIM_JUMP_FORWARD 13    // mm's gGekkoJumpForwardAnim
+#define GEKKO_ANIM_KICK 14            // mm's gGekkoKickAnim
+#define GEKKO_ANIM_FALL_ON_GROUND 15  // mm's gGekkoFallOnGroundAnim
+#define GEKKO_ANIM_LOOK_AROUND 23     // mm's gGekkoLookAroundAnim
+#define GEKKO_ANIM_HOOK_PUNCH 25      // mm's gGekkoHookPunchAnim
 
 void EnPametfrog_Init(Actor* thisx, PlayState* play);                              // 0x45CA38
 void FUN_0045ccb8(Actor* thisx, PlayState* play);                                  // 0x45CCB8

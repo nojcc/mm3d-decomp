@@ -114,8 +114,8 @@ void EnNeoReeba_Init(Actor* thisx, PlayState* play) {
 
     ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 0.0f);
     zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
-    FUN_0046bf14(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
-                 (struct AnimationHeader*)0, self->jointTable, self->morphTable, LEEVER_LIMB_MAX);
+    FUN_0046bf14(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C, 0,
+                 self->jointTable, self->morphTable, LEEVER_LIMB_MAX);
     thisx->unk_020[0] |= 8;
 
     if (!EN_NEO_REEBA_IS_LARGE(&self->actor)) {
@@ -301,7 +301,7 @@ void EnNeoReeba_ReturnHome(EnNeoReeba* self, PlayState* play) {
 static void EnNeoReeba_SetupDamageAnim(EnNeoReeba* self) {
     self->actionTimer = 10;
     self->skelAnime.unk_3C.playSpeed = 1.0f;
-    FUN_0050f550(&self->skelAnime, (struct AnimationHeader*)1);
+    FUN_0050f550(&self->skelAnime, 1);
     self->velToTarget.x = Math_SinS(self->actor.yawTowardsPlayer) * -8.0f;
     self->velToTarget.z = Math_CosS(self->actor.yawTowardsPlayer) * -8.0f;
     self->rotationSpeed = 4551.0f;
@@ -323,7 +323,7 @@ static void EnNeoReeba_SetupDeathEffects(EnNeoReeba* self) {
 
     Actor_PlaySfx(&self->actor, NA_SE_EN_RIVA_DEAD);
     self->actionFunc = EnNeoReeba_PlayDeathEffects;
-    FUN_0050f550(&self->skelAnime, (struct AnimationHeader*)1);
+    FUN_0050f550(&self->skelAnime, 1);
 }
 
 #ifdef NON_MATCHING

@@ -30,9 +30,9 @@
 extern "C" {
 
 void* gBigOctoSkel = (void*)0;
-struct AnimationHeader* gBigOctoRiseOutOfWaterAnim = (struct AnimationHeader*)0;
-struct AnimationHeader* gBigOctoDeathAnim = (struct AnimationHeader*)1;
-struct AnimationHeader* gBigOctoIdleAnim = (struct AnimationHeader*)3;
+s32 gBigOctoRiseOutOfWaterAnim = 0;
+s32 gBigOctoDeathAnim = 1;
+s32 gBigOctoIdleAnim = 3;
 
 static ColliderCylinderInit sShellCylinderInit = {
     {

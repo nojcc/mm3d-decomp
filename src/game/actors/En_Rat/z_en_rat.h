@@ -13,8 +13,8 @@ struct EnRat;
 
 typedef void (*EnRatActionFunc)(struct EnRat*, PlayState*);
 
-#define EN_RAT_ANIM_SPOTTED ((struct AnimationHeader*)0) // the spotted animation, an index
-#define EN_RAT_ANIM_RUN 1                                // MM3D's index of gRealBombchuRunAnim
+#define EN_RAT_ANIM_SPOTTED 0 // the spotted animation, an index
+#define EN_RAT_ANIM_RUN 1     // MM3D's index of gRealBombchuRunAnim
 #define EN_RAT_GET_TYPE(thisx) ((thisx)->params)
 #define EN_RAT_TYPE_OVERWORLD 1
 

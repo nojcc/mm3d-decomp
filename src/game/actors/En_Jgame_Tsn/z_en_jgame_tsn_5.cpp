@@ -30,17 +30,17 @@ static void EnJgameTsn_Blink(EnJgameTsn* self, PlayState* play) {
 
 void EnJgameTsn_Update(Actor* thisx, PlayState* play) {
     EnJgameTsn* self = (EnJgameTsn*)thisx;
-    struct AnimationHeader* animation;
+    s32 animation;
 
     self->actionFunc(self, play);
 
     FUN_004cfab0(&self->skelAnime);
     animation = self->skelAnime.unk_3C.animation;
     if (FUN_0022dc60(&self->skelAnime, FUN_00240c08(&self->skelAnime, animation), 2.0f / 3.0f)) {
-        if (animation == (struct AnimationHeader*)4) {
+        if (animation == 4) {
             self->skelAnime.unk_89 = 1;
             Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnJgameTsnAnimationInfo, 1);
-        } else if ((animation == (struct AnimationHeader*)5) || (animation == (struct AnimationHeader*)3)) {
+        } else if ((animation == 5) || (animation == 3)) {
             self->skelAnime.unk_89 = 0;
             Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnJgameTsnAnimationInfo, 2);
         }

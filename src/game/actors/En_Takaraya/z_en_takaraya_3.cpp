@@ -11,8 +11,8 @@
 extern "C" {
 
 static void EnTakaraya_SetupWait(EnTakaraya* self) {
-    if (FUN_00610858(&self->skelAnime) == (struct AnimationHeader*)9) {
-        FUN_00515538(&self->skelAnime, (struct AnimationHeader*)12, 5.0f);
+    if (FUN_00610858(&self->skelAnime) == 9) {
+        FUN_00515538(&self->skelAnime, 12, 5.0f);
     }
     self->actionFunc = EnTakaraya_Wait;
 }
@@ -34,7 +34,7 @@ void func_80ADF7CC(EnTakaraya* self, PlayState* play) {
         } else {
             self->actor.textId = D_80ADFB50[GET_PLAYER_FORM];
             Message_ContinueTextbox(play, self->actor.textId);
-            FUN_00515538(&self->skelAnime, (struct AnimationHeader*)12, 5.0f);
+            FUN_00515538(&self->skelAnime, 12, 5.0f);
             EnTakaraya_SetupTalk(self);
         }
     }

@@ -39,9 +39,9 @@ typedef struct ObjKibako {
 } ObjKibako;                  // size = 0x360
 
 // Animations are indices in MM3D: the bank 1 crate's.
-#define KIBAKO_ANIM_0 ((struct AnimationHeader*)0)
-#define KIBAKO_ANIM_1 ((struct AnimationHeader*)1)
-#define KIBAKO_ANIM_2 ((struct AnimationHeader*)2)
+#define KIBAKO_ANIM_0 0
+#define KIBAKO_ANIM_1 1
+#define KIBAKO_ANIM_2 2
 
 void ObjKibako_Init(Actor* thisx, PlayState* play2);         // 0x409E34
 void ObjKibako_Destroy(Actor* thisx, PlayState* play2);      // 0x409F54

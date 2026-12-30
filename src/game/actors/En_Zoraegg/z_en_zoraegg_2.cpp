@@ -13,14 +13,13 @@ void func_80B32820(EnZoraegg* self, PlayState* play) {
     if (FUN_004cfab0(&self->skelAnime)) {
         if (self->unk_6FC >= 2) {
             self->actionFunc = FUN_00341d24;
-            FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)5, 1.0f, 0.0f,
-                         FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)5), ANIMMODE_LOOP, 10.0f);
+            FUN_0046bf8c(&self->skelAnime, 5, 1.0f, 0.0f, FUN_00240c08(&self->skelAnime, 5), ANIMMODE_LOOP, 10.0f);
             self->unk_6FC = 0;
             FUN_004cfab0(&self->skelAnime);
             return;
         }
 
-        FUN_0050f550(&self->skelAnime, (struct AnimationHeader*)0);
+        FUN_0050f550(&self->skelAnime, 0);
         SkelAnime_SetUnk89(&self->skelAnime, 0);
         self->unk_6FC += 1;
         FUN_004cfab0(&self->skelAnime);

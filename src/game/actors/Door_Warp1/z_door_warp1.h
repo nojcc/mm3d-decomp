@@ -57,9 +57,9 @@ typedef struct DoorWarp1 {
 #define DOORWARP1_GET_FF00_3(thisx) ((thisx)->params >> 8)
 
 // Animations are indices in MM3D: skelAnime2's crystal animation (mm's gWarpCrystalAnim), and two of skelAnime's.
-#define gWarpCrystalAnim ((struct AnimationHeader*)4)
-#define DOORWARP1_ANIM_2 ((struct AnimationHeader*)2)
-#define DOORWARP1_ANIM_3 ((struct AnimationHeader*)3)
+#define gWarpCrystalAnim 4
+#define DOORWARP1_ANIM_2 2
+#define DOORWARP1_ANIM_3 3
 
 #define ENDOORWARP1_FF_2 2
 #define ENDOORWARP1_FF_6 6

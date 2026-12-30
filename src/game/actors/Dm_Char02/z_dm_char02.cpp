@@ -22,7 +22,7 @@ static void DmChar02_ChangeAnim(SkelAnime* skelAnime, AnimationInfo* animInfo, u
     }
 
     playSpeed = animInfo->playSpeed;
-    if (animInfo->animation == (struct AnimationHeader*)72) {
+    if (animInfo->animation == 72) {
         playSpeed *= 1.5f;
         SkelAnime_SetUnk89(skelAnime, true);
     } else {

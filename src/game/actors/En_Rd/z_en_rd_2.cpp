@@ -10,11 +10,10 @@
 extern "C" {
 
 static void EnRd_SetupWalkToHome(EnRd* self, PlayState* play) {
-    s32 endFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_WALK);
+    s32 endFrame = FUN_00240c08(&self->skelAnime, EN_RD_ANIM_WALK);
 
     self->skelAnime.unk_89 = 0;
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_WALK, 0.5f, 0.0f, endFrame, ANIMMODE_LOOP_INTERP,
-                 -4.0f);
+    FUN_0046bf8c(&self->skelAnime, EN_RD_ANIM_WALK, 0.5f, 0.0f, endFrame, ANIMMODE_LOOP_INTERP, -4.0f);
     self->action = EN_RD_ACTION_WALKING_TO_HOME;
     self->actionFunc = EnRd_WalkToHome;
 }
@@ -51,8 +50,7 @@ void EnRd_EndPirouetteWhenPlayerIsClose(EnRd* self, PlayState* play) {
     self->pirouetteAngularVelocity -= 0x64;
     if ((self->pirouetteAngularVelocity < 0x834) && (self->pirouetteAngularVelocity >= 0x7D0)) {
         self->skelAnime.unk_89 = 0;
-        FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_LOOK_BACK, 0.0f, 0.0f, 19.0f, ANIMMODE_ONCE,
-                     -10.0f);
+        FUN_0046bf8c(&self->skelAnime, EN_RD_ANIM_LOOK_BACK, 0.0f, 0.0f, 19.0f, ANIMMODE_ONCE, -10.0f);
     } else if (self->pirouetteAngularVelocity < 0x3E8) {
         if ((EN_RD_GET_TYPE(&self->actor) != EN_RD_TYPE_CRYING) && (!self->isMourning)) {
             EnRd_SetupAttemptPlayerFreeze(self);

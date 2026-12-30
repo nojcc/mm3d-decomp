@@ -7,7 +7,7 @@ extern "C" {
 
 void FUN_00380d54(Unk281C84* self) {
     self->actionFunc = FUN_00281d48;
-    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)8, -10.0f);
+    Animation_MorphToLoop(&self->skelAnime, 8, -10.0f);
     self->timer = (s16)(Rand_ZeroFloat(25.0f) + 25.0f) * 3.0f * 0.5f + 0.5f;
     Actor_PlaySfx(&self->actor, 0x10004C8);
 }

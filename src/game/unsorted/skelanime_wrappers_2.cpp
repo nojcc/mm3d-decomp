@@ -3,6 +3,6 @@
  * callee. Written from the game's code. */
 #include "global.h"
 
-s16 FUN_00240c08(SkelAnime* skelAnime, struct AnimationHeader* animation) {
+s16 FUN_00240c08(SkelAnime* skelAnime, s32 animation) {
     return FUN_00240c0c(skelAnime, animation);
 }

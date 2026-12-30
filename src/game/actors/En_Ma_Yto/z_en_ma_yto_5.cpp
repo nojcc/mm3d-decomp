@@ -5,8 +5,8 @@
 extern "C" {
 
 void EnMaYto_ChangeAnim(EnMaYto* self, s32 animIndex) {
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)D_0067CF5C[animIndex].animation, 1.0f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)D_0067CF5C[animIndex].animation),
-                 D_0067CF5C[animIndex].mode, D_0067CF5C[animIndex].morphFrames);
+    FUN_0046bf8c(&self->skelAnime, D_0067CF5C[animIndex].animation, 1.0f, 0.0f,
+                 FUN_00240c08(&self->skelAnime, D_0067CF5C[animIndex].animation), D_0067CF5C[animIndex].mode,
+                 D_0067CF5C[animIndex].morphFrames);
 }
 }

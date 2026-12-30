@@ -117,7 +117,7 @@ void FUN_0036fc14(EnSob1* self, PlayState* play) {
     SkelAnimeUnk3C& anim = self->skelAnime.unk_3C;
     f32 distSq;
     s16 curFrame = anim.curFrame / anim.playSpeed;
-    s16 endFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)3) / anim.playSpeed;
+    s16 endFrame = FUN_00240c08(&self->skelAnime, 3) / anim.playSpeed;
 
     Math_SmoothStepToS(&self->actor.world.rot.y,
                        EnSob1_GetDistSqAndOrient(self->path, self->waypoint - 1, &self->actor.world.pos, &distSq), 4,

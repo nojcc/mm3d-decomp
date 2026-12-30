@@ -16,7 +16,7 @@ void EnPart_Init(Actor* thisx, PlayState* play) {
     Unk63BA7C* cmb = (Unk63BA7C*)ZARInfo_GetCMBByIndex(zarInfo, self->actor.params, 1);
 
     self->unk_288 = cmb->unk_24->chunk->boneCount;
-    FUN_0046bf14(zarInfo, play, &self->skelAnime, cmb, self->actor.unk_17C, NULL, NULL, NULL, self->unk_288);
+    FUN_0046bf14(zarInfo, play, &self->skelAnime, cmb, self->actor.unk_17C, 0, NULL, NULL, self->unk_288);
     self->unk_1F8 = (EnPartPiece*)FUN_001df978(D_0072F7F0, self->unk_288 * sizeof(EnPartPiece), LOC_z_en_part_cpp_356);
     memset(self->unk_1F8, 0, self->unk_288 * sizeof(EnPartPiece));
 }

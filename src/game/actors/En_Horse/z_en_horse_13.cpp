@@ -29,8 +29,8 @@ void func_80884010(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {
     FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], 2.0f, 0.0f,
                  FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]), ANIMMODE_LOOP, -3.0f);
     player = GET_PLAYER(play);
-    if ((player != NULL) && ((player->skelAnime.unk_3C.animation == (struct AnimationHeader*)542) ||
-                             (player->skelAnime.unk_3C.animation == (struct AnimationHeader*)488))) {
+    if ((player != NULL) &&
+        ((player->skelAnime.unk_3C.animation == 542) || (player->skelAnime.unk_3C.animation == 488))) {
         player->skelAnime.unk_3C.curFrame = 0.0f;
     }
     self->unk_F64 = 0;
@@ -44,11 +44,10 @@ void FUN_0040636c(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {
     self->animIndex = ENHORSE_ANIM_IDLE;
     self->cueId = 12;
     self->stateFlags &= ~ENHORSE_SANDDUST_SOUND;
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)13, 1.0f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)13), ANIMMODE_ONCE, 0.0f);
+    FUN_0046bf8c(&self->skelAnime, 13, 1.0f, 0.0f, FUN_00240c08(&self->skelAnime, 13), ANIMMODE_ONCE, 0.0f);
     player = GET_PLAYER(play);
-    if ((player != NULL) && ((player->skelAnime.unk_3C.animation == (struct AnimationHeader*)488) ||
-                             (player->skelAnime.unk_3C.animation == (struct AnimationHeader*)542))) {
+    if ((player != NULL) &&
+        ((player->skelAnime.unk_3C.animation == 488) || (player->skelAnime.unk_3C.animation == 542))) {
         player->skelAnime.unk_3C.curFrame = 0.0f;
     }
     self->stateFlags |= ENHORSE_SANDDUST_SOUND;
@@ -67,8 +66,8 @@ void FUN_0043594c(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {
     FUN_0046bf8c(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex], 4.0f, 0.0f,
                  FUN_00240c08(&self->skelAnime, sAnimationHeaders[self->type][self->animIndex]), ANIMMODE_ONCE, -3.0f);
     player = GET_PLAYER(play);
-    if ((player != NULL) && ((player->skelAnime.unk_3C.animation == (struct AnimationHeader*)362) ||
-                             (player->skelAnime.unk_3C.animation == (struct AnimationHeader*)452))) {
+    if ((player != NULL) &&
+        ((player->skelAnime.unk_3C.animation == 362) || (player->skelAnime.unk_3C.animation == 452))) {
         player->skelAnime.unk_3C.curFrame = 0.0f;
         player->skelAnime.unk_3C.playSpeed = 4.0f * 2.0f / 3.0f;
     }

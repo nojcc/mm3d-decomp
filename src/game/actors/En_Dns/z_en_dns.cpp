@@ -93,8 +93,8 @@ void EnDns_Init(Actor* thisx, PlayState* play) {
 
     ActorShape_Init(&self->actor.shape, 0.0f, NULL, 18.0f);
     zarInfo = Actor_GetObjectZARInfo(thisx, play);
-    FUN_0046bf14(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
-                 (struct AnimationHeader*)-1, self->jointTable, self->morphTable, KINGS_CHAMBER_DEKU_GUARD_LIMB_MAX);
+    FUN_0046bf14(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C, -1,
+                 self->jointTable, self->morphTable, KINGS_CHAMBER_DEKU_GUARD_LIMB_MAX);
     SkelAnime_SetFaceAnimations(self->faceAnims, &self->skelAnime, 0, -1, -1);
     FUN_001f4fec(thisx, play, &self->model, 2, 0);
     self->actor.unk_020[0] |= 8;

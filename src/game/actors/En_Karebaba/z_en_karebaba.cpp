@@ -27,7 +27,7 @@
 extern "C" {
 
 static void* gDekuBabaSkel = (void*)0;
-static struct AnimationHeader* gDekuBabaFastChompAnim = (struct AnimationHeader*)0;
+static s32 gDekuBabaFastChompAnim = 0;
 
 static ColliderCylinderInit sHurtCylinderInit = {
     {

@@ -11,9 +11,9 @@ void EnBombers2_ChangeAnim(EnBombers2* self, s32 animIndex, f32 playSpeed) {
     f32 endFrame;
 
     self->animIndex = animIndex;
-    endFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)sEnBombers2Anims[self->animIndex]);
+    endFrame = FUN_00240c08(&self->skelAnime, sEnBombers2Anims[self->animIndex]);
     self->lastAnimFrame = endFrame;
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)sEnBombers2Anims[self->animIndex], playSpeed, 0.0f,
-                 endFrame, sEnBombers2AnimModes[self->animIndex], -10.0f);
+    FUN_0046bf8c(&self->skelAnime, sEnBombers2Anims[self->animIndex], playSpeed, 0.0f, endFrame,
+                 sEnBombers2AnimModes[self->animIndex], -10.0f);
 }
 }

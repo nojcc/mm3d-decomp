@@ -9,7 +9,7 @@ extern "C" {
 void FUN_00345fec(Unk345FEC* self, PlayState* play) {
     if (self->flags & 1) {
         self->unk_1420 = FUN_00345f2c;
-        FUN_0046bf8c(self->skelAnime, (struct AnimationHeader*)0, 1.0f, 0.0f, 36.0f, 2, 0.0f);
+        FUN_0046bf8c(self->skelAnime, 0, 1.0f, 0.0f, 36.0f, 2, 0.0f);
         self->actionFunc = FUN_00411fbc;
         Vec3s* point = &((Vec3s*)Lib_SegmentedToVirtual(self->path->points))[self->waypoint];
         f32 x = point->x - self->actor.world.pos.x;

@@ -12,15 +12,15 @@ extern "C" {
 
 void EnTakaraya_Wait(EnTakaraya* self, PlayState* play) {
     if (FUN_004cfab0(&self->skelAnime)) {
-        if (FUN_00610858(&self->skelAnime) == (struct AnimationHeader*)11) {
-            FUN_00515538(&self->skelAnime, (struct AnimationHeader*)12, 5.0f);
+        if (FUN_00610858(&self->skelAnime) == 11) {
+            FUN_00515538(&self->skelAnime, 12, 5.0f);
         } else {
-            Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)10, -4.0f);
+            Animation_MorphToLoop(&self->skelAnime, 10, -4.0f);
         }
     }
     if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
         if (Text_GetFaceReaction(play, FACE_REACTION_SET_TREASURE_CHEST_SHOP_GAL) == 0) {
-            FUN_00515538(&self->skelAnime, (struct AnimationHeader*)11, -4.0f);
+            FUN_00515538(&self->skelAnime, 11, -4.0f);
         }
         EnTakaraya_SetupTalk(self);
     } else if (Actor_IsFacingPlayer(&self->actor, 0x2000)) {

@@ -14,8 +14,8 @@ struct EnNiw;
 #define ACTOR_EN_ATTACK_NIW 0x79 // mm's 0xAA
 
 // The skeleton's animations, by index.
-#define NIW_SKELANIM_IDLE ((struct AnimationHeader*)1)     // mm's gNiwIdleAnim, in EnNiw_SetupIdle
-#define NIW_SKELANIM_RUN_AWAY ((struct AnimationHeader*)2) // mm's gNiwIdleAnim, in EnNiw_SetupRunAway
+#define NIW_SKELANIM_IDLE 1     // mm's gNiwIdleAnim, in EnNiw_SetupIdle
+#define NIW_SKELANIM_RUN_AWAY 2 // mm's gNiwIdleAnim, in EnNiw_SetupRunAway
 
 typedef void (*EnNiwActionFunc)(struct EnNiw*, PlayState*);
 

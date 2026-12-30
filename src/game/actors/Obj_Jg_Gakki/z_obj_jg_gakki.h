@@ -16,7 +16,7 @@ typedef struct ObjJgGakki {
 } ObjJgGakki;
 
 // MM3D's index of mm's gGoronElderDrumTakeOutAnim.
-#define OBJ_JG_GAKKI_ANIM_TAKE_OUT ((struct AnimationHeader*)15)
+#define OBJ_JG_GAKKI_ANIM_TAKE_OUT 15
 
 void ObjJgGakki_Init(Actor* thisx, PlayState* play); // 0x466260
 void FUN_004a9428(Actor* thisx, PlayState* play);    // 0x4A9428, mm's ObjJgGakki_Update

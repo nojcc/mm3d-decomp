@@ -47,7 +47,7 @@ void FUN_001ef0a0(Player* self, PlayState* play) {
     self->stateFlags2 |= PLAYER_STATE2_20;
     animFinished = PlayerAnimation_Update(play, &self->skelAnime);
 
-    if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)210) {
+    if (self->skelAnime.unk_3C.animation == 210) {
         self->speedXZ = 1.0f;
         if (FUN_0022dc64(&self->skelAnime, 8.0f, 1.0f)) {
             f32 speed = self->yDistToLedge;
@@ -84,8 +84,8 @@ void FUN_001ef0a0(Player* self, PlayState* play) {
         frame = 0.0f;
         s32 playVoice = true;
 
-        if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)352) {
-            if (FUN_00224424(&self->skelAnime, (struct AnimationHeader*)30)) {
+        if (self->skelAnime.unk_3C.animation == 352) {
+            if (FUN_00224424(&self->skelAnime, 30)) {
                 func_8083B32C(play, self, 10.0f);
             }
             if (self->skelAnime.unk_3C.curFrame < 60.0f) {
@@ -94,9 +94,9 @@ void FUN_001ef0a0(Player* self, PlayState* play) {
                 frame = 63.0f;
                 playVoice = false;
             }
-        } else if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)209) {
+        } else if (self->skelAnime.unk_3C.animation == 209) {
             frame = 30.0f;
-        } else if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)208) {
+        } else if (self->skelAnime.unk_3C.animation == 208) {
             frame = 16.0f;
         }
 
@@ -107,8 +107,7 @@ void FUN_001ef0a0(Player* self, PlayState* play) {
             }
         }
 
-        if ((self->skelAnime.unk_3C.animation == (struct AnimationHeader*)208) ||
-            (FUN_0022dd30(&self->skelAnime, 5.0f) > 0.0f)) {
+        if ((self->skelAnime.unk_3C.animation == 208) || (FUN_0022dd30(&self->skelAnime, 5.0f) > 0.0f)) {
             if (self->av2.actionVar2 == 0) {
                 Player_AnimSfx_PlayFloorJump(self);
                 self->av2.actionVar2 = 1;

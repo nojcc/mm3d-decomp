@@ -19,8 +19,8 @@ void EnDnh_Init(Actor* thisx, PlayState* play) {
 
     ActorShape_Init(&self->actor.shape, 0.0f, NULL, 0.0f);
     zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
-    FUN_0046bf14(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
-                 (struct AnimationHeader*)-1, self->jointTable, self->morphTable, KOUME_KIOSK_LIMB_MAX);
+    FUN_0046bf14(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C, -1,
+                 self->jointTable, self->morphTable, KOUME_KIOSK_LIMB_MAX);
     SkelAnime_SetFaceAnimations(self->faceAnims, &self->skelAnime, 0, -1, -1);
     SubS_ChangeAnimationByInfoS(&self->skelAnime, sEnDnhAnimationInfo, ENDNH_ANIM_HEAD_MOVING);
     self->actor.shape.yOffset = 1100.0f;

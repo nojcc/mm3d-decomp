@@ -13,8 +13,7 @@ void FUN_0034664c(Boss02* self, PlayState* play, s32 index, s32 loop, f32 arg4, 
 
         skelAnime->unk_89 = true;
         u8 mode = loop ? ANIMMODE_LOOP : ANIMMODE_ONCE;
-        FUN_0046bf8c(skelAnime, (AnimationHeader*)index, 1.5f, 0.0f, FUN_00240c08(skelAnime, (AnimationHeader*)index),
-                     mode, morphFrames);
+        FUN_0046bf8c(skelAnime, index, 1.5f, 0.0f, FUN_00240c08(skelAnime, index), mode, morphFrames);
     } else {
         FUN_002d376c(self, play, morphFrames);
     }

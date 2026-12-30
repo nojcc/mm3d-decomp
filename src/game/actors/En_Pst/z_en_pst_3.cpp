@@ -15,7 +15,7 @@ void EnPst_Init(Actor* thisx, PlayState* play) {
 
     ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 18.0f * 0.7f);
     zarInfo = Actor_GetObjectZARInfo(thisx, play);
-    FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C, NULL,
+    FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C, 0,
                  self->jointTable, self->morphTable, 2);
     Collider_InitAndSetCylinder(play, &self->collider, thisx, &D_00681B90);
     CollisionCheck_SetInfo2(&self->actor.colChkInfo, DamageTable_Get(0x16), &D_00681BC8);

@@ -27,12 +27,12 @@ extern "C" {
 #define N64_FRAMES(x) ((s32)(((x) > 0) ? ((x) * 2.0f / 3.0f + 0.5f) : ((x) * 2.0f / 3.0f - 0.5f)))
 
 void* gOctorokSkel = (void*)2;
-struct AnimationHeader* gOctorokShootAnim = (struct AnimationHeader*)0;
-struct AnimationHeader* gOctorokDieAnim = (struct AnimationHeader*)1;
-struct AnimationHeader* gOctorokHideAnim = (struct AnimationHeader*)2;
-struct AnimationHeader* gOctorokFloatAnim = (struct AnimationHeader*)3;
-struct AnimationHeader* gOctorokAppearAnim = (struct AnimationHeader*)5;
-struct AnimationHeader* gOctorokHitAnim = (struct AnimationHeader*)4;
+s32 gOctorokShootAnim = 0;
+s32 gOctorokDieAnim = 1;
+s32 gOctorokHideAnim = 2;
+s32 gOctorokFloatAnim = 3;
+s32 gOctorokAppearAnim = 5;
+s32 gOctorokHitAnim = 4;
 
 static ColliderCylinderInit sProjectileCylinderInit = {
     {

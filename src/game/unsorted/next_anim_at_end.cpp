@@ -15,8 +15,7 @@ typedef struct Unk3222D0 {
 extern "C" {
 
 void FUN_003222d0(Unk3222D0* self, PlayState* play) {
-    if (FUN_0022dc60(&self->skel, FUN_00240c08(&self->skel, (struct AnimationHeader*)D_0067746C[self->anim].animation),
-                     2.0f / 3.0f)) {
+    if (FUN_0022dc60(&self->skel, FUN_00240c08(&self->skel, D_0067746C[self->anim].animation), 2.0f / 3.0f)) {
         self->anim = 1;
         FUN_00503698(&self->skel, D_0067746C, 1);
         self->action = (void*)FUN_0035930c;

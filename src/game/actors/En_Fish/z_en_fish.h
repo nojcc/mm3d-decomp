@@ -54,7 +54,7 @@ typedef struct EnFish {
 } EnFish;
 
 // MM3D's animations are indices; mm's gameplay_keep_Anim_02F0EC is this one.
-#define ENFISH_ANIM_SWIM ((struct AnimationHeader*)21)
+#define ENFISH_ANIM_SWIM 21
 
 void func_8091E9A4(EnFish* self);                  // 0x386A6C
 void func_8091EAF0(Actor* thisx, PlayState* play); // 0x3866F8

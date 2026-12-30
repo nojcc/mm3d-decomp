@@ -5,9 +5,9 @@
  * The last frame comes from FUN_00240c0c, which returns an s16, and the change is FUN_0046bf8c. */
 #include "game/actors/En_Egol/z_en_egol.h"
 
-// The animation headers and their modes sit together: 17 pointers, then a mode byte each.
+// The animations and their modes sit together: 17 indices, then a mode byte each.
 typedef struct {
-    /* 0x00 */ AnimationHeader* anims[17];
+    /* 0x00 */ s32 anims[17];
     /* 0x44 */ u8 modes[17];
 } EnEgolAnimTable;
 

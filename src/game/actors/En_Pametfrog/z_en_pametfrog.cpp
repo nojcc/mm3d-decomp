@@ -393,7 +393,7 @@ void EnPametfrog_JumpToLink(EnPametfrog* self, PlayState* play) {
     }
 }
 
-static AnimationHeader* sAttackAnimations[] = {
+static s32 sAttackAnimations[] = {
     GEKKO_ANIM_JAB_PUNCH,
     GEKKO_ANIM_HOOK_PUNCH,
     GEKKO_ANIM_KICK,

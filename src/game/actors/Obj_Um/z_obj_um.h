@@ -63,10 +63,10 @@ typedef enum ObjUmPathState {
 #define OBJ_UM_ANIM_MINUS_1 -1
 
 // object_um's animations, by index (MM3D's): mm's gUmGallopAnim, gUmLookBackAnim, gUmTrotAnim and gUmIdleAnim.
-#define gUmGallopAnim ((struct AnimationHeader*)0)
-#define gUmLookBackAnim ((struct AnimationHeader*)1)
-#define gUmTrotAnim ((struct AnimationHeader*)2)
-#define gUmIdleAnim ((struct AnimationHeader*)3)
+#define gUmGallopAnim 0
+#define gUmLookBackAnim 1
+#define gUmTrotAnim 2
+#define gUmIdleAnim 3
 
 #define OBJ_UM_FLAG_MOVING (1 << 1)
 #define OBJ_UM_FLAG_0004 (1 << 2)

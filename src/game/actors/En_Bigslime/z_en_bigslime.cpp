@@ -111,7 +111,7 @@ void EnBigslime_CutsceneStartBattle(EnBigslime* self, PlayState* play) {
         EnBigslime_SetupCutsceneNoticePlayer(self);
     } else if (!self->isInitJump && Math_ScaledStepToS(&self->gekkoRot.y, self->actor.yawTowardsPlayer, 0x200) &&
                (self->unk_3F28 == 14)) {
-        FUN_0050f550(&self->skelAnime, (AnimationHeader*)4);
+        FUN_0050f550(&self->skelAnime, 4);
         self->skelAnime.unk_89 = 0;
         EnBigslime_GekkoSfxOutsideBigslime(self, NA_SE_EN_FROG_JUMP);
         self->isInitJump = true;

@@ -40,7 +40,7 @@ typedef struct BgDyYoseizo {
 #define NA_SE_VO_FR_LAUGH_0 0x1000851
 #define NA_SE_EV_GREAT_FAIRY_VANISH 0x10002D6
 
-extern struct AnimationHeader* sBgDyYoseizoAnimations[]; // 0x0065CB80, mm's sAnimations; the animations by index
+extern s32 sBgDyYoseizoAnimations[]; // 0x0065CB80, mm's sAnimations; the animations by index
 
 void func_80A0B35C(BgDyYoseizo* self, PlayState* play);           // 0x26DD20
 void func_80A0B500(BgDyYoseizo* self, PlayState* play);           // 0x332688

@@ -94,7 +94,7 @@ void FUN_00235484(PlayState* play, Player* self) {
 // 12 words off: two registers (0x219BA4), and those of type 2's sum (0x219CA8).
 typedef struct Unk219BA0 {
     /* 0x0 */ u32 sfxId;
-    /* 0x4 */ struct AnimationHeader* animation;
+    /* 0x4 */ s32 animation;
     /* 0x8 */ f32 frame;
     /* 0xC */ s32 type;
 } Unk219BA0; // size = 0x10

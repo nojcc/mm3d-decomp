@@ -16,13 +16,11 @@ void EnMnk_Monkey_ChangeAnim(EnMnk* self, s32 animIndex, u8 animMode, f32 morphF
         animIndex = (s32)Rand_ZeroFloat(3.99f) + 7;
     }
     if ((animIndex == 4) || (animIndex == 6)) {
-        FUN_0046bf8c(&self->skelAnime, (AnimationHeader*)sMonkeyAnimations[animIndex], -1.0f, 0.0f,
-                     FUN_00240c08(&self->skelAnime, (AnimationHeader*)sMonkeyAnimations[animIndex]), animMode,
-                     morphFrames);
+        FUN_0046bf8c(&self->skelAnime, sMonkeyAnimations[animIndex], -1.0f, 0.0f,
+                     FUN_00240c08(&self->skelAnime, sMonkeyAnimations[animIndex]), animMode, morphFrames);
     } else {
-        FUN_0046bf8c(&self->skelAnime, (AnimationHeader*)sMonkeyAnimations[animIndex], 1.0f, 0.0f,
-                     FUN_00240c08(&self->skelAnime, (AnimationHeader*)sMonkeyAnimations[animIndex]), animMode,
-                     morphFrames);
+        FUN_0046bf8c(&self->skelAnime, sMonkeyAnimations[animIndex], 1.0f, 0.0f,
+                     FUN_00240c08(&self->skelAnime, sMonkeyAnimations[animIndex]), animMode, morphFrames);
     }
     self->unk_3E0 = 0;
     self->animIndex = animIndex;

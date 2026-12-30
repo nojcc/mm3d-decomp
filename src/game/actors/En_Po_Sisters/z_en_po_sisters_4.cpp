@@ -15,7 +15,7 @@ static void EnPoSisters_SetupInvestigating(EnPoSisters* self) {
 }
 
 static void EnPoSisters_SetupAimlessIdleFlying2(EnPoSisters* self) {
-    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)6, -3.0f);
+    Animation_MorphToLoop(&self->skelAnime, 6, -3.0f);
     self->idleFlyingAnimationCounter = FUN_001f7488(2, 3);
     self->actor.speed = 0.0f;
     self->actionFunc = EnPoSisters_AimlessIdleFlying2;

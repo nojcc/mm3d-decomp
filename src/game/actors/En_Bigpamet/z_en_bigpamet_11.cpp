@@ -10,7 +10,7 @@ void FUN_002c8578(EnBigpamet* self, PlayState* play) {
     self->unk_CD8 -= 0.1f;
     if (self->unk_CD8 < 0.5f) {
         self->actor.draw = (ActorFunc)FUN_00478754;
-        FUN_00515538(&self->snapperSkelAnime, (struct AnimationHeader*)9, -3.0f);
+        FUN_00515538(&self->snapperSkelAnime, 9, -3.0f);
         self->unk_CD8 = 0.1f;
         self->unk_CD4 = 1.0f;
         self->actor.world.rot.y = self->actor.shape.rot.y;

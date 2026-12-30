@@ -6,8 +6,8 @@
  * inlined. `this` is `self`. */
 #include "game/actors/En_Thiefbird/z_en_thiefbird.h"
 
-#define TAKKURI_ANIM_FLY_WITH_ITEM ((struct AnimationHeader*)1) // mm's gTakkuriFlyWithItemAnim
-#define TAKKURI_ANIM_FLY ((struct AnimationHeader*)2)           // mm's gTakkuriFlyAnim
+#define TAKKURI_ANIM_FLY_WITH_ITEM 1 // mm's gTakkuriFlyWithItemAnim
+#define TAKKURI_ANIM_FLY 2           // mm's gTakkuriFlyAnim
 
 extern "C" {
 

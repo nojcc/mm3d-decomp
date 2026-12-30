@@ -5,8 +5,8 @@
 extern "C" {
 
 void EnMa4_ChangeAnim(EnMa4* self, s32 animIndex) {
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)D_0067C8DC[animIndex].animation, 1.0f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)D_0067C8DC[animIndex].animation),
-                 D_0067C8DC[animIndex].mode, D_0067C8DC[animIndex].morphFrames);
+    FUN_0046bf8c(&self->skelAnime, D_0067C8DC[animIndex].animation, 1.0f, 0.0f,
+                 FUN_00240c08(&self->skelAnime, D_0067C8DC[animIndex].animation), D_0067C8DC[animIndex].mode,
+                 D_0067C8DC[animIndex].morphFrames);
 }
 }

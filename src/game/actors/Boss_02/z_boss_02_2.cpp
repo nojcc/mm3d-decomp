@@ -12,19 +12,18 @@ void FUN_002d376c(Boss02* self, PlayState* play, f32 morphFrames) {
         dist = 0.0f;
     }
     if (dist * 0.5f >= self->unk_913C) {
-        if (self->skelAnime.unk_3C.animation == (AnimationHeader*)4) {
+        if (self->skelAnime.unk_3C.animation == 4) {
             return;
         }
         SkelAnime_SetUnk89(&self->skelAnime, false);
-        Animation_MorphToLoop(&self->skelAnime, (AnimationHeader*)4, morphFrames);
+        Animation_MorphToLoop(&self->skelAnime, 4, morphFrames);
         self->unk_9120 = 0;
     } else {
-        if (self->skelAnime.unk_3C.animation == (AnimationHeader*)5) {
+        if (self->skelAnime.unk_3C.animation == 5) {
             return;
         }
         SkelAnime_SetUnk89(&self->skelAnime, true);
-        FUN_0046bf8c(&self->skelAnime, (AnimationHeader*)5, 1.5f, 0.0f,
-                     FUN_00240c08(&self->skelAnime, (AnimationHeader*)5), ANIMMODE_LOOP, morphFrames);
+        FUN_0046bf8c(&self->skelAnime, 5, 1.5f, 0.0f, FUN_00240c08(&self->skelAnime, 5), ANIMMODE_LOOP, morphFrames);
         self->unk_9120 = 1;
     }
     self->unk_9118 = 0;

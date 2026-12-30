@@ -19,12 +19,10 @@ extern "C" {
 
 void FUN_00455d68(Unk455D68* self, PlayState* play) {
     if (FUN_004cfab0(&self->skelAnime)) {
-        if ((s32)self->skelAnime.unk_3C.animation == 2) {
-            FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)3, 1.0f, 0.0f,
-                         FUN_00240c0c(&self->skelAnime, (struct AnimationHeader*)3), ANIMMODE_ONCE, -1.0f);
+        if (self->skelAnime.unk_3C.animation == 2) {
+            FUN_0046bf8c(&self->skelAnime, 3, 1.0f, 0.0f, FUN_00240c0c(&self->skelAnime, 3), ANIMMODE_ONCE, -1.0f);
         } else {
-            FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)2, 1.0f, 0.0f,
-                         FUN_00240c0c(&self->skelAnime, (struct AnimationHeader*)2), ANIMMODE_LOOP, -1.0f);
+            FUN_0046bf8c(&self->skelAnime, 2, 1.0f, 0.0f, FUN_00240c0c(&self->skelAnime, 2), ANIMMODE_LOOP, -1.0f);
         }
     }
     self->actionFunc(self, play);

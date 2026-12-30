@@ -99,7 +99,7 @@ void func_80ADC37C(EnSellnuts* self, PlayState* play); // 0x2ECAA8
 static inline s32 FUN_00315444Inline(SkelAnime* skelAnime, AnimationInfoS* animationInfo, s32 animIndex) {
     s32 ret = SubS_ChangeAnimationByInfoS(skelAnime, animationInfo, animIndex);
 
-    if (animationInfo[animIndex].animation == (struct AnimationHeader*)14) {
+    if (animationInfo[animIndex].animation == 14) {
         SkelAnime_SetUnk89(skelAnime, true);
     } else {
         SkelAnime_SetUnk89(skelAnime, false);

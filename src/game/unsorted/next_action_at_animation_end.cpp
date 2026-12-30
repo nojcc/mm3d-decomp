@@ -15,7 +15,7 @@ void FUN_00443e5c(Boss02* self, PlayState* play) {
     SkelAnime* skelAnime = &self->skelAnime;
     SkelAnimeUnk3C* state = &self->skelAnime.unk_3C;
     if (FUN_004cfac0(skelAnime, state->endFrame, 1.0f / 1.5f)) {
-        Animation_MorphToLoop(skelAnime, (struct AnimationHeader*)5, 0.0f);
+        Animation_MorphToLoop(skelAnime, 5, 0.0f);
         self->actionFunc = FUN_003e8a74;
     }
 }
@@ -34,7 +34,7 @@ void FUN_004e7aec(Boss02* self) {
     if (FUN_004cfac0(skelAnime, state->endFrame, 1.0f / 1.5f)) {
         self->unk_1FE[0] = 180;
         self->actor.speed = 0.0f;
-        Animation_MorphToLoop(skelAnime, (struct AnimationHeader*)8, 0.0f);
+        Animation_MorphToLoop(skelAnime, 8, 0.0f);
         self->actionFunc = FUN_0046cd90;
     }
 }
@@ -43,7 +43,7 @@ void FUN_004eeb08(Boss02* self) {
     SkelAnime* skelAnime = &self->skelAnime;
     SkelAnimeUnk3C* state = &self->skelAnime.unk_3C;
     if (FUN_004cfac0(skelAnime, state->endFrame, 1.0f / 1.5f)) {
-        Animation_MorphToLoop(skelAnime, (struct AnimationHeader*)5, 0.0f);
+        Animation_MorphToLoop(skelAnime, 5, 0.0f);
         self->actionFunc = FUN_003e8a74;
     }
 }

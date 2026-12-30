@@ -179,9 +179,8 @@ void EnAttackNiw_Init(Actor* thisx, PlayState* play) {
     self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
     self->actor.shape.rot.y = self->actor.world.rot.y = (Rand_ZeroOne() - 0.5f) * 60000.0f;
     self->actionFunc = EnAttackNiw_EnterViewFromOffscreen;
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)NIW_ANIM_PECKING_AND_WAVING, 1.0f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)NIW_ANIM_PECKING_SLOW_FORFLAPPING),
-                 ANIMMODE_LOOP, -10.0f);
+    FUN_0046bf8c(&self->skelAnime, NIW_ANIM_PECKING_AND_WAVING, 1.0f, 0.0f,
+                 FUN_00240c08(&self->skelAnime, NIW_ANIM_PECKING_SLOW_FORFLAPPING), ANIMMODE_LOOP, -10.0f);
 }
 #endif
 }

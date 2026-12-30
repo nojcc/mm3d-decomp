@@ -50,14 +50,13 @@ void FUN_00219148(Player* self, PlayState* play) {
         if (self == GET_PLAYER(play)) {
             FUN_0021f044(play, self);
         }
-    } else if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)115) {
+    } else if (self->skelAnime.unk_3C.animation == 115) {
         if (self->currentMask == PLAYER_MASK_GIANT) {
             FUN_002316ec(self, D_00690B9C);
         } else {
             FUN_002316ec(self, D_00690B7C);
         }
-    } else if ((self->skelAnime.unk_3C.animation == (struct AnimationHeader*)246) &&
-               FUN_0022dc64(&self->skelAnime, 88.0f, 1.0f)) {
+    } else if ((self->skelAnime.unk_3C.animation == 246) && FUN_0022dc64(&self->skelAnime, 88.0f, 1.0f)) {
         Player_AnimSfx_PlayFloor(self, 0x1000051);
         if ((self->currentMask != PLAYER_MASK_GIANT) && FUN_0020ba34(self)) {
             Player_PlaySfx(self, 0x10001CE);

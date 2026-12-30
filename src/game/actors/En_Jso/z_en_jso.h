@@ -138,19 +138,19 @@ typedef struct EnJso {
 #define EN_JSO_HINT_KING_WEAK_TO_MIRROR_SHIELD 9
 
 // The object's animations by index (MM3D's sAnimations).
-#define OBJECT_JSO_ANIM_APPEAR ((struct AnimationHeader*)0x13)
-#define OBJECT_JSO_ANIM_IDLE ((struct AnimationHeader*)0x14)
-#define OBJECT_JSO_ANIM_BOUNCE ((struct AnimationHeader*)0x16)
-#define OBJECT_JSO_ANIM_GUARD ((struct AnimationHeader*)0x08)
-#define OBJECT_JSO_ANIM_DASH_ATTACK ((struct AnimationHeader*)0x02)
-#define OBJECT_JSO_ANIM_SLASH_START ((struct AnimationHeader*)0x03)
-#define OBJECT_JSO_ANIM_SLASH_LOOP ((struct AnimationHeader*)0x01)
-#define OBJECT_JSO_ANIM_KNOCKED_BACK ((struct AnimationHeader*)0x0B)
-#define OBJECT_JSO_ANIM_COWER ((struct AnimationHeader*)0x12)
-#define OBJECT_JSO_ANIM_DAMAGED ((struct AnimationHeader*)0x07)
-#define OBJECT_JSO_ANIM_JUMP_BACK ((struct AnimationHeader*)0x04)
-#define OBJECT_JSO_ANIM_FALL_DOWN ((struct AnimationHeader*)0x0A)
-#define OBJECT_JSO_ANIM_18 ((struct AnimationHeader*)0x18)
+#define OBJECT_JSO_ANIM_APPEAR 0x13
+#define OBJECT_JSO_ANIM_IDLE 0x14
+#define OBJECT_JSO_ANIM_BOUNCE 0x16
+#define OBJECT_JSO_ANIM_GUARD 0x08
+#define OBJECT_JSO_ANIM_DASH_ATTACK 0x02
+#define OBJECT_JSO_ANIM_SLASH_START 0x03
+#define OBJECT_JSO_ANIM_SLASH_LOOP 0x01
+#define OBJECT_JSO_ANIM_KNOCKED_BACK 0x0B
+#define OBJECT_JSO_ANIM_COWER 0x12
+#define OBJECT_JSO_ANIM_DAMAGED 0x07
+#define OBJECT_JSO_ANIM_JUMP_BACK 0x04
+#define OBJECT_JSO_ANIM_FALL_DOWN 0x0A
+#define OBJECT_JSO_ANIM_18 0x18
 
 #define EN_JSO_SWORD_STATE_BOTH_DRAWN 0
 #define EN_JSO_SWORD_STATE_KNOCKED_OUT_OF_HANDS 1

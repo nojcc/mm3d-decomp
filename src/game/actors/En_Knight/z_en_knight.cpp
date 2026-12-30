@@ -40,7 +40,7 @@ void EnKnight_BreathAttack(EnKnight* self, PlayState* play) {
     switch (self->subAction) {
         case KNIGHT_SUB_ACTION_BREATH_ATTACK_0:
             if (FUN_004cfac0(&self->skelAnime, self->animEndFrame, 2.0f / 3)) {
-                AnimationHeader* anim = KNIGHT_ANIM_IGOS_BREATH_ATTACK;
+                s32 anim = KNIGHT_ANIM_IGOS_BREATH_ATTACK;
 
                 self->subAction = KNIGHT_SUB_ACTION_BREATH_ATTACK_1;
                 if (self->unk_10C4) {
@@ -61,7 +61,7 @@ void EnKnight_BreathAttack(EnKnight* self, PlayState* play) {
             }
 
             if (self->timers[0] == 0) {
-                AnimationHeader* anim = KNIGHT_ANIM_IGOS_BREATH_ATTACK_STOP;
+                s32 anim = KNIGHT_ANIM_IGOS_BREATH_ATTACK_STOP;
 
                 self->subAction = KNIGHT_SUB_ACTION_BREATH_ATTACK_2;
                 if (self->unk_10C4) {
@@ -86,7 +86,7 @@ void EnKnight_BreathAttack(EnKnight* self, PlayState* play) {
 }
 
 static void EnKnight_SetupApproachPlayer(EnKnight* self, PlayState* play) {
-    AnimationHeader* anim = KNIGHT_ANIM_SLOW_WALK_SHIELDING;
+    s32 anim = KNIGHT_ANIM_SLOW_WALK_SHIELDING;
 
     if (self->unk_10C4) {
         anim = KNIGHT_ANIM_SLOW_WALK_SHIELDING_10C4;

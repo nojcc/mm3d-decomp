@@ -23,21 +23,21 @@ typedef enum EnFloormasParam {
 #define ENFLOORMAS_BODYPART_MAX 11
 
 // mm's gFloormasterTurnAnim, as an index.
-#define FLOORMAS_ANIM_TURN ((struct AnimationHeader*)3)
+#define FLOORMAS_ANIM_TURN 3
 // mm's gWallmasterJumpAnim, as an index.
-#define FLOORMAS_ANIM_JUMP ((struct AnimationHeader*)2)
+#define FLOORMAS_ANIM_JUMP 2
 // mm's gWallmasterHoverAnim, as an index.
-#define FLOORMAS_ANIM_HOVER ((struct AnimationHeader*)9)
+#define FLOORMAS_ANIM_HOVER 9
 // mm's gFloormasterTapFingerAnim, as an index.
-#define FLOORMAS_ANIM_TAP_FINGER ((struct AnimationHeader*)6)
+#define FLOORMAS_ANIM_TAP_FINGER 6
 // mm's gWallmasterIdleAnim, as an index.
-#define FLOORMAS_ANIM_IDLE ((struct AnimationHeader*)10)
+#define FLOORMAS_ANIM_IDLE 10
 // mm's gWallmasterStandUpAnim, as an index.
-#define FLOORMAS_ANIM_STAND_UP ((struct AnimationHeader*)11)
+#define FLOORMAS_ANIM_STAND_UP 11
 // mm's gWallmasterWalkAnim, as an index.
-#define FLOORMAS_ANIM_WALK ((struct AnimationHeader*)7)
+#define FLOORMAS_ANIM_WALK 7
 // The index func_808D1BCC plays. mm's uses the walk anim.
-#define FLOORMAS_ANIM_8 ((struct AnimationHeader*)8)
+#define FLOORMAS_ANIM_8 8
 
 typedef struct EnFloormas {
     /* 0x000 */ Actor actor;

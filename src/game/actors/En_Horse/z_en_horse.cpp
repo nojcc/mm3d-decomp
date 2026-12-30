@@ -27,7 +27,7 @@
 
 extern "C" {
 
-struct AnimationHeader** sAnimationHeaders[] = {
+s32* sAnimationHeaders[] = {
     NULL,             // HORSE_TYPE_EPONA
     NULL,             // HORSE_TYPE_HNI
     sEponaAnimations, // HORSE_TYPE_2

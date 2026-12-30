@@ -22,7 +22,7 @@ static void EnFirefly_SetupDie(EnFirefly* self) {
     self->actor.speed = 0.0f;
     self->actor.shape.yOffset = 3400.0f;
     self->actor.shape.rot.x = 0;
-    FUN_0050f550(&self->skelAnime, (struct AnimationHeader*)2);
+    FUN_0050f550(&self->skelAnime, 2);
     self->actionFunc = EnFirefly_Die;
 }
 

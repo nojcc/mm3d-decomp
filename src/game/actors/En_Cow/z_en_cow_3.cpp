@@ -14,17 +14,16 @@ void EnCow_UpdateAnimation(EnCow* self, PlayState* play) {
         self->animTimer--;
     } else {
         self->animTimer =
-            (s32)((Rand_ZeroFloat(500.0f) + (FUN_00240c0c(&self->skelAnime, (struct AnimationHeader*)3) +
-                                             FUN_00240c0c(&self->skelAnime, (struct AnimationHeader*)2))) *
+            (s32)((Rand_ZeroFloat(500.0f) + (FUN_00240c0c(&self->skelAnime, 3) + FUN_00240c0c(&self->skelAnime, 2))) *
                       3.0f * 0.5f +
                   0.5f);
-        FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)0, 1.0f, self->skelAnime.unk_3C.curFrame,
-                     FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)0), ANIMMODE_ONCE, 1.0f);
+        FUN_0046bf8c(&self->skelAnime, 0, 1.0f, self->skelAnime.unk_3C.curFrame, FUN_00240c08(&self->skelAnime, 0),
+                     ANIMMODE_ONCE, 1.0f);
     }
     if (self->actor.xzDistToPlayer < 150.0f) {
         if (!(self->flags & EN_COW_FLAG_PLAYER_HAS_APPROACHED)) {
             self->flags |= EN_COW_FLAG_PLAYER_HAS_APPROACHED;
-            if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)0) {
+            if (self->skelAnime.unk_3C.animation == 0) {
                 self->animTimer = 0;
             }
         }

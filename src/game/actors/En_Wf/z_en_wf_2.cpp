@@ -25,7 +25,7 @@ void FUN_002f9fd4(EnWf* self, PlayState* play) {
 
 void FUN_0030b5d0(EnWf* self) {
     self->collider2.base.acFlags |= 1;
-    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)0, -4.0f);
+    Animation_MorphToLoop(&self->skelAnime, 0, -4.0f);
     self->unk_2A0 = (s16)((s32)Rand_ZeroFloat(10.0f) + 2) * 3.0f * 0.5f + 0.5f;
     self->actor.speed = 0.0f;
     self->actor.world.rot.y = self->actor.shape.rot.y;

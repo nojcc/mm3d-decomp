@@ -82,8 +82,7 @@ void EnBb_Init(Actor* thisx, PlayState* play) {
     }
 
     Actor_ProcessInitChain(&self->actor, sInitChain);
-    FUN_004e7848(&self->actor, play, &self->skelAnime, (void*)0, (struct AnimationHeader*)0, self->jointTable,
-                 self->morphTable, 7);
+    FUN_004e7848(&self->actor, play, &self->skelAnime, (void*)0, 0, self->jointTable, self->morphTable, 7);
     self->actor.unk_020[0] |= 8;
     Collider_InitAndSetSphere(play, &self->collider, &self->actor, &sSphereInit);
     ActorShape_Init(&self->actor.shape, 1500.0f, ActorShadow_DrawCircle, 35.0f);

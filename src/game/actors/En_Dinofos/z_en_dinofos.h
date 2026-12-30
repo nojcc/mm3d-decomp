@@ -89,16 +89,16 @@ typedef struct EnDinofos {
 #define NA_SE_EN_DODO_J_FIRE 0x100046A // MM3D's id, flag folded in
 
 // mm's gDinolfosJumpAnim and gDinolfosAttackAnim, indices
-#define EN_DINOFOS_ANIM_WALK ((struct AnimationHeader*)0) // mm's gDinolfosWalkAnim
-#define EN_DINOFOS_ANIM_LAND ((struct AnimationHeader*)1) // mm's gDinolfosLandAnim
-#define EN_DINOFOS_ANIM_JUMP ((struct AnimationHeader*)5)
-#define EN_DINOFOS_ANIM_ATTACK ((struct AnimationHeader*)6)
-#define EN_DINOFOS_ANIM_IDLE ((struct AnimationHeader*)7)       // mm's gDinolfosIdleAnim
-#define EN_DINOFOS_ANIM_CRY ((struct AnimationHeader*)8)        // mm's gDinolfosCryAnim
-#define EN_DINOFOS_ANIM_DIE ((struct AnimationHeader*)9)        // mm's gDinolfosDieAnim
-#define EN_DINOFOS_ANIM_INTRO ((struct AnimationHeader*)10)     // mm's gDinolfosIntroAnim
-#define EN_DINOFOS_ANIM_FIRE_START ((struct AnimationHeader*)2) // mm's gDinolfosFireStartAnim
-#define EN_DINOFOS_ANIM_SIDESTEP ((struct AnimationHeader*)12)  // mm's gDinolfosSidestepAnim
+#define EN_DINOFOS_ANIM_WALK 0 // mm's gDinolfosWalkAnim
+#define EN_DINOFOS_ANIM_LAND 1 // mm's gDinolfosLandAnim
+#define EN_DINOFOS_ANIM_JUMP 5
+#define EN_DINOFOS_ANIM_ATTACK 6
+#define EN_DINOFOS_ANIM_IDLE 7       // mm's gDinolfosIdleAnim
+#define EN_DINOFOS_ANIM_CRY 8        // mm's gDinolfosCryAnim
+#define EN_DINOFOS_ANIM_DIE 9        // mm's gDinolfosDieAnim
+#define EN_DINOFOS_ANIM_INTRO 10     // mm's gDinolfosIntroAnim
+#define EN_DINOFOS_ANIM_FIRE_START 2 // mm's gDinolfosFireStartAnim
+#define EN_DINOFOS_ANIM_SIDESTEP 12  // mm's gDinolfosSidestepAnim
 
 void EnDinofos_Damaged(EnDinofos* self, PlayState* play);          // 0x2774C4
 void EnDinofos_ChooseAction(EnDinofos* self, PlayState* play);     // 0x46B040

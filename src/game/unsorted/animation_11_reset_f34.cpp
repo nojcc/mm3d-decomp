@@ -29,7 +29,7 @@ extern "C" {
 void FUN_004c4d64(Unk4C4D64* self) {
     Unk4C4D64Sub* sub = &self->unk_F34;
 
-    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)11, -6.0f);
+    Animation_MorphToLoop(&self->skelAnime, 11, -6.0f);
     sub->unk_26.x = 0;
     sub->unk_26.y = 0;
     sub->unk_26.z = 0;

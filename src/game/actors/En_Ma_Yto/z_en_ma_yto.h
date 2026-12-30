@@ -53,8 +53,8 @@ typedef enum EnMaYtoType {
 #define CREMIA_ANIM_18 18
 #define CREMIA_ANIM_20 20
 #define CREMIA_ANIM_22 22
-#define CREMIA_ANIM_24 24                                  // MM3D only
-#define CREMIA_ANIM_HUG_START ((struct AnimationHeader*)1) // an index; mm's gCremiaHugStartAnim
+#define CREMIA_ANIM_24 24       // MM3D only
+#define CREMIA_ANIM_HUG_START 1 // an index; mm's gCremiaHugStartAnim
 
 s32 EnMaYto_TryFindRomani(EnMaYto* self, PlayState* play); // 0x4065DC
 void EnMaYto_DinnerWait(EnMaYto* self, PlayState* play);   // 0x4DA660

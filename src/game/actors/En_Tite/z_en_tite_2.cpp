@@ -41,7 +41,7 @@ void func_80895A10(EnTite* self) {
     s32 pad;
     s16 rand;
 
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)ENTITE_ANIM_000A14, 2.0f, 0.0f, 0.0f, ANIMMODE_LOOP, 4.0f);
+    FUN_0046bf8c(&self->skelAnime, ENTITE_ANIM_000A14, 2.0f, 0.0f, 0.0f, ANIMMODE_LOOP, 4.0f);
     self->actor.speed = 0.0f;
     rand = FUN_001f7488(20, 20);
     self->unk_2BC = ((Rand_ZeroOne() < 0.5f) ? -1 : 1) * rand;

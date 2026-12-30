@@ -61,8 +61,7 @@ void EnGrasshopper_Init(Actor* thisx, PlayState* play) {
 
     ZARInfo* zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
     FUN_0046bf14(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
-                 (struct AnimationHeader*)ENGRASSHOPPER_SKEL_ANIM_FLY, self->jointTable, self->morphTable,
-                 DRAGONFLY_LIMB_MAX);
+                 ENGRASSHOPPER_SKEL_ANIM_FLY, self->jointTable, self->morphTable, DRAGONFLY_LIMB_MAX);
     self->actor.unk_020[0] |= 8;
 
     self->type = DRAGONFLY_GET_TYPE(&self->actor);

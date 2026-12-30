@@ -133,7 +133,7 @@ extern char D_006A406C;
 extern const f32 D_00632840[];
 struct DistortionRequest;
 extern struct DistortionRequest sDistortionRequest; // src/game/z_quake.cpp
-extern struct AnimationHeader** D_00678C74[];
+extern s32* D_00678C74[];
 extern u8 D_00678C98[];
 extern u8 D_006251E8[];
 extern f32 D_006251F4[];

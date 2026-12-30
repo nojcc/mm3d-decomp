@@ -9,7 +9,7 @@
 extern "C" {
 
 void EnKnight_SetupWait(EnKnight* self, PlayState* play) {
-    AnimationHeader* anim = KNIGHT_ANIM_IDLE;
+    s32 anim = KNIGHT_ANIM_IDLE;
 
     if (self->unk_10C4) {
         anim = KNIGHT_ANIM_IDLE_10C4;

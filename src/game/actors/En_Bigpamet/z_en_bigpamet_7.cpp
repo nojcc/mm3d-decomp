@@ -10,7 +10,7 @@ extern "C" {
 void func_80A283A0(EnBigpamet* self, PlayState* play) {
     SkelAnime_Update(&self->snapperSkelAnime);
     if (self->actor.parent->params == GEKKO_ON_SNAPPER) {
-        FUN_00515538(&self->snapperSkelAnime, (struct AnimationHeader*)1, -2.0f);
+        FUN_00515538(&self->snapperSkelAnime, 1, -2.0f);
         self->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
         self->actor.speed = 0.0f;
         self->actionFunc = func_80A28E98;

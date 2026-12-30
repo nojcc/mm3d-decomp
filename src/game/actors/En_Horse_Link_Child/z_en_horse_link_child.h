@@ -35,7 +35,7 @@ typedef enum {
 
 #define OOT_CHILD_EPONA_LIMB_MAX 25
 // The skeleton's animations, by index.
-#define OOT_CHILD_EPONA_SKELANIM_GALLOP ((struct AnimationHeader*)2) // mm's gEponaGallopAnim, in EnHorseLinkChild_Init
+#define OOT_CHILD_EPONA_SKELANIM_GALLOP 2 // mm's gEponaGallopAnim, in EnHorseLinkChild_Init
 
 typedef struct EnHorseLinkChild {
     /* 0x000 */ Actor actor;
@@ -58,7 +58,7 @@ typedef struct EnHorseLinkChild {
 } EnHorseLinkChild;
 
 // This file's statics, by address (symbols/data.csv); MM3D's animations are indices.
-extern struct AnimationHeader* sEnHorseLinkChildAnimations[OOT_CHILD_EPONA_ANIM_MAX]; // 0x00679638, mm's sAnimations
+extern s32 sEnHorseLinkChildAnimations[OOT_CHILD_EPONA_ANIM_MAX];     // 0x00679638, mm's sAnimations
 extern f32 sEnHorseLinkChildAnimPlaySpeeds[OOT_CHILD_EPONA_ANIM_MAX]; // 0x0067965C, mm's sAnimPlaySpeeds
 extern InitChainEntry sEnHorseLinkChildInitChain[];                   // 0x00679620, mm's sInitChain
 extern CollisionCheckInfoInit sEnHorseLinkChildColChkInfoInit;        // 0x00679628, mm's sColChkInfoInit

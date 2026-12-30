@@ -40,11 +40,11 @@ typedef void (*EnTotoActionFunc)(struct EnToto*, PlayState*);
 #define ENTOTO_GET_ZORA_SPOKEN_FLAG(thisx) ((thisx)->params & 0x7F)
 #define ENTOTO_GET_DEKU_SPOKEN_FLAG(thisx) ((thisx)->home.rot.x)
 #define ENTOTO_GET_OTHER_SPOKEN_FLAG(thisx) (((thisx)->params >> 7) & 0x7F)
-#define ENTOTO_ANIM_TALK_SITTING ((struct AnimationHeader*)5)   // mm's gTotoTalkSittingAnim, by index
-#define ENTOTO_ANIM_WAVE_HELLO ((struct AnimationHeader*)0)     // mm's gTotoWaveHelloAnim, by index
-#define ENTOTO_ANIM_TALK_STANDING ((struct AnimationHeader*)8)  // mm's gTotoTalkStandingAnim, by index
-#define ENTOTO_ANIM_IDLE_STANDING ((struct AnimationHeader*)11) // mm's gTotoIdleStandingAnim, by index
-#define ENTOTO_ANIM_IDLE_SITTING ((struct AnimationHeader*)7)   // mm's gTotoIdleSittingAnim, by index
+#define ENTOTO_ANIM_TALK_SITTING 5   // mm's gTotoTalkSittingAnim, by index
+#define ENTOTO_ANIM_WAVE_HELLO 0     // mm's gTotoWaveHelloAnim, by index
+#define ENTOTO_ANIM_TALK_STANDING 8  // mm's gTotoTalkStandingAnim, by index
+#define ENTOTO_ANIM_IDLE_STANDING 11 // mm's gTotoIdleStandingAnim, by index
+#define ENTOTO_ANIM_IDLE_SITTING 7   // mm's gTotoIdleSittingAnim, by index
 #define ENTOTO_TALK_NEXT_MESSAGE 4
 #define ENTOTO_TALK_MOVE_PLAYER_TO_STAGE 6
 #define ENTOTO_SPEAKDATA_SOUND_CHECK_REPLAY 0
@@ -92,7 +92,7 @@ extern u16 sOcarinaActionWindFishPrompts[];
 extern EnTotoTalkFunc sTalkStateSetupFuncs[];
 extern EnTotoTalkFunc sTalkStateHandlerFuncs[];
 extern EnTotoActionFunc sActionSetupFuncs[];
-extern struct AnimationHeader* sTalkSittingAnimations[];
+extern s32 sTalkSittingAnimations[];
 
 s32 EnToto_SetupTalk_InitWindFishPlayback(EnToto* self, PlayState* play); // 0x4ABA80
 s32 EnToto_SetupTalk_InitSoundCheck(EnToto* self, PlayState* play);       // 0x3DD878

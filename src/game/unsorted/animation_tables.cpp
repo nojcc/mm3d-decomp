@@ -58,28 +58,27 @@ void FUN_002f7280(Unk2F7280* self, s32 animIndex, s32 force) {
         }
     }
     self->animIndex = animIndex;
-    self->animEndFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)D_006251E8[animIndex]);
+    self->animEndFrame = FUN_00240c08(&self->skelAnime, D_006251E8[animIndex]);
     mode = 2;
     if (animIndex >= 2 && animIndex != 4 && animIndex != 8) {
         mode = 0;
-        if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)D_006251E8[animIndex]) {
+        if (self->skelAnime.unk_3C.animation == D_006251E8[animIndex]) {
             return;
         }
     }
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)D_006251E8[animIndex], 1.0f, 0.0f, self->animEndFrame, mode,
-                 D_006251F4[animIndex]);
+    FUN_0046bf8c(&self->skelAnime, D_006251E8[animIndex], 1.0f, 0.0f, self->animEndFrame, mode, D_006251F4[animIndex]);
 }
 
 void FUN_003ed6fc(Unk3ED6FC* self, s32 animIndex, u8 mode, f32 morphFrames) {
     u8 animations[] = { 8, 7, 6, 2, 3, 4, 1, 0, 5, 10, 11, 0 };
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)animations[animIndex], 1.0f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)animations[animIndex]), mode, morphFrames);
+    FUN_0046bf8c(&self->skelAnime, animations[animIndex], 1.0f, 0.0f,
+                 FUN_00240c08(&self->skelAnime, animations[animIndex]), mode, morphFrames);
     self->animIndex = animIndex;
 }
 
 void FUN_003edca4(Unk3EDCA4* self, s32 animIndex, u8 mode) {
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)D_00625380[animIndex][0], 1.0f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)D_00625380[animIndex][0]), mode, -5.0f);
+    FUN_0046bf8c(&self->skelAnime, D_00625380[animIndex][0], 1.0f, 0.0f,
+                 FUN_00240c08(&self->skelAnime, D_00625380[animIndex][0]), mode, -5.0f);
     self->unk_CA0 = mode == 0 ? true : false;
     self->animIndex = animIndex;
 }

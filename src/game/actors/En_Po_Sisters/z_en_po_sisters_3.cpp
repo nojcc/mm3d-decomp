@@ -10,7 +10,7 @@
 extern "C" {
 
 static void EnPoSisters_SetupMegSurroundPlayer(EnPoSisters* self) {
-    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)4, -3.0f);
+    Animation_MorphToLoop(&self->skelAnime, 4, -3.0f);
     self->color.a = 255;
     self->megSurroundTimer = 450;
     self->megClonesRemaining = 3;

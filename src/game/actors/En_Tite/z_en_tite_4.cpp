@@ -266,7 +266,7 @@ void EnTite_Init(Actor* thisx, PlayState* play) {
 
     Actor_ProcessInitChain(&self->actor, sInitChain);
     zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
-    FUN_0046bf14(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C, NULL,
+    FUN_0046bf14(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C, 0,
                  self->jointTable, self->morphTable, OBJECT_TITE_LIMB_MAX);
     thisx->unk_020[0] |= 8;
     ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 60.0f);

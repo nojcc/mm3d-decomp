@@ -77,8 +77,8 @@ void EnHg_Init(Actor* thisx, PlayState* play) {
 
     ActorShape_Init(&self->actor.shape, 0.0f, NULL, 36.0f);
     zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
-    FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
-                 (struct AnimationHeader*)4, self->jointTable, self->morphTable, PAMELAS_FATHER_GIBDO_LIMB_MAX);
+    FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C, 4,
+                 self->jointTable, self->morphTable, PAMELAS_FATHER_GIBDO_LIMB_MAX);
     FUN_0021aa14(self->skelAnime.model, 0);
     FUN_0021aa14(self->skelAnime.model, 1);
     self->actor.unk_020[0] |= 8;

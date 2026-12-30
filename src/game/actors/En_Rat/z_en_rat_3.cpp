@@ -21,7 +21,7 @@ static void EnRat_UpdateSparkOffsets(EnRat* self) {
 }
 
 static void EnRat_SetupChasePlayer(EnRat* self) {
-    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)EN_RAT_ANIM_RUN, -5.0f);
+    Animation_MorphToLoop(&self->skelAnime, EN_RAT_ANIM_RUN, -5.0f);
     self->actor.speed = 6.1f * 2.0f / 3.0f;
     EnRat_UpdateSparkOffsets(self);
     self->actionFunc = EnRat_ChasePlayer;

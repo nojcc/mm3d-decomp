@@ -10,12 +10,12 @@ extern "C" {
 #endif
 
 // mm's object_dodongo animations, as MM3D's indices into the skeleton's animation list.
-#define object_dodongo_Anim_004C20 ((struct AnimationHeader*)0)
-#define object_dodongo_Anim_008B1C ((struct AnimationHeader*)2)
-#define object_dodongo_Anim_0028F0 ((struct AnimationHeader*)4)
-#define object_dodongo_Anim_003B14 ((struct AnimationHeader*)8)
-#define object_dodongo_Anim_0042C4 ((struct AnimationHeader*)9)
-#define object_dodongo_Anim_0013C4 ((struct AnimationHeader*)10)
+#define object_dodongo_Anim_004C20 0
+#define object_dodongo_Anim_008B1C 2
+#define object_dodongo_Anim_0028F0 4
+#define object_dodongo_Anim_003B14 8
+#define object_dodongo_Anim_0042C4 9
+#define object_dodongo_Anim_0013C4 10
 
 typedef enum DodongoBodyPart {
     /* 0 */ DODONGO_BODYPART_0,

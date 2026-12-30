@@ -6,12 +6,12 @@
 
 extern "C" {
 
-void FUN_0046bf8c(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 playSpeed, f32 startFrame, f32 endFrame,
-                  u8 mode, f32 morphFrames) {
+void FUN_0046bf8c(SkelAnime* skelAnime, s32 animation, f32 playSpeed, f32 startFrame, f32 endFrame, u8 mode,
+                  f32 morphFrames) {
     Animation_ChangeImpl(skelAnime, animation, playSpeed, startFrame, endFrame, mode, morphFrames, ANIMTAPER_NONE);
 }
 
-void Animation_MorphToLoop(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 morphFrames) {
+void Animation_MorphToLoop(SkelAnime* skelAnime, s32 animation, f32 morphFrames) {
     FUN_0046bf8c(skelAnime, animation, 1.0f, 0.0f, 0.0f, ANIMMODE_LOOP, morphFrames);
 }
 

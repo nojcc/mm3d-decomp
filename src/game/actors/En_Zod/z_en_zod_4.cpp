@@ -17,9 +17,8 @@ void EnZod_ChangeAnim(EnZod* self, s16 nextAnimIndex, u8 animMode) {
     if ((u32)nextAnimIndex >= ENZOD_ANIM_MAX) {
         nextAnimIndex = ENZOD_ANIM_PLAYING_LENTO;
     }
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)sEnZodAnimations[nextAnimIndex], 1.0f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)sEnZodAnimations[nextAnimIndex]),
-                 ANIMMODE_ONCE, -5.0f);
+    FUN_0046bf8c(&self->skelAnime, sEnZodAnimations[nextAnimIndex], 1.0f, 0.0f,
+                 FUN_00240c08(&self->skelAnime, sEnZodAnimations[nextAnimIndex]), ANIMMODE_ONCE, -5.0f);
     self->curAnimIndex = nextAnimIndex;
     self->nextAnimIndex = nextAnimIndex;
 }

@@ -22,22 +22,19 @@ void FUN_004920ac(EnMnk* self, PlayState* play) {
 }
 
 void FUN_004b0f90(EnMnk* self, s32 animIndex, u8 animMode, f32 morphFrames) {
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)D_0067D6FC[0][animIndex], 1.0f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)D_0067D6FC[0][animIndex]), animMode,
-                 morphFrames);
+    FUN_0046bf8c(&self->skelAnime, D_0067D6FC[0][animIndex], 1.0f, 0.0f,
+                 FUN_00240c08(&self->skelAnime, D_0067D6FC[0][animIndex]), animMode, morphFrames);
     u8* anims = D_0067D6FC[1];
-    FUN_0046bf8c(&self->propSkelAnime, (struct AnimationHeader*)anims[animIndex], 1.0f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)anims[animIndex]), animMode, morphFrames);
+    FUN_0046bf8c(&self->propSkelAnime, anims[animIndex], 1.0f, 0.0f, FUN_00240c08(&self->skelAnime, anims[animIndex]),
+                 animMode, morphFrames);
     self->animIndex = animIndex;
 }
 
 void FUN_004b103c(EnMnk* self, s32 animIndex, u8 animMode, f32 morphFrames) {
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)sMonkeyTiedUpAnimations[animIndex], 1.0f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)sMonkeyTiedUpAnimations[animIndex]), animMode,
-                 morphFrames);
-    FUN_0046bf8c(&self->propSkelAnime, (struct AnimationHeader*)sMonkeyTiedUpPoleAnimations[animIndex], 1.0f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)sMonkeyTiedUpPoleAnimations[animIndex]),
-                 animMode, morphFrames);
+    FUN_0046bf8c(&self->skelAnime, sMonkeyTiedUpAnimations[animIndex], 1.0f, 0.0f,
+                 FUN_00240c08(&self->skelAnime, sMonkeyTiedUpAnimations[animIndex]), animMode, morphFrames);
+    FUN_0046bf8c(&self->propSkelAnime, sMonkeyTiedUpPoleAnimations[animIndex], 1.0f, 0.0f,
+                 FUN_00240c08(&self->skelAnime, sMonkeyTiedUpPoleAnimations[animIndex]), animMode, morphFrames);
     switch (animIndex) {
         case 0:
             self->unk_3E0 = 5;

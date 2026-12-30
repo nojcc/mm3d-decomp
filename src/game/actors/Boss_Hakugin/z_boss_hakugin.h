@@ -109,7 +109,7 @@ typedef struct BossHakugin {
     /* 0x3990 */ u8 unk_3990; // MM3D's: bit 3 lets Goht drop a stalactite (mm's test is health < 20)
 } BossHakugin;                // size = 0x3994 (at least)
 
-#define GOHT_ANIM_STATIONARY ((struct AnimationHeader*)4) // mm's gGohtStationaryAnim, an index
+#define GOHT_ANIM_STATIONARY 4 // mm's gGohtStationaryAnim, an index
 
 // mm's GOHT_DMGEFF_*
 #define GOHT_DMGEFF_FIRE 2

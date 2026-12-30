@@ -74,7 +74,7 @@ void FUN_0032f3c8(EnSGoro* self, PlayState* play);                   // 0x32F3C8
 
 static inline void EnSGoro_ChangeAnim(AnimationInfoS* info, SkelAnime* skelAnime, s32 animIndex) {
     SubS_ChangeAnimationByInfoS(skelAnime, info, animIndex);
-    skelAnime->unk_89 = (info->animation == (AnimationHeader*)9) || (info->animation == (AnimationHeader*)5);
+    skelAnime->unk_89 = (info->animation == 9) || (info->animation == 5);
 }
 
 #ifdef __cplusplus

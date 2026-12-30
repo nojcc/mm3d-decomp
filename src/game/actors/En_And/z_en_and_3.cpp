@@ -14,8 +14,8 @@ void EnAnd_Init(Actor* thisx, PlayState* play) {
 
     ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 14.0f);
     zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
-    FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
-                 (struct AnimationHeader*)-1, self->jointTable, self->morphTable, 20);
+    FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C, -1,
+                 self->jointTable, self->morphTable, 20);
     SkelAnime_SetFaceAnimations(&self->faceAnims, &self->skelAnime, 0, 1, -1);
     self->unk_CE8 = false;
     self->animIndex = ENAND_ANIM_NONE;

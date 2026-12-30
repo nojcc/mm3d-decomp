@@ -12,7 +12,7 @@
 extern "C" {
 
 void EnIk_SetupWalk(EnIk* self) {
-    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)10, -4.0f);
+    Animation_MorphToLoop(&self->skelAnime, 10, -4.0f);
     self->actor.speed = 0.9f;
     self->actor.world.rot.y = self->actor.shape.rot.y;
     self->unk_E84 = 0;
@@ -46,9 +46,9 @@ void FUN_0056b5e0(EnIk* self, PlayState* play) {
 
 void EnIk_TakeOutAxe(EnIk* self, PlayState* play) {
     if (SkelAnime_Update(&self->skelAnime)) {
-        if (self->skelAnime.unk_3C.animation != (struct AnimationHeader*)1) {
-            FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)1, (self->drawArmorFlags == 0) ? 1.0f : 1.5f, 0.0f,
-                         FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)1), 3, 0.0f);
+        if (self->skelAnime.unk_3C.animation != 1) {
+            FUN_0046bf8c(&self->skelAnime, 1, (self->drawArmorFlags == 0) ? 1.0f : 1.5f, 0.0f,
+                         FUN_00240c08(&self->skelAnime, 1), 3, 0.0f);
         } else {
             EnIk_CheckActions(self, play);
         }

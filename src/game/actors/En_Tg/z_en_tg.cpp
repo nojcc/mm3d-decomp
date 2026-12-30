@@ -15,8 +15,8 @@ void EnTg_Init(Actor* thisx, PlayState* play) {
 
     ActorShape_Init(&self->actor.shape, 0.0f, NULL, 0.0f);
     zarInfo = Actor_GetObjectZARInfo(thisx, play);
-    FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 1, 1), self->actor.unk_17C,
-                 (struct AnimationHeader*)8, self->jointTable, self->morphTable, HONEY_AND_DARLING_LIMB_MAX);
+    FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 1, 1), self->actor.unk_17C, 8,
+                 self->jointTable, self->morphTable, HONEY_AND_DARLING_LIMB_MAX);
 
     for (i = 0; i < ARRAY_COUNT(self->models); i++) {
         self->models[i] = FUN_00203a30(thisx, play, 1, 0x87, 1);

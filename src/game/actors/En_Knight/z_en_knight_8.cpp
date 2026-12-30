@@ -15,7 +15,7 @@ void FUN_002fccc4(Actor* thisx) {
     if (self->unk_10C4) {
         animIndex = 5;
     }
-    FUN_00515538(&self->skelAnime, (struct AnimationHeader*)animIndex, 0.0f);
+    FUN_00515538(&self->skelAnime, animIndex, 0.0f);
     self->skelAnime.unk_3C.curFrame = 19.0f;
     self->actionFunc = FUN_00559838;
     self->subAction = 0;
@@ -29,8 +29,8 @@ static inline void EnKnight_SetupHeavyAttack(EnKnight* self) {
     if (self->unk_10C4) {
         animIndex = 42;
     }
-    FUN_00515538(&self->skelAnime, (struct AnimationHeader*)animIndex, 0.0f);
-    self->animEndFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)animIndex);
+    FUN_00515538(&self->skelAnime, animIndex, 0.0f);
+    self->animEndFrame = FUN_00240c08(&self->skelAnime, animIndex);
     self->actionFunc = FUN_002a3b70;
 }
 

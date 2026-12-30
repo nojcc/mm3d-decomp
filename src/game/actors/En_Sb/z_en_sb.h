@@ -45,11 +45,11 @@ typedef struct EnSb {
 
 // The animations, by index: mm's object_sb_Anim_002C8C, object_sb_Anim_000194, object_sb_Anim_00004C,
 // object_sb_Anim_000124 and object_sb_Anim_0000B4.
-#define SB_ANIM_WAIT_OPEN ((struct AnimationHeader*)0)
-#define SB_ANIM_OPEN ((struct AnimationHeader*)1)
-#define SB_ANIM_WAIT_CLOSED ((struct AnimationHeader*)2)
-#define SB_ANIM_LUNGE ((struct AnimationHeader*)3)
-#define SB_ANIM_BOUNCE ((struct AnimationHeader*)4)
+#define SB_ANIM_WAIT_OPEN 0
+#define SB_ANIM_OPEN 1
+#define SB_ANIM_WAIT_CLOSED 2
+#define SB_ANIM_LUNGE 3
+#define SB_ANIM_BOUNCE 4
 
 void EnSb_ReturnToIdle(EnSb* self, PlayState* play);                   // 0x2BA0D4
 void EnSb_Open(EnSb* self, PlayState* play);                           // 0x51E1D8

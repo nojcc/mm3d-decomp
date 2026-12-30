@@ -25,7 +25,7 @@ void FUN_00379a28(Unk379A28* self) {
     if (self->unk_288 == 0) {
         self->unk_AE4 = 9;
         self->unk_AE1 |= 4;
-        Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)0, -5.0f);
+        Animation_MorphToLoop(&self->skelAnime, 0, -5.0f);
     }
     self->unk_28E = 8;
     self->actor.world.rot.y = self->actor.yawTowardsPlayer;

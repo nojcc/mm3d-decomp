@@ -94,8 +94,7 @@ void EnBombers2_Init(Actor* thisx, PlayState* play) {
     ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 19.0f);
     self->zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
     FUN_004c3b88(self->zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(self->zarInfo, 0, 1), self->actor.unk_17C,
-                 (struct AnimationHeader*)ENBOMBERS2_SKEL_ANIM_IDLE, self->jointTable, self->morphTable,
-                 OBJECT_CS_LIMB_MAX);
+                 ENBOMBERS2_SKEL_ANIM_IDLE, self->jointTable, self->morphTable, OBJECT_CS_LIMB_MAX);
     self->actor.unk_020[0] |= 8;
     SkelAnime_SetFaceAnimations(self->unk_970, &self->skelAnime, 0, 1, -1);
     self->actor.attentionRangeType = ATTENTION_RANGE_6;

@@ -14,8 +14,8 @@ extern "C" {
 #ifdef NON_MATCHING
 static void Boss07_Wrath_SetupThrowTop(Boss07* self, PlayState* play) {
     self->actionFunc = FUN_00251d2c;
-    FUN_00515538(&self->skelAnime, (struct AnimationHeader*)11, -5.0f);
-    self->animEndFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)11);
+    FUN_00515538(&self->skelAnime, 11, -5.0f);
+    self->animEndFrame = FUN_00240c08(&self->skelAnime, 11);
     self->frameCounter = 0;
     self->whipWrapEndOffset = -1;
     self->whipWrapStartIndex = 0;
@@ -23,8 +23,8 @@ static void Boss07_Wrath_SetupThrowTop(Boss07* self, PlayState* play) {
 
 static void Boss07_Wrath_SetupTryGrab(Boss07* self, PlayState* play) {
     self->actionFunc = FUN_0055d5d8;
-    FUN_00515538(&self->skelAnime, (struct AnimationHeader*)12, -5.0f);
-    self->animEndFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)12);
+    FUN_00515538(&self->skelAnime, 12, -5.0f);
+    self->animEndFrame = FUN_00240c08(&self->skelAnime, 12);
     self->frameCounter = 0;
     self->subAction = 20;
 }

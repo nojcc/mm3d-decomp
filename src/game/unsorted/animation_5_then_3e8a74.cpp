@@ -7,7 +7,7 @@
 extern "C" {
 
 void FUN_004ae908(Boss02* self) {
-    Animation_MorphToLoop(&self->skelAnime, (AnimationHeader*)5, 0.0f);
+    Animation_MorphToLoop(&self->skelAnime, 5, 0.0f);
     self->actionFunc = FUN_003e8a74;
 }
 

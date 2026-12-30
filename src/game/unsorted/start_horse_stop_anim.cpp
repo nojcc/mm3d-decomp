@@ -14,7 +14,6 @@ extern "C" {
 void FUN_003dada4(Unk3DADA4* self, PlayState* play, CsCmdActorCue* cue) {
     FUN_0032d0f0(self, cue);
     self->unk_1160 = 2;
-    FUN_0046bf8c(&self->skel, (AnimationHeader*)16, 0.0f, 0.0f, FUN_00240c08(&self->skel, (AnimationHeader*)16), 2,
-                 0.0f);
+    FUN_0046bf8c(&self->skel, 16, 0.0f, 0.0f, FUN_00240c08(&self->skel, 16), 2, 0.0f);
 }
 }

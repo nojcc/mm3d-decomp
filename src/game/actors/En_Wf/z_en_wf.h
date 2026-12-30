@@ -51,13 +51,13 @@ typedef struct EnWf {
 
 #define NA_SE_EN_WOLFOS_WALK 0x10004C2
 #define NA_SE_EN_WOLFOS_ATTACK 0x10004A7
-#define EN_WF_ANIM_WAIT ((struct AnimationHeader*)0)              // mm's gWolfosWaitAnim
-#define EN_WF_ANIM_SLASH ((struct AnimationHeader*)7)             // mm's gWolfosSlashAnim
-#define EN_WF_ANIM_REAR_UP_FALL_OVER ((struct AnimationHeader*)6) // mm's gWolfosRearUpFallOverAnim
-#define EN_WF_ANIM_RUN ((struct AnimationHeader*)1)               // mm's gWolfosRunAnim
-#define EN_WF_ANIM_SIDESTEP ((struct AnimationHeader*)2)          // mm's gWolfosSidestepAnim
-#define EN_WF_ANIM_BACKFLIP ((struct AnimationHeader*)3)          // mm's gWolfosBackflipAnim
-#define EN_WF_ANIM_BLOCK ((struct AnimationHeader*)4)             // mm's gWolfosBlockAnim
+#define EN_WF_ANIM_WAIT 0              // mm's gWolfosWaitAnim
+#define EN_WF_ANIM_SLASH 7             // mm's gWolfosSlashAnim
+#define EN_WF_ANIM_REAR_UP_FALL_OVER 6 // mm's gWolfosRearUpFallOverAnim
+#define EN_WF_ANIM_RUN 1               // mm's gWolfosRunAnim
+#define EN_WF_ANIM_SIDESTEP 2          // mm's gWolfosSidestepAnim
+#define EN_WF_ANIM_BACKFLIP 3          // mm's gWolfosBackflipAnim
+#define EN_WF_ANIM_BLOCK 4             // mm's gWolfosBlockAnim
 
 s32 func_8099408C(PlayState* play, EnWf* self);            // 0x52F9FC
 s32 func_80990948(PlayState* play, EnWf* self, s16 arg2);  // 0x519FDC

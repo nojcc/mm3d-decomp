@@ -5,7 +5,7 @@
 
 extern "C" {
 
-f32 FUN_00236814(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 frame, f32 length) {
+f32 FUN_00236814(SkelAnime* skelAnime, s32 animation, f32 frame, f32 length) {
     f32 count = FUN_00224424(skelAnime, animation) + 1.0f;
     f32 result = count / length * frame;
 

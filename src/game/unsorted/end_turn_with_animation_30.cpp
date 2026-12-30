@@ -30,7 +30,7 @@ void FUN_003793c0(Unk3793C0* self, PlayState* play) {
     Math_ApproachS(&self->actor.world.rot.y, self->actor.yawTowardsPlayer, 3, 0x3000);
     if (self->timer == 0) {
         self->actionFunc = FUN_0026f858;
-        FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)30, 1.5f, 0.0f, 0.0f, 0, 0.0f);
+        FUN_0046bf8c(&self->skelAnime, 30, 1.5f, 0.0f, 0.0f, 0, 0.0f);
         self->timer = (Rand_ZeroFloat(26.0f) + 30.0f) * 3.0f * 0.5f + 0.5f;
         self->unk_5828 = 0.0f;
         self->unk_57B4 = 0;

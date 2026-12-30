@@ -20,7 +20,7 @@ static void EnKnight_SetupIgosSitting(EnKnight* self, PlayState* play) {
     if (self->unk_10C4) {
         anim = 22;
     }
-    FUN_00515538(&self->skelAnime, (struct AnimationHeader*)anim, -5.0f);
+    FUN_00515538(&self->skelAnime, anim, -5.0f);
     self->actionFunc = FUN_002c4c88;
     self->subAction = KNIGHT_SUB_ACTION_IGOS_SITTING_0;
 }
@@ -43,14 +43,14 @@ void EnKnight_IgosReactToCurtains(EnKnight* self, PlayState* play) {
                 if (self->unk_10C4) {
                     anim = 1;
                 }
-                FUN_00515538(&self->skelAnime, (struct AnimationHeader*)anim, 0.0f);
+                FUN_00515538(&self->skelAnime, anim, 0.0f);
             } else {
                 s32 anim = 55;
 
                 if (self->unk_10C4) {
                     anim = 0;
                 }
-                FUN_00515538(&self->skelAnime, (struct AnimationHeader*)anim, 0.0f);
+                FUN_00515538(&self->skelAnime, anim, 0.0f);
             }
 
             Actor_PlaySfx(&self->actor, 0x1000693);

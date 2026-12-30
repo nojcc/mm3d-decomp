@@ -65,9 +65,9 @@ void EnGeg_ChangeAnim(EnGeg* self, PlayState* play) {
         self->skelAnime.zarInfo = self->unk_A48;
     }
     SubS_ChangeAnimationByInfoS(&self->skelAnime, sEnGegAnimationInfo, self->animIndex);
-    if (((self->unk_D18 == self->unk_A40) && (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)9)) ||
-        ((self->unk_D18 != self->unk_A40) && ((self->skelAnime.unk_3C.animation == (struct AnimationHeader*)5) ||
-                                              (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)6)))) {
+    if (((self->unk_D18 == self->unk_A40) && (self->skelAnime.unk_3C.animation == 9)) ||
+        ((self->unk_D18 != self->unk_A40) &&
+         ((self->skelAnime.unk_3C.animation == 5) || (self->skelAnime.unk_3C.animation == 6)))) {
         self->skelAnime.unk_89 = true;
     } else {
         self->skelAnime.unk_89 = false;

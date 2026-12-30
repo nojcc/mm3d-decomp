@@ -7,14 +7,14 @@ extern "C" {
 
 void func_80B3B21C(EnGg2* self, PlayState* play) {
     self->actor.speed = 0.0f;
-    if ((s32)self->skelAnime.unk_3C.animation == 12) {
+    if (self->skelAnime.unk_3C.animation == 12) {
         if (FUN_0022dc60(&self->skelAnime,
                          FUN_00240c08(&self->skelAnime, sEnGg2AnimationInfo[self->animIndex].animation), 2.0f / 3.0f)) {
             Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnGg2AnimationInfo, 21);
         }
     }
     if (self->actor.xzDistToPlayer < 100.0f && (self->actor.flags & 0x80)) {
-        switch ((s32)self->skelAnime.unk_3C.animation) {
+        switch (self->skelAnime.unk_3C.animation) {
             case 18:
                 Actor_ChangeAnimationByInfo2(&self->skelAnime, sEnGg2AnimationInfo, 22);
                 break;

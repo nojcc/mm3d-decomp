@@ -35,7 +35,7 @@ void EnKitan_TalkAfterGivingPrize(EnKitan* self, PlayState* play) {
         self->actionFunc = EnKitan_Talk;
         Message_ContinueTextbox(play, 0x04B5);
         self->actor.flags &= ~ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
-        Animation_MorphToLoop(&self->skelAnime, NULL, -5.0f);
+        Animation_MorphToLoop(&self->skelAnime, 0, -5.0f);
         FUN_0059c4f0(GET_PLAYER(play), self->actor.id);
     } else {
         Actor_OfferTalkExchange(&self->actor, play, 1000.0f, 1000.0f, PLAYER_IA_MINUS1);

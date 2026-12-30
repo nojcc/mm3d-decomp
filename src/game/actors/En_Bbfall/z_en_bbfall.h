@@ -41,7 +41,7 @@ typedef struct EnBbfall {
 #define NA_SE_EN_BUBLEFALL_APPEAR 0x1000685
 #define NA_SE_EN_BUBLEFALL_FIRE 0x1000537 // SFX_FLAG folded in, as mm's call subtracts it
 
-#define BUBBLE_ANIM_ATTACK ((struct AnimationHeader*)1) // mm's gBubbleAttackAnim, an index
+#define BUBBLE_ANIM_ATTACK 1 // mm's gBubbleAttackAnim, an index
 
 extern CollisionCheckInfoInit sEnBbfallColChkInfoInit; // 0x00670DF8
 

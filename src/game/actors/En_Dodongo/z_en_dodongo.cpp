@@ -65,7 +65,7 @@ static void func_808777A8(EnDodongo* self) {
 
 static void func_80878354(EnDodongo* self) {
     s32 pad;
-    AnimationHeader* anim;
+    s32 anim;
     s16 yDiff = self->actor.yawTowardsPlayer - self->actor.shape.rot.y;
 
     self->unk_306 = (0xFFFF - ABS_ALT(yDiff)) / 23;

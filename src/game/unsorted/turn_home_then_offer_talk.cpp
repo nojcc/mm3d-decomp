@@ -19,7 +19,7 @@ void FUN_00418014(Unk418014* self, PlayState* play) {
     self->actor.world.rot.y = self->actor.shape.rot.y;
     SkelAnime_Update(&self->skelAnime);
     if (Actor_TalkOfferAccepted(&self->actor, &play->state)) {
-        FUN_0050f550(&self->skelAnime, (AnimationHeader*)20);
+        FUN_0050f550(&self->skelAnime, 20);
         self->actionFunc = FUN_00417ebc;
         self->flags &= ~4;
     } else if (self->actor.xzDistToPlayer < 100.0f) {

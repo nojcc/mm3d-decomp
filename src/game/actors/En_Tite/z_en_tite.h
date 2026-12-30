@@ -76,14 +76,14 @@ typedef struct EnTite {
     /* 0x788 */ ColliderSphere collider;
 } EnTite;
 
-#define ENTITE_ANIM_00083C ((struct AnimationHeader*)4) // mm's object_tite_Anim_00083C, an index
-#define ENTITE_ANIM_000C70 ((struct AnimationHeader*)2) // mm's object_tite_Anim_000C70, an index
-#define ENTITE_ANIM_0012E4 ((struct AnimationHeader*)0) // mm's object_tite_Anim_0012E4, an index
-#define ENTITE_ANIM_0004F8 ((struct AnimationHeader*)6) // mm's object_tite_Anim_0004F8, an index
-#define ENTITE_ANIM_00069C ((struct AnimationHeader*)5) // mm's object_tite_Anim_00069C, an index
-#define ENTITE_ANIM_000A14 1                            // mm's object_tite_Anim_000A14, the index FUN_00512ba4 takes
+#define ENTITE_ANIM_00083C 4 // mm's object_tite_Anim_00083C, an index
+#define ENTITE_ANIM_000C70 2 // mm's object_tite_Anim_000C70, an index
+#define ENTITE_ANIM_0012E4 0 // mm's object_tite_Anim_0012E4, an index
+#define ENTITE_ANIM_0004F8 6 // mm's object_tite_Anim_0004F8, an index
+#define ENTITE_ANIM_00069C 5 // mm's object_tite_Anim_00069C, an index
+#define ENTITE_ANIM_000A14 1 // mm's object_tite_Anim_000A14, the index FUN_00512ba4 takes
 // The animation func_80894B2C plays (FUN_00515538, a 4-frame morph) where mm loops object_tite_Anim_0012E4.
-#define ENTITE_ANIM_3 ((struct AnimationHeader*)3)
+#define ENTITE_ANIM_3 3
 
 void func_80893A9C(EnTite* self, PlayState* play); // 0x4726FC
 void func_80893ED4(EnTite* self);                  // 0x30B750

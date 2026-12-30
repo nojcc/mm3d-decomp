@@ -12,16 +12,9 @@
 
 extern "C" {
 
-static struct AnimationHeader* sAnimations[] = {
-    (struct AnimationHeader*)1,  (struct AnimationHeader*)2,  (struct AnimationHeader*)9,  (struct AnimationHeader*)10,
-    (struct AnimationHeader*)11, (struct AnimationHeader*)12, (struct AnimationHeader*)13, (struct AnimationHeader*)14,
-    (struct AnimationHeader*)15, (struct AnimationHeader*)3,  (struct AnimationHeader*)4,  (struct AnimationHeader*)5,
-    (struct AnimationHeader*)6,  (struct AnimationHeader*)7,  (struct AnimationHeader*)8,  (struct AnimationHeader*)17,
-    (struct AnimationHeader*)17, (struct AnimationHeader*)18, (struct AnimationHeader*)19, (struct AnimationHeader*)20,
-    (struct AnimationHeader*)21, (struct AnimationHeader*)22, (struct AnimationHeader*)23, (struct AnimationHeader*)24,
-    (struct AnimationHeader*)25, (struct AnimationHeader*)26, (struct AnimationHeader*)16, (struct AnimationHeader*)27,
-    (struct AnimationHeader*)28, (struct AnimationHeader*)30, (struct AnimationHeader*)29, (struct AnimationHeader*)31,
-    (struct AnimationHeader*)32, (struct AnimationHeader*)33, (struct AnimationHeader*)34,
+static s32 sAnimations[] = {
+    1,  2,  9,  10, 11, 12, 13, 14, 15, 3,  4,  5,  6,  7,  8,  17, 17, 18,
+    19, 20, 21, 22, 23, 24, 25, 26, 16, 27, 28, 30, 29, 31, 32, 33, 34,
 };
 
 void EnGiant_ChangeAnim(EnGiant* self, s16 animIndex) {
@@ -45,24 +38,12 @@ void EnGiant_ChangeAnim(EnGiant* self, s16 animIndex) {
             FUN_0050f550(&self->skelAnime, sAnimations[animIndex]);
         }
 
-        if ((sAnimations[animIndex] == (struct AnimationHeader*)12) ||
-            (sAnimations[animIndex] == (struct AnimationHeader*)13) ||
-            (sAnimations[animIndex] == (struct AnimationHeader*)18) ||
-            (sAnimations[animIndex] == (struct AnimationHeader*)19) ||
-            (sAnimations[animIndex] == (struct AnimationHeader*)20) ||
-            (sAnimations[animIndex] == (struct AnimationHeader*)21) ||
-            (sAnimations[animIndex] == (struct AnimationHeader*)23) ||
-            (sAnimations[animIndex] == (struct AnimationHeader*)24) ||
-            (sAnimations[animIndex] == (struct AnimationHeader*)25) ||
-            (sAnimations[animIndex] == (struct AnimationHeader*)26) ||
-            (sAnimations[animIndex] == (struct AnimationHeader*)17) ||
-            (sAnimations[animIndex] == (struct AnimationHeader*)27) ||
-            (sAnimations[animIndex] == (struct AnimationHeader*)28) ||
-            (sAnimations[animIndex] == (struct AnimationHeader*)31) ||
-            (sAnimations[animIndex] == (struct AnimationHeader*)32) ||
-            (sAnimations[animIndex] == (struct AnimationHeader*)33) ||
-            (sAnimations[animIndex] == (struct AnimationHeader*)34) ||
-            (sAnimations[animIndex] == (struct AnimationHeader*)15)) {
+        if ((sAnimations[animIndex] == 12) || (sAnimations[animIndex] == 13) || (sAnimations[animIndex] == 18) ||
+            (sAnimations[animIndex] == 19) || (sAnimations[animIndex] == 20) || (sAnimations[animIndex] == 21) ||
+            (sAnimations[animIndex] == 23) || (sAnimations[animIndex] == 24) || (sAnimations[animIndex] == 25) ||
+            (sAnimations[animIndex] == 26) || (sAnimations[animIndex] == 17) || (sAnimations[animIndex] == 27) ||
+            (sAnimations[animIndex] == 28) || (sAnimations[animIndex] == 31) || (sAnimations[animIndex] == 32) ||
+            (sAnimations[animIndex] == 33) || (sAnimations[animIndex] == 34) || (sAnimations[animIndex] == 15)) {
             self->skelAnime.unk_3C.playSpeed = 1.5f;
             SkelAnime_SetUnk89(&self->skelAnime, 1);
         }

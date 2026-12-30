@@ -29,7 +29,7 @@ void FUN_00550d68(EnThiefbird* self, PlayState* play) {
     if (self->unk_18E == 0) {
         self->actor.gravity = -0.5f;
         self->actor.flags &= ~1;
-        Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)5, 6.0f);
+        Animation_MorphToLoop(&self->skelAnime, 5, 6.0f);
         self->actionFunc = FUN_00556fb8;
     }
 }

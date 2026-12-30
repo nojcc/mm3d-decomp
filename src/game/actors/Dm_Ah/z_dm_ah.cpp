@@ -39,8 +39,8 @@ void DmAh_Init(Actor* thisx, PlayState* play) {
 
     ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 20.0f);
     zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
-    FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
-                 (struct AnimationHeader*)-1, self->jointTable, self->morphTable, OBJECT_AH_LIMB_MAX);
+    FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C, -1,
+                 self->jointTable, self->morphTable, OBJECT_AH_LIMB_MAX);
     SkelAnime_SetFaceAnimations(self->faceAnims, &self->skelAnime, 0, 1, -1);
     self->animIndex = DMAH_ANIM_NONE;
     DmAh_ChangeAnim(self, DMAH_ANIM_0);

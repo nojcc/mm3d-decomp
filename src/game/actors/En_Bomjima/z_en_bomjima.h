@@ -10,7 +10,7 @@
 extern "C" {
 #endif
 
-#define BOMBER_ANIM_IDLE ((struct AnimationHeader*)18) // mm's gBomberIdleAnim, an index in MM3D
+#define BOMBER_ANIM_IDLE 18 // mm's gBomberIdleAnim, an index in MM3D
 
 #define ENBOMJIMA_GET_F(thisx) ((thisx)->params & 0xF)
 #define ENBOMJIMA_GET_F0(thisx) (((thisx)->params >> 4) & 0xF)

@@ -102,8 +102,8 @@ s32 EnPp_CheckCollision(EnPp* self, PlayState* play); // 0x334F8C
 extern s16 sLedgeCheckAngles[3]; // 0x00681514: EnPp_CheckCollision's
 
 // mm's sAnimations and sAnimationModes, by EN_PP_ANIM_*.
-extern struct AnimationHeader* sEnPpAnimations[]; // 0x006815AC, mm's sAnimations; the animations by index
-extern u8 sEnPpAnimationModes[];                  // 0x006815D4, mm's sAnimationModes
+extern s32 sEnPpAnimations[];    // 0x006815AC, mm's sAnimations; the animations by index
+extern u8 sEnPpAnimationModes[]; // 0x006815D4, mm's sAnimationModes
 
 #ifdef __cplusplus
 }

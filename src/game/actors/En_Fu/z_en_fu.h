@@ -27,14 +27,14 @@ typedef struct EnFuUnkStruct {
 } EnFuUnkStruct; // size = 0x38
 
 // MM3D's animations are indices into the object's archive; mm's names where the table entry is mm's.
-#define gHoneyAndDarlingCupCheeksLoopAnim ((struct AnimationHeader*)0)
-#define gHoneyAndDarlingHugLoopAnim ((struct AnimationHeader*)1)
-#define gHoneyAndDarlingGameDanceLoopAnim ((struct AnimationHeader*)2)
-#define gHoneyAndDarlingHoldHandsLoopAnim ((struct AnimationHeader*)3)
-#define gHoneyAndDarlingIdleAnim ((struct AnimationHeader*)4)
-#define gHoneyAndDarlingSurpiseAnim ((struct AnimationHeader*)5)
-#define HONEY_DARLING_OBJ_ANIM_6 ((struct AnimationHeader*)6)
-#define HONEY_DARLING_OBJ_ANIM_7 ((struct AnimationHeader*)7)
+#define gHoneyAndDarlingCupCheeksLoopAnim 0
+#define gHoneyAndDarlingHugLoopAnim 1
+#define gHoneyAndDarlingGameDanceLoopAnim 2
+#define gHoneyAndDarlingHoldHandsLoopAnim 3
+#define gHoneyAndDarlingIdleAnim 4
+#define gHoneyAndDarlingSurpiseAnim 5
+#define HONEY_DARLING_OBJ_ANIM_6 6
+#define HONEY_DARLING_OBJ_ANIM_7 7
 
 // mm's sAnimationInfo indices, and MM3D's four more entries.
 typedef enum HoneyAndDarlingAnimation {

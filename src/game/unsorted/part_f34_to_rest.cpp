@@ -9,7 +9,7 @@ extern "C" {
 
 void FUN_00491bf8(EnInvadepoh* self) {
     EnInvadepohModelInfo* modelInfo = &self->modelInfo;
-    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)5, -10.0f);
+    Animation_MorphToLoop(&self->skelAnime, 5, -10.0f);
     modelInfo->headRotTarget.x = 0;
     modelInfo->headRotTarget.y = 0;
     modelInfo->headRotTarget.z = 0;
@@ -23,7 +23,7 @@ void FUN_00491bf8(EnInvadepoh* self) {
 
 void FUN_004c4dc4(EnInvadepoh* self) {
     EnInvadepohModelInfo* modelInfo = &self->modelInfo;
-    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)6, -10.0f);
+    Animation_MorphToLoop(&self->skelAnime, 6, -10.0f);
     modelInfo->headRotTarget.x = 0;
     modelInfo->headRotTarget.y = 0;
     modelInfo->headRotTarget.z = 0;

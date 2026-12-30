@@ -27,15 +27,15 @@ typedef void (*EnWallmasActionFunc)(struct EnWallmas*, PlayState*);
 #define WALLMASTER_BODYPART_MAX 11
 
 // mm's animations, as MM3D's indices.
-#define WALLMASTER_ANIM_DAMAGE ((struct AnimationHeader*)0)
-#define WALLMASTER_ANIM_RECOVER_FROM_DAMAGE ((struct AnimationHeader*)1)
-#define WALLMASTER_ANIM_JUMP ((struct AnimationHeader*)2)
-#define WALLMASTER_ANIM_LUNGE ((struct AnimationHeader*)4)
-#define WALLMASTER_ANIM_WALK ((struct AnimationHeader*)7)
-#define WALLMASTER_ANIM_STOP_WALK ((struct AnimationHeader*)8)
-#define WALLMASTER_ANIM_HOVER ((struct AnimationHeader*)9)
-#define WALLMASTER_ANIM_STAND_UP ((struct AnimationHeader*)11)
-#define WALLMASTER_ANIM_JUMP_UP ((struct AnimationHeader*)12) // MM3D's: EnWallmas_SetupReturnToCeiling's (mm's jump)
+#define WALLMASTER_ANIM_DAMAGE 0
+#define WALLMASTER_ANIM_RECOVER_FROM_DAMAGE 1
+#define WALLMASTER_ANIM_JUMP 2
+#define WALLMASTER_ANIM_LUNGE 4
+#define WALLMASTER_ANIM_WALK 7
+#define WALLMASTER_ANIM_STOP_WALK 8
+#define WALLMASTER_ANIM_HOVER 9
+#define WALLMASTER_ANIM_STAND_UP 11
+#define WALLMASTER_ANIM_JUMP_UP 12 // MM3D's: EnWallmas_SetupReturnToCeiling's (mm's jump)
 
 typedef struct EnWallmas {
     /* 0x000 */ Actor actor;

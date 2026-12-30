@@ -99,7 +99,7 @@ void FUN_004d2f84(EnInvadepoh* self) {
         modelInfo->headRotMaxStep = 0x3E8;
     }
 
-    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)5, -10.0f);
+    Animation_MorphToLoop(&self->skelAnime, 5, -10.0f);
     self->actionFunc = FUN_00445cb8;
 }
 
@@ -120,7 +120,7 @@ static inline void EnInvadepoh_Dog_PlayWalkSfx(EnInvadepoh* self) {
 }
 
 void EnInvadepoh_Dog_SetupWalk(EnInvadepoh* self) {
-    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)6, -6.0f);
+    Animation_MorphToLoop(&self->skelAnime, 6, -6.0f);
     self->timer = FUN_001f7488(50, 80);
     self->actionFunc = EnInvadepoh_Dog_Walk;
 }
@@ -146,7 +146,7 @@ void EnInvadepoh_Dog_Walk(EnInvadepoh* self, PlayState* play) {
 }
 
 void EnInvadepoh_Dog_SetupRun(EnInvadepoh* self) {
-    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)3, -6.0f);
+    Animation_MorphToLoop(&self->skelAnime, 3, -6.0f);
     self->timer = FUN_001f7488(50, 200);
     self->actionFunc = FUN_003beb18;
 }

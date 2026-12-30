@@ -2,12 +2,7 @@
 /* EnKbt_ChangeAnim (0x3ED910): plays one of Zubora's animations. Written from the game's code. */
 #include "z_en_kbt.h"
 
-static struct AnimationHeader* sAnimations[] = {
-    (struct AnimationHeader*)1,  (struct AnimationHeader*)3,  (struct AnimationHeader*)6,  (struct AnimationHeader*)2,
-    (struct AnimationHeader*)4,  (struct AnimationHeader*)13, (struct AnimationHeader*)0,  (struct AnimationHeader*)8,
-    (struct AnimationHeader*)9,  (struct AnimationHeader*)10, (struct AnimationHeader*)11, (struct AnimationHeader*)5,
-    (struct AnimationHeader*)14, (struct AnimationHeader*)7
-};
+static s32 sAnimations[] = { 1, 3, 6, 2, 4, 13, 0, 8, 9, 10, 11, 5, 14, 7 };
 static f32 sMorphFrames[] = { -5.0f, -5.0f, -5.0f, -5.0f, -5.0f, -5.0f, -5.0f,
                               -5.0f, -5.0f, -5.0f, -5.0f, -5.0f, 0.0f,  0.0f };
 

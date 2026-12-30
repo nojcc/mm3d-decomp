@@ -123,7 +123,7 @@ void EnDinofos_Land(EnDinofos* self, PlayState* play) {
 #endif
 
 static void EnDinofos_SetupEndBreatheFire(EnDinofos* self, PlayState* play) {
-    FUN_0050f550(&self->skelAnime, (struct AnimationHeader*)4);
+    FUN_0050f550(&self->skelAnime, 4);
     self->bodyAndFireCollider.base.atFlags &= ~AT_ON;
     if ((play->sceneNum == SCENE_MITURIN) || (play->sceneNum == SCENE_HAKUGIN) || (play->sceneNum == SCENE_RANDOM) ||
         (play->sceneNum == SCENE_LAST_LINK)) {

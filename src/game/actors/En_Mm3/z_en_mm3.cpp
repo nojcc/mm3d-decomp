@@ -73,9 +73,8 @@ void EnMm3_Init(Actor* thisx, PlayState* play) {
     ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 21.0f);
     FUN_00222064(&self->actor, play, &self->skelAnime, 0, OBJECT_MM_ANIM_00A4E0, self->jointTable, self->morphTable,
                  OBJECT_MM_LIMB_MAX);
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)OBJECT_MM_ANIM_00A4E0, -1.0f,
-                 FUN_00240c0c(&self->skelAnime, (struct AnimationHeader*)OBJECT_MM_ANIM_00A4E0), 0.0f, ANIMMODE_ONCE,
-                 0.0f);
+    FUN_0046bf8c(&self->skelAnime, OBJECT_MM_ANIM_00A4E0, -1.0f, FUN_00240c0c(&self->skelAnime, OBJECT_MM_ANIM_00A4E0),
+                 0.0f, ANIMMODE_ONCE, 0.0f);
     SkelAnime_SetFaceAnimations(self->faceAnims, &self->skelAnime, -1, 0, -1);
     self->actor.unk_020[0] |= 8;
     Collider_InitCylinder(play, &self->collider);

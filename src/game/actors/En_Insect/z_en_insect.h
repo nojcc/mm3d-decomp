@@ -15,8 +15,8 @@ typedef void (*EnInsectActionFunc)(struct EnInsect*, PlayState*);
 
 #define BUG_LIMB_MAX 9
 
-#define GAMEPLAY_KEEP_SKEL_0527A0 ((void*)50)                   // mm's gameplay_keep_Skel_0527A0, an index
-#define GAMEPLAY_KEEP_ANIM_05140C ((struct AnimationHeader*)15) // mm's gameplay_keep_Anim_05140C, an index
+#define GAMEPLAY_KEEP_SKEL_0527A0 ((void*)50) // mm's gameplay_keep_Skel_0527A0, an index
+#define GAMEPLAY_KEEP_ANIM_05140C 15          // mm's gameplay_keep_Anim_05140C, an index
 
 #define INSECT_FLAG_0 (1 << 0)
 #define INSECT_FLAG_IS_SHORT_LIVED (1 << 2)

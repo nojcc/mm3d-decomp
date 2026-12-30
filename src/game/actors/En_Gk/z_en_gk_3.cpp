@@ -73,20 +73,20 @@ void FUN_00359648(EnGk* self, PlayState* play) {
     s16 endFrame;
 
     if (self->animIndex == ENGK_ANIM_11) {
-        endFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)D_0067746C[self->animIndex].animation);
+        endFrame = FUN_00240c08(&self->skelAnime, D_0067746C[self->animIndex].animation);
         if (FUN_0022dc60(&self->skelAnime, endFrame, 2.0f / 3.0f)) {
             self->animIndex = ENGK_ANIM_5;
             FUN_00503698(&self->skelAnime, D_0067746C, self->animIndex);
         }
     } else if (self->animIndex == ENGK_ANIM_10) {
-        endFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)D_0067746C[self->animIndex].animation);
+        endFrame = FUN_00240c08(&self->skelAnime, D_0067746C[self->animIndex].animation);
         if (FUN_0022dc60(&self->skelAnime, endFrame, 2.0f / 3.0f)) {
             self->animIndex = ENGK_ANIM_11;
             FUN_00503698(&self->skelAnime, D_0067746C, self->animIndex);
         }
     } else {
         if (self->animIndex == ENGK_ANIM_9) {
-            endFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)D_0067746C[self->animIndex].animation);
+            endFrame = FUN_00240c08(&self->skelAnime, D_0067746C[self->animIndex].animation);
             if (FUN_0022dc60(&self->skelAnime, endFrame, 2.0f / 3.0f)) {
                 self->animIndex = ENGK_ANIM_11;
                 FUN_00503698(&self->skelAnime, D_0067746C, self->animIndex);

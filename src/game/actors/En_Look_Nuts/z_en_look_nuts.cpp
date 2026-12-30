@@ -20,10 +20,10 @@
 extern "C" {
 
 static void* gDekuPalaceGuardSkel = (void*)0;
-static struct AnimationHeader* gDekuPalaceGuardDigAnim = (struct AnimationHeader*)1;
-static struct AnimationHeader* gDekuPalaceGuardWalkAnim = (struct AnimationHeader*)6;
+static s32 gDekuPalaceGuardDigAnim = 1;
+static s32 gDekuPalaceGuardWalkAnim = 6;
 static s32 D_0067C818 = 1;
-static struct AnimationHeader* D_0067C81C = (struct AnimationHeader*)7;
+static s32 D_0067C81C = 7;
 
 static ColliderCylinderInit sCylinderInit = {
     {

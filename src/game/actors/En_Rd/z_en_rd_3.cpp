@@ -9,11 +9,10 @@
 extern "C" {
 
 static void EnRd_SetupTurnAwayAndShakeHead(EnRd* self) {
-    s32 endFrame = FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_WALK);
+    s32 endFrame = FUN_00240c08(&self->skelAnime, EN_RD_ANIM_WALK);
 
     self->skelAnime.unk_89 = 0;
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_WALK, 0.5f, 0.0f, endFrame, ANIMMODE_LOOP_INTERP,
-                 -4.0f);
+    FUN_0046bf8c(&self->skelAnime, EN_RD_ANIM_WALK, 0.5f, 0.0f, endFrame, ANIMMODE_LOOP_INTERP, -4.0f);
     self->action = EN_RD_ACTION_TURNING_AWAY_AND_SHAKING_HEAD;
     self->headShakeTimer = 0;
     self->actionFunc = EnRd_TurnAwayAndShakeHead;

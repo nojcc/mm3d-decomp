@@ -13,7 +13,7 @@ extern "C" {
 
 void FUN_002c315c(EnPoSisters* self) {
     if (self->actionFunc != FUN_0024f320) {
-        Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)4, -3.0f);
+        Animation_MorphToLoop(&self->skelAnime, 4, -3.0f);
     }
     self->idleFlyingAnimationCounter = FUN_001f7488(15, 3);
     self->poSisterFlags |=

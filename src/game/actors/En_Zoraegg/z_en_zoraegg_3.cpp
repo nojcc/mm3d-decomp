@@ -13,8 +13,7 @@ void FUN_00341d24(EnZoraegg* self, PlayState* play) {
 
     if (Cutscene_IsCueInChannel(play, self->cueType) &&
         (play->csCtx.actorCues[Cutscene_GetCueChannel(play, self->cueType)]->id == 3)) {
-        FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)2, 1.0f, 0.0f,
-                     FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)2), ANIMMODE_ONCE, 5.0f);
+        FUN_0046bf8c(&self->skelAnime, 2, 1.0f, 0.0f, FUN_00240c08(&self->skelAnime, 2), ANIMMODE_ONCE, 5.0f);
         self->unk_6FC = 0;
         self->actionFunc = FUN_0030ee70;
         SET_WEEKEVENTREG(WEEKEVENTREG_19_40);

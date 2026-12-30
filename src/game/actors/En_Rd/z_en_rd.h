@@ -99,7 +99,7 @@ static inline void EnRd_SetupAttemptPlayerFreeze(EnRd* self) {
 
 static inline void EnRd_SetupStandUp(EnRd* self) {
     self->skelAnime.unk_89 = 0;
-    FUN_00515538(&self->skelAnime, (struct AnimationHeader*)EN_RD_ANIM_STAND_UP, -4.0f);
+    FUN_00515538(&self->skelAnime, EN_RD_ANIM_STAND_UP, -4.0f);
     self->action = EN_RD_ACTION_STANDING_UP;
     self->actionFunc = EnRd_StandUp;
 }

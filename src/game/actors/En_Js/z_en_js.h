@@ -14,8 +14,8 @@ struct EnJs;
 typedef void (*EnJsActionFunc)(struct EnJs*, PlayState*);
 
 // MM3D's skeleton animations are indices; mm's gMoonChildStandingAnim is the fifth.
-#define ENJS_ANIM_RUNNING ((struct AnimationHeader*)0) // mm's gMoonChildRunningAnim
-#define ENJS_ANIM_STANDING ((struct AnimationHeader*)4)
+#define ENJS_ANIM_RUNNING 0 // mm's gMoonChildRunningAnim
+#define ENJS_ANIM_STANDING 4
 
 #define ENJS_GET_TYPE(thisx) ((thisx)->params & 0xF)
 #define ENJS_GET_EXIT_INDEX(thisx) (((thisx)->params & 0x3F0) >> 4)
@@ -49,7 +49,7 @@ void func_80969898(EnJs* self, PlayState* play); // 0x2ABA5C
 void func_80969B5C(EnJs* self, PlayState* play); // 0x5228F0
 
 // Starts an animation; running is half as fast again and sets the skeleton's byte at +0x89. Inlined; the name is ours.
-static inline void EnJsSkeleton_MorphToLoop(SkelAnime* skeleton, struct AnimationHeader* animation, f32 morphFrames) {
+static inline void EnJsSkeleton_MorphToLoop(SkelAnime* skeleton, s32 animation, f32 morphFrames) {
     Animation_MorphToLoop(skeleton, animation, morphFrames);
     if (animation == ENJS_ANIM_RUNNING) {
         skeleton->unk_3C.playSpeed *= 1.5f;

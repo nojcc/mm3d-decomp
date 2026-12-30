@@ -38,7 +38,7 @@
 #define NA_SE_EV_KID_HORSE_LAND2 0x1000281
 #define NA_SE_EV_KID_HORSE_SANDDUST 0x1000282
 
-#define ENHORSE_ANIM_LINK_CHILD_00BDE0 ((struct AnimationHeader*)21) // mm's object_horse_link_child_Anim_00BDE0
+#define ENHORSE_ANIM_LINK_CHILD_00BDE0 21 // mm's object_horse_link_child_Anim_00BDE0
 
 // The block at 0x679120: EnHorse_Frozen counts the first byte (0x4F4B30), and the cutscene turn rate is 0x215.
 typedef struct EnHorseCsParams {
@@ -135,13 +135,13 @@ typedef struct EnHorse {
 extern "C" {
 #endif
 
-extern EnHorseCsParams sEnHorseCsParams;             // 0x00679120
-extern struct AnimationHeader* sEponaAnimations[];   // 0x006793E4, by ENHORSE_ANIM_*
-extern struct AnimationHeader* sHniAnimations[];     // 0x00679434, by ENHORSE_ANIM_*
-extern struct AnimationHeader** sAnimationHeaders[]; // 0x00679174, by type then ENHORSE_ANIM_*
-extern f32 sPlaybackSpeeds[];                        // 0x00679188, by ENHORSE_ANIM_*
-extern u8 sIdleAnimIndices[];                        // 0x0067914C, ENHORSE_ANIM_* bytes (mm's s32)
-extern s32 gHorsePlayedEponasSong;                   // 0x00688580
+extern EnHorseCsParams sEnHorseCsParams; // 0x00679120
+extern s32 sEponaAnimations[];           // 0x006793E4, by ENHORSE_ANIM_*
+extern s32 sHniAnimations[];             // 0x00679434, by ENHORSE_ANIM_*
+extern s32* sAnimationHeaders[];         // 0x00679174, by type then ENHORSE_ANIM_*
+extern f32 sPlaybackSpeeds[];            // 0x00679188, by ENHORSE_ANIM_*
+extern u8 sIdleAnimIndices[];            // 0x0067914C, ENHORSE_ANIM_* bytes (mm's s32)
+extern s32 gHorsePlayedEponasSong;       // 0x00688580
 
 void FUN_004d7220(PlayState* play, f32 arg1, Vec3f* pos); // 0x4D7220: where mm calls func_800B1598
 void FUN_0051236c(EnHorse* self);                         // 0x51236C: where mm calls EnHorse_StartWalkingInterruptable

@@ -12,30 +12,18 @@ extern "C" {
 #ifdef NON_MATCHING
 // 32 words off: the registers of the actor, of the skeleton and of the table are another way round (0x4CB408).
 static AnimationInfo sAnimationInfo[] = {
-    { (struct AnimationHeader*)14, 1.5f, 0.0f, 0.0f, 0, -4.0f },
-    { (struct AnimationHeader*)17, 1.0f, 0.0f, 0.0f, 0, -4.0f },
-    { (struct AnimationHeader*)12, 1.0f, 0.0f, 0.0f, 2, -4.0f },
-    { (struct AnimationHeader*)6, 1.0f, 0.0f, 0.0f, 2, -4.0f },
-    { (struct AnimationHeader*)16, 1.0f, 0.0f, 0.0f, 2, -1.0f },
-    { (struct AnimationHeader*)9, 1.0f, 0.0f, 0.0f, 0, -4.0f },
-    { (struct AnimationHeader*)10, 1.0f, 0.0f, 0.0f, 2, -1.0f },
-    { (struct AnimationHeader*)1, 1.0f, 0.0f, 0.0f, 2, -4.0f },
-    { (struct AnimationHeader*)11, 0.0f, 0.0f, 0.0f, 2, -4.0f },
-    { (struct AnimationHeader*)2, 1.0f, 0.0f, 0.0f, 0, -4.0f },
-    { (struct AnimationHeader*)8, 1.0f, 0.0f, 0.0f, 2, -2.0f },
-    { (struct AnimationHeader*)3, 1.0f, 0.0f, 0.0f, 0, -4.0f },
-    { (struct AnimationHeader*)0, 1.0f, 0.0f, 0.0f, 2, -4.0f },
-    { (struct AnimationHeader*)4, 1.0f, 0.0f, 0.0f, 2, -1.0f },
-    { (struct AnimationHeader*)7, 1.0f, 0.0f, 0.0f, 0, -4.0f },
-    { (struct AnimationHeader*)15, 1.0f, 0.0f, 0.0f, 0, -4.0f },
-    { (struct AnimationHeader*)13, 1.0f, 0.0f, 0.0f, 2, -4.0f },
-    { (struct AnimationHeader*)6, 1.0f, 4.0f, 0.0f, 2, -4.0f },
-    { (struct AnimationHeader*)6, 1.0f, 9.0f, 0.0f, 2, 0.0f },
+    { 14, 1.5f, 0.0f, 0.0f, 0, -4.0f }, { 17, 1.0f, 0.0f, 0.0f, 0, -4.0f }, { 12, 1.0f, 0.0f, 0.0f, 2, -4.0f },
+    { 6, 1.0f, 0.0f, 0.0f, 2, -4.0f },  { 16, 1.0f, 0.0f, 0.0f, 2, -1.0f }, { 9, 1.0f, 0.0f, 0.0f, 0, -4.0f },
+    { 10, 1.0f, 0.0f, 0.0f, 2, -1.0f }, { 1, 1.0f, 0.0f, 0.0f, 2, -4.0f },  { 11, 0.0f, 0.0f, 0.0f, 2, -4.0f },
+    { 2, 1.0f, 0.0f, 0.0f, 0, -4.0f },  { 8, 1.0f, 0.0f, 0.0f, 2, -2.0f },  { 3, 1.0f, 0.0f, 0.0f, 0, -4.0f },
+    { 0, 1.0f, 0.0f, 0.0f, 2, -4.0f },  { 4, 1.0f, 0.0f, 0.0f, 2, -1.0f },  { 7, 1.0f, 0.0f, 0.0f, 0, -4.0f },
+    { 15, 1.0f, 0.0f, 0.0f, 0, -4.0f }, { 13, 1.0f, 0.0f, 0.0f, 2, -4.0f }, { 6, 1.0f, 4.0f, 0.0f, 2, -4.0f },
+    { 6, 1.0f, 9.0f, 0.0f, 2, 0.0f },
 };
 
 static void EnLiftNuts_ChangeAnim(SkelAnime* skelAnime, AnimationInfo* info, s32 animIndex) {
     Actor_ChangeAnimationByInfo2(skelAnime, info, animIndex);
-    SkelAnime_SetUnk89(skelAnime, info[animIndex].animation == (struct AnimationHeader*)14);
+    SkelAnime_SetUnk89(skelAnime, info[animIndex].animation == 14);
 }
 
 static s32 EnLiftNuts_GetNumDaysWon(void) {

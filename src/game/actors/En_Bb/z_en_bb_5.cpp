@@ -31,7 +31,7 @@ static void EnBb_UpdateStateForFlying(EnBb* self) {
 
 // MM3D's: morphs to animation 3, stops, laughs and goes to a state of its own, FUN_003bb468.
 static void EnBb_SetupFUN_003bb468(EnBb* self) {
-    FUN_00515538(&self->skelAnime, (struct AnimationHeader*)3, -2.0f);
+    FUN_00515538(&self->skelAnime, 3, -2.0f);
     self->maxSpeed = 0.0f;
     self->flyHeightMod = (Math_CosS(self->bobPhase) * 10.0f) + 30.0f;
     Actor_PlaySfx(&self->actor, NA_SE_EN_BUBLE_LAUGH);

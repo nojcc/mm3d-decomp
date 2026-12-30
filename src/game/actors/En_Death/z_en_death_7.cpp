@@ -13,11 +13,10 @@ extern "C" {
 // About 26 words off: the game loads a 1 for unk_89 alone (0x2C7B80).
 static void EnDeath_SetupIntroCutscenePart4(EnDeath* self, PlayState* play) {
     Camera* camera = Play_GetCamera(play, self->camId);
-    f32 invAnimDuration = 1.0f / (FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)7) - 15);
+    f32 invAnimDuration = 1.0f / (FUN_00240c08(&self->skelAnime, 7) - 15);
 
     self->skelAnime.unk_89 = true;
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)7, 1.5f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)7), ANIMMODE_ONCE, 0.0f);
+    FUN_0046bf8c(&self->skelAnime, 7, 1.5f, 0.0f, FUN_00240c08(&self->skelAnime, 7), ANIMMODE_ONCE, 0.0f);
     self->actor.shape.rot.y = self->actor.home.rot.y;
     self->camEyeTarget.x = Math_SinS(self->actor.home.rot.y) * 50.0f + self->actor.world.pos.x;
     self->camEyeTarget.z = Math_CosS(self->actor.home.rot.y) * 50.0f + self->actor.world.pos.z;

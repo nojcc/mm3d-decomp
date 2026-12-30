@@ -5,7 +5,7 @@
  * `this` is `self`. The fly is animation index 2, and unk_18E is 90, mm's 60 scaled by 3/2. */
 #include "game/actors/En_Thiefbird/z_en_thiefbird.h"
 
-#define EN_THIEFBIRD_ANIM_FLY ((struct AnimationHeader*)2)
+#define EN_THIEFBIRD_ANIM_FLY 2
 
 extern "C" {
 

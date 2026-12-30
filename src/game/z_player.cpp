@@ -344,7 +344,7 @@ s32 Player_UpperAction_4(Player* self, PlayState* play) {
         f32 endFrame;
 
         anim = func_80830A58(play, self);
-        endFrame = FUN_00224424(&self->skelAnime, (struct AnimationHeader*)anim);
+        endFrame = FUN_00224424(&self->skelAnime, anim);
         PlayerAnimation_Change(play, &self->skelAnimeUpper, anim, PLAYER_ANIM_NORMAL_SPEED, endFrame, endFrame,
                                ANIMMODE_ONCE, 0.0f);
     }
@@ -454,7 +454,7 @@ void Player_StartMode_D(PlayState* play, Player* self) {
 static inline void Player_CsAnimHelper_PlayOnceSlowMorphAdjustedReset(PlayState* play, Player* self, s32 animIndex) {
     FUN_00371f38(self);
     PlayerAnimation_Change(play, &self->skelAnime, animIndex, PLAYER_ANIM_ADJUSTED_SPEED, 0.0f,
-                           FUN_00224424(&self->skelAnime, (struct AnimationHeader*)animIndex), ANIMMODE_ONCE, -8.0f);
+                           FUN_00224424(&self->skelAnime, animIndex), ANIMMODE_ONCE, -8.0f);
     SkelAnime_SetUnk89(&self->skelAnime, 0);
     self->speedXZ = 0.0f;
     self->actor.speed = 0.0f;

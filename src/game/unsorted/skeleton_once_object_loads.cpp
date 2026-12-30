@@ -35,7 +35,7 @@ void FUN_00510cc4(Actor* thisx, PlayState* play) {
         thisx->draw = (ActorFunc)FUN_004e2980;
         self->zarInfo = Actor_GetObjectZARInfo(thisx, play);
         FUN_004c3b88(self->zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(self->zarInfo, 1, 1), thisx->unk_17C,
-                     (struct AnimationHeader*)-1, (SkelJoint*)self->jointTable, (SkelJoint*)self->morphTable, 10);
+                     -1, (SkelJoint*)self->jointTable, (SkelJoint*)self->morphTable, 10);
         FUN_00512ba4(&self->skelAnime, 1);
     }
 }
@@ -50,7 +50,7 @@ void FUN_00515828(Actor* thisx, PlayState* play) {
         thisx->draw = FUN_005067d8;
         self->zarInfo = Actor_GetObjectZARInfo(thisx, play);
         FUN_004c3b88(self->zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(self->zarInfo, 1, 1), thisx->unk_17C,
-                     (struct AnimationHeader*)-1, (SkelJoint*)self->jointTable, (SkelJoint*)self->morphTable, 10);
+                     -1, (SkelJoint*)self->jointTable, (SkelJoint*)self->morphTable, 10);
         FUN_00512ba4(&self->skelAnime, 3);
     }
 }

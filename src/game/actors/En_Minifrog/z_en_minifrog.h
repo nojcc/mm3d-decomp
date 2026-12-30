@@ -15,8 +15,8 @@ typedef void (*EnMinifrogActionFunc)(struct EnMinifrog*, PlayState*);
 
 // MM3D's animations are indices into the skeleton's list: 0 is mm's gFrogJumpAnim; 1, MM3D's own, plays once
 // while jumpState is 3 (EnMinifrog_SetChoirJumpState).
-#define FROG_ANIM_JUMP ((struct AnimationHeader*)0)
-#define FROG_ANIM_1 ((struct AnimationHeader*)1)
+#define FROG_ANIM_JUMP 0
+#define FROG_ANIM_1 1
 
 typedef enum {
     /* 0x00 */ FROG_YELLOW,

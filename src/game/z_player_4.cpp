@@ -131,7 +131,7 @@ void FUN_002302b4(Player* self, PlayState* play) {
         }
     }
 
-    if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)0xDA) {
+    if (self->skelAnime.unk_3C.animation == 0xDA) {
         FUN_002316ec(self, D_00690B5C);
     } else {
         FUN_002316ec(self, D_00690B6C);
@@ -168,9 +168,8 @@ void FUN_00231adc(Player* self, PlayState* play, f32 morphFrames) {
     if (FUN_0022db94(self)) {
         if (self->currentMask == PLAYER_MASK_GIANT) {
             anim = 0x26;
-        } else if ((self->skelAnime.unk_3C.animation == (struct AnimationHeader*)0x2A7) ||
-                   (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)0x2AA) ||
-                   (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)0x2AD)) {
+        } else if ((self->skelAnime.unk_3C.animation == 0x2A7) || (self->skelAnime.unk_3C.animation == 0x2AA) ||
+                   (self->skelAnime.unk_3C.animation == 0x2AD)) {
             self->av2.actionVar2 = 2;
             return;
         } else {
@@ -261,16 +260,16 @@ s32 FUN_001eab48(PlayState* play, Player* self, f32* arg2, s32 arg3) {
 void FUN_00227a68(Player* self, PlayState* play) {
     self->stateFlags2 |= (PLAYER_STATE2_20 | PLAYER_STATE2_40);
 
-    if (self->skelAnime.unk_3C.animation != (struct AnimationHeader*)218) {
+    if (self->skelAnime.unk_3C.animation != 218) {
         self->unk_11ECD = 60;
     }
 
     if (PlayerAnimation_Update(play, &self->skelAnime)) {
-        if (self->skelAnime.unk_3C.animation == (struct AnimationHeader*)218) {
+        if (self->skelAnime.unk_3C.animation == 218) {
             FUN_002265d0(self, play);
         } else {
             PlayerAnimation_Change(play, &self->skelAnime, 218, PLAYER_ANIM_ADJUSTED_SPEED, 0.0f,
-                                   FUN_00224424(&self->skelAnime, (struct AnimationHeader*)218), ANIMMODE_ONCE, -3.0f);
+                                   FUN_00224424(&self->skelAnime, 218), ANIMMODE_ONCE, -3.0f);
             SkelAnime_SetUnk89(&self->skelAnime, 0);
             self->yaw = self->actor.shape.rot.y;
             self->unk_11ECD = 10;

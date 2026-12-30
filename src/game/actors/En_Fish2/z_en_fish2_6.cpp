@@ -28,8 +28,7 @@ void EnFish2_Init(Actor* thisx, PlayState* play) {
         ActorShape_Init(&self->actor.shape, 0.0f, ActorShadow_DrawCircle, 20.0f);
         ZARInfo* zarInfo = Actor_GetObjectZARInfo(&self->actor, self->play);
         FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
-                     (struct AnimationHeader*)FISH2_SKEL_ANIM_0013AC, self->jointTable, self->morphTable,
-                     OBJECT_FB_LIMB_MAX);
+                     FISH2_SKEL_ANIM_0013AC, self->jointTable, self->morphTable, OBJECT_FB_LIMB_MAX);
         self->skelAnime.unk_3C.playSpeed = 1.5f;
         SkelAnime_SetUnk89(&self->skelAnime, 1);
         self->actor.unk_020[0] |= 8;

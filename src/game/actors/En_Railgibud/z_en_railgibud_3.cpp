@@ -20,8 +20,8 @@ void EnRailgibud_Damage(EnRailgibud* self, PlayState* play) {
             self->actor.hintId = TATL_HINT_ID_REDEAD;
             FUN_001fd148(&self->skelAnime);
             ZARInfo* zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
-            FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
-                         (struct AnimationHeader*)-1, self->jointTable, self->morphTable, GIBDO_LIMB_MAX);
+            FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C, -1,
+                         self->jointTable, self->morphTable, GIBDO_LIMB_MAX);
             self->type = EN_RAILGIBUD_TYPE_REDEAD;
         }
 

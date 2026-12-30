@@ -11,11 +11,10 @@ void FUN_002ea614(EnHorse* self, PlayState* play) {
     EnHorse_IdleAnimSounds(self, play);
     if (SkelAnime_Update(&self->skelAnime)) {
         anim = 13;
-        if (self->skelAnime.unk_3C.animation == (AnimationHeader*)13) {
+        if (self->skelAnime.unk_3C.animation == 13) {
             anim = 26;
         }
-        FUN_0046bf8c(&self->skelAnime, (AnimationHeader*)anim, 1.0f, 0.0f,
-                     FUN_00240c08(&self->skelAnime, (AnimationHeader*)anim), 2, 0.0f);
+        FUN_0046bf8c(&self->skelAnime, anim, 1.0f, 0.0f, FUN_00240c08(&self->skelAnime, anim), 2, 0.0f);
     }
 }
 }

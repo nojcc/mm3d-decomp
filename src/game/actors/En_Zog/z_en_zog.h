@@ -19,7 +19,7 @@ typedef void (*EnZogActionFunc)(struct EnZog*, PlayState*);
 #define ENZOG_ANIM_4 4
 #define ENZOG_ANIM_5 5
 #define ENZOG_ANIM_6 6
-#define ENZOG_ANIM_6_INDEX ((struct AnimationHeader*)26) // mm's sAnimations[ENZOG_ANIM_6], object_zog_Anim_01A06C
+#define ENZOG_ANIM_6_INDEX 26 // mm's sAnimations[ENZOG_ANIM_6], object_zog_Anim_01A06C
 
 typedef struct EnZog {
     /* 0x000 */ Actor actor;

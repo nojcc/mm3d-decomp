@@ -16,11 +16,11 @@ typedef void (*EnRecepgirlActionFunc)(struct EnRecepgirl*, PlayState*);
 #define ENRECEPGIRL_GET_SWITCH_FLAG(thisx) ((thisx)->params)
 
 // MM3D's animations are indices in the skeleton's list; mm's object_bg_Anim_* by index.
-#define ENRECEPGIRL_ANIM_000968 ((struct AnimationHeader*)0)
-#define ENRECEPGIRL_ANIM_001384 ((struct AnimationHeader*)2)
-#define ENRECEPGIRL_ANIM_009890 ((struct AnimationHeader*)3)
-#define ENRECEPGIRL_ANIM_00A280 ((struct AnimationHeader*)5)
-#define ENRECEPGIRL_ANIM_00AD98 ((struct AnimationHeader*)6)
+#define ENRECEPGIRL_ANIM_000968 0
+#define ENRECEPGIRL_ANIM_001384 2
+#define ENRECEPGIRL_ANIM_009890 3
+#define ENRECEPGIRL_ANIM_00A280 5
+#define ENRECEPGIRL_ANIM_00AD98 6
 
 typedef struct EnRecepgirl {
     /* 0x000 */ Actor actor;

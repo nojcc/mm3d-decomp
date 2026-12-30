@@ -11,7 +11,7 @@ void FUN_00513630(Actor* thisx, PlayState* play) {
         thisx->update = FUN_004e2d64;
         thisx->draw = (ActorFunc)FUN_004e29b0;
         thisx->flags |= 1;
-        Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)6, -6.0f);
+        Animation_MorphToLoop(&self->skelAnime, 6, -6.0f);
         self->timer = FUN_001f7488(50, 80);
         self->actionFunc = FUN_003ea8b0;
     }

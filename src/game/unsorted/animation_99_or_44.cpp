@@ -12,7 +12,7 @@ void FUN_00334d28(EnKnight* self, PlayState* play) {
         if (self->unk_10C4 != 0) {
             animation = 44;
         }
-        Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)animation, 0.0f);
+        Animation_MorphToLoop(&self->skelAnime, animation, 0.0f);
         self->actionFunc = FUN_002f77e4;
     }
 }

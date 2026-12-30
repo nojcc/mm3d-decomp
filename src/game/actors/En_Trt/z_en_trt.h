@@ -86,7 +86,7 @@ void EnTrt_SetupItemGiven(EnTrt* self, PlayState* play);             // 0x2ED3A0
 #define TRT_ANIM_WAKE_UP 3    // mm's TrtAnimation
 #define TRT_ANIM_SURPRISED 4
 #define TRT_ANIM_HANDS_ON_COUNTER 5
-#define KOTAKE_ANIM_WAKE_UP ((struct AnimationHeader*)4) // mm's gKotakeWakeUpAnim, an index into the skeleton's
+#define KOTAKE_ANIM_WAKE_UP 4 // mm's gKotakeWakeUpAnim, an index into the skeleton's
 
 // 0x53053C; only EnTrt's functions call it
 void EnTrt_ChangeAnim(SkelAnime* skelAnime, AnimationInfoS* animationInfo, s32 animIndex);

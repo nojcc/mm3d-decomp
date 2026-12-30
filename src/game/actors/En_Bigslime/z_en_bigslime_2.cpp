@@ -19,7 +19,7 @@ static void EnBigslime_GekkoThaw(EnBigslime* self, PlayState* play) {
 }
 
 static void EnBigslime_SetupDamageGekko(EnBigslime* self, s32 isNotFrozen) {
-    FUN_00515538(&self->skelAnime, (struct AnimationHeader*)9, -3.0f);
+    FUN_00515538(&self->skelAnime, 9, -3.0f);
     self->skelAnime.unk_89 = 0;
     self->gekkoCollider.base.acFlags &= ~AC_ON;
     self->damageSpinTimer = 30;

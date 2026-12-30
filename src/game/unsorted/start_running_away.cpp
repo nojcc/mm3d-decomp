@@ -27,7 +27,7 @@ void FUN_002c718c(Unk2C718C* self, PlayState* play) {
         Math_ScaledStepToS(&self->unk_B34, self->unk_B1A, 0x800);
     }
     if (self->unk_B16) {
-        Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)13, -2.0f);
+        Animation_MorphToLoop(&self->skelAnime, 13, -2.0f);
         self->skelAnime.unk_89 = 0;
         self->actor.speed = 8.0f;
         self->unk_B1E = 150;

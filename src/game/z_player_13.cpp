@@ -37,7 +37,7 @@ void FUN_0022ac64(PlayState* play, Player* self, Input* input, f32 speedXZ) {
 // FUN_00226e64's body, for the functions that inline it.
 static inline void PlayOnceMorph(PlayState* play, Player* self, s32 anim, f32 morphFrames) {
     PlayerAnimation_Change(play, &self->skelAnime, anim, PLAYER_ANIM_NORMAL_SPEED, 0.0f,
-                           FUN_00224424(&self->skelAnime, (struct AnimationHeader*)anim), ANIMMODE_ONCE, morphFrames);
+                           FUN_00224424(&self->skelAnime, anim), ANIMMODE_ONCE, morphFrames);
     self->skelAnime.unk_89 = 0;
 }
 
@@ -58,7 +58,7 @@ void FUN_00226e64(PlayState* play, Player* self, s32 anim, f32 morphFrames) {
 // give that, but the game shows no such function.
 void FUN_00231990(PlayState* play, Player* self, s32 anim) {
     PlayerAnimation_Change(play, &self->skelAnime, anim, PLAYER_ANIM_NORMAL_SPEED, 0.0f,
-                           FUN_00224424(&self->skelAnime, (struct AnimationHeader*)anim), ANIMMODE_LOOP, 0.0f);
+                           FUN_00224424(&self->skelAnime, anim), ANIMMODE_LOOP, 0.0f);
     self->skelAnime.unk_89 = 0;
 }
 #endif

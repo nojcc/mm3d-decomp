@@ -28,18 +28,18 @@ typedef struct MajoraWhip {
 
 typedef void (*Boss07ActionFunc)(struct Boss07*, PlayState*);
 
-#define gMajorasWrathIdleAnim ((struct AnimationHeader*)23)
-#define gMajorasIncarnationFallOverLoopAnim ((struct AnimationHeader*)40)
-#define gMajorasMaskFloatingAnim ((struct AnimationHeader*)48)
+#define gMajorasWrathIdleAnim 23
+#define gMajorasIncarnationFallOverLoopAnim 40
+#define gMajorasMaskFloatingAnim 48
 // mm's animations of Boss07_Wrath_SetupAttack, by index.
-#define gMajorasWrathKickAnim ((struct AnimationHeader*)10)
-#define gMajorasWrathShortSingleWhipAttackAnim ((struct AnimationHeader*)15)
-#define gMajorasWrathWhipFlurryAttackAnim ((struct AnimationHeader*)16)
-#define gMajorasWrathDoubleWhipAttackAnim ((struct AnimationHeader*)17)
-#define gMajorasWrathLongSingleWhipAttackAnim ((struct AnimationHeader*)18)
-#define gMajorasWrathTauntAnim ((struct AnimationHeader*)19)
-#define gMajorasWrathThreeAttackComboAnim ((struct AnimationHeader*)20)
-#define gMajorasWrathSpinAttackAnim ((struct AnimationHeader*)22)
+#define gMajorasWrathKickAnim 10
+#define gMajorasWrathShortSingleWhipAttackAnim 15
+#define gMajorasWrathWhipFlurryAttackAnim 16
+#define gMajorasWrathDoubleWhipAttackAnim 17
+#define gMajorasWrathLongSingleWhipAttackAnim 18
+#define gMajorasWrathTauntAnim 19
+#define gMajorasWrathThreeAttackComboAnim 20
+#define gMajorasWrathSpinAttackAnim 22
 // mm's sub-actions of Boss07_Wrath_Attack (z_boss_07.c).
 typedef enum MajorasWrathAttackSubAction {
     /* 0 */ MAJORAS_WRATH_ATTACK_SUB_ACTION_QUICK_WHIP,

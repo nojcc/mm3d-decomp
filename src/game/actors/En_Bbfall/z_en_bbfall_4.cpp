@@ -135,8 +135,7 @@ void EnBbfall_Init(Actor* thisx, PlayState* play) {
     s32 i;
 
     Actor_ProcessInitChain(&self->actor, sInitChain);
-    FUN_004e7848(&self->actor, play, &self->skelAnime, (void*)0, (struct AnimationHeader*)0, self->jointTable,
-                 self->morphTable, 7);
+    FUN_004e7848(&self->actor, play, &self->skelAnime, (void*)0, 0, self->jointTable, self->morphTable, 7);
     CollisionCheck_SetInfo(&self->actor.colChkInfo, &sDamageTable, &sEnBbfallColChkInfoInit);
     Collider_InitAndSetJntSph(play, &self->collider, &self->actor, &sJntSphInit, self->colliderElements);
     ActorShape_Init(&self->actor.shape, 1500.0f, ActorShadow_DrawCircle, 35.0f);

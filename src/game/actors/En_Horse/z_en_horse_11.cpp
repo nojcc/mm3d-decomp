@@ -14,10 +14,10 @@ void FUN_0039c234(Actor* thisx, PlayState* play) {
         thisx->update = FUN_002b5ccc;
         if (self->unk_1EC & 1) {
             if (self->type == 3) {
-                FUN_004e7848(thisx, play, &self->skelAnime, (void*)0, NULL, (SkelJoint*)self->jointTable,
+                FUN_004e7848(thisx, play, &self->skelAnime, (void*)0, 0, (SkelJoint*)self->jointTable,
                              (SkelJoint*)self->morphTable, 26);
             } else {
-                FUN_004e7848(thisx, play, &self->skelAnime, (void*)1, NULL, (SkelJoint*)self->jointTable,
+                FUN_004e7848(thisx, play, &self->skelAnime, (void*)1, 0, (SkelJoint*)self->jointTable,
                              (SkelJoint*)self->morphTable, 26);
             }
         } else {

@@ -92,18 +92,18 @@ typedef struct EnKnight {
 
 // mm's gKnightIgosBreathAttackAnim and gKnightIgosBreathAttackStopAnim, as indices, and the same in the set unk_10C4
 // chooses.
-#define KNIGHT_ANIM_IGOS_BREATH_ATTACK ((struct AnimationHeader*)74)
-#define KNIGHT_ANIM_IGOS_BREATH_ATTACK_STOP ((struct AnimationHeader*)88)
-#define KNIGHT_ANIM_IGOS_BREATH_ATTACK_10C4 ((struct AnimationHeader*)19)
-#define KNIGHT_ANIM_IGOS_BREATH_ATTACK_STOP_10C4 ((struct AnimationHeader*)33)
+#define KNIGHT_ANIM_IGOS_BREATH_ATTACK 74
+#define KNIGHT_ANIM_IGOS_BREATH_ATTACK_STOP 88
+#define KNIGHT_ANIM_IGOS_BREATH_ATTACK_10C4 19
+#define KNIGHT_ANIM_IGOS_BREATH_ATTACK_STOP_10C4 33
 
 // mm's gKnightSlowWalkShieldingAnim, as an index, and the same in the set unk_10C4 chooses.
-#define KNIGHT_ANIM_SLOW_WALK_SHIELDING ((struct AnimationHeader*)64)
-#define KNIGHT_ANIM_SLOW_WALK_SHIELDING_10C4 ((struct AnimationHeader*)9)
+#define KNIGHT_ANIM_SLOW_WALK_SHIELDING 64
+#define KNIGHT_ANIM_SLOW_WALK_SHIELDING_10C4 9
 
 // mm's gKnightIdleAnim, as an index, and the same in the set unk_10C4 chooses.
-#define KNIGHT_ANIM_IDLE ((struct AnimationHeader*)63)
-#define KNIGHT_ANIM_IDLE_10C4 ((struct AnimationHeader*)8)
+#define KNIGHT_ANIM_IDLE 63
+#define KNIGHT_ANIM_IDLE_10C4 8
 
 void EnKnight_Dead(EnKnight* self, PlayState* play);                                // 0x2509C8
 void EnKnight_BreathAttack(EnKnight* self, PlayState* play);                        // 0x37D9E4

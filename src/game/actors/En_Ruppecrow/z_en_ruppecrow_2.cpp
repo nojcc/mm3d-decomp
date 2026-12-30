@@ -93,8 +93,8 @@ void EnRuppecrow_Init(Actor* thisx, PlayState* play2) {
 
     Actor_ProcessInitChain(thisx, sInitChain);
     zarInfo = Actor_GetObjectZARInfo(thisx, play);
-    FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C,
-                 (struct AnimationHeader*)0, self->jointTable, self->morphTable, OBJECT_CROW_LIMB_MAX);
+    FUN_004c3b88(zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(zarInfo, 0, 1), self->actor.unk_17C, 0,
+                 self->jointTable, self->morphTable, OBJECT_CROW_LIMB_MAX);
     ActorShape_Init(&self->actor.shape, 2000.0f, ActorShadow_DrawCircle, 20.0f);
 
     Collider_InitJntSph(play, &self->collider);

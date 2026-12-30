@@ -25,8 +25,7 @@ void EnDeath_BatSwarm(EnDeath* self, PlayState* play) {
 static void EnDeath_SetupIntroCutscenePart3(EnDeath* self) {
     SET_EVENTINF(EVENTINF_INTRO_CS_WATCHED_GOMESS);
     self->skelAnime.unk_89 = false;
-    FUN_0046bf8c(&self->skelAnime, (struct AnimationHeader*)11, 1.0f, 0.0f,
-                 FUN_00240c08(&self->skelAnime, (struct AnimationHeader*)11), ANIMMODE_ONCE, 0.0f);
+    FUN_0046bf8c(&self->skelAnime, 11, 1.0f, 0.0f, FUN_00240c08(&self->skelAnime, 11), ANIMMODE_ONCE, 0.0f);
     self->actor.scale.y = 0.01f;
     self->actor.shape.rot.y += 0x777F;
     Actor_PlaySfx(&self->actor, NA_SE_EN_DEATH_APPEAR);

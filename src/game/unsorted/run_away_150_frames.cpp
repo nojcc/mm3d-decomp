@@ -6,7 +6,7 @@
 extern "C" {
 
 void FUN_0037ca7c(EnBigslime* self) {
-    Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)13, -2.0f);
+    Animation_MorphToLoop(&self->skelAnime, 13, -2.0f);
     SkelAnime_SetUnk89(&self->skelAnime, 0);
     self->actor.speed = 8.0f;
     self->jumpTimer = 150;

@@ -15,11 +15,11 @@ typedef void (*EnKameActionFunc)(struct EnKame*, PlayState*);
 
 // MM3D's animation indices for the Snapper's skeleton, where mm passes the animation itself.
 #define ENKAME_ANIM_DEATH 3
-#define ENKAME_ANIM_RETREAT_INTO_SHELL ((struct AnimationHeader*)5)
-#define ENKAME_ANIM_EMERGE_FROM_SHELL ((struct AnimationHeader*)9)
-#define ENKAME_ANIM_FLIP_UPRIGHT ((struct AnimationHeader*)6) // mm's gSnapperFlipUprightAnim
-#define ENKAME_ANIM_WIGGLE_LEGS ((struct AnimationHeader*)7)  // mm's gSnapperWiggleLegsAnim
-#define ENKAME_ANIM_FAIL_TO_FLIP ((struct AnimationHeader*)8) // mm's gSnapperFailToFlipUprightAnim
+#define ENKAME_ANIM_RETREAT_INTO_SHELL 5
+#define ENKAME_ANIM_EMERGE_FROM_SHELL 9
+#define ENKAME_ANIM_FLIP_UPRIGHT 6 // mm's gSnapperFlipUprightAnim
+#define ENKAME_ANIM_WIGGLE_LEGS 7  // mm's gSnapperWiggleLegsAnim
+#define ENKAME_ANIM_FAIL_TO_FLIP 8 // mm's gSnapperFailToFlipUprightAnim
 
 // EnKame.eyeIndex (mm's, in z_en_kame.c).
 #define EN_KAME_EYE_OPEN 0
@@ -27,8 +27,8 @@ typedef void (*EnKameActionFunc)(struct EnKame*, PlayState*);
 #define EN_KAME_EYE_CLOSED 2
 #define EN_KAME_EYE_HALF_OPENING 3
 #define EN_KAME_EYE_MAX 4
-#define ENKAME_ANIM_WALK ((struct AnimationHeader*)0)  // mm's gSnapperWalkAnim, an index
-#define ENKAME_ANIM_IDLE ((struct AnimationHeader*)12) // mm's gSnapperIdleAnim, an index
+#define ENKAME_ANIM_WALK 0  // mm's gSnapperWalkAnim, an index
+#define ENKAME_ANIM_IDLE 12 // mm's gSnapperIdleAnim, an index
 
 typedef struct EnKame {
     /* 0x000 */ Actor actor;

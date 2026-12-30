@@ -147,7 +147,7 @@ static u16 sTextIds[] = {
     0x1399,
 };
 
-static AnimationHeader* sAnimations[EN_JSO_ANIM_MAX] = {
+static s32 sAnimations[EN_JSO_ANIM_MAX] = {
     OBJECT_JSO_ANIM_APPEAR,       // EN_JSO_ANIM_APPEAR
     OBJECT_JSO_ANIM_IDLE,         // EN_JSO_ANIM_IDLE
     OBJECT_JSO_ANIM_BOUNCE,       // EN_JSO_ANIM_BOUNCE

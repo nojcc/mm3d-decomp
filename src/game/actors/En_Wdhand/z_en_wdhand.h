@@ -11,7 +11,7 @@ extern "C" {
 
 #define EN_WDHAND_NUM_SEGMENTS 3
 
-#define DEXIHAND_ANIM_IDLE ((struct AnimationHeader*)3) // mm's gDexihandIdleAnim, an index
+#define DEXIHAND_ANIM_IDLE 3 // mm's gDexihandIdleAnim, an index
 
 struct EnWdhand;
 

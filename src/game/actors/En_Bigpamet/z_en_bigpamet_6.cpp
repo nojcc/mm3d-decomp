@@ -9,7 +9,7 @@
 extern "C" {
 
 void func_80A284E4(EnBigpamet* self) {
-    FUN_00515538(&self->snapperSkelAnime, (struct AnimationHeader*)5, -3.0f);
+    FUN_00515538(&self->snapperSkelAnime, 5, -3.0f);
     self->actor.speed = 0.0f;
     self->unk_CD8 = 1.0f;
     self->unk_CD4 = 1.0f;

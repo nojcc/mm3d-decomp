@@ -20,7 +20,7 @@ void FUN_0056ec70(EnFirefly* self, PlayState* play) {
         self->timer = 75;
         self->actor.speed = 2.0f;
         self->actionFunc = EnFirefly_DisturbDiveAttack;
-        Animation_MorphToLoop(&self->skelAnime, (struct AnimationHeader*)0, -2.0f);
+        Animation_MorphToLoop(&self->skelAnime, 0, -2.0f);
     }
 }
 }

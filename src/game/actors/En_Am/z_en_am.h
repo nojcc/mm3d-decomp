@@ -53,9 +53,9 @@ typedef struct EnAm {
     /* 0x834 */ ColliderCylinder interactCollider;
 } EnAm;
 
-#define ARMOS_ANIM_HOP ((struct AnimationHeader*)0) // mm's gArmosHopAnim
+#define ARMOS_ANIM_HOP 0 // mm's gArmosHopAnim
 
-#define ARMOS_ANIM_PUSHED_BACK ((struct AnimationHeader*)1) // mm's gArmosPushedBackAnim
+#define ARMOS_ANIM_PUSHED_BACK 1 // mm's gArmosPushedBackAnim
 
 void func_808B0208(EnAm* self, PlayState* play); // 0x2BD6C0
 void func_808AFF9C(EnAm* self);                  // 0x30B324

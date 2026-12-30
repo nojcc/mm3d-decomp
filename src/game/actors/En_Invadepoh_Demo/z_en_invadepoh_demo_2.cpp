@@ -17,8 +17,7 @@ void EnInvadepohDemo_CowTail_WaitForObject(EnInvadepohDemo* self, PlayState* pla
         self->actionFunc = FUN_00592814;
         self->zarInfo = Actor_GetObjectZARInfo(&self->actor, play);
         FUN_004c3b88(self->zarInfo, play, &self->skelAnime, ZARInfo_GetCMBByIndex(self->zarInfo, 1, 1),
-                     self->actor.unk_17C, (struct AnimationHeader*)3, (SkelJoint*)self->jointTable,
-                     (SkelJoint*)self->morphTable, 10);
+                     self->actor.unk_17C, 3, (SkelJoint*)self->jointTable, (SkelJoint*)self->morphTable, 10);
         FUN_00512ba4(&self->skelAnime, 3);
     }
 }

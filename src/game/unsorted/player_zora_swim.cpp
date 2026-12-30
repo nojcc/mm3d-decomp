@@ -7,8 +7,7 @@
 
 extern "C" bool FUN_00200494(Player* player) {
     if ((player->stateFlags3 & PLAYER_STATE3_8000) ||
-        ((player->skelAnime.unk_3C.animation == (AnimationHeader*)0x2CB) &&
-         (player->transformation == PLAYER_FORM_ZORA))) {
+        ((player->skelAnime.unk_3C.animation == 0x2CB) && (player->transformation == PLAYER_FORM_ZORA))) {
         return true;
     }
     return false;

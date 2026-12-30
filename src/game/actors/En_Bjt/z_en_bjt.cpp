@@ -97,11 +97,11 @@ typedef enum {
 } ToiletHandAnimation;
 
 // mm's animations, as MM3D's indices into the object.
-#define TOILET_HAND_WAITING_ANIM ((struct AnimationHeader*)4)
-#define TOILET_HAND_WAGGING_FINGER_ANIM ((struct AnimationHeader*)0)
-#define TOILET_HAND_THUMBS_UP_ANIM ((struct AnimationHeader*)2)
-#define TOILET_HAND_OPEN_HAND_ANIM ((struct AnimationHeader*)3)
-#define TOILET_HAND_FIST_ANIM ((struct AnimationHeader*)1)
+#define TOILET_HAND_WAITING_ANIM 4
+#define TOILET_HAND_WAGGING_FINGER_ANIM 0
+#define TOILET_HAND_THUMBS_UP_ANIM 2
+#define TOILET_HAND_OPEN_HAND_ANIM 3
+#define TOILET_HAND_FIST_ANIM 1
 
 static AnimationInfoS sAnimationInfo[TOILET_HAND_ANIM_MAX] = {
     { TOILET_HAND_WAITING_ANIM, 1.0f, 0, -1, ANIMMODE_LOOP, 0 },         // TOILET_HAND_ANIM_WAITING

@@ -32,12 +32,12 @@ typedef struct EnSyatekiOkuta {
 } EnSyatekiOkuta;                          // size = 0x914
 
 // The skeleton's animations, by index (mm's object_okuta animations).
-#define SG_OCTO_ANIM_SHOOT ((struct AnimationHeader*)0)  // mm's gOctorokShootAnim
-#define SG_OCTO_ANIM_DIE ((struct AnimationHeader*)1)    // mm's gOctorokDieAnim
-#define SG_OCTO_ANIM_HIDE ((struct AnimationHeader*)2)   // mm's gOctorokHideAnim
-#define SG_OCTO_ANIM_FLOAT ((struct AnimationHeader*)3)  // mm's gOctorokFloatAnim
-#define SG_OCTO_ANIM_HIT ((struct AnimationHeader*)4)    // mm's gOctorokHitAnim
-#define SG_OCTO_ANIM_APPEAR ((struct AnimationHeader*)5) // mm's gOctorokAppearAnim
+#define SG_OCTO_ANIM_SHOOT 0  // mm's gOctorokShootAnim
+#define SG_OCTO_ANIM_DIE 1    // mm's gOctorokDieAnim
+#define SG_OCTO_ANIM_HIDE 2   // mm's gOctorokHideAnim
+#define SG_OCTO_ANIM_FLOAT 3  // mm's gOctorokFloatAnim
+#define SG_OCTO_ANIM_HIT 4    // mm's gOctorokHitAnim
+#define SG_OCTO_ANIM_APPEAR 5 // mm's gOctorokAppearAnim
 
 typedef enum ShootingGalleryOctorokType {
     /* 0 */ SG_OCTO_TYPE_NONE,

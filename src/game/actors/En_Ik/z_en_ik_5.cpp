@@ -11,7 +11,7 @@
 extern "C" {
 
 static void EnIk_SetupTakeOutAxe(EnIk* self) {
-    FUN_0050f550(&self->skelAnime, (struct AnimationHeader*)2);
+    FUN_0050f550(&self->skelAnime, 2);
     Actor_PlaySfx(&self->actor, NA_SE_EN_IRONNACK_PULLOUT);
     self->actionFunc = EnIk_TakeOutAxe;
 }

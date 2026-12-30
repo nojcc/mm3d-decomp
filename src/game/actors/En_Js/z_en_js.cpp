@@ -3,7 +3,7 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Js/z_en_js.c.
  * Function bodies unchanged but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's animation
  * indices. func_80969688 and func_809696EC are
- * static: MM3D inlines them into func_8096A1E8.
+ * static: MM3D inlines them into func_8096A1E8, which is NON_MATCHING.
  * func_80969898 changes to the masks screen (EnJs_ChangeToMaskScreen) where mm opens text 0xFF, so cases
  * 0x2210 to 0x2212 fall through into case 0x220E; it tests text 0x2215 with a switch where mm compares it. Its
  * func_809695FC (static: MM3D inlines it) also sets play->unk_C85B, plays ENJS_SFX_ENTER_DUNGEON and fades to
@@ -56,6 +56,7 @@ s32 func_809692A8(s32 arg0) {
     }
 }
 
+#ifdef NON_MATCHING
 static void func_80969688(EnJs* self) {
     if (self->csIdIndex != -1) {
         if (CutsceneManager_GetCurrentCsId() == self->csIdList[self->csIdIndex]) {
@@ -69,11 +70,15 @@ static void func_809696EC(EnJs* self, s16 csIdIndex) {
     func_80969688(self);
     self->csIdIndex = csIdIndex;
 }
+#endif
 
 void func_8096971C(EnJs* self, PlayState* play) {
     FUN_004cfab0(&self->skelAnime);
 }
 
+#ifdef NON_MATCHING
+// 2 words off: the game sets r1 to the animation before it loads s0 with 0.0f (0x2AC0D8), where armcc loads s0 first.
+// The call is in EnJsSkeleton_MorphToLoop.
 void func_8096A1E8(EnJs* self, PlayState* play) {
     if (SkelAnime_Update(&self->skelAnime)) {
         EnJsSkeleton_MorphToLoop(&self->skelAnime, ENJS_ANIM_STANDING, 0.0f);
@@ -89,7 +94,6 @@ void func_8096A1E8(EnJs* self, PlayState* play) {
     }
 }
 
-#ifdef NON_MATCHING
 // 10 words off: MM3D loads csIdIndex into a register of its own for each csIdList[csIdIndex] read; here it reuses the
 // argument register, which moves the address arithmetic.
 void EnJs_Update(Actor* thisx, PlayState* play) {

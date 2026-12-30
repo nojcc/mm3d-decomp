@@ -13,7 +13,7 @@ static void EnDeath_SetupIntroCutscenePart5(EnDeath* self, PlayState* play) {
     Camera* camera = Play_GetCamera(play, self->camId);
 
     SkelAnime_SetUnk89(&self->skelAnime, 0);
-    FUN_0050f550(&self->skelAnime, (struct AnimationHeader*)9);
+    FUN_0050f550(&self->skelAnime, 9);
     self->matAnimStep = 23;
     FUN_0043f6b4(play, NA_BGM_MINI_BOSS);
     self->camEyeTarget.x = Math_SinS(self->actor.home.rot.y) * 230.0f + self->actor.world.pos.x;

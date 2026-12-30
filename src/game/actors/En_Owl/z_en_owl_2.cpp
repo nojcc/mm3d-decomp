@@ -12,7 +12,7 @@
 extern "C" {
 
 static void func_8095AA70(EnOwl* self) {
-    FUN_004b9d20(self, FUN_002d0b9c, FUN_003c1a0c, &self->skelAnimeFlying, (struct AnimationHeader*)3, 0.0f);
+    FUN_004b9d20(self, FUN_002d0b9c, FUN_003c1a0c, &self->skelAnimeFlying, 3, 0.0f);
     self->actor.shape.shadowScale = 36.0f;
     self->eyeTexIndex = 0;
     self->blinkTimer = FUN_001f7488(60, 60);

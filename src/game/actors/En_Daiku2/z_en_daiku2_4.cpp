@@ -7,8 +7,8 @@
 
 extern "C" {
 
-extern AnimationHeader* sEnDaiku2Animations[]; // 0x00672DF4
-extern u8 sEnDaiku2AnimationModes[];           // 0x00672E20
+extern s32 sEnDaiku2Animations[];    // 0x00672DF4
+extern u8 sEnDaiku2AnimationModes[]; // 0x00672E20
 
 void EnDaiku2_ChangeAnim(EnDaiku2* self, s32 animIndex) {
     f32 playSpeed = 1.0f;

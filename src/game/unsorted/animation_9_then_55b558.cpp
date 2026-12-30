@@ -18,7 +18,7 @@ extern "C" {
 
 void FUN_002fe044(Unk2FE044* self) {
     self->actionFunc = FUN_0055b558;
-    FUN_00515538(&self->skelAnime, (AnimationHeader*)9, -5.0f);
+    FUN_00515538(&self->skelAnime, 9, -5.0f);
     self->unk_200 = 0;
 }
 }

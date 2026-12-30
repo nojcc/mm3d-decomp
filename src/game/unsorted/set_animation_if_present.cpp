@@ -3,7 +3,7 @@
  * from the game's code. */
 #include "global.h"
 
-static inline s32 LastFrame(SkelAnime* skelAnime, struct AnimationHeader* animation) {
+static inline s32 LastFrame(SkelAnime* skelAnime, s32 animation) {
     CsabResource* anim = skelAnime->vfunc_18(animation);
 
     if (anim == NULL) {
@@ -14,7 +14,7 @@ static inline s32 LastFrame(SkelAnime* skelAnime, struct AnimationHeader* animat
 
 extern "C" {
 
-void FUN_0022d32c(SkelAnime* skelAnime, struct AnimationHeader* animation) {
+void FUN_0022d32c(SkelAnime* skelAnime, s32 animation) {
     skelAnime->unk_3C.animation = animation;
     if (skelAnime->zarInfo != NULL && skelAnime->vfunc_18(animation) != NULL) {
         f32 endFrame = LastFrame(skelAnime, animation);

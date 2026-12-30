@@ -48,7 +48,7 @@ f32 FUN_0048af28(CollisionContext* colCtx, s32 waterBoxNum, s32 bgId); // 0x48AF
 void* FUN_0060a020(void* heap, u32 key);                               // 0x60A020
 void* FUN_0060a0a8(void* heap, u32 key, u32 size);                     // 0x60A0A8
 f32 FUN_003e2dc8(struct Actor* actor); // 0x3E2DC8: Actor.unk_1EE over unk_1EF, or over 10 when that is 0
-void FUN_0051693c(SkelAnime* skelAnime, struct AnimationHeader** animation, f32 playSpeed); // 0x51693C
+void FUN_0051693c(SkelAnime* skelAnime, s32* animation, f32 playSpeed); // 0x51693C
 // MM3D's: an actor's skeleton (mm's SkelAnime_InitFlex); EnDs2n_Init passes zeros for the rest. Byte-identical to
 // FUN_004e7848 (the skeleton index, then the animation, joint table, morph table and limb count).
 s32 FUN_00222064(struct Actor* actor, struct PlayState* play, SkelAnime* skelAnime, s32 arg3, s32 arg4,
@@ -237,37 +237,35 @@ void func_800B8D98(struct PlayState* play, struct Actor* actor, f32 arg2, s16 ar
 void func_80169FDC(struct PlayState* play); // 0x227CB4, the void-out respawn
 // Where mm calls Animation_Change with an animation that MM3D holds by handle: it reads the animation through the
 // handle and changes to it with ANIMTAPER_NONE.
-void FUN_0048e844(SkelAnime* skelAnime, struct AnimationHeader** animation, f32 playSpeed, f32 startFrame, f32 endFrame,
-                  u8 mode, f32 morphFrames); // 0x48E844
+void FUN_0048e844(SkelAnime* skelAnime, s32* animation, f32 playSpeed, f32 startFrame, f32 endFrame, u8 mode,
+                  f32 morphFrames); // 0x48E844
 // mm's Animation_Change (z_skelanime.cpp).
-void FUN_0046bf8c(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 playSpeed, f32 startFrame, f32 endFrame,
-                  u8 mode, f32 morphFrames); // 0x46BF8C
+void FUN_0046bf8c(SkelAnime* skelAnime, s32 animation, f32 playSpeed, f32 startFrame, f32 endFrame, u8 mode,
+                  f32 morphFrames); // 0x46BF8C
 // Where mm calls Animation_GetLastFrame; MM3D passes the skeleton too.
-s16 FUN_00240c08(SkelAnime* skelAnime, struct AnimationHeader* animation); // 0x240C08
+s16 FUN_00240c08(SkelAnime* skelAnime, s32 animation); // 0x240C08
 // The same body: FUN_00240c08 is one nop that runs into it, and some callers branch here.
-s16 FUN_00240c0c(SkelAnime* skelAnime, struct AnimationHeader* animation); // 0x240C0C
-void Animation_MorphToPlayOnce(SkelAnime* skelAnime, struct AnimationHeader** animation,
-                               f32 morphFrames);                                   // 0x513CCC, by handle
-void Animation_PlayOnce(SkelAnime* skelAnime, struct AnimationHeader** animation); // 0x50AE30, by handle
-void Animation_PlayLoop(SkelAnime* skelAnime, struct AnimationHeader** animation); // 0x50E8A8, by handle
-void Animation_PlayLoopSetSpeed(SkelAnime* skelAnime, struct AnimationHeader** animation,
-                                f32 playSpeed); // 0x516DD4, by handle
-// MM3D's animations are usually indices into the skeleton's animation list passed as the animation: 257 of
-// Animation_MorphToLoop's 297 callers pass a small constant.
-void Animation_MorphToLoop(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 morphFrames); // 0x516A0C
+s16 FUN_00240c0c(SkelAnime* skelAnime, s32 animation); // 0x240C0C
+void Animation_MorphToPlayOnce(SkelAnime* skelAnime, s32* animation,
+                               f32 morphFrames);               // 0x513CCC, by handle
+void Animation_PlayOnce(SkelAnime* skelAnime, s32* animation); // 0x50AE30, by handle
+void Animation_PlayLoop(SkelAnime* skelAnime, s32* animation); // 0x50E8A8, by handle
+void Animation_PlayLoopSetSpeed(SkelAnime* skelAnime, s32* animation,
+                                f32 playSpeed);                                   // 0x516DD4, by handle
+void Animation_MorphToLoop(SkelAnime* skelAnime, s32 animation, f32 morphFrames); // 0x516A0C
 // Animation_MorphToPlayOnce by index, as Animation_MorphToLoop takes it.
 void EffectSsDFire_Spawn(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale, s16 scaleStep,
                          s16 alpha, s16 alphaStep, s16 fadeDelay, s32 life); // 0x4208DC
-void FUN_0050f550(SkelAnime* skelAnime, struct AnimationHeader* animation);  // 0x50F550, Animation_PlayOnce by index
-void FUN_00515538(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 morphFrames); // 0x515538
+void FUN_0050f550(SkelAnime* skelAnime, s32 animation);                      // 0x50F550, Animation_PlayOnce by index
+void FUN_00515538(SkelAnime* skelAnime, s32 animation, f32 morphFrames);     // 0x515538
 // Animation_PlayOnceSetSpeed by index: Animation_Change from frame 0 to the last frame, once, at playSpeed.
-void FUN_00516e28(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 playSpeed); // 0x516E28
+void FUN_00516e28(SkelAnime* skelAnime, s32 animation, f32 playSpeed); // 0x516E28
 // Animation_PlayLoopSetSpeed by index.
-void FUN_0051719c(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 playSpeed); // 0x51719C
+void FUN_0051719c(SkelAnime* skelAnime, s32 animation, f32 playSpeed); // 0x51719C
 // Animation_MorphToLoop by handle: Animation_Change at 1.0f from frame 0, looping.
-void FUN_005153c0(SkelAnime* skelAnime, struct AnimationHeader** animation, f32 morphFrames); // 0x5153C0
-void Animation_ChangeImpl(SkelAnime* skelAnime, struct AnimationHeader* animation, f32 playSpeed, f32 startFrame,
-                          f32 endFrame, u8 mode, f32 morphFrames, s8 taper);     // 0x48E850
+void FUN_005153c0(SkelAnime* skelAnime, s32* animation, f32 morphFrames); // 0x5153C0
+void Animation_ChangeImpl(SkelAnime* skelAnime, s32 animation, f32 playSpeed, f32 startFrame, f32 endFrame, u8 mode,
+                          f32 morphFrames, s8 taper);                            // 0x48E850
 void Actor_WorldToActorCoords(struct Actor* actor, Vec3f* offset, Vec3f* point); // 0x514CFC
 void Actor_UpdateBgCheckInfo(struct PlayState* play, struct Actor* actor, f32 wallCheckHeight, f32 wallCheckRadius,
                              f32 ceilingCheckHeight, u32 updBgCheckInfoFlags); // 0x1E5DB4
@@ -292,7 +290,7 @@ void Actor_ChangeAnimationByInfo2(SkelAnime* skelAnime, struct AnimationInfo* an
 void FUN_00512ba4(SkelAnime* skelAnime, s32 animIndex); // 0x512BA4
 // Returns skelAnime->unk_3C.animation, as one instruction: the linker puts that instruction at every call
 // (EnToto_SoundCheck).
-struct AnimationHeader* FUN_00610858(SkelAnime* skelAnime); // 0x610858
+s32 FUN_00610858(SkelAnime* skelAnime); // 0x610858
 s16 FaceChange_UpdateBlinking(FaceChange* faceChange, s16 blinkIntervalBase, s16 blinkIntervalRandRange,
                               s16 blinkDuration); // 0x213988
 s16 FaceChange_UpdateBlinkingNonHuman(FaceChange* faceChange, s16 blinkIntervalBase, s16 blinkIntervalRandRange,
@@ -447,7 +445,7 @@ static inline void SkelAnime_SetUnk89(SkelAnime* skelAnime, u8 value) {
 // FUN_002e7fa8 (0x2E8074) and func_8099571C (0x432014, 0x43205C, 0x432090).
 static inline void ChangeAnimationByInfoInline(SkelAnime* skelAnime, struct AnimationInfo* info, s32 index) {
     Actor_ChangeAnimationByInfo2(skelAnime, info, index);
-    SkelAnime_SetUnk89(skelAnime, info[0].animation == NULL || info[0].animation == (struct AnimationHeader*)16);
+    SkelAnime_SetUnk89(skelAnime, info[0].animation == 0 || info[0].animation == 16);
 }
 #ifdef __cplusplus
 // mm's PlayerAnimation_Update (z_skelanime.c), which MM3D inlines: the update is a virtual function here.
@@ -780,18 +778,18 @@ void* FUN_0022dd3c(ZARInfo* zarInfo, s32 index); // 0x22DD3C
 void FUN_0022cd1c(MtxF* cmf, MtxF* mf); // 0x22CD1C
 // Constructs the skeleton in place (0x22904C, its vtable and cleared fields) and calls its virtual init (slot 3)
 // with the rest; arg4 is the actor's unk_17C at every call. Returns 0. The game has two byte-identical copies.
-s32 FUN_004c3b88(ZARInfo* zarInfo, struct PlayState* play, SkelAnime* skelAnime, void* cmb, void* arg4,
-                 struct AnimationHeader* animation, SkelJoint* jointTable, SkelJoint* morphTable,
+s32 FUN_004c3b88(ZARInfo* zarInfo, struct PlayState* play, SkelAnime* skelAnime, void* cmb, void* arg4, s32 animation,
+                 SkelJoint* jointTable, SkelJoint* morphTable,
                  s32 limbCount); // 0x4C3B88
-s32 FUN_0046bf14(ZARInfo* zarInfo, struct PlayState* play, SkelAnime* skelAnime, void* cmb, void* arg4,
-                 struct AnimationHeader* animation, SkelJoint* jointTable, SkelJoint* morphTable,
+s32 FUN_0046bf14(ZARInfo* zarInfo, struct PlayState* play, SkelAnime* skelAnime, void* cmb, void* arg4, s32 animation,
+                 SkelJoint* jointTable, SkelJoint* morphTable,
                  s32 limbCount); // 0x46BF14
 // MM3D's SkelAnime_Init by handle, as EnLookNuts_Init calls it: the actor's skeleton and first animation, and its
 // joint and morph tables of limbCount SkelJoints; zeldaret/oot3d's FUN_00353c9c (actor, play, skelAnime, cmbIndex,
 // csabIndex, jointTable, morphTable, limbCount). The archive, ZARInfo_GetCMBByIndex(.., skeleton, 1), then
 // FUN_004c3b88's body with the actor's unk_17C; returns 0. Byte-identical to FUN_00222064.
-s32 FUN_004e7848(struct Actor* actor, struct PlayState* play, SkelAnime* skelAnime, void* skeleton,
-                 struct AnimationHeader* animation, SkelJoint* jointTable, SkelJoint* morphTable,
+s32 FUN_004e7848(struct Actor* actor, struct PlayState* play, SkelAnime* skelAnime, void* skeleton, s32 animation,
+                 SkelJoint* jointTable, SkelJoint* morphTable,
                  s32 limbCount); // 0x4E7848
 // zeldaret/oot3d's name: its EnKz_Init calls it as (&faceAnims, &skelAnime, 0, -1, -1) after the skeleton init, as
 // MM3D's EnLookNuts_Init and NPC Inits do. faceAnims is MM3D's 0x1F0-byte block (three present flags, then three
@@ -842,7 +840,7 @@ void FUN_003b0f04(u8 targetVolume, u8 volumeFadeTimer);                         
 void func_80169F78(struct PlayState* play);                                                           // 0x190940
 void* FUN_00124cc8(void);                                                                             // 0x124CC8
 void FUN_005e6aec(void* arg0, Color_RGBAf* color);                                                    // 0x5E6AEC
-s32 FUN_00224424(SkelAnime* skelAnime, struct AnimationHeader* animation);                            // 0x224424
+s32 FUN_00224424(SkelAnime* skelAnime, s32 animation);                                                // 0x224424
 void FUN_0032d7dc(void);                                                                              // 0x32D7DC
 struct Path* SubS_GetAdditionalPath(struct PlayState* play, u8 pathIndex, s32 limit);                 // 0x54B2D8
 void FUN_0024a378(Vec3f* point, Vec3f* unitVec, Vec3s* rot, Plane* plane);                            // 0x24A378
@@ -2553,7 +2551,7 @@ static inline void Player_AnimSfx_PlayFloorJump(Player* self) {
 // Here the skeleton's virtual change.
 static inline void PlayerAnimation_Change(PlayState* play, SkelAnime* skelAnime, s32 animIndex, f32 playSpeed,
                                           f32 startFrame, f32 endFrame, u8 mode, f32 morphFrames) {
-    skelAnime->vfunc_1C(play, (struct AnimationHeader*)animIndex, mode, playSpeed, startFrame, endFrame, morphFrames);
+    skelAnime->vfunc_1C(play, animIndex, mode, playSpeed, startFrame, endFrame, morphFrames);
 }
 
 static inline f32 Camera_fabsf(f32 f) {
