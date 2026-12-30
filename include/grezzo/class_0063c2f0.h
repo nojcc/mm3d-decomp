@@ -18,6 +18,7 @@ struct Unk63C2F0 : Unk63C814 {
     virtual void vfunc_2C();                   // [11] 0: --vfe removed it
 
     /* 0x170 */ UiWidget* slots[8];
-};
+    /* 0x190 */ char unk_190[0xA4]; // slot 7 (0x5F44B4) writes here; the table at 0x61DD40 gives the class 0x234
+}; // size = 0x234
 
 #endif

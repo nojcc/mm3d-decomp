@@ -16055,3 +16055,35 @@ run,address,name,outcome,words_off,reason
 112,005fed60,FUN_005fed60,match,0,clears a text element; in src/game/grezzo/text_element_from_desc.cpp
 112,005f9ad4,Unk63C5F4::Unk63C5F4,match,0,the constructor of the class at vtable 0x63C5F4; in src/game/grezzo/class_0063c5f4.cpp
 112,005fdab8,FUN_005fdab8,near_miss,55,"retry (FUN_005fed60 was matched): calls FUN_005fed60 for its first lines; the game copies self to a second register twice (0x5FDAE4, 0x5FDB10); in src/game/grezzo/text_element_from_desc.cpp"
+113,006012d4,LayoutFactory::FUN_006012d4,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,006012fc,LayoutFactory::FUN_006012fc,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,00601324,LayoutFactory::FUN_00601324,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,0060134c,LayoutFactory::FUN_0060134c,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,006013a4,LayoutFactory::FUN_006013a4,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,006013bc,LayoutFactory::FUN_006013bc,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,00601404,LayoutFactory::FUN_00601404,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,0060141c,LayoutFactory::FUN_0060141c,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,0060144c,LayoutFactory::FUN_0060144c,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,00601498,LayoutFactory::FUN_00601498,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,006014c8,LayoutFactory::FUN_006014c8,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,006014e0,LayoutFactory::FUN_006014e0,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,006014f8,LayoutFactory::FUN_006014f8,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,00601528,LayoutFactory::FUN_00601528,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,00601540,LayoutFactory::FUN_00601540,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,00601574,LayoutFactory::FUN_00601574,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,0060158c,LayoutFactory::FUN_0060158c,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,006015bc,LayoutFactory::FUN_006015bc,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,00601604,LayoutFactory::FUN_00601604,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,0060161c,LayoutFactory::FUN_0060161c,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,0060164c,LayoutFactory::FUN_0060164c,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,00601664,LayoutFactory::FUN_00601664,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,0060167c,LayoutFactory::FUN_0060167c,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,006016ac,LayoutFactory::FUN_006016ac,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,006016c4,LayoutFactory::FUN_006016c4,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,00601754,LayoutFactory::FUN_00601754,match,0,retry (its class and constructor are C++ now): makes a layout's class in the memory it is given; in src/game/grezzo/layout_factory.cpp
+113,006122a8,LayoutFactory::vfunc_00,match,0,retry (the factory's class is declared): the size of a layout's class; in src/game/grezzo/layout_factory.cpp
+113,00116404,LayoutFactory::LayoutFactory,match,0,retry (the factory's class is declared): the constructor; in src/game/grezzo/layout_factory.cpp
+113,00126480,LayoutFactory::~LayoutFactory,match,0,retry (the factory's class is declared): the destructor; in src/game/grezzo/layout_factory.cpp
+113,00601220,LayoutFactory::vfunc_04,near_miss,9,"retry (the factory's class is declared, its create functions are pointers to members): the class's address and the adjusted this are in other registers (0x601288); in src/game/grezzo/layout_factory.cpp"
+113,006012bc,LayoutFactory::vfunc_08,match,0,deletes a layout; moved to src/game/grezzo/layout_factory.cpp
+113,001350c8,FUN_001350c8,match,0,frees the factory's buffer and clears its fields; moved to src/game/grezzo/layout_factory.cpp

@@ -690,23 +690,64 @@ struct Unk63AA60 {
     /* 0x58 */ s32 unk_58;
 };
 
-// The factory at LayoutManager's +0xAC, which LayoutFactory_Init sets up (LayoutFactory.cpp).
+struct LayoutFactory;
+
 // One of the factory's classes: the layouts it makes, by name.
-typedef struct LayoutClass {
-    /* 0x00 */ char name[0x4C];
+struct LayoutClass {
+    /* 0x00 */ char name[0x40];
+    /* 0x40 */ u32 size;
+    /* 0x44 */ void* (LayoutFactory::*create)(void* memory, void* arg);
     /* 0x4C */ u32 flags; // bit 0: name is a part of the layout's name, not all of it
-} LayoutClass;            // size = 0x50
+}; // size = 0x50
 
 #define LAYOUT_CLASS_COUNT 51
 
-typedef struct LayoutFactory {
-    /* 0x00 */ char unk_0[0x4];
+// The factory at LayoutManager's +0xAC, which LayoutFactory_Init sets up (LayoutFactory.cpp). Its vtable address point
+// is 0x63CB60 (header at 0x63CB58). An index is a layout's place among the project's names. Its classes' create
+// functions are methods: the table at 0x61DD40 holds them as pointers to members, which slot 1 calls (0x60128C to
+// 0x6012B8).
+struct LayoutFactory {
+    LayoutFactory();                                                          // 0x116404
+    virtual u32 vfunc_00(s32 index);                                          // [0] 0x6122A8
+    virtual void* vfunc_04(void* memory, u32 capacity, s32 index, void* arg); // [1] 0x601220
+    virtual void vfunc_08(UiLayout* layout);                                  // [2] 0x6012BC
+    virtual ~LayoutFactory();                                                 // [3] 0x126480
+
+    // 26 of the table's 45 create functions, with the layouts that name them (without Joker.Main.).
+    void* FUN_006012d4(void* memory, void* arg); // 0x6012D4: EdgeText
+    void* FUN_006012fc(void* memory, void* arg); // 0x6012FC: Joker.Throbber
+    void* FUN_00601324(void* memory, void* arg); // 0x601324: Play.HintMovie.HintUpdateIcon
+    void* FUN_0060134c(void* memory, void* arg); // 0x60134C: Telop
+    void* FUN_006013a4(void* memory, void* arg); // 0x6013A4: Button
+    void* FUN_006013bc(void* memory, void* arg); // 0x6013BC: Play.SubMenu.MenuMapDungeon
+    void* FUN_00601404(void* memory, void* arg); // 0x601404: ItemIcon
+    // 0x60141C: FileSelect.FileSelect, Play.SubMenu.Menu{Item,Mask,Photo}Presen
+    void* FUN_0060141c(void* memory, void* arg);
+    void* FUN_0060144c(void* memory, void* arg); // 0x60144C: Pictogram
+    void* FUN_00601498(void* memory, void* arg); // 0x601498: Play.HintMovie.CursorHintMenu
+    void* FUN_006014c8(void* memory, void* arg); // 0x6014C8: Play.NumAll, NumAll
+    void* FUN_006014e0(void* memory, void* arg); // 0x6014E0: Play.SubMenu.QuestPlate
+    void* FUN_006014f8(void* memory, void* arg); // 0x6014F8: Play.SubMenu.LapTimeSong
+    void* FUN_00601528(void* memory, void* arg); // 0x601528: Play.SubMenu.TextNew
+    void* FUN_00601540(void* memory, void* arg); // 0x601540: OcarinaNote
+    void* FUN_00601574(void* memory, void* arg); // 0x601574: Play.Perfect.Perfect
+    void* FUN_0060158c(void* memory, void* arg); // 0x60158C: Play.SubMenu.MenuSchedule
+    void* FUN_006015bc(void* memory, void* arg); // 0x6015BC: Play.SubMenu.ChrIconButton
+    void* FUN_00601604(void* memory, void* arg); // 0x601604: Play.SubMenu.MenuQuestlist
+    void* FUN_0060161c(void* memory, void* arg); // 0x60161C: Play.SubMenu.ScrollBar
+    void* FUN_0060164c(void* memory, void* arg); // 0x60164C: Play.ChatAlert
+    void* FUN_00601664(void* memory, void* arg); // 0x601664: Play.Countdown.countdown
+    void* FUN_0060167c(void* memory, void* arg); // 0x60167C: SubMenuTitle
+    void* FUN_006016ac(void* memory, void* arg); // 0x6016AC: Play.HintMovie.MenuHintMovieHint
+    void* FUN_006016c4(void* memory, void* arg); // 0x6016C4: Play.SubMenu.ScheCharUp.ScheBaseUp
+    void* FUN_00601754(void* memory, void* arg); // 0x601754: Play.SubMenu.UpWorldMapBillBoardData
+
     /* 0x04 */ const LayoutClass* unk_4;
     /* 0x08 */ u32 unk_8;
     /* 0x0C */ s32* unk_C; // each layout's class, a buffer of unk_14, a heap
     /* 0x10 */ s32 unk_10;
     /* 0x14 */ void* unk_14;
-} LayoutFactory;
+}; // size = 0x18
 
 // LayoutManager's +0xA4: FUN_001453FC keeps the heap at +4.
 struct Unk1453FC {
