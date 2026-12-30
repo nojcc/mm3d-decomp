@@ -2,8 +2,9 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_An/z_en_an.c.
  * EnAn_UpdateFace. `this` is `self`. MM3D's differences:
- * - an eleventh face, 10, holds the eyes closed, once they close, through the hug's animations (0x52094C to 0x5209AC),
- *   and sMouthIndices has an entry for it; the table is const, as it is in .constdata (0x623FDC);
+ * - an eleventh face, 10, holds the eyes closed, once they close, during ENAN_ANIM_HUG_LOOP and during ENAN_ANIM_HUG
+ *   at frame 10 or earlier or 11 or later (0x52094C to 0x5209AC), and sMouthIndices has an entry for it; the table is
+ *   const, as it is in .constdata (0x623FDC);
  * - the eyes start again from ENAN_EYES_COMFORT on (0x5209E8, mm: past ENAN_EYES_HALF2);
  * - they then stay open for 45 to 89 frames with every face: MM3D calls FUN_001f7488(30, 30), which is mm's
  *   Rand_S16Offset with base and range scaled by 3/2 (0x5209F4 to 0x5209FC), where mm calls Rand_S16Offset(30, 30) for

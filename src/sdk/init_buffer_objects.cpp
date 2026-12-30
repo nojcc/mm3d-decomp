@@ -1,6 +1,7 @@
 /* RVCT 4.1 b1049 matched TU. */
-/* FUN_001282c8 (0x1282C8): sets up the graphics library's buffer objects in state; -1 when what they share can't be
- * allocated. Written from the game's code. */
+/* FUN_001282c8 (0x1282C8): sets up the graphics library's buffer objects in state; -1, with state freed, when what they
+ * share can't be allocated. The result is kept in a variable, as the setup before it keeps its own (0x128114: 0x128118,
+ * 0x1281B0, 0x1281D0). Written from the game's code. */
 #include "global.h"
 #include "unk_6a3dd0.h"
 #include "z3Dgfx.h"

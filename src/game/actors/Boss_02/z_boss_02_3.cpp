@@ -3,10 +3,10 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Boss_02/z_boss_02.c.
  * FUN_0026ea9c (0x26EA9C) turns the camera to one of the two Twinmolds: the lines of mm's func_809DEAC4 for its states
  * 101 to 103 that are about subCamAt. `this` is `self`, and `twinmold` is mm's sp68, chosen by unk_244 (mm's
- * unk_0194). MM3D has them in a function of their own, called from that function's counterpart (0x264D44), and keeps
- * mm's sRedTwinmold, sBlueTwinmold and sGiantModeScaleFactor in PlayState. CopyVec3f copies each of the two vectors
- * where the game's bytes copy it through core registers (0x26EAF0 to 0x26EB0C, 0x26EBA8 to 0x26EBBC; CONTRIBUTING
- * section 6). No assert string names the file. */
+ * unk_0194). MM3D has them in a function of their own, which that function's counterpart (0x263244) calls at 0x264D44,
+ * and keeps mm's sRedTwinmold, sBlueTwinmold and sGiantModeScaleFactor in PlayState. CopyVec3f copies each of the two
+ * vectors where the game's bytes copy it through core registers (0x26EAF0 to 0x26EB0C, 0x26EBA8 to 0x26EBBC;
+ * CONTRIBUTING section 6). No assert string names the file. */
 #include "game/actors/Boss_02/z_boss_02.h"
 #include "copy_vec3f.h"
 

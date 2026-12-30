@@ -2,7 +2,8 @@
 /* FUN_005c7310 (0x5C7310): finds the part of a UTF-16 path that is in front of path (0x61C828 and 0x61C8B4 call it),
  * walking back from it to root, where the text starts, and leaving out each "." and each ".." with the part before it;
  * one part more if path is itself "..". out is empty when no part is left, and the result is 0xE0E046C9 when there are
- * more ".." than parts. No assert string names its class. Written from the game's code. */
+ * more ".." than parts. The test for p == root after the walk sets nothing new, but the game makes it (0x5C73E4,
+ * 0x5C73E8). No assert string names its class. Written from the game's code. */
 #include "sdk/result.h"
 
 // A UTF-16 string by its length and its first character.

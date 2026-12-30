@@ -3,11 +3,12 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Rail_Skb/z_en_rail_skb.c.
  * EnRailSkb_PostLimbDraw. `this` is `self`. MM3D's: it gets the limb's matrix, which Collider_UpdateSpheres takes too
  * (0x2BD194); D_80B734D0 is built on the stack (0x2BD170 to 0x2BD178), where mm's is static; the ribcage's focus point,
- * which mm sets in EnRailSkb_OverrideLimbDraw, is set here, first (0x2BD198); the parts are made by FUN_004a27b4, which
- * also takes the limb, the matrix, 0 and unk_FFC (0x2BD21C to 0x2BD238, 0x2BD2DC to 0x2BD2F8); and Matrix_MultZero
- * copies the body part's position through core registers (0x2BD338 to 0x2BD358). MM3D's limbs have other numbers: 17 is
- * the ribcage, 18 the head and 20 the jaw, and the damage effect's are 1, 3, 4, 5, 7, 8, 9, 26, 27, 28, 22, 23 and 24.
- */
+ * which mm sets in EnRailSkb_OverrideLimbDraw, is set here, as the first arm of the chain that makes the parts, so the
+ * ribcage makes none (0x2BD198 to 0x2BD1DC); the parts are made by FUN_004a27b4, which also takes the limb, the matrix,
+ * 0 and unk_FFC (0x2BD21C to 0x2BD238, 0x2BD2DC to 0x2BD2F8); FUN_00224540 is Matrix_MultVec3f on the limb's matrix;
+ * and Matrix_MultZero, with CopyF32, copies the body part's position through core registers (0x2BD338 to 0x2BD358).
+ * MM3D's limbs have other numbers: 17 is the ribcage, 18 the head and 20 the jaw, and the damage effect's are 1, 3, 4,
+ * 5, 7, 8, 9, 26, 27, 28, 22, 23 and 24. */
 #include "game/actors/En_Rail_Skb/z_en_rail_skb.h"
 
 extern "C" {

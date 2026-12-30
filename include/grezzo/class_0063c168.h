@@ -79,7 +79,7 @@ UiWidget* FUN_005f0238(Unk63C168* self, f32 x, f32 y); // 0x5F0238: the widget t
 void FUN_005f03c4(Unk63C168* self, s32 index);
 void FUN_005f0b38(Unk63C168* self, s32 index);    // 0x5F0B38: the same for the player's icon, for an index under 5
 void FUN_005f1748(Unk63C168* self, u16 value);    // 0x5F1748
-s32 FUN_005f1378(Unk63C168* self);                // 0x5F1378: plays outAnims
+void FUN_005f1378(Unk63C168* self);               // 0x5F1378: plays outAnims
 void FUN_005f1648(Unk63C168* self, s32 frame);    // 0x5F1648
 void FUN_005f21b4(Unk63C168* self, s32 animate);  // 0x5F21B4: the expansion button in place of the reduction one
 void FUN_005f2320(Unk63C168* self, s32 animate);  // 0x5F2320: the other way round

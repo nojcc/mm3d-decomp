@@ -8,7 +8,7 @@
  * The footsteps' frames are tested at 2/3 speed too (0x3595E0, 0x3595FC).
  * func_80B51EA4 has func_80B50E14, EnGk_HasReachedPoint and func_80B50954 inlined; the removed Lib_SegmentedToVirtual
  * calls are 0x2DED50 and 0x2DEDF0, its footsteps' frames are tested at 2/3 speed (0x2DEF80, 0x2DEF9C), and FUN_001e4d68
- * is Math_FAtan2F. */
+ * is Math_FAtan2F. Its store of wallYaw in sp38.y, never read, is mm's (z_en_gk.c:866 to 867); the game drops it. */
 #include "game/actors/En_Gk/z_en_gk.h"
 
 extern "C" {

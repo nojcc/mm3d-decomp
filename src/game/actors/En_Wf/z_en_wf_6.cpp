@@ -4,8 +4,9 @@
  * The wolfos around an ice block, with func_80990E4C, func_80990EAC, func_809910F0, func_80993148 and func_80993350
  * inlined. `this` is `self`. func_80990ED4 is called out of line (0x2FD444, 0x2C37E0), so these are in a file without
  * it, where armcc cannot inline it. The shared helpers are static inline in z_en_wf.h. MM3D's:
- * - SkelAnime_Update is FUN_004cfab0 (0x2FD3DC, 0x2C3778, 0x27B154) and Animation_Change is FUN_0046bf8c (0x27B310);
- *   the animations are numbers.
+ * - SkelAnime_Update is FUN_004cfab0 (0x2FD3DC, 0x2C3778, 0x27B154), func_80990E4C's Animation_OnFrame is FUN_004cfac0
+ *   with the rate 2.0f / 3 (0x2FD3EC, 0x2C3788, 0x27B164) and Animation_Change is FUN_0046bf8c (0x27B310); the
+ *   animations are numbers.
  * - func_80993194 and func_809933A0 have unk_2A4 first in the products with the sine and cosine (0x2FD4EC, 0x2FD510,
  *   0x2C3840, 0x2C3868). Their locals are declared in the branch that uses them, as mm's func_80993018 has them: the
  *   last call is a tail call (0x2FD578, 0x2C38B4), so the yaw whose address is taken is out of scope by then.

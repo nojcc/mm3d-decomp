@@ -6,8 +6,9 @@
  * 2/3 (0x270A08); bobPhase advances by 0x56F, mm's 0x826 (0x270950); flameScaleX steps to 0.8, mm's 1.0 (0x27096C); and
  * FUN_00503b04 is where mm calls Actor_WorldDistXZToPoint (0x270B28).
  * EnBb_SetupFUN_003bb468 is static and inlined in EnBb_FlyIdle, where mm calls EnBb_SetupAttack. It plays animation 3
- * once with a morph (0x55E660), sets maxSpeed to 0 (0x55E664), plays the laugh (0x55E68C) and goes to FUN_003bb468
- * (0x55E694), which does the rest of mm's EnBb_SetupAttack when the animation is over (0x3BB490 to 0x3BB510). */
+ * once with a morph (0x55E660), sets maxSpeed to 0 (0x55E664) and flyHeightMod as mm's does (0x55E688), plays the laugh
+ * (0x55E68C) and goes to FUN_003bb468 (0x55E694), which does the rest of mm's EnBb_SetupAttack when the animation is
+ * over (0x3BB490 to 0x3BB510). */
 #include "game/actors/En_Bb/z_en_bb.h"
 
 extern "C" {

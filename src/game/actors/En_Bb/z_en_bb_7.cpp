@@ -1,6 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_003bb468 (0x3BB468), MM3D only: the state that EnBb_FlyIdle goes to (0x55E694). When the animation is over it
- * does the rest of mm's EnBb_SetupAttack, and every frame it faces the player and flies as mm's EnBb_Attack does.
+ * does the rest of mm's EnBb_SetupAttack, and every frame it faces the player, plays the wing sound and
+ * flies as mm's EnBb_Attack does, the sound ahead of the flight (0x3BB52C to 0x3BB560) and without mm's other sounds,
+ * its timer or its way back to EnBb_FlyIdle.
  * From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/overlays/actors/ovl_En_Bb/z_en_bb.c: EnBb_SetupAttack, EnBb_Attack and EnBb_UpdateStateForFlying. `this` is
  * `self`. EnBb_SetupAttack is static: MM3D inlines it. The part of mm's that MM3D runs before this state is

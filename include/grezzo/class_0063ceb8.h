@@ -52,11 +52,16 @@ struct Unk63CEB8 : Unk63CC14Obj {
     virtual void vfunc_18(); // [6] 0x61241C
 
     /* 0x0C */ u8 unk_0C;
+    /* 0x0D */ bool unk_0D;   // the four corners have one color
+    /* 0x0E */ bool unk_0E;   // and each of its channels is 1.0 or more
     /* 0x10 */ void* texture; // PICTURE_TEXTURE
-};
+    /* 0x14 */ Unk63CEB8Picture picture;
+}; // size = 0x7C
 
 extern "C" {
 void FUN_006036b0(Unk63CEB8* self, const Unk63CEB8Picture* picture, Unk6036B0Source* source, s32 arg3); // 0x6036B0
+// 0x60379C: works out unk_0D and unk_0E from the picture's colors
+void FUN_0060379c(Unk63CEB8* self);
 // Set it up from its data, by type.
 void FUN_006034d0(Unk63CEB8* self, const void* data, s32 arg2);                                    // 0x6034D0: 4
 void FUN_0060360c(Unk63CEB8* self, const void* data, s32 arg2);                                    // 0x60360C: 5

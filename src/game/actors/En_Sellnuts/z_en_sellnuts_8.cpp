@@ -4,7 +4,8 @@
  * func_80ADC118 (FUN_002ba83c) is NON_MATCHING: see the comment on it. `this` is `self`.
  * func_80ADC034, which it sets. MM3D's: unk_364 is added at 2/3 (0x2ECFC0 to 0x2ECFF4) and unk_360 grows by 2/3 of mm's
  * 0.1 (0x2ED024), the speed is set before unk_360 in the first arm too (0x2ED014), and the height is compared with the
- * start's and not the other way round (0x2ED040). */
+ * start's and not the other way round (0x2ED040), and the animation change goes through FUN_00315444, inlined, with the
+ * table the Business Scrubs share (0x682DB0; 0x2ED05C to 0x2ED088). The file uses CopyF32. */
 #include "game/actors/En_Sellnuts/z_en_sellnuts.h"
 
 extern "C" {
@@ -29,6 +30,10 @@ void func_80ADC034(EnSellnuts* self, PlayState* play) {
 }
 
 #ifdef NON_MATCHING
+// Not matched: play and the 0 are in each other's registers (0x2BA84C, 0x2BA880), and the game forms self + 0xC00
+// before DECR's test (0x2BA8E8). MM3D's: FUN_0022dc60 tests the end of the animation at a step of 2/3 (0x2BA874), the
+// dust comes every 6 frames (0x2BA90C; mm's 4) from FUN_0049a2e8, the height is compared with the start's (0x2BA9A0),
+// and the animation change is FUN_00315444, inlined (0x2BA9CC).
 void FUN_002ba83c(EnSellnuts* self, PlayState* play) {
     Vec3f sp34;
     s16 endFrame = FUN_00240c08(&self->skelAnime, sEnAkindonutsAnimationInfo[self->animIndex].animation);

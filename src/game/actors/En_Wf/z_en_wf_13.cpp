@@ -5,7 +5,8 @@
  * func_8099223C inlined) and EnWf_Draw. `this` is `self`. FUN_003796bc, mm's func_80990F50, is NON_MATCHING.
  * FUN_0030b5d0 is mm's func_80991200 and FUN_002ff744 its func_80991C04. MM3D's:
  * - func_80990FC8 (inlined into FUN_003796bc) sets unk_2A0 to 8 (0x37972C; mm's 5).
- * - SkelAnime_Update is FUN_004cfab0 (0x26FC58, 0x56B86C, 0x277AE8) and the animations are numbers.
+ * - SkelAnime_Update is FUN_004cfab0 (0x26FC58, 0x56B86C, 0x277AE8), Animation_Change is FUN_0046bf8c (0x277B98),
+ *   Animation_MorphToPlayOnce is FUN_00515538 (0x277CB4) and the animations are numbers.
  * - func_80991040 grows by 0.125f and 8.75f a frame (0x26FC10, 0x26FC1C; mm's 0.2f and 14.0f), and the last scale is
  *   copied through a core register (0x26FC68), hence CopyF32.
  * - func_80991280 adds unk_29E to the rotation before it subtracts them (0x56B88C).

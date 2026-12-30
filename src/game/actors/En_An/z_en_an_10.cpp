@@ -2,8 +2,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_An/z_en_an.c.
  * EnAn_HandleSch_80B572D4, with func_80B55F8C and EnAn_IsFacingAndNearPlayer inlined. `this` is `self`.
- * FUN_004cfac0 is Animation_OnFrame with the play speed, and FUN_001f7488 is Rand_S16Offset scaled for 30 frames a
- * second (0x520724). */
+ * FUN_004cfac0 is Animation_OnFrame with a factor on the play speed, 2/3 (0x520834 to 0x520840), and FUN_001f7488 is
+ * Rand_S16Offset scaled for 30 frames a second (0x520724). */
 #include "game/actors/En_An/z_en_an.h"
 
 extern "C" {
