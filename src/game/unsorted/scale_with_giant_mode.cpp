@@ -1,7 +1,7 @@
 /* armcc 5.04 b82. FUN_004e15a8 is NON_MATCHING: see the comment on it. */
 /* FUN_004e15a8 (0x4E15A8): scales the actor and its cylinder with the giant's mode and runs its action. Written from
  * the game's code. */
-#include "global.h"
+#include "game/actors/Boss_02/z_boss_02.h"
 
 struct Unk4E15A8;
 typedef void (*Unk4E15A8Func)(Unk4E15A8* self, PlayState* play);
@@ -21,7 +21,7 @@ extern "C" {
 // (CONTRIBUTING section 6).
 void FUN_004e15a8(Actor* thisx, PlayState* play) {
     Unk4E15A8* self = (Unk4E15A8*)thisx;
-    if (play->unk_F0E4->unk_6798 != 0 || FUN_0023d63c(play)) {
+    if (play->sTwinmoldBattleHandler->giantsMaskCsState != 0 || FUN_0023d63c(play)) {
         if (self->unk_25C == 0) {
             return;
         }

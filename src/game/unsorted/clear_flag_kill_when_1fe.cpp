@@ -1,19 +1,13 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_004ae7b0 (0x4AE7B0): clears bit 0 of the actor's flags and kills it when the halfword at +0x1FE is 0. Written
- * from the game's code. */
-#include "global.h"
-
-typedef struct Unk4AE7B0 {
-    /* 0x0 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0x6];
-    /* 0x1FE */ u16 unk_1FE;
-} Unk4AE7B0;
+/* FUN_004ae7b0 (0x4AE7B0): clears bit 0 of Twinmold's flags and kills it when its first timer is 0. Written from the
+ * game's code. */
+#include "game/actors/Boss_02/z_boss_02.h"
 
 extern "C" {
 
-void FUN_004ae7b0(Unk4AE7B0* self) {
+void FUN_004ae7b0(Boss02* self) {
     self->actor.flags &= ~1;
-    if (self->unk_1FE == 0) {
+    if (self->unk_1FE[0] == 0) {
         Actor_Kill(&self->actor);
     }
 }

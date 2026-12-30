@@ -61,7 +61,9 @@ typedef struct Boss07 {
     /* 0x0202 */ u8 subAction; // mm's; FUN_003794b0 draws it at random
     /* 0x0203 */ char unk_0203[0x1];
     /* 0x0204 */ s16 timers[3];
-    /* 0x020A */ char unk_020A[0xE];
+    /* 0x020A */ char unk_020A[0x6];
+    /* 0x0210 */ s16 damagedTimer; // mm's
+    /* 0x0212 */ char unk_0212[0x6];
     /* 0x0218 */ Vec3f targetPos;
     /* 0x0224 */ f32 speedToTarget;
     /* 0x0228 */ u8 canEvade;
@@ -87,6 +89,13 @@ typedef struct Boss07 {
     /* 0x9AC4 */ u32 cutsceneTimer; // mm's: also counts animation loops
 } Boss07;                           // size = 0x9AC8 (at least)
 
+// The Majora code's static variables, as far as the C reads them.
+typedef struct Boss07Statics {
+    /* 0x00 */ char unk_00[0x48];
+    /* 0x48 */ Boss07* majorasWrath; // mm's sMajorasWrath
+} Boss07Statics;
+
+extern Boss07Statics D_0066009C;
 extern Vec3f D_00774F0C;                               // mm's sMajoraSfxPos, by the call that takes it (0x54BB50)
 void FUN_00334b18(Boss07* self, PlayState* play);      // 0x334B18, mm's Boss07_Incarnation_SetupRun
 void FUN_0054bae0(Boss07* self, PlayState* play);      // 0x54BAE0, mm's Boss07_Incarnation_SquattingDance
@@ -103,6 +112,9 @@ void Boss07_Mask_SetupIdle(Boss07* self, PlayState* play);              // 0x3E8
 void FUN_002c5c54(Boss07* self, PlayState* play);                       // 0x2C5C54, mm's Boss07_Mask_Idle
 void FUN_0037e0f8(Boss07* self, PlayState* play);                       // 0x37E0F8, mm's Boss07_Mask_Damaged
 void Boss07_Mask_SetupDamaged(Boss07* self, PlayState* play, u8 damage, Actor* hitActor); // 0x46CBCC
+
+void Boss07_Top_SetupMove(Boss07* self, PlayState* play); // 0x4144B8
+void FUN_002ff938(Boss07* self, PlayState* play);         // 0x2FF938, the action mm's Boss07_Top_SetupMove sets
 
 static inline void Boss07_SmoothStop(Boss07* self, f32 maxStep) {
     Math_ApproachZeroF(&self->actor.speed, 1.0f, maxStep);

@@ -1555,9 +1555,9 @@ struct Unk345FEC;
 void FUN_00345f2c(struct Unk345FEC* self, struct PlayState* play);
 void FUN_00411fbc(struct Unk345FEC* self, struct PlayState* play);
 void FUN_0027a3c0(struct EnPoSisters* self, struct PlayState* play); // 0x27A3C0: mm's EnPoSisters_DamageFlinch
-struct Unk443E5C;
-void FUN_003e8a74(struct Unk443E5C* self, struct PlayState* play);
-void FUN_0046cd90(struct Unk443E5C* self, struct PlayState* play);
+struct Boss02;
+void FUN_003e8a74(struct Boss02* self, struct PlayState* play);
+void FUN_0046cd90(struct Boss02* self, struct PlayState* play);
 struct EnInvadepoh;
 void FUN_00491bf8(struct EnInvadepoh* self);
 void FUN_003bf7ac(struct EnInvadepoh* self, struct PlayState* play);

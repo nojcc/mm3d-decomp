@@ -3,12 +3,11 @@
  * (0x443EE8): changes the actor's action once the animation ends. FUN_004e7aec (0x4E7AEC): once the animation ends,
  * stops the actor for 180 frames with animation 8. FUN_004eeb08 (0x4EEB08): once the animation ends, plays animation
  * 5. Written from the game's code. */
-#include "global.h"
-#include "unk_443e5c.h"
+#include "game/actors/Boss_02/z_boss_02.h"
 
 extern "C" {
 
-void FUN_00443e5c(Unk443E5C* self, PlayState* play) {
+void FUN_00443e5c(Boss02* self, PlayState* play) {
     Player* player = GET_PLAYER(play);
     f32 dx = player->actor.world.pos.x - self->actor.world.pos.x;
     f32 dz = player->actor.world.pos.z - self->actor.world.pos.z;
@@ -21,7 +20,7 @@ void FUN_00443e5c(Unk443E5C* self, PlayState* play) {
     }
 }
 
-void FUN_00443ee8(Unk443E5C* self) {
+void FUN_00443ee8(Boss02* self) {
     SkelAnime* skelAnime = &self->skelAnime;
     SkelAnimeUnk3C* state = &self->skelAnime.unk_3C;
     if (FUN_004cfac0(skelAnime, state->endFrame, 1.0f / 1.5f)) {
@@ -29,18 +28,18 @@ void FUN_00443ee8(Unk443E5C* self) {
     }
 }
 
-void FUN_004e7aec(Unk443E5C* self) {
+void FUN_004e7aec(Boss02* self) {
     SkelAnime* skelAnime = &self->skelAnime;
     SkelAnimeUnk3C* state = &self->skelAnime.unk_3C;
     if (FUN_004cfac0(skelAnime, state->endFrame, 1.0f / 1.5f)) {
-        self->timer = 180;
+        self->unk_1FE[0] = 180;
         self->actor.speed = 0.0f;
         Animation_MorphToLoop(skelAnime, (struct AnimationHeader*)8, 0.0f);
         self->actionFunc = FUN_0046cd90;
     }
 }
 
-void FUN_004eeb08(Unk443E5C* self) {
+void FUN_004eeb08(Boss02* self) {
     SkelAnime* skelAnime = &self->skelAnime;
     SkelAnimeUnk3C* state = &self->skelAnime.unk_3C;
     if (FUN_004cfac0(skelAnime, state->endFrame, 1.0f / 1.5f)) {

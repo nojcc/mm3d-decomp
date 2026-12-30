@@ -1,6 +1,6 @@
 // Anju. From zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
-// src/overlays/actors/ovl_En_An/z_en_an.h and z_en_an.c (the animation enum), as far as the functions in this
-// directory read it.
+// src/overlays/actors/ovl_En_An/z_en_an.h and z_en_an.c (the animation, eye, face and mouth enums), as far as
+// the functions in this directory read it.
 #ifndef MM3D_Z_EN_AN_H
 #define MM3D_Z_EN_AN_H
 
@@ -24,8 +24,43 @@ typedef enum EnAnAnimation {
     /*  7 */ ENAN_ANIM_WALK,
     /*  8 */ ENAN_ANIM_WALK2,
     /*  9 */ ENAN_ANIM_SIT,
-    /* 10 */ ENAN_ANIM_SIT_MORPH
+    /* 10 */ ENAN_ANIM_SIT_MORPH,
+    /* 28 */ ENAN_ANIM_HUG = 28,
+    /* 29 */ ENAN_ANIM_HUG_LOOP
 } EnAnAnimation;
+
+typedef enum EnAnEyes {
+    /* 0 */ ENAN_EYES_OPEN,
+    /* 1 */ ENAN_EYES_HALF1,
+    /* 2 */ ENAN_EYES_CLOSED,
+    /* 3 */ ENAN_EYES_HALF2,
+    /* 4 */ ENAN_EYES_COMFORT,
+    /* 5 */ ENAN_EYES_SAD,
+    /* 6 */ ENAN_EYES_RELIEVED_CLOSED
+} EnAnEyes;
+
+typedef enum EnAnFace {
+    /*  0 */ ENAN_FACE_0,
+    /*  1 */ ENAN_FACE_1,
+    /*  2 */ ENAN_FACE_2,
+    /*  3 */ ENAN_FACE_3,
+    /*  4 */ ENAN_FACE_4,
+    /*  5 */ ENAN_FACE_5,
+    /*  6 */ ENAN_FACE_6,
+    /*  7 */ ENAN_FACE_7,
+    /*  8 */ ENAN_FACE_8,
+    /*  9 */ ENAN_FACE_9,
+    /* 10 */ ENAN_FACE_10, // MM3D's: the eyes close through the hug
+    /* 11 */ ENAN_FACE_MAX
+} EnAnFace;
+
+typedef enum EnAnMouth {
+    /* 0 */ ENAN_MOUTH_CLOSED,
+    /* 1 */ ENAN_MOUTH_HAPPY,
+    /* 2 */ ENAN_MOUTH_OPEN
+} EnAnMouth;
+
+#define ENAN_STATE_UPDATE_EYES (1 << 8)
 
 #define ENAN_GET_8000(thisx) ((thisx)->params & 0x8000)
 
@@ -180,9 +215,13 @@ typedef struct EnAn {
     /* 0xFA0 */ s16 timePathTimeSpeed; // mm's name
     /* 0xFA2 */ char unk_FA2[0x2];
     /* 0xFA4 */ s16 loseAttentionTimer;
-    /* 0xFA6 */ char unk_FA6[0xA];
-    /* 0xFB0 */ s16 unk_FB0; // mm's msgEventState; also the step of the animations FUN_00520a2c plays
-    /* 0xFB2 */ s16 unk_FB2; // the step of the animations FUN_0029c824 plays
+    /* 0xFA6 */ s16 savedFaceIndex; // mm's name
+    /* 0xFA8 */ s16 faceIndex;      // mm's name, an EnAnFace
+    /* 0xFAA */ s16 eyeTimer;       // mm's name
+    /* 0xFAC */ s16 eyeTexIndex;    // mm's name, an EnAnEyes
+    /* 0xFAE */ s16 mouthTexIndex;  // mm's name
+    /* 0xFB0 */ s16 unk_FB0;        // mm's msgEventState; also the step of the animations FUN_00520a2c plays
+    /* 0xFB2 */ s16 unk_FB2;        // the step of the animations FUN_0029c824 plays
     /* 0xFB4 */ MsgScriptCallback msgScriptCallback;
     /* 0xFB8 */ s32 animIndex;
     /* 0xFBC */ char unk_FBC[0x1C];

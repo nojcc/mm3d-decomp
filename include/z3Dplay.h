@@ -106,12 +106,6 @@ typedef struct EntranceEntry {
     /* 0x1 */ u8 room;
 } EntranceEntry;
 
-// What PlayState +0xF0E4 points to, as far as FUN_004e1528 reads it.
-typedef struct UnkPlayF0E4 {
-    /* 0x0000 */ char unk_0000[0x6798];
-    /* 0x6798 */ u16 unk_6798;
-} UnkPlayF0E4;
-
 typedef struct GameState {
     /* 0x00 */ TouchInput touch; // FUN_00143ab8 reads what is held and let go (0x143AD4, 0x143AE4)
     /* 0x28 */ Input input[1];   // the pad's; mm has four
@@ -659,10 +653,10 @@ typedef struct PlayState {
     /* 0xF0D4 */ char unk_F0D4[0x2];
     /* 0xF0D6 */ u8 sIsInGiantMode; // where MM3D keeps Boss02's file-level sIsInGiantMode (FUN_00333c4c)
     /* 0xF0D7 */ char unk_F0D7[0x1];
-    /* 0xF0D8 */ f32 sGiantModeScaleFactor; // and its sGiantModeScaleFactor
-    /* 0xF0DC */ char unk_F0DC[0x4];
-    /* 0xF0E0 */ struct Actor* unk_F0E0; // FUN_003c1f50 compares its actor with it
-    /* 0xF0E4 */ struct UnkPlayF0E4* unk_F0E4;
+    /* 0xF0D8 */ f32 sGiantModeScaleFactor;             // and its sGiantModeScaleFactor
+    /* 0xF0DC */ struct Boss02* sRedTwinmold;           // its sRedTwinmold
+    /* 0xF0E0 */ struct Boss02* sBlueTwinmold;          // its sBlueTwinmold
+    /* 0xF0E4 */ struct Boss02* sTwinmoldBattleHandler; // and its sTwinmoldBattleHandler (0x34A8A0)
     /* 0xF0E8 */ char unk_F0E8[0x1E04];
     /* 0x10EEC */ s32 sPoolHitByIceArrow; // where MM3D keeps EnWizFire's file-level sPoolHitByIceArrow
     /* 0x10EF0 */ char unk_10EF0[0x4];
