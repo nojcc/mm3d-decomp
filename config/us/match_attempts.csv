@@ -16023,3 +16023,8 @@ run,address,name,outcome,words_off,reason
 111,002bc4c8,EnHintSkb_PostLimbDraw,match,0,"mm's on the limb's matrix, with the ribcage's focus point set here; in src/game/actors/En_Hint_Skb/z_en_hint_skb_7.cpp"
 111,004eaaa8,func_80B726B4,match,0,"mm's, its vector built on first use; in src/game/actors/En_Rail_Skb/z_en_rail_skb_10.cpp"
 111,004308c0,EnRailSkb_Init,near_miss,5,"mm's, func_80B708C0 and func_80B70FA0 inlined; 3 forms. The object slot's index in the inlined Actor_GetObjectZARInfo takes other registers, in another order (0x430A60 to 0x430A6C). The tables agree with the game's; NON_MATCHING in src/game/actors/En_Rail_Skb/z_en_rail_skb_10.cpp"
+111,0048ff38,FUN_0048ff38,match,0,mm's EnFamos_SetupAttackAim body; in src/game/actors/En_Famos/z_en_famos_4.cpp
+111,00522094,EnFamos_AttackRebound,match,0,"mm's, with MM3D's height tests and EnFamos_SetupChase inlined; in src/game/actors/En_Famos/z_en_famos_4.cpp"
+111,005582bc,FUN_005582bc,match,0,"where mm has EnFamos_Alert, with a climb in place of the bob; in src/game/actors/En_Famos/z_en_famos_4.cpp"
+111,0056cba4,FUN_0056cba4,match,0,"where mm has EnFamos_StillIdle, without the bob; in src/game/actors/En_Famos/z_en_famos_4.cpp"
+111,0045a34c,EnJcMato_Draw,match,0,"mm's, with the actor's model drawn in place of its display list; in src/game/actors/En_Jc_Mato/z_en_jc_mato_3.cpp"

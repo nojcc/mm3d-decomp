@@ -26,6 +26,7 @@ typedef struct EnJcMato {
 
 void EnJcMato_Init(Actor* thisx, PlayState* play);   // 0x3FC808
 void FUN_003fc8c0(Actor* thisx, PlayState* play);    // 0x3FC8C0, mm's EnJcMato_Destroy
+void EnJcMato_Draw(Actor* thisx, PlayState* play);   // 0x45A34C
 void EnJcMato_Idle(EnJcMato* self, PlayState* play); // 0x2E0884
 
 #ifdef __cplusplus

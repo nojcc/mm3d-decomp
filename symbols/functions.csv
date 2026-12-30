@@ -6139,6 +6139,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0045a258,EnHorse_PlayWalkingSound,,,
 0045a2fc,FUN_0045a2fc,,,
 0045a318,FUN_0045a318,,,
+0045a34c,EnJcMato_Draw,,,
 0045a6d0,FUN_0045a6d0,,,
 0045a714,EnJgameTsn_GiveReward,,,
 0045ada8,EnLiftNuts_GiveReward,,,
@@ -6554,6 +6555,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0048ee0c,func_80A5BFD8,,,
 0048fd50,EnStopheishi_UpdateHeadNormal,,,
 0048fe70,EnKame_SetupPrepareToAttack,,,
+0048ff38,FUN_0048ff38,,EnFamos_SetupAttackAim,"mm's body; EnFamos_Chase calls it where mm does"
 0048ff78,EnSnowman_SetupReadySnowball,,,
 0048ffec,EnDekubaba_SetupPrepareLunge,,,
 00490024,func_80B2A01C,,,
@@ -8113,6 +8115,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0055775c,EnJso2_DashAttack,
 00557f18,func_80A95CEC,,,
 005581b4,EnRat_SpottedPlayer,,,
+005582bc,FUN_005582bc,,EnFamos_Alert,"entered from EnFamos_SetupAlert; same flying sounds; can end in EnFamos_SetupChase"
 005583d0,EnDinofos_BreatheFire,,,
 0055868c,func_8087784C,,,
 005589f0,func_809AC6C0,,,
@@ -8249,6 +8252,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0056c5a0,func_80AD68DC,,,
 0056c7b0,EnBaguo_EmergeFromUnderground,,,
 0056c8ac,func_809438F8,
+0056cba4,FUN_0056cba4,,EnFamos_StillIdle,"set by 0x398238 and 0x30B8EC; EnFamos_IsPlayerSeen then EnFamos_SetupAlert"
 0056cc4c,EnOkuta_WaitToAppear,,,
 0056cdd4,EnSlime_Idle,,,
 0056d024,func_80983678,,,
