@@ -15803,3 +15803,7 @@ run,address,name,outcome,words_off,reason
 103,003e4ff8,EnSyatekiMan_Town_SetupGiveReward,match,0,"mm's, with three notebook events for each reward (0x3E503C to 0x3E5190); in src/game/actors/En_Syateki_Man/z_en_syateki_man_7.cpp"
 103,00411328,func_8088C9CC,match,0,"mm's at 30 frames a second; in src/game/actors/En_Elf/z_en_elf_5.cpp"
 103,0037e0f8,FUN_0037e0f8,near_miss,10,"mm's Boss07_Mask_Damaged; 4 forms. Only the branch where the mask survives is left (0x37E240 to 0x37E274): the game stores targetPos.z from the actor (0x37E260)"
+103,00154674,FUN_00154674,match,0,"SDK, built with 4.1: the offsets of the display's captured screens in one buffer and the bytes it takes; in src/sdk/capture_buffer.cpp"
+103,0060abc0,FUN_0060abc0,match,0,"the Items or Masks screen's cell under a place that was touched; in src/game/grezzo/item_screen_base_4.cpp"
+103,00227d18,func_808577E0,match,0,"mm's, with the two steps at two thirds for 30 frames a second; in src/game/z_player_18.cpp"
+103,0021f31c,FUN_0021f31c,near_miss,53,"mm's func_80124FF0 with func_80124F18 inlined; 4 forms, all the same code. The game keeps the turned angle, which nothing reads (0x21F3CC, 0x21F3E0), and stores r0 to r3 and s0 at the start (0x21F31C, 0x21F32C)"

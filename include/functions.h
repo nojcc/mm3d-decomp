@@ -399,6 +399,7 @@ void FUN_004e5418(s32 arg);                                                     
 void FUN_004fe21c(s32 arg0, s32 arg1);                                                   // 0x4FE21C
 f32 Math_SmoothStepToF(f32* pValue, f32 target, f32 fraction, f32 step, f32 minStep);    // 0x222FD8
 s32 Math_StepToF(f32* pValue, f32 target, f32 step);                                     // 0x22CDFC
+s32 FUN_0023cbac(f32* pValue, f32 target, f32 step);                                     // 0x23CBAC
 s32 Math_AsymStepToF(f32* pValue, f32 target, f32 incrStep, f32 decrStep);               // 0x231D74
 struct Actor* Item_DropCollectible(struct PlayState* play, Vec3f* spawnPos, u32 params); // 0x238174
 bool Item_CanDropBigFairy(struct PlayState* play, s32 index, s32 collectibleFlag);       // 0x4D1810
@@ -2193,6 +2194,7 @@ void FUN_001f1a94(struct Unk79CEC0* s);                                         
 void FUN_0017d9c4(struct Unk79CEC0* s);                                              // 0x17D9C4
 void FUN_002112a0(struct Player* p);                                                 // 0x2112A0
 void FUN_0021f044(struct PlayState* play, struct Player* p);                         // 0x21F044
+void func_808577E0(struct Player* self);                                             // 0x227D18
 void func_8084748C(struct Player* self, f32* speed, s16 yawTarget, f32 speedTarget); // 0x22A4E4
 void FUN_00229128(struct AnimTask* task, u8 vecCount, struct SkelJoint* base, struct SkelJoint* mod,
                   f32 weight);                                                                           // 0x229128

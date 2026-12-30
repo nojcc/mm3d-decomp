@@ -19,9 +19,9 @@ struct ItemScreen : Unk63A0DC, UiButtonListener {
     virtual bool OnButton(UiStateLayout* button, f32 x, f32 y, bool arg3, bool arg4,
                           UiScreenContext* context); // [2] 0x614724
     virtual void vfunc_68();
-    virtual void SetCellPos(s32 column, s32 row, Vec3f* pos); // [27] where a cell goes
-    virtual void vfunc_70();
-    virtual u8 GetGridItem(s32 column, s32 row); // [29] the save's grid byte under a cell
+    virtual void SetCellPos(s32 column, s32 row, Vec3f* pos);            // [27] where a cell goes
+    virtual void vfunc_70(s32 column, s32 row, f32* width, f32* height); // [28] a cell's size
+    virtual u8 GetGridItem(s32 column, s32 row);                         // [29] the save's grid byte under a cell
     virtual void vfunc_78();
     virtual void vfunc_7C();
     virtual u8 GetSlotItem(s32 slot); // [32] the item in an inventory slot
@@ -91,6 +91,7 @@ struct MasksScreen : ItemScreen {
 };
 
 extern "C" {
+bool FUN_0060abc0(ItemScreen* self, s32 x, s32 y, s32* column, s32* row);    // 0x60ABC0
 bool FUN_005c1cc8(ItemScreen* self, s32 x, s32 y, UiScreenContext* context); // 0x5C1CC8
 bool FUN_005bfdd0(ItemScreen* self, UiStateLayout* button, f32 x, f32 y, bool arg3, bool arg4,
                   UiScreenContext* context); // 0x5BFDD0

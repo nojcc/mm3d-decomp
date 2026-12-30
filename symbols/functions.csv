@@ -798,6 +798,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00154378,FUN_00154378,,,
 00154560,FUN_00154560,,LightEvent_Clear_AptEvent,"libctru: 0x16209C, itself a candidate, on the event at 0x6A4528, which the APT parameter code waits on"
 0015456c,FUN_0015456c,,LightEvent_Wait_AptEvent,"libctru: 0x17A82C, itself a candidate, on the event at 0x6A4528, which the APT parameter code waits on"
+00154674,FUN_00154674,,,
 001547a8,APT_SendCaptureBufferInfo_Locked,,,
 001547d4,FUN_001547d4,,,
 001549d4,APT_IsRegistered,,,
@@ -2328,6 +2329,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00227bd8,SurfaceType_IsWallDamage,,,
 00227bf0,func_800C0094,,,
 00227cb4,func_80169FDC,,,
+00227d18,func_808577E0,,,
 00227e24,Player_TryActionInterrupt,,,
 00227ecc,BgCheck_RaycastFloorImpl,,,
 002285a0,Actor_ApplyDamage,,,
@@ -9943,6 +9945,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0060a8c8,FUN_0060a8c8,_ZN9Unk63A5D08vfunc_4CEii,,"slot 19 of the vtable at 0x63A5D0: a cell's position"
 0060a8e0,FUN_0060a8e0,_ZN9Unk63A6508vfunc_4CEii,,"slot 19 of the vtable at 0x63A650: a cell's position"
 0060a9a8,FUN_0060a9a8,,,
+0060abc0,FUN_0060abc0,,,
 0060ad1c,FUN_0060ad1c,,,
 0060ad28,FUN_0060ad28,_ZN9Unk63AAE812FUN_0060ad28Ev,,"slot 0 of the vtable at 0x63AAE8: returns 0x13C, the size of a UiWidget; a mov-and-return many functions share"
 0060ad30,FUN_0060ad30,_ZN9Unk63AAFC12FUN_0060ad30EPv,Unk63AAFC_GetSize,"slot 0 of the vtable at 0x63AAFC: returns 364, the size of a UiLayout; a mov-and-return many functions share"
