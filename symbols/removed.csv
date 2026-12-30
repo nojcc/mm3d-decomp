@@ -145,3 +145,5 @@ EnMnk_Monkey_SetAnim,"mm's, inlined into EnMnk_Monkey_WaitToRunAndWaitAtEachPoin
 EnMnk_MonkeyHanging_SetAnim,"mm's, inlined into EnMnk_MonkeyHanging_RaiseFromDunk2 (0x3740D8) and EnMnk_MonkeyHanging_RaiseFromDunk (0x384FDC), which match only with it external; tools/near_match.py finds no copy (best 0.57, FUN_001e996c)"
 EnMnk_SpawnWaterEffects,"mm's, inlined into EnMnk_Monkey_WaitToRunAndWaitAtEachPoint (0x4C4F6C); tools/near_match.py finds no copy (best 0.55, FUN_005ecf30)"
 EnMnk_StartNextPath,"mm's, inlined into EnMnk_Monkey_WaitToRunAndWaitAtEachPoint (0x4C4EA4); tools/near_match.py finds no copy (best 0.53, func_80A28E40)"
+EnIk_SetupIdle,"mm's, inlined into EnIk_ReactToAttack (0x277A0C) and mm's EnIk_Init (0x2DFFC0); tools/near_match.py finds no copy (best 0.59, EnNiw_SetupIdle)"
+EnRaf_SetupChew,"mm's, inlined into EnRaf_Grab (0x5631D0); tools/near_match.py finds no copy (best 0.43, FUN_003996f8)"

@@ -57,7 +57,8 @@ typedef struct EnRaf {
     /* 0x7B0 */ EnRafActionFunc actionFunc;
     /* 0x7B4 */ char unk_7B4[0x84];
     /* 0x838 */ Vec3f unk_838[1]; // limb scales, by limb; how many is not known
-    /* 0x844 */ char unk_844[0xBA];
+    /* 0x844 */ char unk_844[0x78];
+    /* 0x8BC */ Vec3s chewLimbRot[11];
     /* 0x8FE */ s16 grabTarget;
     /* 0x900 */ char unk_900[0x4];
     /* 0x904 */ f32 animEndFrame;
@@ -81,6 +82,8 @@ void FUN_0056bbd4(EnRaf* self, PlayState* play);   // 0x56BBD4
 void FUN_002f910c(EnRaf* self, PlayState* play); // 0x2F910C, mm's EnRaf_Explode
 void FUN_00559398(EnRaf* self, PlayState* play); // 0x559398, mm's EnRaf_Throw
 void FUN_0055e05c(EnRaf* self, PlayState* play); // 0x55E05C, mm's EnRaf_Chew
+void EnRaf_Grab(EnRaf* self, PlayState* play);   // 0x563128
+void EnRaf_SetupChew(EnRaf* self);               // inlined where the game uses it (symbols/removed.csv)
 
 extern s32 D_0062501C[]; // 0x0062501C: the limbs FUN_00521eb8 sets back
 

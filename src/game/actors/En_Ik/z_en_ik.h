@@ -44,7 +44,7 @@ typedef struct EnIk {
 #define NA_SE_EN_TWINROBA_SHOOT_VOICE 0x1000747 // MM3D's id, with the flag folded in
 
 void FUN_003e6080(EnIk* self, PlayState* play);         // 0x3E6080: mm's EnIk_PlayCutscene
-void FUN_00277988(EnIk* self, PlayState* play);         // 0x277988: mm's EnIk_ReactToAttack
+void EnIk_ReactToAttack(EnIk* self, PlayState* play);   // 0x277988
 void FUN_00553be0(EnIk* self, PlayState* play);         // 0x553BE0: mm's EnIk_Die
 void FUN_0056b5e0(EnIk* self, PlayState* play);         // 0x56B5E0: mm's EnIk_Idle
 void EnIk_Block(EnIk* self, PlayState* play);           // 0x2A4598

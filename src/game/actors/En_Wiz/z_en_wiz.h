@@ -31,12 +31,13 @@ typedef struct EnWiz {
     /* 0x1B3A */ s16 fightState;
     /* 0x1B3C */ char unk_1B3C[0x2];
     /* 0x1B3E */ s16 hasActiveProjectile;
-    /* 0x1B40 */ char unk_1B40[0x4];
+    /* 0x1B40 */ s16 hasRunToEveryPlatform;
+    /* 0x1B42 */ char unk_1B42[0x2];
     /* 0x1B44 */ s16 angularVelocity;
     /* 0x1B46 */ s16 alpha;
     /* 0x1B48 */ s16 platformLightAlpha;
     /* 0x1B4A */ s16 targetPlatformLightAlpha;
-    /* 0x1B4C */ char unk_1B4C[0x2];
+    /* 0x1B4C */ s16 introCutsceneCameraAngle; // mm's; MM3D also places the sub camera's eye by it
     /* 0x1B4E */ u8 shouldStartTimer;
     /* 0x1B4F */ u8 introCutsceneState;
     /* 0x1B50 */ char unk_1B50[0x4];
@@ -55,7 +56,8 @@ typedef struct EnWiz {
     /* 0x1BF8 */ char unk_1BF8[0x320];
     /* 0x1F18 */ ColliderCylinder collider;
     /* 0x1F70 */ s32 platformCount;
-    /* 0x1F74 */ char unk_1F74[0x6];
+    /* 0x1F74 */ s32 nextPlatformIndex;
+    /* 0x1F78 */ char unk_1F78[0x2];
     /* 0x1F7A */ s16 type;
     /* 0x1F7C */ s16 switchFlag;
     /* 0x1F7E */ s16 subCamId;
@@ -83,6 +85,8 @@ typedef struct EnWiz {
 #define EN_WIZ_INTRO_CS_END 7
 #define EN_WIZ_ANIM_WIND_UP 3
 #define EN_WIZ_ANIM_ATTACK 4
+#define EN_WIZ_ANIM_DANCE 2
+#define EN_WIZ_ACTION_RUN_BETWEEN_PLATFORMS 2
 #define EN_WIZ_ACTION_ATTACK 8
 
 #define NA_SE_EN_WIZ_RUN 0x100050D    // SFX_FLAG folded in
@@ -105,6 +109,8 @@ void EnWiz_Dead(EnWiz* self, PlayState* play);                          // 0x54E
 void EnWiz_Appear(EnWiz* self, PlayState* play);                        // 0x25326C
 void EnWiz_StartIntroCutscene(EnWiz* self, PlayState* play);            // 0x46D14C
 void EnWiz_SetupAppear(EnWiz* self, PlayState* play);                   // 0x33E12C
+void EnWiz_SetupSecondPhaseCutscene(EnWiz* self, PlayState* play);      // 0x30DABC
+void FUN_00575290(EnWiz* self, PlayState* play);                        // 0x575290, mm's EnWiz_SecondPhaseCutscene
 
 #ifdef __cplusplus
 }
