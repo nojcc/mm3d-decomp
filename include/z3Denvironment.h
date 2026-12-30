@@ -75,6 +75,9 @@ extern "C" {
 #endif
 
 extern KankyoStaticData sKankyoData; // 0x688648
+// Two of its bytes under mm's names: FUN_0046d2f8 reaches each by its own address (0x46D444, 0x46D450).
+extern u8 gLightConfigAfterUnderwater; // 0x68864B
+extern u8 gInterruptSongOfStorms;      // 0x68864C
 
 #define SKYBOX_NORMAL_SKY 1 // PlayState.skyboxId; mm's
 
@@ -82,6 +85,8 @@ extern s32 D_0068866C; // 0x0068866C
 void FUN_0018bee4(struct PlayState* play, EnvironmentContext* envCtx, struct View* view, struct PlayUnk100* gfxCtx,
                   Vec3f* pos, f32 scale, f32 colorIntensity, f32 arg7, f32 arg8, s16 glareStrength, u8 isSun,
                   f32* arg11, s32* arg12, s32 arg13, s32 arg14); // 0x18BEE4
+// 0x46485C: starts the change to the sky of a weather, over duration frames
+void FUN_0046485c(EnvironmentContext* envCtx, u8 weatherMode, u16 duration);
 void Environment_DrawSunLensFlare(struct PlayState* play, EnvironmentContext* envCtx, struct View* view,
                                   struct PlayUnk100* gfxCtx, Vec3f* vec); // 0x16FBF0
 #ifdef __cplusplus

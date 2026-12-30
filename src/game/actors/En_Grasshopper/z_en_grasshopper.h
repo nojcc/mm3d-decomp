@@ -65,7 +65,8 @@ typedef struct EnGrasshopper {
     /* 0xE28 */ ColliderJntSphElement colliderElements[2];
     /* 0xEC8 */ char unk_EC8[0x600];
     /* 0x14C8 */ void* unk_14C8;
-    /* 0x14CC */ char unk_14CC[0x4];
+    /* 0x14CC */ s16 unk_14CC; // frames left once it has landed (FUN_002c6898)
+    /* 0x14CE */ char unk_14CE[0x2];
 } EnGrasshopper; // size = 0x14D0, the profile's
 
 typedef enum EnGrasshopperAction {
@@ -109,6 +110,7 @@ void EnGrasshopper_ChangeAnim(EnGrasshopper* self, s32 animIndex);        // 0x2
 void EnGrasshopper_SetupFly(EnGrasshopper* self);                         // 0x443F5C
 void EnGrasshopper_Fly(EnGrasshopper* self, PlayState* play);             // 0x33AA2C
 void EnGrasshopper_Fall(EnGrasshopper* self, PlayState* play);            // 0x2C2368
+void FUN_002c6898(EnGrasshopper* self, PlayState* play);                  // 0x2C6898
 void EnGrasshopper_DecideAction(EnGrasshopper* self, PlayState* play);    // 0x4ADB1C
 void EnGrasshopper_ApproachPlayer(EnGrasshopper* self, PlayState* play);  // 0x3E52D4
 void EnGrasshopper_WaitAfterAttack(EnGrasshopper* self, PlayState* play); // 0x37A0D0

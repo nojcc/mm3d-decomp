@@ -15989,3 +15989,11 @@ run,address,name,outcome,words_off,reason
 108,004e55e0,func_80B14A24,match,0,"mm's, with its vectors by value; in src/game/actors/Obj_Hakaisi/z_obj_hakaisi_3.cpp"
 108,004e54bc,func_80B14B6C,match,0,"retry (mm passes the vector by value, and Vec3fArg copies another one word by word): mm's own signature; in src/game/actors/Obj_Hakaisi/z_obj_hakaisi_3.cpp"
 108,0043816c,func_80B14CF8,match,0,"retry (mm passes the vector by value, as Vec3fArg does): the two vectors are built where mm initializes them, and the radius comes first in its products (0x4381FC, 0x438224); in src/game/actors/Obj_Hakaisi/z_obj_hakaisi_3.cpp"
+109,002c6898,FUN_002c6898,match,0,MM3D's: the burst loop of mm's EnGrasshopper_Fall on a timer; in src/game/actors/En_Grasshopper/z_en_grasshopper_6.cpp
+109,0046d2f8,FUN_0046d2f8,match,0,"mm's func_80966758, with the weather set after the timers; in src/game/actors/En_Weather_Tag/z_en_weather_tag_4.cpp"
+109,0054aa94,Actor_TrackPlayer,match,0,"retry (its unit has Actor_TrackNone, and whole vectors are CopyVec3f): mm's; in src/game/code_800E8EA0.cpp"
+109,00399154,func_8096326C,near_miss,30,retry (mm's by-value vector is Vec3fArg): 3 more forms. The game copies the vector with ldm/stm (0x399190) and compares the saved copy of the distance (0x3991B8); not placed
+109,00380f28,EnSyatekiMan_Swamp_MovePlayerAndExplainRules,near_miss,26,retry (mm's by-value vector is Vec3fArg): 3 forms. The game copies the vector with ldm/stm (0x380F44) and compares the saved copy of the distance; not placed
+109,002a9a60,func_80B29EE4,near_miss,12,"retry (the reach test is mm's func_80B288E8): 3 forms, the closest with the position by reference; registers and the order of some loads; not placed"
+109,003c8208,FUN_003c8208,near_miss,62,"mm's EffStk_Draw; 3 forms. The game stores the translation matrix from core registers and reads it back to scale it (0x3C825C to 0x3C82FC), where armcc folds the products; not placed"
+109,00491e70,FUN_00491e70,near_miss,42,"mm's EnMnk_Monkey_RunAndWaitAtEachPoint; 3 forms. The game stores the path index and reads it back (0x491F0C to 0x491F1C), and play and self + 0xC00 are in each other's registers (0x491E78, 0x491EA0); not placed"

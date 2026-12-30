@@ -1788,6 +1788,8 @@ s32 FUN_004d1784(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor*
 struct BgF40Switch;
 void FUN_0058da2c(struct BgF40Switch* self, struct PlayState* play);
 s32 Actor_TrackNone(Vec3s* headRot, Vec3s* torsoRot);
+s32 Actor_TrackPoint(struct Actor* actor, Vec3f* target, Vec3s* headRot, Vec3s* torsoRot); // 0x331A5C
+s32 FUN_001b2650(void); // 0x1B2650: read where mm reads gDbgCamEnabled
 struct Unk4AEF90;
 void FUN_003e973c(struct Unk4AEF90* self, struct PlayState* play);
 struct Unk4B4AA0;
