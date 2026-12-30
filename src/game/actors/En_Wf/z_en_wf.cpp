@@ -4,8 +4,10 @@
  * Function bodies as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d. MM3D's func_8099177C turns by
  * mm's step times 2/3 (30 frames a second), stores playSpeed through FUN_004f7144 and updates the skeleton through
  * FUN_004cfab0; its clamps store 1.0f and -1.0f directly (mm's phi_f12 temporary would add a vmov the game lacks).
- * func_80991438 is unchanged, with the run animation by index. func_80992A74 scales unk_2A0 for 30 frames a second
- * from the s16 value of mm's expression (the game sign-extends it before converting).
+ * func_80990ED4, func_80991438 and func_80992FD4 are unchanged, with the animations by index. func_80992A74 scales
+ * unk_2A0 for 30 frames a second from the s16 value of mm's expression (the game sign-extends it before converting).
+ * func_80993018 updates the skeleton through FUN_004cfab0 (0x2FD96C); func_80990EAC, func_80990ED4 (with
+ * func_80991438 in it), func_80993148 and func_80993350 are inlined in it.
  */
 #include "game/actors/En_Wf/z_en_wf.h"
 
@@ -60,6 +62,13 @@ void func_8099177C(EnWf* self, PlayState* play) {
 }
 #endif
 
+void func_80990ED4(EnWf* self) {
+    self->actor.child = NULL;
+    self->actor.shape.rot.y = self->actor.yawTowardsPlayer;
+    Actor_PlaySfx(&self->actor, NA_SE_EN_WOLFOS_APPEAR);
+    func_80991438(self);
+}
+
 void func_80991438(EnWf* self) {
     self->collider2.base.acFlags |= AC_ON;
     Animation_MorphToLoop(&self->skelAnime, EN_WF_ANIM_RUN, -4.0f);
@@ -91,5 +100,32 @@ void func_80992A74(EnWf* self, PlayState* play) {
     self->actor.world.rot.y = self->actor.shape.rot.y;
     self->unk_2A0 = (s16)((s32)Rand_ZeroFloat(10.0f) + 5) * 3.0f / 2.0f + 0.5f;
     self->actionFunc = func_80992B8C;
+}
+
+void func_80992FD4(EnWf* self) {
+    Animation_MorphToLoop(&self->skelAnime, EN_WF_ANIM_WAIT, -4.0f);
+    self->actionFunc = func_80993018;
+}
+
+void func_80993018(EnWf* self, PlayState* play) {
+    FUN_004cfab0(&self->skelAnime);
+    if ((self->actor.child != NULL) && (self->actor.child->update != NULL)) {
+        if (func_80990EAC(self)) {
+            func_80990ED4(self);
+        } else if (self->actor.child->xzDistToPlayer < (80.0f + self->unk_2A4)) {
+            func_80993350(self);
+        } else {
+            s16 temp_v0 = Actor_WorldYawTowardActor(self->actor.child, &self->actor);
+            s16 temp_v1 = BINANG_SUB(temp_v0 - self->actor.child->yawTowardsPlayer, 0x8000);
+
+            if (ABS_ALT(temp_v1) > 0x800) {
+                func_80993148(self);
+            } else {
+                Math_ScaledStepToS(&self->actor.shape.rot.y, BINANG_ROT180(temp_v0), 0x800);
+            }
+        }
+    } else {
+        func_80990ED4(self);
+    }
 }
 }

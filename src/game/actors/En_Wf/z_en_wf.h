@@ -4,6 +4,7 @@
 #define MM3D_Z_EN_WF_H
 
 #include "global.h"
+#include "game/actors/Obj_Ice_Poly/z_obj_ice_poly.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -27,7 +28,7 @@ typedef struct EnWf {
     /* 0xD03 */ char unk_D03[0x1];
     /* 0xD04 */ s16 unk_298; // mm's name, after its offset there
     /* 0xD06 */ s16 unk_29A; // mm's name, after its offset there
-    /* 0xD08 */ char unk_D08[0x2];
+    /* 0xD08 */ s16 unk_29C; // mm's name, after its offset there
     /* 0xD0A */ s16 unk_29E; // mm's name, after its offset there
     /* 0xD0C */ s16 unk_2A0; // mm's name, after its offset there
     /* 0xD0E */ u16 unk_2A2; // mm's name, after its offset there
@@ -48,6 +49,7 @@ typedef struct EnWf {
 
 #define NA_SE_EN_WOLFOS_WALK 0x10004C2
 #define NA_SE_EN_WOLFOS_ATTACK 0x10004A7
+#define EN_WF_ANIM_WAIT ((struct AnimationHeader*)0)              // mm's gWolfosWaitAnim
 #define EN_WF_ANIM_SLASH ((struct AnimationHeader*)7)             // mm's gWolfosSlashAnim
 #define EN_WF_ANIM_REAR_UP_FALL_OVER ((struct AnimationHeader*)6) // mm's gWolfosRearUpFallOverAnim
 #define EN_WF_ANIM_RUN ((struct AnimationHeader*)1)               // mm's gWolfosRunAnim
@@ -58,9 +60,13 @@ typedef struct EnWf {
 s32 func_8099408C(PlayState* play, EnWf* self);            // 0x52F9FC
 s32 func_80990948(PlayState* play, EnWf* self, s16 arg2);  // 0x519FDC
 void func_80990C6C(EnWf* self, PlayState* play, s32 arg2); // 0x2A249C
-void FUN_004440e0(EnWf* self);                             // 0x4440E0
-void FUN_0027b13c(EnWf* self, PlayState* play);            // 0x27B13C: mm's func_80993194
-void FUN_002fd3c8(EnWf* self, PlayState* play);            // 0x2FD3C8: mm's func_809933A0
+void func_80991738(EnWf* self);                            // 0x4440E0
+void func_80990ED4(EnWf* self);                            // 0x41A374
+void func_80992FD4(EnWf* self);                            // 0x413DF4
+void func_80993018(EnWf* self, PlayState* play);           // 0x2FD95C
+void func_80993194(EnWf* self, PlayState* play);           // 0x2FD3C8
+void func_809933A0(EnWf* self, PlayState* play);           // 0x2C3768
+void func_8099357C(EnWf* self, PlayState* play);           // 0x27B13C
 void FUN_002f9fd4(EnWf* self, PlayState* play);            // 0x2F9FD4
 void FUN_0030b5d0(EnWf* self);                             // 0x30B5D0, mm's func_80991200
 void FUN_002f7d0c(EnWf* self, PlayState* play);            // 0x2F7D0C: mm's func_809922B4
@@ -94,6 +100,27 @@ static inline void func_80990E4C(EnWf* self, PlayState* play) {
         func_80990C6C(self, play, 2);
         Actor_PlaySfx(&self->actor, NA_SE_EN_WOLFOS_WALK);
     }
+}
+
+static inline s32 func_80990EAC(EnWf* self) {
+    ObjIcePoly* icePoly = (ObjIcePoly*)self->actor.child;
+
+    if (icePoly->unk_148 < 200) {
+        return true;
+    }
+    return false;
+}
+
+static inline void func_80993148(EnWf* self) {
+    Animation_MorphToLoop(&self->skelAnime, EN_WF_ANIM_RUN, -4.0f);
+    self->actor.speed = 0.0f;
+    self->actionFunc = func_80993194;
+}
+
+static inline void func_80993350(EnWf* self) {
+    Animation_MorphToLoop(&self->skelAnime, EN_WF_ANIM_RUN, -4.0f);
+    Actor_PlaySfx(&self->actor, NA_SE_EN_WOLFOS_APPEAR);
+    self->actionFunc = func_809933A0;
 }
 
 #ifdef __cplusplus

@@ -53,7 +53,7 @@ typedef struct EnGm {
     /* 0xEDA */ s16 unk_3CE;
     /* 0xEDC */ char unk_EDC[0x10];
     /* 0xEEC */ s16 unk_3E0;
-    /* 0xEEE */ char unk_EEE[0x2];
+    /* 0xEEE */ s16 unk_3E2; // mm's name
     /* 0xEF0 */ MsgScriptCallback msgScriptCallback;
     /* 0xEF4 */ s32 animIndex;
     /* 0xEF8 */ char unk_EF8[0x10];
@@ -71,6 +71,7 @@ extern AnimationInfoS sEnGmAnimationInfo[]; // 0x00677B68, mm's sAnimationInfo
 s32 EnGm_ChangeAnim(EnGm* self, PlayState* play, s32 animIndex); // 0x299B24
 s32 FUN_0041294c(EnGm* self, PlayState* play);                   // 0x41294C
 s32 FUN_004ad154(EnGm* self, PlayState* play);                   // 0x4AD154
+s32 func_8094EB1C(Actor* thisx, PlayState* play);                // 0x517540
 
 extern s32 D_006777E8[]; // 0x006777E8, a path's limit for each schedule result
 s32 func_8094F7D0(EnGm* self, PlayState* play, ScheduleOutput* scheduleOutput, u8 actorCategory,
