@@ -118,14 +118,23 @@ s32 FUN_005bc0fc(Unk63A5D0* self, UiLayout* layout, s32* column, s32* row) {
     return false;
 }
 
+#ifdef NON_MATCHING
+// 4 words off: the grid's address is added up in another order (0x5BBFC4 to 0x5BBFD0). It matches with the column
+// alone in a local, which nothing in the game shows (CONTRIBUTING section 6).
 void FUN_005bbf80(Unk63A5D0* self, UiScreenContext* context) {
     if (context->owner == NULL || context->owner->gameState == NULL || context->owner->gameState->unk_13D != 4) {
         return;
     }
 
     PlayState* play = context->owner->gameState;
-    s32 column = self->cell[0];
-    u8 slot = (column == 5) ? D_0065694C[self->cell[1]].slot : gCommonData.save.itemGrid[self->cell[1]][column];
+    u8 slot;
+
+    if (self->cell[0] == 5) {
+        slot = D_0065694C[self->cell[1]].slot;
+    } else {
+        slot = gCommonData.save.itemGrid[self->cell[1]][self->cell[0]];
+    }
+
     u8 item = Inventory_GetSlotItem(slot);
 
     if (item != 0xFF) {
@@ -149,4 +158,5 @@ void FUN_005bbf80(Unk63A5D0* self, UiScreenContext* context) {
         self->unk_44[1]->SetState(2);
     }
 }
+#endif
 }

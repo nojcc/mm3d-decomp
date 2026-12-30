@@ -91,7 +91,8 @@ s32 FUN_005f6b48(Unk63C3BC* self) {
 
 extern "C" {
 
-// Shows a layout and an icon, and plays the day's animation from num, or the last frame of another for num 0 or less.
+// Shows a layout and an icon, and plays the day's animation from frame num - 1, or the last frame of another for num 0
+// or less.
 void FUN_005f6264(Unk63C3BC* self, UiLayout* layout, s32 num, s32 iconFrame) {
     s32 index = num - 1;
 

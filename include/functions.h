@@ -1734,12 +1734,12 @@ void FUN_005f5620(struct Unk5F5204* self);
 void FUN_005f7eac(struct Unk5F7EAC* self);
 void FUN_005f7f38(struct Unk5F7EAC* self);
 struct Unk1B6BA0;
-struct Unk5A1C1C;
+struct Unk5A1CF0;
 struct Unk610CC8;
 void FUN_001b6ba0(struct Unk1B6BA0* self, s32 arg1);
 void FUN_001b6be4(struct Unk1B6BA0* self, s32 arg1);
 void FUN_001b6c2c(struct Unk1B6BA0* self); // 0x1B6C2C: shows its second animation's last frame
-void FUN_005a1c1c(struct Unk5A1C1C* self, s32 index);
+void FUN_005a1c1c(struct Unk5A1CF0* self, s32 index);
 bool FUN_00611208(struct Unk610CC8* self);
 f32 FUN_004fd7a0(void); // 0x4FD7A0: D_006890F4's two floats at +0x2C and +0x30
 f32 FUN_004fd7b0(void); // 0x4FD7B0

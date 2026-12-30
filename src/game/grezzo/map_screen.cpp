@@ -121,12 +121,12 @@ void FUN_00593450(MapScreen* self, UiScreenContext* context, s32 index) {
                 }
                 break;
         }
-        FUN_005a1c1c((struct Unk5A1C1C*)context->owner, request);
+        FUN_005a1c1c(&context->owner->unk_000, request);
         FUN_005f35b0(self->info, 0x1A);
         FUN_005f3808((Unk63C258*)self->info, false);
         FUN_005f3b8c((Unk63C258*)self->info, false);
     } else {
-        FUN_005a1c1c((struct Unk5A1C1C*)context->owner, 0x76);
+        FUN_005a1c1c(&context->owner->unk_000, 0x76);
         FUN_00606b1c(window, 0);
         self->unk_774 = self->unk_774 > 0 ? self->unk_774 : 0;
         FUN_005f35b0(self->info, (u8)self->unk_774);

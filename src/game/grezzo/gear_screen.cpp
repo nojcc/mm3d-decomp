@@ -54,7 +54,7 @@ void FUN_005a58e8(GearScreen* self, UiScreenContext* context) {
             if (CHECK_QUEST_ITEM(QUEST_PICTOGRAPH)) {
                 if (FUN_00611208((struct Unk610CC8*)self->picture)) {
                     if (context->owner != NULL) {
-                        FUN_005a1c1c((struct Unk5A1C1C*)context->owner, 0x76);
+                        FUN_005a1c1c(&context->owner->unk_000, 0x76);
                         PauseWindow(0);
                     }
                     FUN_001b6ba0((struct Unk1B6BA0*)self->picture, 0);

@@ -3,20 +3,11 @@
  * Written from the game's code. */
 #include "global.h"
 #include "unk_17f1f4.h"
-
-typedef struct Unk5A1C1C {
-    /* 0x000 */ char unk_000[0x13C];
-    /* 0x13C */ void* unk_13C;
-    /* 0x140 */ char unk_140[0x16];
-    /* 0x156 */ u8 unk_156;
-    /* 0x157 */ u8 unk_157;
-    /* 0x158 */ char unk_158[0x1];
-    /* 0x159 */ u8 unk_159;
-} Unk5A1C1C;
+#include "unk_5a1cf0.h"
 
 extern "C" {
 
-void FUN_005a1c1c(Unk5A1C1C* self, s32 index) {
+void FUN_005a1c1c(Unk5A1CF0* self, s32 index) {
     switch (self->unk_159) {
         case 0:
             self->unk_13C = new Unk1D7194();

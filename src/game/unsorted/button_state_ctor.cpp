@@ -6,7 +6,7 @@
 extern "C" {
 
 Unk5A1CF0::Unk5A1CF0() : a(0) {
-    unk_13C = 0;
+    unk_13C = NULL;
     unk_14C = 0;
     unk_150 = 0;
     unk_154 = 255;
