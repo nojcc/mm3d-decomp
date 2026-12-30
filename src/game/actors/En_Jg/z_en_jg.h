@@ -92,6 +92,7 @@ void EnJg_CheckIfTalkingToPlayerAndHandleFreezeTimer(EnJg* self, PlayState* play
 void EnJg_SetupTalk(EnJg* self, PlayState* play);                                  // 0x322A4C
 void FUN_00244090(EnJg* self, PlayState* play);                                    // 0x244090, mm's EnJg_Talk
 void FUN_002e0ad0(Actor* thisx, PlayState* play);                                  // 0x2E0AD0, mm's EnJg_Destroy
+void EnJg_PostLimbDraw(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx);        // 0x2BC78C
 
 // 11 off. 0xDAE is loaded into r7 and 0xDB6 (0xDAE + 8) into r9; the game has those registers the other way,
 // so the move of the chosen text id into the stored register sits on the other return.

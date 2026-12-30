@@ -5,7 +5,7 @@
  * each limb before. FUN_004b6384 (0x4B6384): draws the skeleton at +0x1F8 with the actor's matrix, with FUN_00477e20
  * for each limb before. FUN_004e2980 (0x4E2980): draws the skeleton at +0x1FC with the actor's matrix, with
  * FUN_004d1748 for each limb before. FUN_00360aa0 (0x360AA0): draws the skeleton at +0x258 with the actor's matrix,
- * FUN_002eff14 for each limb before and FUN_002bc78c after. FUN_00362a54 (0x362A54): draws the skeleton at +0x250
+ * FUN_002eff14 for each limb before and EnJg_PostLimbDraw after. FUN_00362a54 (0x362A54): draws the skeleton at +0x250
  * with the actor's matrix, FUN_002f0404 for each limb before and FUN_002bcca8 after. FUN_0036b380 (0x36B380): draws
  * the skeleton at +0x200 with the actor's matrix, FUN_005361dc for each limb before and FUN_00534bc4 after.
  * FUN_003a69bc (0x3A69BC): draws the skeleton at +0x250 with the actor's matrix, FUN_002f0b68 for each limb before
@@ -28,6 +28,7 @@
  * from the game's code. */
 #include "global.h"
 #include "game/actors/En_Dragon/z_en_dragon.h"
+#include "game/actors/En_Jg/z_en_jg.h"
 
 typedef struct Unk3D3484 {
     /* 0x000 */ Actor actor;
@@ -94,11 +95,10 @@ void FUN_004e2980(Unk3D3CB4* self, PlayState* play) {
     SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_004d1748, NULL, &self->actor, 0);
 }
 
-void FUN_002eff14(void);                                               // 0x2EFF14
-void FUN_002bc78c(void* arg0, s32 limbIndex, MtxF* mtx, Actor* actor); // 0x2BC78C
+void FUN_002eff14(void); // 0x2EFF14
 
 void FUN_00360aa0(Unk360AA0* self, PlayState* play) {
-    SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_002eff14, FUN_002bc78c, &self->actor, 0);
+    SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_002eff14, EnJg_PostLimbDraw, &self->actor, 0);
 }
 
 void FUN_002f0404(void);                                               // 0x2F0404

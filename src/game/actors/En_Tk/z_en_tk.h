@@ -43,13 +43,16 @@ typedef struct EnTk {
     /* 0xCA0 */ s16 unk_2C4;
     /* 0xCA2 */ char unk_CA2[0x4];
     /* 0xCA6 */ u16 unk_2CA;
-    /* 0xCA8 */ char unk_CA8[0x8];
+    /* 0xCA8 */ char unk_CA8[0x4];
+    /* 0xCAC */ s32 unk_2D0;
     /* 0xCB0 */ s32 animIndex;
     /* 0xCB4 */ char unk_CB4[0x8];
     /* 0xCBC */ s16 unk_2E4;
     /* 0xCBE */ char unk_CBE[0x2];
     /* 0xCC0 */ s16 csLength;
-    /* 0xCC2 */ char unk_CC2[0x26];
+    /* 0xCC2 */ char unk_CC2[0x16];
+    /* 0xCD8 */ Vec3f unk_300;
+    /* 0xCE4 */ EnTkActionFunc unk_30C;
     /* 0xCE8 */ s16 unk_310;
     /* 0xCEA */ s16 csIdList[2];
     /* 0xCEE */ s16 unk_316;
@@ -58,6 +61,9 @@ typedef struct EnTk {
     /* 0xCFC */ Vec3f unk_324[6];
     /* 0xD44 */ s32 unk_36C;
 } EnTk;
+
+void func_80AEE9B0(EnTk* self, PlayState* play); // 0x44491C
+void FUN_0048dd90(EnTk* self, PlayState* play);  // 0x48DD90, mm's func_80AEEAD4
 
 void func_80AECA90(EnTk* self, PlayState* play);   // 0x27629C
 void FUN_004eed10(EnTk* self, PlayState* play);    // 0x4EED10, mm's func_80AED898
