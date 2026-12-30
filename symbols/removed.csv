@@ -141,3 +141,7 @@ _ZN9Unk63BADC8GetUnk28Ei,"one instruction (add r0, r0, #0x28; the name is ours) 
 EnPr2_ChangeAnim,"mm's, inlined into EnPr2_SetupIdle (0x3045CC) and EnPr2_SetupDie (0x2F980C), which match with it external; tools/near_match.py finds no copy (best 0.72, EnPrz_ChangeAnim)"
 EnPr2_SetupFollowPath,"mm's, inlined into EnPr2_Init (0x327ADC), its only caller; tools/near_match.py finds no copy (best 0.59, EnPr2_SetupIdle)"
 EnPr2_ApplyDamage,"mm's, inlined into EnPr2_Update (0x2686F8), its only caller; tools/near_match.py finds no copy (best 0.40, BgHakaBombwall_Init)"
+EnMnk_Monkey_SetAnim,"mm's, inlined into EnMnk_Monkey_WaitToRunAndWaitAtEachPoint (0x4C4EA4, through EnMnk_StartNextPath) and into the matched EnMnk_Monkey_UnapproachPlayer (0x3C121C), EnMnk_Monkey_WaitToTalkAfterSaved (0x342858), EnMnk_Monkey_TalkAfterSaved (0x445A6C) and func_80AB9084 (0x5767E4); tools/near_match.py finds no copy (best 0.57, FUN_001e996c)"
+EnMnk_MonkeyHanging_SetAnim,"mm's, inlined into EnMnk_MonkeyHanging_RaiseFromDunk2 (0x3740D8) and EnMnk_MonkeyHanging_RaiseFromDunk (0x384FDC), which match only with it external; tools/near_match.py finds no copy (best 0.57, FUN_001e996c)"
+EnMnk_SpawnWaterEffects,"mm's, inlined into EnMnk_Monkey_WaitToRunAndWaitAtEachPoint (0x4C4F6C); tools/near_match.py finds no copy (best 0.55, FUN_005ecf30)"
+EnMnk_StartNextPath,"mm's, inlined into EnMnk_Monkey_WaitToRunAndWaitAtEachPoint (0x4C4EA4); tools/near_match.py finds no copy (best 0.53, func_80A28E40)"

@@ -32,6 +32,7 @@ typedef enum {
 #define MONKEY_FLAGS_40 (1 << 6)
 #define MONKEY_FLAGS_80 (1 << 7)
 #define MONKEY_FLAGS_200 (1 << 9)
+#define MONKEY_FLAGS_800 (1 << 11)
 #define MONKEY_FLAGS_10 (1 << 4)
 
 #define MONKEY_GET_TYPE(thisx) (((thisx)->params & 0x780) >> 7)
@@ -60,7 +61,8 @@ typedef struct EnMnk {
         s16 cueId;   // mm's name (tied monkey)
         s16 unk_3D0; // mm's name (hanging monkey)
     };
-    /* 0xC4E */ char unk_C4E[0x6];
+    /* 0xC4E */ char unk_C4E[0x2];
+    /* 0xC50 */ u32 unk_3D4;              // mm's name
     /* 0xC54 */ f32 approachPlayerRadius; // mm's name
     /* 0xC58 */ s16 blinkFrame;           // mm's name
     /* 0xC5A */ s16 blinkTimer;           // mm's name
@@ -94,14 +96,19 @@ void EnMnk_MonkeyTiedUp_ReactToWrongInstrument(EnMnk* self, PlayState* play); //
 void FUN_00447108(EnMnk* self, PlayState* play); // 0x447108: mm's EnMnk_MonkeyTiedUp_WaitForInstrument
 void FUN_004b103c(EnMnk* self, s32 animIndex, u8 animMode, f32 morphFrames); // mm's EnMnk_MonkeyTiedUp_ChangeAnim
 void EnMnk_Monkey_TalkAfterSaved(EnMnk* self, PlayState* play);              // 0x445A6C
-void func_80AB92CC(EnMnk* self, PlayState* play);                            // 0x5767E4
+void func_80AB9084(EnMnk* self, PlayState* play);                            // 0x5767E4
 void FUN_003ebea0(EnMnk* self, PlayState* play);                             // 0x3EBEA0
 void EnMnk_MonkeyHanging_Dunk2(EnMnk* self, PlayState* play);                // 0x3E0DA0
 void EnMnk_MonkeyHanging_Dunk(EnMnk* self, PlayState* play);                 // 0x3EB8F8
 void EnMnk_MonkeyHanging_PauseDuringDunk2(EnMnk* self, PlayState* play);     // 0x43E2AC
 void EnMnk_MonkeyHanging_PauseDuringDunk(EnMnk* self, PlayState* play);      // 0x446758
-void FUN_0037406c(EnMnk* self, PlayState* play); // 0x37406C, mm's EnMnk_MonkeyHanging_RaiseFromDunk2
-void FUN_00384f70(EnMnk* self, PlayState* play); // 0x384F70, mm's EnMnk_MonkeyHanging_RaiseFromDunk
+void EnMnk_MonkeyHanging_RaiseFromDunk2(EnMnk* self, PlayState* play);       // 0x37406C
+void EnMnk_MonkeyHanging_RaiseFromDunk(EnMnk* self, PlayState* play);        // 0x384F70
+void FUN_003b7a80(EnMnk* self, PlayState* play); // 0x3B7A80, mm's EnMnk_MonkeyHanging_WaitForTextboxAfterDunk
+void FUN_00446650(EnMnk* self, PlayState* play); // 0x446650, mm's EnMnk_MonkeyHanging_WaitAfterDunk
+void EnMnk_Monkey_WaitToRunAndWaitAtEachPoint(EnMnk* self, PlayState* play); // 0x4C4E5C
+void FUN_00491e70(EnMnk* self, PlayState* play); // 0x491E70, mm's EnMnk_Monkey_RunAndWaitAtEachPoint
+void EnMnk_Monkey_WaitToTalkAfterSaved(EnMnk* self, PlayState* play); // 0x342858
 // mm's EnMnk_MonkeyHanging_ChangeAnim
 void FUN_004b0f90(EnMnk* self, s32 animIndex, u8 animMode, f32 morphFrames); // 0x4B0F90
 
@@ -110,10 +117,6 @@ static inline void EnMnk_PlayWalkSfx(EnMnk* self) {
         Actor_PlaySfx(&self->actor, NA_SE_EV_MONKEY_VO_WALK);
         Actor_PlaySfx(&self->actor, NA_SE_EV_MONKEY_WALK);
     }
-}
-
-static void EnMnk_Monkey_SetAnim(EnMnk* self, s32 animIndex) {
-    EnMnk_Monkey_ChangeAnim(self, animIndex, ANIMMODE_LOOP, -5.0f);
 }
 
 #ifdef __cplusplus

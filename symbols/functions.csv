@@ -4491,6 +4491,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00373b8c,func_80A3A484,,,
 00373bb4,func_80C224D8,,,
 00373fc0,FUN_00373fc0,,,
+0037406c,EnMnk_MonkeyHanging_RaiseFromDunk2,,,
 003745d8,func_80876DC4,,,
 0037490c,EnDg_CheckForBremenMaskMarch,,,
 00374a88,func_80C0B31C,,,
@@ -4640,6 +4641,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00384800,DmStk_ClockTower_WaitForIntroCutsceneVersion2ToEnd,,,
 00384858,ObjGrassCarry_AwaitSpawnManager,,,
 00384ee8,EnHoll_RoomTransitionIdle,,,
+00384f70,EnMnk_MonkeyHanging_RaiseFromDunk,,,
 00384ffc,FUN_00384ffc,,EnTimeTag_SoaringEngraving_SubsequentInteraction,"byte match with this counterpart; ambiguous: 1 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00385044,func_80B991E4,,,
 00385114,func_80B97D6C,,,
@@ -4900,7 +4902,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003b77d0,func_80B96D4C,,,
 003b7850,func_80A3A274,,,
 003b7a04,FUN_003b7a04,,,
-003b7a80,FUN_003b7a80,,,
+003b7a80,FUN_003b7a80,,EnMnk_MonkeyHanging_WaitForTextboxAfterDunk,"mm's body (5 words off, not matched); EnMnk_MonkeyHanging_RaiseFromDunk2 sets it as the action, as in mm"
 003b7b20,EnInvadepohDemo_CowTail_WaitForObject,,,
 003b7c1c,FUN_003b7c1c,,,
 003b7c20,FUN_003b7c20,,,
@@ -6949,6 +6951,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004c4cec,FUN_004c4cec,,func_80AACD68,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 004c4d64,FUN_004c4d64,,,
 004c4dc4,FUN_004c4dc4,,,
+004c4e5c,EnMnk_Monkey_WaitToRunAndWaitAtEachPoint,,,
 004c500c,func_80B833A8,,,
 004c5028,MsgEvent_CheckHasPowderKeg,,,
 004c507c,MsgEvent_CheckItem,,,
@@ -8255,7 +8258,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005756c0,func_80BBB2C4,,,
 00575780,FUN_00575780,,,
 00575818,EnCow_Talk,,,
-005767e4,func_80AB92CC,,,
+005767e4,func_80AB9084,,,
 00576a18,FUN_00576a18,,func_80BA0CF4,"byte match with this counterpart; ambiguous: 3 zeldaret functions and 3 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 00576a74,func_80BAFF14,,,
 00576ad4,func_80BBC37C,,,
