@@ -5,6 +5,7 @@
 #include "global.h"
 #include "grezzo/class_00639e04.h"
 #include "grezzo/class_0063a0dc.h"
+#include "grezzo/class_0063c168.h"
 #include "grezzo/class_0063c258.h"
 #include "grezzo/ui_layouts.h"
 #include "source_locations.h"
@@ -79,7 +80,7 @@ extern "C" void FUN_00593360(MapScreen* self, UiScreenContext* context) {
     FUN_00133b0c(self->unk_020);
     FUN_005f37f0((Unk63C258*)self->info);
     if (self->page != NULL) {
-        FUN_005f1378((Unk5F1378*)self->page);
+        FUN_005f1378((Unk63C168*)self->page);
     }
 
     MessageWindow* window = MessageMgr_Get()->window;

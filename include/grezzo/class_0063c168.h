@@ -17,11 +17,14 @@ struct Unk63C168 : Unk63C814 {
 
     /* 0x170 */ char unk_170[0x4];
     /* 0x174 */ UiWidget* widgets[5];
-    /* 0x188 */ UiWidget* unk_188; // "btn_slider_g"
-    /* 0x18C */ UiWidget* unk_18C; // "gauge_base5"
-    /* 0x190 */ char unk_190[0x3C];
-    /* 0x1CC */ UiWidget* unk_1CC; // "touch_rect_l": FUN_0060ad38 tests a point against it and its children
-    /* 0x1D0 */ char unk_1D0[0x10];
+    /* 0x188 */ UiWidget* unk_188;  // "btn_slider_g"
+    /* 0x18C */ UiWidget* unk_18C;  // "gauge_base5"
+    /* 0x190 */ UiWidget* icons[7]; // "icon_map_g", "icon_compass_g" and on, the names at 0x61F5C0
+    /* 0x1AC */ char unk_1AC[0x20];
+    /* 0x1CC */ UiWidget* unk_1CC;         // "touch_rect_l": FUN_0060ad38 tests a point against it and its children
+    /* 0x1D0 */ UiWidget* expansionButton; // "btn_expansion_g"
+    /* 0x1D4 */ UiWidget* reductionButton; // "btn_reduction_g"
+    /* 0x1D8 */ char unk_1D8[0x8];
     /* 0x1E0 */ void* unk_1E0; // vfunc_1C takes it and the next one from two of the widgets
     /* 0x1E4 */ void* unk_1E4;
     /* 0x1E8 */ char unk_1E8[0xC];
@@ -32,19 +35,31 @@ struct Unk63C168 : Unk63C814 {
     /* 0x210 */ UiAnimPlayer* switchFloorNoPlayers[5]; // "switch_floor_no%02d_player"
     /* 0x224 */ UiAnimPlayer* setLinkIconPlayer;       // "set_link_icon_player"
     /* 0x228 */ UiAnimPlayer* setBossIconPlayer;       // "set_boss_icon_player"
-    /* 0x22C */ char unk_22C[0x24];
-    /* 0x250 */ UiAnimPlayer* mapInOutPlayer;   // "map_inout_player"
-    /* 0x254 */ UiAnim* inAnims[2];             // "in_menu_map_anim", "in_wing_song_anim"
-    /* 0x25C */ UiAnim* outAnims[2];            // "out_menu_map_anim", "out_wing_song_anim"
-    /* 0x264 */ UiAnim* inTouchDirectAnim;      // "in_touch_direct_anim"
-    /* 0x268 */ UiAnim* outTouchDirectAnim;     // "out_touch_direct_anim"
-    /* 0x26C */ UiAnim* switchDispFPosAnims[5]; // "switch_disp_f_pos%02d_anim", number 4 first (0x5F1C44)
-    /* 0x280 */ char unk_280[0x2C];
+    /* 0x22C */ char unk_22C[0x14];
+    /* 0x240 */ UiAnimPlayer* expandButtonPlayer;     // "expand_button_player"
+    /* 0x244 */ UiAnimPlayer* reductionButtonPlayer;  // "reduction_button_player"
+    /* 0x248 */ UiAnimPlayer* switchFairyColorPlayer; // "switch_fairy_color_player"
+    /* 0x24C */ UiAnimPlayer* switchSignNumPlayer;    // "switch_sign_num_player"
+    /* 0x250 */ UiAnimPlayer* mapInOutPlayer;         // "map_inout_player"
+    /* 0x254 */ UiAnim* inAnims[2];                   // "in_menu_map_anim", "in_wing_song_anim"
+    /* 0x25C */ UiAnim* outAnims[2];                  // "out_menu_map_anim", "out_wing_song_anim"
+    /* 0x264 */ UiAnim* inTouchDirectAnim;            // "in_touch_direct_anim"
+    /* 0x268 */ UiAnim* outTouchDirectAnim;           // "out_touch_direct_anim"
+    /* 0x26C */ UiAnim* switchDispFPosAnims[5];       // "switch_disp_f_pos%02d_anim", number 4 first (0x5F1C44)
+    /* 0x280 */ char unk_280[0x14];
+    /* 0x294 */ UiAnim* inExpansionButtonAnim;     // "in_btn_expansion_anim"
+    /* 0x298 */ UiAnim* outExpansionButtonAnim;    // "out_btn_expansion_anim"
+    /* 0x29C */ UiAnim* inReductionButtonAnim;     // "in_btn_reduction_anim"
+    /* 0x2A0 */ UiAnim* outReductionButtonAnim;    // "out_btn_reduction_anim"
+    /* 0x2A4 */ UiAnim* switchFairyColorAnim;      // "switch_fairy_color_anim"
+    /* 0x2A8 */ UiAnim* switchSignNumAnim;         // "switch_sign_num_anim"
     /* 0x2AC */ UiAnim* switchPlacePlateColorAnim; // "switch_place_plate_color_anim"
-    /* 0x2B0 */ char unk_2B0[0x10];
-    /* 0x2C0 */ u8 unk_2C0; // 1 to start with
+    /* 0x2B0 */ char unk_2B0[0x8];
+    /* 0x2B8 */ UiStateLayout* unk_2B8; // "btn_expand_l"
+    /* 0x2BC */ UiStateLayout* unk_2BC; // "btn_reduction_l"
+    /* 0x2C0 */ u8 unk_2C0;             // 1 to start with
     /* 0x2C1 */ u8 unk_2C1;
-    /* 0x2C2 */ u16 unk_2C2;
+    /* 0x2C2 */ u16 unk_2C2; // an index in icons (0x5F1670, 0x5F2428), or 0xFFFF
     /* 0x2C4 */ s32 unk_2C4;
     /* 0x2C8 */ s32 unk_2C8; // FUN_005f0b38's index, kept
     /* 0x2CC */ s32 unk_2CC; // FUN_005f03c4's index, kept
@@ -53,6 +68,7 @@ struct Unk63C168 : Unk63C814 {
     /* 0x2D8 */ u8 unk_2D8[5];
     /* 0x2DD */ bool unk_2DD;
     /* 0x2DE */ u8 unk_2DE; // 1 at 0x5F1FF4; FUN_005f03c4 tests it
+    /* 0x2DF */ u8 unk_2DF; // the expansion button is the one shown, not the reduction button
 };
 
 extern "C" {
@@ -60,6 +76,12 @@ extern "C" {
 void FUN_005f03c4(Unk63C168* self, s32 index);
 void FUN_005f0b38(Unk63C168* self, s32 index);    // 0x5F0B38: the same for the player's icon, for an index under 5
 void FUN_005f1748(Unk63C168* self, u16 value);    // 0x5F1748
+s32 FUN_005f1378(Unk63C168* self);                // 0x5F1378: plays outAnims
+void FUN_005f1648(Unk63C168* self, s32 frame);    // 0x5F1648
+void FUN_005f21b4(Unk63C168* self, s32 animate);  // 0x5F21B4: the expansion button in place of the reduction one
+void FUN_005f2320(Unk63C168* self, s32 animate);  // 0x5F2320: the other way round
+void FUN_005f23fc(Unk63C168* self, bool visible); // 0x5F23FC
+void FUN_005f2650(Unk63C168* self, s32 animate);  // 0x5F2650: whichever of the two is due
 void FUN_005f1830(Unk63C168* self);               // 0x5F1830: plays inTouchDirectAnim on mapInOutPlayer
 void FUN_005f226c(Unk63C168* self);               // 0x5F226C: plays outTouchDirectAnim on mapInOutPlayer
 bool FUN_0060ad38(Unk63C168* self, f32 x, f32 y); // 0x60AD38: whether the point is in unk_1CC
