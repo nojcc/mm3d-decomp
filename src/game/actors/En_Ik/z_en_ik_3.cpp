@@ -16,7 +16,7 @@ void EnIk_SetupWalk(EnIk* self) {
     self->actor.speed = 0.9f;
     self->actor.world.rot.y = self->actor.shape.rot.y;
     self->unk_E84 = 0;
-    self->actionFunc = FUN_0057389c;
+    self->actionFunc = EnIk_WalkTowardsPlayer;
 }
 
 void FUN_0056b5e0(EnIk* self, PlayState* play) {

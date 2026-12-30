@@ -334,7 +334,11 @@ typedef struct PlayHud {
     /* 0x17C */ UiWidget* shootingFrame;
     /* 0x180 */ UiWidget* aActionButton;
     /* 0x184 */ UiWidget* bActionButton;
-    /* 0x188 */ char unk_188[0x1C];
+    /* 0x188 */ UiAnim* chatAnims[3]; // these two are named as in Unk63C198, a second view of this object
+    /* 0x194 */ UiAnimPlayer* chatPlayer;
+    /* 0x198 */ char unk_198[0x4];
+    /* 0x19C */ u8 unk_19C;
+    /* 0x19D */ char unk_19D[0x7];
     /* 0x1A4 */ UiLayout* eventTimerLayout;
     /* 0x1A8 */ PlayActionIcon* aActionIcon;
     /* 0x1AC */ PlayActionIcon* bActionIcon;
@@ -343,10 +347,14 @@ typedef struct PlayHud {
     /* 0x1B6 */ char unk_1B6[0x2];
     /* 0x1B8 */ UiLayout* perfectLayout; // Joker.Main.Play.Perfect.Perfect
     /* 0x1BC */ u16 perfectArchiveId;    // likewise
-    /* 0x1BE */ char unk_1BE[0x4A];
+    /* 0x1BE */ char unk_1BE[0x6];
+    /* 0x1C4 */ UiAnimPlayer* players[17];
     /* 0x208 */ UiWidget* lastTimerGroup; // last_timer_g: the final hours' countdown
     /* 0x20C */ UiWidget* gameTimerGroup; // game_timer_g: the clock, its day bar and frame
-    /* 0x210 */ char unk_210[0x20];
+    /* 0x210 */ char unk_210[0x18];
+    /* 0x228 */ UiWidget* minigameGroup;
+    /* 0x22C */ u8 unk_22C;
+    /* 0x22D */ char unk_22D[0x3];
     /* 0x230 */ float opacity; // set every frame; PlayHud_Draw draws nothing at 0
 } PlayHud;                     // size = 0x234 (at least)
 
@@ -357,19 +365,27 @@ void FUN_001b6c40(UiLayout* layout, struct PlayState* play); // 0x1B6C40
 
 // The main touch screen (gUiScreens[UI_SCREEN_MAIN], docs/hud.md "The view icon").
 typedef struct MainScreen {
-    /* 0x00 */ char unk_00[0x20];
+    /* 0x00 */ char unk_00[0xC];
+    /* 0x0C */ UiWidget* unk_0C; // shown in a temple or a spider house (FUN_00160ecc)
+    /* 0x10 */ char unk_10[0x10];
     /* 0x20 */ UiWidget* camChange;  // cam_change: the eye, "View"
     /* 0x24 */ UiWidget* camPicture; // cam_picture: the pictograph box
     /* 0x28 */ UiWidget* camReturn;  // cam_return: the camera, "Return"
-    /* 0x2C */ char unk_2C[0xC];
+    /* 0x2C */ UiWidget* unk_2C;     // hidden while FUN_00175ae0 or FUN_00177940 says so
+    /* 0x30 */ char unk_30[0x8];
     /* 0x38 */ struct UiLayout* unk_38; // queue 5
     /* 0x3C */ struct UiLayout* unk_3C; // queue 4
     /* 0x40 */ struct UiLayout* unk_40; // queue 4, with the minimap, on the way to the Map screen
-    /* 0x44 */ char unk_44[0x38];
+    /* 0x44 */ struct UiStateLayout* buttons[10];
+    /* 0x6C */ char unk_6C[0x10];
     /* 0x7C */ ItemIcon* unk_7C;
-    /* 0x80 */ char unk_80[0x14];
-    /* 0x94 */ UiAnimPlayer* unk_94; // unk_38's; FUN_0059b644 plays "in_menu_top_anim" on it
-    /* 0x98 */ char unk_98[0x20];
+    /* 0x80 */ char unk_80[0xC];
+    /* 0x8C */ struct UiLayout* unk_8C; // shown with unk_0C
+    /* 0x90 */ struct UiLayout* unk_90; // shown with unk_0C once unk_1E6 is 10 or more
+    /* 0x94 */ UiAnimPlayer* unk_94;    // unk_38's; FUN_0059b644 plays "in_menu_top_anim" on it
+    /* 0x98 */ char unk_98[0x18];
+    /* 0xB0 */ UiAnimPlayer* unk_B0; // frame 0 in a temple, 1 in a spider house
+    /* 0xB4 */ char unk_B4[0x4];
     /* 0xB8 */ UiAnimPlayer* unk_B8;
     /* 0xBC */ char unk_BC[0x124];
     /* 0x1E0 */ s16 unk_1E0; // FUN_0059b644 sets this and the next three to -1

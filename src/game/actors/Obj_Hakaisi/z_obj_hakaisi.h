@@ -27,11 +27,13 @@ void func_80B14524(ObjHakaisi* self, PlayState* play); // 0x465734
 void func_80B1456C(ObjHakaisi* self, PlayState* play); // 0x4A8CA0
 void func_80B149C0(ObjHakaisi* self, PlayState* play); // 0x3B3178
 
-void FUN_004e54bc(ObjHakaisi* self, PlayState* play, Vec3f* vec, s16 arg3);   // 0x4E54BC
-void FUN_0043816c(PlayState* play, Vec3f* vec, s16 arg2, s16 arg3, s32 arg4); // 0x43816C
-
 #ifdef __cplusplus
 }
+
+// These take a vector by value, as mm's do; see Vec3fArg in include/functions.h.
+void func_80B14A24(ObjHakaisi* self, PlayState* play, Vec3fArg vec);             // 0x4E55E0
+void func_80B14B6C(ObjHakaisi* self, PlayState* play, Vec3fArg vec, s16 arg3);   // 0x4E54BC
+void func_80B14CF8(PlayState* play, Vec3fArg vec, s16 arg2, s16 arg3, s32 arg4); // 0x43816C
 #endif
 
 #endif

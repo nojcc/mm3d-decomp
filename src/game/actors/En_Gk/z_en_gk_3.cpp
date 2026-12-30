@@ -5,7 +5,10 @@
  * `this` is `self`. MM3D's: the animations' ends are tested by FUN_0022dc60 at 2/3 speed (0x35957C, 0x3596A8).
  * FUN_003593ec clears flag 2 for animation 9 too (0x359460), CutsceneManager_Queue takes 1 (0x359498), and the cry is
  * 0x1000552 at the actor's position (0x3594FC). FUN_00359648 also goes from animation 9 to 11 (0x359728 to 0x359768).
- * The footsteps' frames are tested at 2/3 speed too (0x3595E0, 0x3595FC). */
+ * The footsteps' frames are tested at 2/3 speed too (0x3595E0, 0x3595FC).
+ * func_80B51EA4 has func_80B50E14, EnGk_HasReachedPoint and func_80B50954 inlined; the removed Lib_SegmentedToVirtual
+ * calls are 0x2DED50 and 0x2DEDF0, its footsteps' frames are tested at 2/3 speed (0x2DEF80, 0x2DEF9C), and FUN_001e4d68
+ * is Math_FAtan2F. */
 #include "game/actors/En_Gk/z_en_gk.h"
 
 extern "C" {
@@ -115,5 +118,85 @@ void FUN_00359648(EnGk* self, PlayState* play) {
             self->actor.world.rot.y = self->actor.shape.rot.y;
         }
     }
+}
+
+static s32 EnGk_HasReachedPoint(EnGk* self, Path* path, s32 pointIndex) {
+    Vec3s* points = (Vec3s*)Lib_SegmentedToVirtual(path->points);
+    s32 count = path->count;
+    s32 index = pointIndex;
+    s32 reached = false;
+    f32 diffX;
+    f32 diffZ;
+    f32 px;
+    f32 pz;
+    f32 d;
+    Vec3f point;
+
+    Math_Vec3s_ToVec3f(&point, &points[index]);
+
+    if (index == 0) {
+        diffX = points[1].x - points[0].x;
+        diffZ = points[1].z - points[0].z;
+    } else if (index == (count - 1)) {
+        diffX = points[count - 1].x - points[count - 2].x;
+        diffZ = points[count - 1].z - points[count - 2].z;
+    } else {
+        diffX = points[index + 1].x - points[index - 1].x;
+        diffZ = points[index + 1].z - points[index - 1].z;
+    }
+
+    Math3D_RotateXZPlane(&point, RAD_TO_BINANG(FUN_001e4d68(diffX, diffZ)), &px, &pz, &d);
+
+    if (((px * self->actor.world.pos.x) + (pz * self->actor.world.pos.z) + d) > 0.0f) {
+        reached = true;
+    }
+
+    return reached;
+}
+
+static f32 func_80B50E14(Path* path, s32 arg1, Vec3f* arg2, Vec3s* arg3) {
+    Vec3s* points;
+    Vec3f sp20;
+
+    if (path != NULL) {
+        points = (Vec3s*)Lib_SegmentedToVirtual(path->points);
+        points = &points[arg1];
+        sp20.x = points[0].x;
+        sp20.y = points[0].y;
+        sp20.z = points[0].z;
+    }
+    arg3->y = Math_Vec3f_Yaw(arg2, &sp20);
+    arg3->x = Math_Vec3f_Pitch(arg2, &sp20);
+    return sp20.y - arg2->y;
+}
+
+void func_80B51EA4(EnGk* self, PlayState* play) {
+    Vec3s sp38;
+    s16 sp36;
+
+    if (self->path != NULL) {
+        func_80B50E14(self->path, self->unk_1EC, &self->actor.world.pos, &sp38);
+        Math_SmoothStepToS(&self->actor.world.rot.y, sp38.y, 5, 0x1000, 0x100);
+        self->actor.shape.rot.y = self->actor.world.rot.y;
+        sp36 = self->actor.shape.rot.y - sp38.y;
+        if (EnGk_HasReachedPoint(self, self->path, self->unk_1EC)) {
+            if (self->unk_1EC >= (self->path->count - 1)) {
+                CutsceneManager_Stop(self->csId);
+                Actor_Kill(&self->actor);
+            } else {
+                self->unk_1EC++;
+            }
+        }
+
+        if (self->actor.bgCheckFlags & BGCHECKFLAG_WALL) {
+            sp38.y = self->actor.wallYaw;
+        }
+
+        if (ABS_ALT(sp36) < 0x2AAA) {
+            Math_ApproachF(&self->actor.speed, 3.0f, 0.2f, 0.5f);
+        }
+        Actor_MoveWithGravity(&self->actor);
+    }
+    func_80B50954(self);
 }
 }

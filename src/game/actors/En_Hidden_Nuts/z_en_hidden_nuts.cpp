@@ -40,7 +40,7 @@ static void func_80BDB930(EnHiddenNuts* self) {
     FUN_002f71f4(self, ENHIDDENNUTS_ANIM_3);
     self->unk_228 = 500.0f;
     self->unk_21A = 3;
-    self->actionFunc = FUN_0037dd78;
+    self->actionFunc = func_80BDB978;
 }
 
 void func_80BDB8F4(EnHiddenNuts* self, PlayState* play) {

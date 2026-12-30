@@ -2,7 +2,7 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/overlays/actors/ovl_En_Ik/z_en_ik.c: EnIk_CheckActions, with EnIk_SetupRun inlined, apart from the functions it
  * calls, which armcc would inline too. MM3D's differences: the animation is an index, and EnIk_SetupRun clears
- * unk_E84. FUN_00333f3c is mm's EnIk_ChooseAttack, and FUN_0053fdac its EnIk_RunTowardsPlayer. */
+ * unk_E84. FUN_00333f3c is mm's EnIk_ChooseAttack. */
 #include "game/actors/En_Ik/z_en_ik.h"
 
 extern "C" {
@@ -12,7 +12,7 @@ static void EnIk_SetupRun(EnIk* self) {
     Actor_PlaySfx(&self->actor, NA_SE_EN_TWINROBA_SHOOT_VOICE);
     self->actor.speed = 2.5f;
     self->actor.world.rot.y = self->actor.shape.rot.y;
-    self->actionFunc = FUN_0053fdac;
+    self->actionFunc = EnIk_RunTowardsPlayer;
     self->unk_E84 = 0;
 }
 

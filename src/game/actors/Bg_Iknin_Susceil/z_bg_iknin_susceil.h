@@ -26,6 +26,7 @@ typedef struct BgIkninSusceil {
     /* 0x21C */ Model* model;
 } BgIkninSusceil;
 
+void func_80C0AB44(BgIkninSusceil* self, PlayState* play); // 0x5234F0
 void func_80C0ACE8(BgIkninSusceil* self, PlayState* play); // 0x3416A4
 void FUN_002598a8(BgIkninSusceil* self, PlayState* play);  // 0x2598A8
 void FUN_002ad28c(BgIkninSusceil* self, PlayState* play);  // 0x2AD28C, mm's func_80C0ABA8

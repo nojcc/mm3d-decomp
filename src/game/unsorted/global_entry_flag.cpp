@@ -5,7 +5,7 @@
 
 extern "C" {
 
-bool FUN_00177940(void) {
+bool FUN_00177940(PlayState* play) {
     if (D_006890F4.table != NULL && D_006890F4.index >= 0) {
         UnkData_006890F4Entry* entry = &D_006890F4.table->entries[D_006890F4.index];
 

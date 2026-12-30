@@ -940,6 +940,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00160bc4,FUN_00160bc4,,,
 00160c1c,FUN_00160c1c,,,
 00160e94,FUN_00160e94,,,
+00160ecc,FUN_00160ecc,,,
 00161040,Unk727970_Ctor,_ZN9Unk727970C1Ev,,
 00161094,Unk727970_Dtor,_ZN9Unk727970D1Ev,,
 00161234,FUN_00161234,,,
@@ -3566,6 +3567,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002de6bc,EnGg_Init,,,
 002de910,FUN_002de910,,,
 002dec40,FUN_002dec40,,,
+002ded24,func_80B51EA4,,,
 002deff4,EnGm_Init,,,
 002df1fc,EnGo_Init,,,
 002df27c,FUN_002df27c,,,
@@ -3686,6 +3688,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002f14d4,func_808AEE3C,,,
 002f181c,Camera_CalcAtForNormal1,,,
 002f1950,EnTrt_SetupStartShopping,,,
+002f199c,func_8088D660,,,
 002f1afc,FUN_002f1afc,,,
 002f20c4,func_80968E38,,,
 002f2198,EnTest4_GetBellTimeAndShrinkScreenBeforeDay3,,,
@@ -4597,6 +4600,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0037d658,EnKaizoku_SpinAttack,,,
 0037d9e4,EnKnight_BreathAttack,,,
 0037dc58,EnKnight_FlyingHeadDone,,,
+0037dd78,func_80BDB978,,,
 0037df34,func_808BD7D4,,,
 0037e2a8,func_80BFE32C,,,
 0037e3f8,EnWarpTag_WaitForPlayer,,,
@@ -5893,6 +5897,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00436c94,FUN_00436c94,,,
 00436c98,FUN_00436c98,,,
 00436cc4,FUN_00436cc4,,,
+0043816c,func_80B14CF8,_Z13func_80B14CF8P9PlayState8Vec3fArgssi,,
 004384d8,ObjHsStump_Init,,,
 004385c4,FUN_004385c4,,ObjHsStump_Destroy,"byte match with this counterpart; ambiguous: 0 zeldaret functions and 21 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
 0043872c,FUN_0043872c,,ObjHsblock_Destroy,"destroy slot of the actor's profile at 0x68AD30; ambiguous: the game has 19 functions with its code shape, and no placed caller, table or literal pool names it"
@@ -7282,6 +7287,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004e29b0,FUN_004e29b0,,,
 004e3068,EnInvisibleRuppe_Init,,,
 004e30f0,FUN_004e30f0,,EnInvisibleRuppe_Destroy,"byte match with this counterpart; ambiguous: 151 zeldaret functions and 5 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
+004e3100,EnKendoJs_MovePlayerToStartExpertCourse,,,
 004e3204,FUN_004e3204,,,
 004e3400,EnMa4_EndEponasSongCs,,,
 004e34c4,EnMaYto_SetTalkedFlag,,,
@@ -7304,6 +7310,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 004e53ac,FUN_004e53ac,,,
 004e5418,FUN_004e5418,,,
 004e547c,FUN_004e547c,,,
+004e54bc,func_80B14B6C,_Z13func_80B14B6CP10ObjHakaisiP9PlayState8Vec3fArgs,,
+004e55e0,func_80B14A24,_Z13func_80B14A24P10ObjHakaisiP9PlayState8Vec3fArg,,
 004e5a48,ObjKendoKanban_Update,
 004e5b30,ObjKendoKanban_SetupTumble,
 004e5dc4,FUN_004e5dc4,,ObjLupygamelift_Draw,"draw slot of the actor's profile at 0x68B634; ambiguous: the game has 46 functions with its code shape, and no placed caller, table or literal pool names it"
@@ -7801,6 +7809,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00523278,func_80A25C70,,,
 005233d4,BgKin2Fence_RaiseFence,,,
 00523428,func_80B6DD9C,,,
+005234f0,func_80C0AB44,,,
 005235a4,EnInsect_RunFromPlayer,,,
 0052381c,func_8091E34C,,,
 00524308,EnIshi_Thrown,,,
@@ -7945,7 +7954,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0053ef6c,EnMinislime_IceArrowDamage,,,
 0053f11c,EnPametfrog_RearOnSnapperWave,
 0053f638,EnKnight_ApproachPlayer,,,
-0053fdac,FUN_0053fdac,,EnIk_RunTowardsPlayer,"mm's EnIk_SetupRun, inlined in EnIk_CheckActions, sets it"
+0053fdac,EnIk_RunTowardsPlayer,,,
 0054095c,EnPp_Charge,
 00540e10,Boss01_Run,,,
 00540f58,FUN_00540f58,,,
@@ -8287,7 +8296,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005733b4,Boss07_Wrath_Idle,,,
 005735cc,func_808976DC,,,
 005737d0,func_808B03C0,,,
-0057389c,FUN_0057389c,,EnIk_WalkTowardsPlayer,mm's EnIk_SetupWalk sets it
+0057389c,EnIk_WalkTowardsPlayer,,,
 005739e0,EnNiw_Idle,,,
 00573df4,EnLookNuts_Patrol,,,
 00574330,EnPp_Idle,,,

@@ -297,6 +297,10 @@ after the `extern "C"` block and placed by its mangled name. `EnMm3_Update` went
 eight short, to 12 off at the game's length; the other near misses for this reason (`EnRecepgirl_Update`,
 `EnSth_Update` and others) have no C in the tree yet.
 
+A function that passes its own `Vec3fArg` on copies it by `ldr`/`str` pairs too (`func_80B14A24`,
+`0x4E55F8`; `func_80B14B6C`, `0x4E5584`), so the copy constructor is written out with `CopyF32` as well:
+armcc's own copy constructor uses `ldm`/`stm`.
+
 A second pattern, in Grezzo's layout classes, is not `Vec3fArg`. Slot 2 of the class at `0x63C814`
 (`0x5FD538`) receives the vector in the stack argument area, with r1-r3 passed through untouched,
 and copies it to its own outgoing stack area with `vldmia`/`vstmia` before calling its base class's

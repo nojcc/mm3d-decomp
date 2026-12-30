@@ -8,6 +8,37 @@
  * EnKendoJs_UpdateCollider and EnKendoJs_KeepPlayerInTrainingArea are static: MM3D inlines them. */
 #include "game/actors/En_Kendo_Js/z_en_kendo_js.h"
 
+#ifdef NON_MATCHING
+// 20 and 17 words off, one word long. The game compares the saved copy of the distance (0x50DDB8, 0x4E3158) and copies
+// x and y of startPos with one ldrd (0x50DD84, 0x4E3124). MM3D's stick magnitudes are 2/3 of mm's (0x50DEB4 to
+// 0x50DEC0).
+static s32 EnKendoJs_MovePlayerToPos(PlayState* play, Vec3fArg targetPos) {
+    Player* player = GET_PLAYER(play);
+    f32 distXZ;
+    f32 controlStickMagnitude;
+    s16 controlStickAngle;
+
+    controlStickAngle = Math_Vec3f_Yaw(&player->actor.world.pos, &targetPos);
+    distXZ = Math_Vec3f_DistXZ(&player->actor.world.pos, &targetPos);
+
+    if (distXZ < 20.0f) {
+        controlStickMagnitude = 10.0f * 2.0f / 3.0f;
+    } else if (distXZ < 40.0f) {
+        controlStickMagnitude = 40.0f * 2.0f / 3.0f;
+    } else {
+        controlStickMagnitude = 80.0f * 2.0f / 3.0f;
+    }
+
+    play->isOverrideInputOn = true;
+    Actor_SetControlStickData(play, &play->overrideInput, controlStickMagnitude, controlStickAngle);
+
+    if (distXZ < 20.0f) {
+        return true;
+    }
+    return false;
+}
+#endif
+
 extern "C" {
 
 #define ENKENDOJS_START_MSG(self, play, textId)       \
@@ -59,34 +90,6 @@ void EnKendoJs_Update(EnKendoJs* self, PlayState* play) {
 #endif
 
 #ifdef NON_MATCHING
-// 43 words off, compiler: Vec3f return. The game copies startPos for the by-value targetPos with ldrd/strd into a
-// 16-byte frame and keeps its address in r7; armcc copies it word by word into 12 bytes, which moves every register.
-static s32 EnKendoJs_MovePlayerToPos(PlayState* play, Vec3f targetPos) {
-    Player* player = GET_PLAYER(play);
-    f32 distXZ;
-    f32 controlStickMagnitude;
-    s16 controlStickAngle;
-
-    controlStickAngle = Math_Vec3f_Yaw(&player->actor.world.pos, &targetPos);
-    distXZ = Math_Vec3f_DistXZ(&player->actor.world.pos, &targetPos);
-
-    if (distXZ < 20.0f) {
-        controlStickMagnitude = 10.0f;
-    } else if (distXZ < 40.0f) {
-        controlStickMagnitude = 40.0f;
-    } else {
-        controlStickMagnitude = 80.0f;
-    }
-
-    play->isOverrideInputOn = true;
-    Actor_SetControlStickData(play, &play->overrideInput, controlStickMagnitude, controlStickAngle);
-
-    if (distXZ < 20.0f) {
-        return true;
-    }
-    return false;
-}
-
 void EnKendoJs_MovePlayerToStartNoviceCourse(EnKendoJs* self, PlayState* play) {
     Player* player = GET_PLAYER(play);
     Vec3f startPos = self->actor.world.pos;
@@ -104,6 +107,21 @@ void EnKendoJs_MovePlayerToStartNoviceCourse(EnKendoJs* self, PlayState* play) {
         } else {
             Actor_OfferTalk(&self->actor, play, 800.0f);
         }
+    }
+}
+
+// MM3D also calls FUN_0061c1bc on the main camera (0x4E31C8 to 0x4E31D0).
+void EnKendoJs_MovePlayerToStartExpertCourse(EnKendoJs* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+    Vec3f startPos = self->actor.world.pos;
+
+    startPos.z += 300.0f;
+
+    if (EnKendoJs_MovePlayerToPos(play, startPos)) {
+        self->numLogs = 0;
+        player->stateFlags1 &= ~PLAYER_STATE1_20;
+        FUN_0061c1bc(play->cameraPtrs[CAM_ID_MAIN], true);
+        self->actionFunc = EnKendoJs_ExpertCourse;
     }
 }
 #endif

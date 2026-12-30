@@ -1520,7 +1520,9 @@ uint32_t FUN_0015a3dc(class SfxPlayMgr* self);                     // 0x15A3DC
 void FUN_00174264(void);                                           // 0x174264
 void FUN_0018e9f0(struct PlayState* play, s32 room, s32 arg2);     // 0x18E9F0, where mm calls MapDisp_SwapRooms
 s32 FUN_001775cc(struct PlayState* play);                          // 0x1775CC
-s32 FUN_001909a4(s32 hasPos, s32 index, u8 floor, f32 x, f32 z);   // 0x1909A4
+s32 FUN_00175ae0(struct PlayState* play);                          // 0x175AE0
+bool FUN_00177940(struct PlayState* play); // 0x177940: doesn't read play, which 0x160ECC passes (0x160FD0)
+s32 FUN_001909a4(s32 hasPos, s32 index, u8 floor, f32 x, f32 z);                  // 0x1909A4
 s32 Room_RequestNewRoom(struct PlayState* play, s8* roomNum, s32 room, s32 arg3); // 0x1F5120
 void FUN_0014d638(struct PlayState* play, s8* roomNum);            // 0x14D638: the end of mm's Room_SetupFirstRoom
 void FUN_001ae848(struct PlayState* play);                         // 0x1AE848, where mm calls MapDisp_Update
@@ -2478,6 +2480,11 @@ s32 FUN_005bfb38(PlayState* play); // 0x5BFB38: the map's chests whose switch is
 // (docs/compiler.md, Vec3f by value).
 struct Vec3fArg : Vec3f {
     Vec3fArg(const Vec3f& v) {
+        CopyF32(&x, &v.x);
+        CopyF32(&y, &v.y);
+        CopyF32(&z, &v.z);
+    }
+    Vec3fArg(const Vec3fArg& v) { // word by word too (0x4E55F8 to 0x4E5614)
         CopyF32(&x, &v.x);
         CopyF32(&y, &v.y);
         CopyF32(&z, &v.z);

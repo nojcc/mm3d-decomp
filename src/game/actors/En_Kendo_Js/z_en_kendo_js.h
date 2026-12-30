@@ -43,6 +43,7 @@ void EnKendoJs_HandleMessageState(EnKendoJs* self, PlayState* play);            
 void EnKendoJs_SpawnLog(EnKendoJs* self, PlayState* play, s32 position);        // 0x49E9A8
 void EnKendoJs_MovePlayerToStartNoviceCourse(EnKendoJs* self, PlayState* play); // 0x50DD60
 void EnKendoJs_ExpertCourse(EnKendoJs* self, PlayState* play);                  // 0x49E778
+void EnKendoJs_MovePlayerToStartExpertCourse(EnKendoJs* self, PlayState* play); // 0x4E3100
 void EnKendoJs_Update(EnKendoJs* self, PlayState* play);                        // 0x47F5F4
 void EnKendoJs_AwaitFinalMessage(EnKendoJs* self, PlayState* play);
 
