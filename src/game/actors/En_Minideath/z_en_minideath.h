@@ -15,6 +15,7 @@ typedef void (*EnMinideathActionFunc)(struct EnMinideath*, PlayState*);
 
 #define MINIDEATH_ACTION_CONTINUE 0
 #define MINIDEATH_ACTION_START_SWARM 3
+#define MINIDEATH_ACTION_SWARM 4
 #define MINIDEATH_ACTION_INTRO_1 7
 #define MINIDEATH_ACTION_INTRO_2 8
 #define MINIDEATH_ACTION_INTRO_3 9

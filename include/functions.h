@@ -1503,8 +1503,6 @@ struct EnKnight;
 void FUN_002f77e4(struct EnKnight* self, struct PlayState* play);
 struct Boss07;
 void FUN_0026fa2c(struct Boss07* self, struct PlayState* play);
-struct Unk379A28;
-void FUN_00275684(struct Unk379A28* self, struct PlayState* play);
 struct EnBigslime;
 void FUN_0027b74c(struct EnBigslime* self, struct PlayState* play);
 void FUN_0032d9e8(s32 arg0);

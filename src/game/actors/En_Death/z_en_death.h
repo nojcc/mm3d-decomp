@@ -54,7 +54,7 @@ void EnDeath_BatSwarm(EnDeath* self, PlayState* play);           // 0x54D030
 void EnDeath_Dead(EnDeath* self, PlayState* play);               // 0x5394D0
 void EnDeath_ApproachPlayer(EnDeath* self, PlayState* play);     // 0x53BB00
 void FUN_0025197c(EnDeath* self, PlayState* play);               // 0x25197C
-void FUN_00335904(EnDeath* self, PlayState* play);               // 0x335904
+void EnDeath_StartBatSwarm(EnDeath* self, PlayState* play);      // 0x335904
 void FUN_003bace0(EnDeath* self, PlayState* play);               // 0x3BACE0
 void FUN_003bc470(EnDeath* self, PlayState* play);               // 0x3BC470
 void EnDeath_SetupApproachPlayer(EnDeath* self);                 // 0x2C2F8C

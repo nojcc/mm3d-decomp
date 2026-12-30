@@ -2,8 +2,8 @@
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0), commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69,
  * src/overlays/actors/ovl_En_Death/z_en_death.c: EnDeath_ApproachPlayer. `this` is `self`. EnDeath_Float,
  * EnDeath_ProjectileApproaching and the four EnDeath_Setup* functions are static: MM3D inlines them. FUN_0025197c
- * (0x53BCDC), FUN_003bace0 (0x53BD48), FUN_00335904 (0x53BE10) and FUN_003bc470 stand where mm has
- * EnDeath_BlockProjectile, EnDeath_SwingAttack, EnDeath_StartBatSwarm and EnDeath_SpinAttack; FUN_004e81bc where it has
+ * (0x53BCDC), FUN_003bace0 (0x53BD48) and FUN_003bc470 stand where mm has
+ * EnDeath_BlockProjectile, EnDeath_SwingAttack and EnDeath_SpinAttack; FUN_004e81bc where it has
  * Actor_WorldPitchTowardPoint (0x53BC74) and FUN_00515538 where it has Animation_MorphToPlayOnce (0x53BD88). The
  * animations are indices. The sounds are numbers: each is one more than mm's id at the enemy bank's offset.
  * MM3D's:
@@ -88,7 +88,7 @@ static void EnDeath_SetupStartBatSwarm(EnDeath* self) {
     }
 
     self->floatTimer = 0;
-    self->actionFunc = FUN_00335904;
+    self->actionFunc = EnDeath_StartBatSwarm;
 }
 
 static void EnDeath_SetupSpinAttack(EnDeath* self) {

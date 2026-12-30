@@ -28,6 +28,7 @@ typedef struct EnPoSisters {
         s16 spinInvisibleTimer;
         s16 megSurroundTimer;
         s16 fleeTimer;
+        s16 spinTimer;
     };
     /* 0x290 */ union {
         s16 invisibleTimer;
@@ -58,6 +59,9 @@ typedef struct EnPoSisters {
 #define POE_SISTERS_FLAG_MATCH_PLAYER_HEIGHT (1 << 3)
 
 void FUN_0033a124(EnPoSisters* self, PlayState* play);                        // 0x33A124: mm's MegSurroundPlayer
+void FUN_0024c268(EnPoSisters* self, PlayState* play);                        // 0x24C268: mm's AttackConnectDrift
+void FUN_00275684(EnPoSisters* self, PlayState* play);                        // 0x275684: mm's SpinAttack
+void FUN_00379a28(EnPoSisters* self);                                         // 0x379A28: mm's SetupSpinAttack
 void FUN_002c315c(EnPoSisters* self);                                         // 0x2C315C: mm's SetupAimlessIdleFlying
 void FUN_00379554(EnPoSisters* self, PlayState* play);                        // 0x379554: mm's SetupSpinBackToVisible
 void EnPoSisters_PoeSpawn(EnPoSisters* self, PlayState* play);                // 0x2540A4

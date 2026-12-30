@@ -16034,3 +16034,13 @@ run,address,name,outcome,words_off,reason
 111,004d6540,func_808BAE9C,near_miss,40,"mm's warp glow with three materials' alphas in place of its primitive colors; 3 forms. 0.0 and 1/255 are in each other's registers (0x4D6550 to 0x4D65CC), and the position is copied through core registers (0x4D65D8); not placed"
 111,0044491c,func_80AEE9B0,match,0,"mm's, with func_80AEDDA0, func_80AEE7E0 and func_80AEE86C inlined and one more branch; in src/game/actors/En_Tk/z_en_tk_5.cpp"
 111,0044a60c,func_80AEF094,near_miss,34,"mm's; 3 forms. The game keeps the address of skelAnime in r5 for the whole function (0x44A670), armcc works it out at each use; not placed"
+112,0024c268,FUN_0024c268,match,0,mm's EnPoSisters_AttackConnectDrift at 2/3 of its turn; in src/game/actors/En_Po_Sisters/z_en_po_sisters_2.cpp
+112,00275684,FUN_00275684,match,0,mm's EnPoSisters_SpinAttack at 2/3 of its turn; in src/game/actors/En_Po_Sisters/z_en_po_sisters_6.cpp
+112,00379a28,FUN_00379a28,match,0,"mm's EnPoSisters_SetupSpinAttack, now on the actor's own struct; in src/game/actors/En_Po_Sisters/z_en_po_sisters_6.cpp"
+112,00335904,EnDeath_StartBatSwarm,match,0,"mm's, EnDeath_SetupBatSwarm inlined; in src/game/actors/En_Death/z_en_death_8.cpp"
+112,00417f5c,EnMnk_Monkey_WaitForPlayerApproach,match,0,mm's; in src/game/actors/En_Mnk/z_en_mnk.cpp
+112,00563468,FUN_00563468,near_miss,10,mm's Boss07_Wrath_Stunned; 3 forms. The eight whip stores and two constant loads come in another order (0x5634A8 to 0x5634DC); not placed
+112,00558b84,FUN_00558b84,near_miss,51,"mm's EnPoSisters_DeathStage2, the flame swirl inlined; 5 forms. self, i and self + 0x200 are in other registers, and armcc predicates both arms of the first countdown in the loop; not placed"
+112,002512d8,FUN_002512d8,near_miss,34,"MM3D's own action of Boss_01, the end of mm's Boss01_Wait; 3 forms. armcc joins the two compares of each frame window into one, the game keeps both; not placed"
+112,00338a6c,FUN_00338a6c,near_miss,44,"MM3D's own action of Boss_01; 4 forms. Block order, and the player is loaded before the distance test; not placed"
+112,005644fc,FUN_005644fc,near_miss,43,"mm's Boss01_SpinAttack, Boss01_SetupDazed inlined; 3 forms. The game loads a new zero for unk_89 and reads unk_230D through a literal; not placed"

@@ -80,9 +80,9 @@ void EnMnk_Monkey_FollowPathAndWait(EnMnk* self, PlayState* play); // 0x4462BC
 
 extern u8 sMonkeyAnimations[]; // 0x67D75A: the animations by index, an index each
 
-void FUN_00388b80(EnMnk* self, PlayState* play);                  // 0x388B80, mm's EnMnk_Monkey_MoveRelativeToPlayer
-void FUN_0046e92c(EnMnk* self, PlayState* play);                  // 0x46E92C, mm's EnMnk_Monkey_WaitToRun
-void FUN_00417f5c(EnMnk* self, PlayState* play);                  // 0x417F5C, mm's EnMnk_Monkey_WaitForPlayerApproach
+void FUN_00388b80(EnMnk* self, PlayState* play); // 0x388B80, mm's EnMnk_Monkey_MoveRelativeToPlayer
+void FUN_0046e92c(EnMnk* self, PlayState* play); // 0x46E92C, mm's EnMnk_Monkey_WaitToRun
+void EnMnk_Monkey_WaitForPlayerApproach(EnMnk* self, PlayState* play); // 0x417F5C
 void FUN_003ec1b8(EnMnk* self, PlayState* play);                  // 0x3EC1B8, mm's EnMnk_Monkey_WaitToTalkAfterApproach
 void EnMnk_Monkey_ApproachPlayer(EnMnk* self, PlayState* play);   // 0x385A74
 void EnMnk_Monkey_UnapproachPlayer(EnMnk* self, PlayState* play); // 0x3C121C

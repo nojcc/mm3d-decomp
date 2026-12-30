@@ -28,6 +28,8 @@
  * - Dunk plays no sound while the cutscene is 16 (0x3EB95C).
  * MM3D's wait in EnMnk_MonkeyHanging_PauseDuringDunk2 and PauseDuringDunk, which Dunk2 and Dunk set, is 90, mm's
  * 60 (0x43E2E0, 0x44678C). FUN_004b0f90 is EnMnk_MonkeyHanging_ChangeAnim.
+ * EnMnk_Monkey_WaitForPlayerApproach (0x417F5C) is mm's; FUN_00388b80 is EnMnk_Monkey_MoveRelativeToPlayer and
+ * FUN_0046e92c EnMnk_Monkey_WaitToRun.
  * EnMnk_Monkey_TalkAfterSaved is mm's; it reads the text id through Message_GetCurrentTextId.
  * func_80AB9084 (0x5767E4): mm's Animation_OnFrame is FUN_0022dc60 at 2/3 speed (0x5769D0). The frame is read through
  * SkelAnimeUnk3C's GetCurFrame, the getter the three EnKaizoku functions named at its declaration (z3Dactor.h) need
@@ -176,7 +178,7 @@ void EnMnk_Monkey_UnapproachPlayer(EnMnk* self, PlayState* play) {
     FUN_00388b80(self, play);
     if (self->approachPlayerRadius < 4.0f) {
         EnMnk_Monkey_SetAnim(self, 0);
-        self->actionFunc = FUN_00417f5c;
+        self->actionFunc = EnMnk_Monkey_WaitForPlayerApproach;
         self->approachPlayerRadius = 0.0f;
         self->flags &= ~MONKEY_FLAGS_10;
     }
@@ -245,6 +247,22 @@ void EnMnk_Monkey_ApproachPlayer(EnMnk* self, PlayState* play) {
     }
 }
 #endif
+
+void EnMnk_Monkey_WaitForPlayerApproach(EnMnk* self, PlayState* play) {
+    FUN_00388b80(self, play);
+    SkelAnime_Update(&self->skelAnime);
+
+    if (self->actor.xzDistToPlayer < 200.0f) {
+        EnMnk_Monkey_SetAnim(self, 1);
+        self->actionFunc = EnMnk_Monkey_ApproachPlayer;
+    }
+
+    if ((MONKEY_GET_TYPE(&self->actor) == MONKEY_OUTSIDEWOODS) && (MONKEY_GET_SWITCH_FLAG(&self->actor) != 0x7F) &&
+        Flags_GetSwitch(play, MONKEY_GET_SWITCH_FLAG(&self->actor))) {
+        EnMnk_Monkey_SetAnim(self, 2);
+        self->actionFunc = FUN_0046e92c;
+    }
+}
 
 #ifdef NON_MATCHING
 // About 15 words off: the game's body is one word longer (0x4462E8).
