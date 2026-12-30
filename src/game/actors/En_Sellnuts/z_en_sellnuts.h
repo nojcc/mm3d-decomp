@@ -80,7 +80,8 @@ extern u16 D_00682D6A[]; // 0x00682D6A
 void FUN_003b5504(EnSellnuts* self, PlayState* play);  // 0x3B5504
 void func_80ADB254(EnSellnuts* self, PlayState* play); // 0x2BAA30
 void FUN_002ec758(EnSellnuts* self, PlayState* play);  // 0x2EC758, where mm sets func_80ADB4F4
-void FUN_003b53ec(EnSellnuts* self, PlayState* play);  // 0x3B53EC, where mm sets func_80ADBD64
+void func_80ADBD64(EnSellnuts* self, PlayState* play); // 0x3B53EC
+void FUN_002ec4b4(EnSellnuts* self, PlayState* play);  // 0x2EC4B4, where mm sets func_80ADBE80
 void FUN_0040cc58(EnSellnuts* self, PlayState* play);  // 0x40CC58, where mm sets func_80ADB924
 void func_80ADC6D0(EnSellnuts* self, PlayState* play); // 0x3DD014
 void func_80ADB544(EnSellnuts* self, PlayState* play); // 0x3DD0C0

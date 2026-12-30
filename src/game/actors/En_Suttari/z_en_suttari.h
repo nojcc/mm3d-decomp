@@ -31,7 +31,11 @@ typedef struct EnSuttari {
     /* 0x97C */ s32 unk1F4[2]; // mm's name
     /* 0x984 */ char unk_984[0x20];
     /* 0x9A4 */ Vec3s headRot;
-    /* 0x9AA */ char unk_9AA[0x110];
+    /* 0x9AA */ Vec3s torsoRot;
+    /* 0x9B0 */ char unk_9B0[0x12];
+    /* 0x9C2 */ s16 fidgetTableY[16]; // one per limb; EnSuttari_Update passes 16 (0x45F53C)
+    /* 0x9E2 */ s16 fidgetTableZ[16];
+    /* 0xA02 */ char unk_A02[0xB8];
     /* 0xABA */ s16 unk3F2; // mm's name, after its offset there
     /* 0xABC */ s16 unk3F4; // mm's name, after its offset there
     /* 0xABE */ s16 unk3F6; // mm's name, after its offset there
@@ -93,6 +97,8 @@ void func_80BAC2FC(EnSuttari* self, PlayState* play); // 0x471FB0
 
 void func_80BABA90(EnSuttari* self, s32 arg1, u8 arg2);                              // 0x547B78
 s32 func_80BABF64(EnSuttari* self, PlayState* play, ScheduleOutput* scheduleOutput); // 0x419CE4
+
+s32 EnSuttari_OverrideLimbDraw(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x535DE0
 
 s32 FUN_00529ef4(Actor* thisx, PlayState* play); // 0x529EF4, mm's func_80BAC220
 

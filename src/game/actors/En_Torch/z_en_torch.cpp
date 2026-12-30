@@ -5,8 +5,6 @@
  * The params are the contents shifted by 5, or 0x5000, or the low five bits of the respawn data. */
 #include "global.h"
 
-#define ACTOR_EN_BOX 6
-
 extern "C" {
 
 extern u8 sEnTorchChestContents[];

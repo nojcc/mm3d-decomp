@@ -29,6 +29,6 @@ void FUN_0030b5d0(EnWf* self) {
     self->unk_2A0 = (s16)((s32)Rand_ZeroFloat(10.0f) + 2) * 3.0f * 0.5f + 0.5f;
     self->actor.speed = 0.0f;
     self->actor.world.rot.y = self->actor.shape.rot.y;
-    self->actionFunc = FUN_0056b854;
+    self->actionFunc = func_80991280;
 }
 }

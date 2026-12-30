@@ -9,8 +9,7 @@
  * - the Big Poe is found within 200 units, mm's 80 (0x3BD7FC)
  * - at the end of animation 3 it changes to animation 8; mm calls func_80AEE650 whichever animation ends (0x3BD850)
  * - SkelAnime_GetEndFrame reads the end frame: armlink puts its load in place of the call (0x3BD834,
- *   symbols/removed.csv)
- * - FUN_003bbc10 stands where mm has func_80AEE6B8 (0x3BD88C). */
+ *   symbols/removed.csv). */
 #include "game/actors/En_Tk/z_en_tk.h"
 
 extern "C" {
@@ -20,7 +19,7 @@ static void func_80AEE650(EnTk* self, PlayState* play) {
         Math_Vec3f_Copy(&self->unk_324[self->unk_36C], &self->actor.world.pos);
         self->unk_36C++;
     }
-    self->actionFunc = FUN_003bbc10;
+    self->actionFunc = func_80AEE6B8;
 }
 
 void func_80AEE4D0(EnTk* self, PlayState* play) {

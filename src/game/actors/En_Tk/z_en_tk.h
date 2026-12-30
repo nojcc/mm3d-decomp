@@ -47,7 +47,11 @@ typedef struct EnTk {
     /* 0xCB0 */ s32 animIndex;
     /* 0xCB4 */ char unk_CB4[0x8];
     /* 0xCBC */ s16 unk_2E4;
-    /* 0xCBE */ char unk_CBE[0x30];
+    /* 0xCBE */ char unk_CBE[0x2];
+    /* 0xCC0 */ s16 csLength;
+    /* 0xCC2 */ char unk_CC2[0x26];
+    /* 0xCE8 */ s16 unk_310;
+    /* 0xCEA */ s16 csIdList[2];
     /* 0xCEE */ s16 unk_316;
     /* 0xCF0 */ char unk_CF0[0x8];
     /* 0xCF8 */ f32 animCurFrame;
@@ -60,7 +64,8 @@ void FUN_004eed10(EnTk* self, PlayState* play);    // 0x4EED10, mm's func_80AED8
 void FUN_004af728(EnTk* self, PlayState* play);    // 0x4AF728, mm's func_80AED940
 void FUN_004e7b60(EnTk* self, PlayState* play);    // 0x4E7B60, mm's func_80AEDE10
 void func_80AEE4D0(EnTk* self, PlayState* play);   // 0x3BD6C4
-void FUN_003bbc10(EnTk* self, PlayState* play);    // 0x3BBC10, mm's func_80AEE6B8
+void func_80AEE6B8(EnTk* self, PlayState* play);   // 0x3BBC10
+void FUN_00564654(EnTk* self, PlayState* play);    // 0x564654, mm's func_80AEDC4C
 void func_80AEF2D8(Actor* thisx, PlayState* play); // 0x4634C0
 
 #ifdef __cplusplus

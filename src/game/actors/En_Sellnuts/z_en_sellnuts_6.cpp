@@ -7,7 +7,7 @@
  * in animation 16 comes from FUN_001f7488, a Rand_S16Offset at 3/2 (0x2BAB54); and the animation table is the one the
  * Business Scrubs share (0x682DB0).
  * func_80ADB0D8: the end of the animation, the animation changes and the table are MM3D's as above (0x4692D4, 0x469388
- * to 0x46939C, 0x4692B4), and it sets FUN_0040cc58 and FUN_003b53ec where mm sets func_80ADB924 and func_80ADBD64. */
+ * to 0x46939C, 0x4692B4), and it sets FUN_0040cc58 where mm sets func_80ADB924. */
 #include "game/actors/En_Sellnuts/z_en_sellnuts.h"
 
 extern "C" {
@@ -59,7 +59,7 @@ void func_80ADB0D8(EnSellnuts* self, PlayState* play) {
             case 0x619:
                 self->animIndex = ENSELLNUTS_ANIM_7;
                 FUN_00315444Inline(&self->skelAnime, sEnAkindonutsAnimationInfo, ENSELLNUTS_ANIM_7);
-                self->actionFunc = FUN_003b53ec;
+                self->actionFunc = func_80ADBD64;
                 break;
 
             default:

@@ -20,9 +20,10 @@ typedef void (*EnWfActionFunc)(struct EnWf*, PlayState*);
 typedef struct EnWf {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0xA78];
+    /* 0x284 */ char unk_284[0x888];
+    /* 0xB0C */ FaceAnimations faceAnims; // MM3D's
     /* 0xCFC */ EnWfActionFunc actionFunc;
-    /* 0xD00 */ char unk_D00[0x1];
+    /* 0xD00 */ u8 eyeIndex;
     /* 0xD01 */ u8 unk_295; // mm's name, after its offset there
     /* 0xD02 */ u8 drawDmgEffType;
     /* 0xD03 */ char unk_D03[0x1];
@@ -33,9 +34,10 @@ typedef struct EnWf {
     /* 0xD0C */ s16 unk_2A0; // mm's name, after its offset there
     /* 0xD0E */ u16 unk_2A2; // mm's name, after its offset there
     /* 0xD10 */ f32 unk_2A4; // mm's name, after its offset there
-    /* 0xD14 */ char unk_D14[0x4];
+    /* 0xD14 */ f32 unk_2A8; // mm's name, after its offset there
     /* 0xD18 */ f32 drawDmgEffAlpha;
-    /* 0xD1C */ char unk_D1C[0x8];
+    /* 0xD1C */ f32 drawDmgEffScale;
+    /* 0xD20 */ f32 drawDmgEffFrozenSteamScale;
     /* 0xD24 */ Vec3f bodyPartsPos[WOLFOS_BODYPART_MAX];
     /* 0xD9C */ ColliderJntSph collider1;
     /* 0xDBC */ char unk_DBC[0x140];
@@ -77,12 +79,19 @@ void func_8099149C(EnWf* self, PlayState* play);           // 0x2A6310
 void func_8099177C(EnWf* self, PlayState* play);           // 0x33B868
 void func_80992A74(EnWf* self, PlayState* play);           // 0x414CC8
 void func_80992B8C(EnWf* self, PlayState* play);           // 0x305CB4
-void FUN_003796bc(EnWf* self, PlayState* play);            // 0x3796BC
+void FUN_003796bc(EnWf* self, PlayState* play);            // 0x3796BC: mm's func_80990F50
+void func_80991040(EnWf* self, PlayState* play);           // 0x26FBF0
 void FUN_00553df0(EnWf* self, PlayState* play);            // 0x553DF0: mm's func_80992E0C
-void FUN_0056b854(EnWf* self, PlayState* play);            // 0x56B854
+void func_80991280(EnWf* self, PlayState* play);           // 0x56B854
+void func_809924EC(EnWf* self, PlayState* play);           // 0x277A90
 void func_80992784(EnWf* self, PlayState* play);           // 0x2FE2C8
 void FUN_002ff744(EnWf* self);                             // 0x2FF744, mm's func_80991C04
 void FUN_0055b904(EnWf* self, PlayState* play);            // 0x55B904: mm's func_80991C80
+
+// mm's EnWf_OverrideLimbDraw and EnWf_PostLimbDraw, with the limb's matrix
+s32 FUN_002c11bc(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx);  // 0x2C11BC
+void FUN_002c128c(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x2C128C
+void EnWf_Draw(Actor* thisx, PlayState* play);                         // 0x36A658
 
 static inline void func_8099223C(EnWf* self) {
     self->collider2.base.acFlags &= ~AC_ON;
