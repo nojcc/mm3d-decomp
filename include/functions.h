@@ -2149,8 +2149,6 @@ void FUN_00136b5c(void);                                                        
 void FUN_00159408(void* p);                                                          // 0x159408
 void FUN_0017f85c(struct Unk169AEC* self);                                           // 0x17F85C
 struct Unk169AEC* FUN_00169b30(struct Unk169AEC* self);                              // 0x169B30
-void FUN_0016979c(void* p);                                                          // 0x16979C
-void FUN_0016999c(void* p);                                                          // 0x16999C
 void FUN_001e456c(void* p);                                                          // 0x1E456C
 void FUN_00161570(void* p);                                                          // 0x161570
 void FUN_00194528(void* t, s32 a);                                                   // 0x194528

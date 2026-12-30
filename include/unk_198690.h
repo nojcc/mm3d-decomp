@@ -5,6 +5,7 @@
 
 #include "types.h"
 #include "z3Dmath.h"
+#include "unk_17f1f4.h"
 #include "unk_5a1cf0.h"
 #include "zar_info.h"
 
@@ -50,23 +51,29 @@ struct Unk169AEC {
 
 // FUN_001971d8's part. It remembers its last weight at +0x4170 and its last two numbers at +0x4174 and +0x4176.
 struct Unk1971D8 {
-    Unk1971D8(); // 0x1698A0
+    Unk1971D8();  // 0x1698A0
+    ~Unk1971D8(); // 0x16999C
 
-    /* 0x0000 */ char unk_0000[0x4170];
+    void FUN_0016979c(); // 0x16979C: frees its models and buffers
+
+    /* 0x0000 */ Unk17F1F4 unk_0000[2];
+    /* 0x4168 */ f32 unk_4168;
+    /* 0x416C */ f32 unk_416C;
     /* 0x4170 */ f32 unk_4170;
     /* 0x4174 */ u16 unk_4174;
     /* 0x4176 */ u16 unk_4176;
-}; // size = 0x4178 (at least)
+    /* 0x4178 */ u8 unk_4178;
+    /* 0x4179 */ u8 unk_4179; // FUN_0017ef04 stores the result of a comparison (0x17F1D8)
+}; // size = 0x417C (at least)
 
 typedef struct Unk198690 {
     /* 0x0000 */ Unk169AEC unk_0000;
     /* 0x01F0 */ void* unk_01F0;  // the sky's file, as FUN_00160afc is given it
     /* 0x01F4 */ ZARInfo zarInfo; // the archive in that file
     /* 0x0290 */ Unk1971D8 unk_0290;
-    /* 0x4408 */ char unk_4408[0x4];
     /* 0x440C */ u16 unk_440C;
     /* 0x440E */ bool unk_440E; // set once FUN_00160afc is done
-    /* 0x440F */ bool unk_440F; // FUN_0014de64 stores whether the scene is upside down
+    /* 0x440F */ s8 unk_440F;   // FUN_0014de64 stores whether the scene is upside down
 } Unk198690;
 
 #ifdef __cplusplus
@@ -88,6 +95,7 @@ void FUN_001cd3d4(Unk198690* self, s32 arg1, Vec3f* arg2, s32 arg3, f32 arg4, f3
                   s32 arg7);                                                       // 0x1CD3D4: arg7 is compared with 12
 void FUN_00160afc(void* data, u32 size, void* arg);                                // 0x160AFC
 void FUN_001d4614(ZARInfo* zarInfo, s32 objectId, void* data, u32 size, s32 arg4); // 0x1D4614
+void FUN_00196c6c(Unk1971D8* self, s32 arg1, s32 upsideDown, f32 x, f32 y, f32 z); // 0x196C6C: draws it
 void FUN_0017ef04(Unk1971D8* self, ZARInfo* zarInfo);                              // 0x17EF04
 void FUN_001d7400(void* self);                        // 0x1D7400: the destructor of the class FUN_001d7194 constructs
 void FUN_0017f804(Unk198690* self, ZARInfo* zarInfo); // 0x17F804

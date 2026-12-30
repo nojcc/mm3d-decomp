@@ -1,20 +1,12 @@
 /* armcc 5.04 b82 matched TU. */
-/* FUN_0016e688 (0x16E688): calls FUN_00196c6c with +0x290, its argument and the signed byte at +0x440F. Written from
- * the game's code. */
+/* FUN_0016e688 (0x16E688): draws the sky around a point, the view's eye in Play_Draw (0x15ECEC to 0x15ECFC). Written
+ * from the game's code. */
 #include "global.h"
-
-typedef struct Unk16E688 {
-    /* 0x0 */ char unk_0[0x290];
-    /* 0x290 */ u32 unk_290;
-    /* 0x294 */ char unk_294[0x417B];
-    /* 0x440F */ s8 unk_440F;
-} Unk16E688;
+#include "unk_198690.h"
 
 extern "C" {
 
-void FUN_00196c6c(u32* p, void* arg, s32 value); // 0x196C6C
-
-void FUN_0016e688(Unk16E688* self, void* arg) {
-    FUN_00196c6c(&self->unk_290, arg, self->unk_440F);
+void FUN_0016e688(Unk198690* self, s32 arg1, f32 x, f32 y, f32 z) {
+    FUN_00196c6c(&self->unk_0290, arg1, self->unk_440F, x, y, z);
 }
 }
