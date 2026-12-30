@@ -1,7 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_005f94ac (0x5F94AC): calls slot 5 of a layout's twelve buttons and three other parts, and returns whether every
- * one of them returned bit 0 set. The layout's vtable is at 0x63C5E8, whose class has no header. Written from the
- * game's code; no assert string names the file. */
+ * one of them returned bit 0 set. The layout is Unk63C5F4 (include/grezzo/class_0063c5f4.h).
+ * Written from the game's code; no assert string names the file. */
 #include "global.h"
 
 struct Unk5F94ACPart {

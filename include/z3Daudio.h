@@ -228,6 +228,8 @@ u32 FUN_001cd3ac(SfxPlayMgr* self, u32 sfxId); // 0x1CD3AC: 0x4000
 u32 FUN_001cd3c0(SfxPlayMgr* self, u32 sfxId); // 0x1CD3C0: 0x40000000
 // 0x145880: starts the sound into handle; whether it failed
 s32 FUN_00145880(SfxPlayMgr* self, struct OcarinaMgrUnk00* handle, s32 sfxId);
+// 0x609D9C: starts the sound into unk_648 at a volume; whether it failed
+s32 FUN_00609d9c(SfxPlayMgr* self, f32 volume, s32 sfxId);
 }
 #endif
 

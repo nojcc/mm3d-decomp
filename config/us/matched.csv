@@ -2083,6 +2083,7 @@ address,name,unit
 0026f51c,FUN_0026f51c,src/game/actors/En_Mag/z_en_mag_2
 0026f724,FUN_0026f724,src/game/unsorted/bubble_on_masked_frames
 0026f764,FUN_0026f764,src/game/actors/Boss_07/z_boss_07
+0026fa2c,FUN_0026fa2c,src/game/actors/Boss_07/z_boss_07
 0026fb50,EnBb_Revive,src/game/actors/En_Bb/z_en_bb
 0026fbf0,func_80991040,src/game/actors/En_Wf/z_en_wf_13
 0026fc90,func_80A4E100,src/game/actors/En_Mkk/z_en_mkk
@@ -2306,6 +2307,7 @@ address,name,unit
 002a8b58,func_80A2A688,src/game/actors/Bg_Dblue_Movebg/z_bg_dblue_movebg_3
 002a8bc4,FUN_002a8bc4,src/game/actors/Boss_03/z_boss_03_3
 002a8cd8,EnWallmas_WaitForSwitchFlag,src/game/actors/En_Wallmas/z_en_wallmas
+002a9ba4,FUN_002a9ba4,src/game/actors/En_Bigslime/z_en_bigslime_6
 002a9ebc,EnKarebaba_Upright,src/game/actors/En_Karebaba/z_en_karebaba
 002aa200,EnWarpTag_GrottoReturn,src/game/actors/En_Warp_Tag/z_en_warp_tag
 002aa640,func_80BCED34,src/game/actors/Eff_Kamejima_Wave/z_eff_kamejima_wave
@@ -3353,6 +3355,7 @@ address,name,unit
 0037d9e4,EnKnight_BreathAttack,src/game/actors/En_Knight/z_en_knight
 0037dd78,func_80BDB978,src/game/actors/En_Hidden_Nuts/z_en_hidden_nuts_2
 0037df34,func_808BD7D4,src/game/actors/En_Dekunuts/z_en_dekunuts
+0037dff0,FUN_0037dff0,src/game/actors/Boss_07/z_boss_07
 0037e3f8,EnWarpTag_WaitForPlayer,src/game/actors/En_Warp_Tag/z_en_warp_tag_2
 0037e7d0,EnDekubaba_Sway,src/game/actors/En_Dekubaba/z_en_dekubaba
 0037e91c,EnJso_SetupReappear,src/game/actors/En_Jso/z_en_jso
@@ -3678,6 +3681,7 @@ address,name,unit
 003c02ec,DmStk_ClockTower_WaitForIntroCutsceneVersion1ToEnd,src/game/actors/Dm_Stk/z_dm_stk_3
 003c034c,FUN_003c034c,src/game/unsorted/week_event_64_20_set
 003c0364,func_80B9451C,src/game/actors/En_Zog/z_en_zog
+003c0754,FUN_003c0754,src/game/actors/En_Test7/z_en_test7_5
 003c0bb4,func_80BD5B60,src/game/actors/Bg_Ikana_Shutter/z_bg_ikana_shutter
 003c0ce0,EnTimeTag_SoaringEngraving_StartCutscene,src/game/actors/En_Time_Tag/z_en_time_tag
 003c0e44,func_80B16520,src/game/actors/Bg_Hakugin_Switch/z_bg_hakugin_switch
@@ -4029,6 +4033,7 @@ address,name,unit
 00403cf4,FUN_00403cf4,src/game/unsorted/empty_and_const
 00403ee0,FUN_00403ee0,src/game/unsorted/skeleton_then_model_6e8
 00403fd8,EnTest2_UpdateForLens,src/game/actors/En_Test2/z_en_test2_2
+004046d8,FUN_004046d8,src/game/actors/En_Test4/z_en_test4_4
 00404c6c,FUN_00404c6c,src/game/unsorted/fade_color_by_cutscene
 00405818,EnWallmas_Init,src/game/actors/En_Wallmas/z_en_wallmas_2
 00405b04,EnWallmas_Destroy,src/game/actors/En_Wallmas/z_en_wallmas
@@ -7149,6 +7154,7 @@ address,name,unit
 005f94ac,FUN_005f94ac,src/game/unsorted/all_parts_vfunc_14
 005f95d0,FUN_005f95d0,src/game/unsorted/answer_choice_with_animation
 005f9ad0,FUN_005f9ad0,src/game/unsorted/empty_and_const
+005f9ad4,FUN_005f9ad4,src/game/grezzo/class_0063c5f4
 005f9bd8,FUN_005f9bd8,src/game/unsorted/player_174_rewind
 005f9c0c,Unk63C644_vfunc_1C,src/game/grezzo/class_0063c644
 005f9c90,FUN_005f9c90,src/game/grezzo/class_0063c644
@@ -7187,6 +7193,7 @@ address,name,unit
 005fd854,Unk63C168_vfunc_0C,src/game/grezzo/class_0063c168
 005fd858,Unk63C814_vfunc_0C,src/game/grezzo/class_0063c814
 005fd870,FUN_005fd870,src/game/grezzo/class_0063c814
+005fed60,FUN_005fed60,src/game/grezzo/text_element_from_desc
 005ff110,Unk63C974_vfunc_0C,src/game/grezzo/class_0063c974
 005ff114,Unk63C974_Dtor,src/game/grezzo/class_0063c974
 005ff118,FUN_005ff118,src/game/unsorted/field_stores
@@ -7391,6 +7398,7 @@ address,name,unit
 00609994,Unk63D940_Parse,src/game/grezzo/class_0063d940
 00609cb0,Unk63D940_Copy,src/game/grezzo/class_0063d940
 00609d8c,FUN_00609d8c,src/game/unsorted/adds_and_zero_stores
+00609d9c,FUN_00609d9c,src/game/unsorted/start_player_530
 00609e2c,FUN_00609e2c,src/game/unsorted/empty_and_const
 00609e30,FUN_00609e30,src/game/unsorted/call_5ed1a4_unless_bit0
 00609e5c,FUN_00609e5c,src/game/unsorted/empty_and_const

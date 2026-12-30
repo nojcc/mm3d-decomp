@@ -28,6 +28,7 @@ typedef struct TextElementDesc {
 
 extern "C" {
 void FUN_00196a58(struct Unk196A58* self);                       // 0x196A58
+void FUN_005fed60(TextElement* self);                            // 0x5FED60
 void FUN_005fe7cc(TextElement* self, const Color_RGBAf* colors); // 0x5FE7CC
 extern const Color_RGBAf D_0061EFE8;
 extern const Color_RGBAf D_0061EFF8;

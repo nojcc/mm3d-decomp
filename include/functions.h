@@ -827,8 +827,11 @@ struct Unk727970* FUN_001882f8(void); // 0x1882F8: the same for the object at 0x
 void FUN_0020a8b8(void* mgr, void* model,
                   s32 arg1);               // 0x20A8B8: queues the model with that singleton, then Model_Update
 void Model_Update(struct Unk223EDC* self); // 0x223EDC
-void FUN_001b3094(void* mgr, void* model, s32 arg1);              // 0x1B3094
-void FUN_0061c1bc(Camera* camera, s32 set);                       // 0x61C1BC: sets or clears the camera's +0x144 bit 4
+void FUN_001b3094(void* mgr, void* model, s32 arg1); // 0x1B3094
+void FUN_0061c1bc(Camera* camera, s32 set);          // 0x61C1BC: sets or clears the camera's +0x144 bit 4
+// 0x61C0C4: puts the camera's eye 180 from its at, behind the actor it follows
+void FUN_0061c0c4(Camera* camera);
+void FUN_0061c1e0(Camera* camera, s32 set);                       // 0x61C1E0: sets or clears the camera's +0x144 bit 5
 void FUN_0049a2e8(struct PlayState* play, f32 scale, Vec3f* pos); // 0x49A2E8
 s32 FUN_001bee4c(void);                                           // 0x1BEE4C
 void FUN_0019048c(f32 mf[4][4], Vec3f* src, Vec3f* xyzDest, f32* wDest); // 0x19048C (mm's SkinMatrix_Vec3fMtxFMultXYZW)

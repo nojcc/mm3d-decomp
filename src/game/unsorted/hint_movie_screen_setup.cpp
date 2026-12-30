@@ -11,6 +11,7 @@
 #include "grezzo/class_0063a9f4.h"
 #include "grezzo/class_0063c138.h"
 #include "grezzo/class_0063c420.h"
+#include "grezzo/class_0063c5f4.h"
 #include "grezzo/class_0063c7e4.h"
 #include "grezzo/ui_layouts.h"
 #include "source_locations.h"
@@ -29,7 +30,7 @@ void FUN_0010fe30(Unk10FE30* self) {
     self->movie = layoutMgr.CreateByName("Joker.Main.Play.HintMovie.MenuHintMovie");
     ((Unk63C420*)self->movie)->owner = self;
     self->hint = layoutMgr.CreateByName("Joker.Main.Play.HintMovie.MenuHintMovieHint");
-    ((UiHintMovieHintLayout*)self->hint)->owner = self;
+    ((Unk63C5F4*)self->hint)->owner = self;
 
     self->unk_158 = UiCommonLayouts::Get().GetLayout(3);
     self->message = layoutMgr.CreateByName("Joker.Main.MessageWindow");

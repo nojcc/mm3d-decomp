@@ -1,8 +1,10 @@
-/* armcc 5.04 b82 NON_MATCHING. */
+/* armcc 5.04 b82. FUN_005fdab8 is NON_MATCHING: see the comment on it. */
 /* FUN_005fdab8 (0x5FDAB8), of TextSprite.cpp, which the location record of its allocation names (line 310): clears a
  * text element and makes it again from a description. Written from the game's code. The game stores some fields
  * twice, as here: the alignment (0x5FDB2C), the count and the heap (0x5FDB48, 0x5FDB50) and the style's three pointers
- * (0x5FDB6C to 0x5FDB74). */
+ * (0x5FDB6C to 0x5FDB74).
+ * FUN_005fed60 (0x5FED60) clears a text element: the lines FUN_005fdab8 starts with, which armcc inlines there. It
+ * stores the glyph count twice (0x5FED9C, 0x5FEDE0). */
 #include "global.h"
 #include "source_locations.h"
 #include "grezzo/class_0063cef8.h"
@@ -10,9 +12,7 @@
 
 extern "C" {
 
-#ifdef NON_MATCHING
-// About 41 words off.
-bool FUN_005fdab8(TextElement* self, const TextElementDesc* desc) {
+void FUN_005fed60(TextElement* self) {
     if (self->glyphs != NULL) {
         FUN_001dace8(self->heap, self->glyphs);
         self->glyphs = NULL;
@@ -35,6 +35,12 @@ bool FUN_005fdab8(TextElement* self, const TextElementDesc* desc) {
     self->glyphCount = 0;
     self->glyphRoom = 0;
     self->heap = NULL;
+}
+
+#ifdef NON_MATCHING
+// About 55 words off: the game copies self to a second register twice (0x5FDAE4, 0x5FDB10).
+bool FUN_005fdab8(TextElement* self, const TextElementDesc* desc) {
+    FUN_005fed60(self);
 
     self->heap = desc->heap;
     self->offset = desc->offset;

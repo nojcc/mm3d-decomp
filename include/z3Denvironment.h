@@ -6,6 +6,13 @@
 #include "types.h"
 #include "z3Dmath.h"
 
+// mm's WeatherMode, as far as it is used.
+#define WEATHER_MODE_CLEAR 0
+#define WEATHER_MODE_RAIN 1
+#define WEATHER_MODE_2 2
+#define WEATHER_MODE_SNOW 3
+#define WEATHER_MODE_4 4
+
 #define LIGHT_MODE_TIME 0
 #define LIGHT_SETTING_OVERRIDE_NONE 0xFF
 #define LIGHT_BLEND_OVERRIDE_NONE 0

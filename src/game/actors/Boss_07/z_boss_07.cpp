@@ -7,7 +7,16 @@
  * for 30 frames a second, rounded.
  * FUN_0026f764 is mm's Boss07_Incarnation_Stunned. Animation_OnFrame is FUN_0022dc60 (its third argument 2/3), the
  * first sound is another id (0x26F7B0), and FUN_003794b0, mm's Boss07_Incarnation_SetupTaunt, also gets play
- * (0x26F818). Boss07_SmoothStop is static: MM3D inlines it. */
+ * (0x26F818). Boss07_SmoothStop is static: MM3D inlines it.
+ * FUN_0026fa2c (0x26FA2C) is mm's Boss07_Incarnation_Taunt. The first test is subAction <= 1 (0x26FA44), mm's < 2; the
+ * frame test is FUN_0022dc60 at 2/3 speed (0x26FA70), FUN_00334b18 is Boss07_Incarnation_SetupRun, and the sounds
+ * are its own numbers (0x26FA4C, 0x26FA80, 0x26FB04).
+ * FUN_0037dff0 (0x37DFF0) is mm's Boss07_Wrath_ShockStunned. whipShockMaxIndex is counted down as mm's
+ * Boss07_Wrath_ShockWhip counts down whipShockMinIndex (mm's line 2598), not with DECR, which leaves a loop here: the
+ * game has the two turns unrolled (0x37E018 to 0x37E030). MM3D's: the timer is 30, mm's 20 (0x37E00C), the frame
+ * limit 105, mm's 70 (0x37E038), and the animation test is FUN_0022dc60 at 2/3 speed (0x37E0A4). FUN_00538ed0 is
+ * Boss07_Wrath_ChooseJump. The sounds are the ids the game loads.
+ * FUN_004cfab0 updates the skeleton where mm calls SkelAnime_Update. */
 #include "game/actors/Boss_07/z_boss_07.h"
 
 extern "C" {
@@ -83,5 +92,51 @@ void FUN_0026f764(Boss07* self, PlayState* play) {
     }
 
     Boss07_Incarnation_SpawnDust(self, play, 1, MAJORAS_INCARNATION_DUST_SPAWN_POS_FOCUS);
+}
+
+void FUN_0026fa2c(Boss07* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    if (self->subAction <= MAJORAS_INCARNATION_TAUNT_SUB_ACTION_DANCE_2) {
+        Actor_PlaySfx(&self->actor, 0x1000A15);
+    } else if ((self->subAction == MAJORAS_INCARNATION_TAUNT_SUB_ACTION_JUMP) &&
+               FUN_0022dc60(&self->skelAnime, 5.0f, 2.0f / 3.0f)) {
+        Actor_PlaySfx(&self->actor, 0x1000A0E);
+    }
+
+    FUN_004cfab0(&self->skelAnime);
+    Boss07_SmoothStop(self, 2.0f);
+    Math_ApproachS(&self->actor.world.rot.y, self->actor.yawTowardsPlayer, 5, 0x2000);
+
+    if ((self->timers[0] == 0) || (player->unk_D57 == 4) || (self->actor.xzDistToPlayer <= 300.0f)) {
+        FUN_00334b18(self, play);
+        Actor_PlaySfx(&self->actor, 0x1000A13);
+    }
+
+    Boss07_Incarnation_SpawnDust(self, play, 1, MAJORAS_INCARNATION_DUST_SPAWN_POS_FEET);
+}
+
+void FUN_0037dff0(Boss07* self, PlayState* play) {
+    s32 i;
+
+    FUN_004cfab0(&self->skelAnime);
+    self->whipCollisionTimer = 30;
+
+    for (i = 0; i < 2; i++) {
+        if (self->whipShockMaxIndex != 0) {
+            self->whipShockMaxIndex--;
+        }
+    }
+
+    if (self->frameCounter < 105) {
+        Math_ApproachF(&self->shockOrbScale, 5.0f, 0.5f, 3.0f);
+        Math_ApproachF(&self->shockSparkScale, 2.5f, 0.5f, 2.0f);
+        Audio_PlaySfx(0x1000502);
+        Math_ApproachF(&play->lightBlend, 1.0f, 1.0f, 0.3f);
+    }
+
+    if (FUN_0022dc60(&self->skelAnime, self->animEndFrame, 2.0f / 3.0f)) {
+        FUN_00538ed0(self, play, true);
+    }
 }
 }

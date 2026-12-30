@@ -16046,3 +16046,12 @@ run,address,name,outcome,words_off,reason
 112,005644fc,FUN_005644fc,near_miss,43,"mm's Boss01_SpinAttack, Boss01_SetupDazed inlined; 3 forms. The game loads a new zero for unk_89 and reads unk_230D through a literal; not placed"
 112,002c2cec,FUN_002c2cec,match,0,"MM3D's own action, set at 0x572954; in src/game/actors/Boss_01/z_boss_01_11.cpp"
 112,0033447c,FUN_0033447c,near_miss,3,"mm's func_808B7914 of Bg_Breakwall, set as its draw; 3 forms; not placed"
+112,0026fa2c,FUN_0026fa2c,match,0,mm's Boss07_Incarnation_Taunt; in src/game/actors/Boss_07/z_boss_07.cpp
+112,0037dff0,FUN_0037dff0,match,0,"mm's Boss07_Wrath_ShockStunned, the countdown written as in mm's Boss07_Wrath_ShockWhip; in src/game/actors/Boss_07/z_boss_07.cpp"
+112,002a9ba4,FUN_002a9ba4,match,0,mm's EnBigslime_SetupRise; in src/game/actors/En_Bigslime/z_en_bigslime_6.cpp
+112,004046d8,FUN_004046d8,match,0,"mm's EnTest4_Update, the number of stars worked out twice; in src/game/actors/En_Test4/z_en_test4_4.cpp"
+112,003c0754,FUN_003c0754,match,0,mm's EnTest7_StartArriveCsSkip; in src/game/actors/En_Test7/z_en_test7_5.cpp
+112,00609d9c,FUN_00609d9c,match,0,starts a sound at a volume; in src/game/unsorted/start_player_530.cpp
+112,005fed60,FUN_005fed60,match,0,clears a text element; in src/game/grezzo/text_element_from_desc.cpp
+112,005f9ad4,Unk63C5F4::Unk63C5F4,match,0,the constructor of the class at vtable 0x63C5F4; in src/game/grezzo/class_0063c5f4.cpp
+112,005fdab8,FUN_005fdab8,near_miss,55,"retry (FUN_005fed60 was matched): calls FUN_005fed60 for its first lines; the game copies self to a second register twice (0x5FDAE4, 0x5FDB10); in src/game/grezzo/text_element_from_desc.cpp"

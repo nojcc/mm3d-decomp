@@ -11,14 +11,19 @@ extern "C" {
 
 #define THREEDAY_DAYTIME_NIGHT 0
 #define THREEDAY_DAYTIME_DAY 1
+#define THREEDAY_WEATHER_CLEAR 0
+#define THREEDAY_WEATHER_RAIN 1
+#define THREEDAY_GET_SKYBOX_NUM_STARS(thisx) (((thisx)->params >> 10) * 100)
 #define SCENESEQ_MORNING 0xFE
 #define CLOCK_TIME_MINUTE (CLOCK_TIME(0, 1))
 
-extern u8 DAT_00688650; // 0x00688650, mm's gSceneSeqState
+extern u8 DAT_00688650;  // 0x00688650, mm's gSceneSeqState
+extern u16 DAT_00688666; // 0x00688666, mm's gSkyboxNumStars
 
 void FUN_0017e958(PlayState* play, s32 textId);           // 0x17E958
 void FUN_00545b98(PlayState* play, s32 day);              // 0x545B98
 void FUN_0014db80(PlayState* play);                       // 0x14DB80
+void FUN_00190560(PlayState* play);                       // 0x190560
 void FUN_0058aff8(struct EnTest4* self, PlayState* play); // 0x58AFF8
 void FUN_00385898(struct EnTest4* self, PlayState* play); // 0x385898
 

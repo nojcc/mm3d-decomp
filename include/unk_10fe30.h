@@ -32,14 +32,6 @@ struct Unk10FE30 {
     /* 0x178 */ UiWidget* text; // of the message
 };
 
-// The layout Joker.Main.Play.HintMovie.MenuHintMovieHint, as far as the setup writes it. MenuHintMovie is Unk63C420
-// (include/grezzo/class_0063c420.h).
-struct UiHintMovieHintLayout {
-    /* 0x000 */ UiLayout layout;
-    /* 0x16C */ char unk_16C[0x36C];
-    /* 0x4D8 */ Unk10FE30* owner;
-};
-
 extern "C" {
 void FUN_0012a1e0(Unk10FE30* self, s32 messageId); // 0x12A1E0: shows a message on `message`, or hides it for -1
 }

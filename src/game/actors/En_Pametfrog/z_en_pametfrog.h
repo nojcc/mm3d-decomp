@@ -98,6 +98,7 @@ typedef struct EnPametfrog {
 #define GEKKO_ANIM_FALL_ON_GROUND 15  // mm's gGekkoFallOnGroundAnim
 #define GEKKO_ANIM_LOOK_AROUND 23     // mm's gGekkoLookAroundAnim
 #define GEKKO_ANIM_HOOK_PUNCH 25      // mm's gGekkoHookPunchAnim
+#define GEKKO_ANIM_SWIM_FORWARD 26    // mm's gGekkoSwimForwardAnim
 
 void EnPametfrog_Init(Actor* thisx, PlayState* play);                              // 0x45CA38
 void FUN_0045ccb8(Actor* thisx, PlayState* play);                                  // 0x45CCB8

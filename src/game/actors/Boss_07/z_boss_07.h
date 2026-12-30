@@ -28,6 +28,14 @@ typedef struct MajoraWhip {
 
 typedef void (*Boss07ActionFunc)(struct Boss07*, PlayState*);
 
+// mm's sub-actions of Boss07_Incarnation_Taunt (z_boss_07.c).
+typedef enum MajorasIncarnationTauntSubAction {
+    /* 0 */ MAJORAS_INCARNATION_TAUNT_SUB_ACTION_DANCE_1,
+    /* 1 */ MAJORAS_INCARNATION_TAUNT_SUB_ACTION_DANCE_2,
+    /* 2 */ MAJORAS_INCARNATION_TAUNT_SUB_ACTION_JUMP,
+    /* 3 */ MAJORAS_INCARNATION_TAUNT_SUB_ACTION_MAX
+} MajorasIncarnationTauntSubAction;
+
 #define gMajorasWrathIdleAnim 23
 #define gMajorasIncarnationFallOverLoopAnim 40
 #define gMajorasMaskFloatingAnim 48
@@ -61,8 +69,9 @@ typedef struct Boss07 {
     /* 0x0202 */ u8 subAction; // mm's; FUN_003794b0 draws it at random
     /* 0x0203 */ char unk_0203[0x1];
     /* 0x0204 */ s16 timers[3];
-    /* 0x020A */ char unk_020A[0x6];
-    /* 0x0210 */ s16 damagedTimer; // mm's
+    /* 0x020A */ char unk_020A[0x4];
+    /* 0x020E */ s16 whipCollisionTimer; // mm's
+    /* 0x0210 */ s16 damagedTimer;       // mm's
     /* 0x0212 */ char unk_0212[0x6];
     /* 0x0218 */ Vec3f targetPos;
     /* 0x0224 */ f32 speedToTarget;
@@ -72,7 +81,12 @@ typedef struct Boss07 {
     /* 0x0236 */ char unk_0236[0x12];
     /* 0x0248 */ SkelAnime skelAnime;
     /* 0x02D4 */ f32 animEndFrame; // where FUN_00300dac ends the animation
-    /* 0x02D8 */ char unk_02D8[0x3314];
+    /* 0x02D8 */ char unk_02D8[0x2DEC];
+    /* 0x30C4 */ f32 shockOrbScale;   // mm's
+    /* 0x30C8 */ f32 shockSparkScale; // mm's
+    /* 0x30CC */ char unk_30CC[0x518];
+    /* 0x35E4 */ s32 whipShockMaxIndex; // mm's
+    /* 0x35E8 */ char unk_35E8[0x4];
     /* 0x35EC */ MajoraWhip rightWhip; // which is which is by mm's order
     /* 0x3604 */ char unk_3604[0x7DC];
     /* 0x3DE0 */ s16 whipWrapStartIndex; // these two by their place: 0x18 before leftWhip, as in mm
@@ -112,6 +126,10 @@ void Boss07_Mask_SetupIdle(Boss07* self, PlayState* play);              // 0x3E8
 void FUN_002c5c54(Boss07* self, PlayState* play);                       // 0x2C5C54, mm's Boss07_Mask_Idle
 void FUN_0037e0f8(Boss07* self, PlayState* play);                       // 0x37E0F8, mm's Boss07_Mask_Damaged
 void Boss07_Mask_SetupDamaged(Boss07* self, PlayState* play, u8 damage, Actor* hitActor); // 0x46CBCC
+
+// FUN_0026fa2c (0x26FA2C), mm's Boss07_Incarnation_Taunt, is declared in include/functions.h.
+void FUN_0037dff0(Boss07* self, PlayState* play);                          // 0x37DFF0, mm's Boss07_Wrath_ShockStunned
+void FUN_00538ed0(Boss07* self, PlayState* play, u8 canCancelCurrentJump); // 0x538ED0, mm's Boss07_Wrath_ChooseJump
 
 void Boss07_Top_SetupMove(Boss07* self, PlayState* play); // 0x4144B8
 void FUN_002ff938(Boss07* self, PlayState* play);         // 0x2FF938, the action mm's Boss07_Top_SetupMove sets
