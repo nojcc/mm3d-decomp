@@ -26,6 +26,7 @@ typedef struct EnTakaraya {
     /* 0xDD2 */ s16 timer;
     /* 0xDD4 */ s16 formSwitchFlag;
     /* 0xDD6 */ s16 switchFlag;
+    /* 0xDD8 */ Vec3s headRot;
 } EnTakaraya;
 
 extern u16 D_80ADFB2C[]; // the text EnTakaraya_Wait offers, by form

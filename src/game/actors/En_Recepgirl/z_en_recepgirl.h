@@ -22,15 +22,21 @@ typedef void (*EnRecepgirlActionFunc)(struct EnRecepgirl*, PlayState*);
 #define ENRECEPGIRL_ANIM_00A280 5
 #define ENRECEPGIRL_ANIM_00AD98 6
 
+#define OBJECT_BG_2_LIMB_MAX 23 // mm has 24
+
 typedef struct EnRecepgirl {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x95C];
+    /* 0x284 */ SkelJoint jointTable[OBJECT_BG_2_LIMB_MAX];
+    /* 0x730 */ SkelJoint morphTable[OBJECT_BG_2_LIMB_MAX];
+    /* 0xBDC */ ZARInfo* zarInfo; // the object's archive
     /* 0xBE0 */ EnRecepgirlActionFunc actionFunc;
     /* 0xBE4 */ Vec3s headRot;
     /* 0xBEA */ u8 eyeTexIndex;
-} EnRecepgirl;
+    /* 0xBEC */ FaceAnimations faceAnims;
+} EnRecepgirl; // size = 0xDDC
 
+void EnRecepgirl_Init(Actor* thisx, PlayState* play);      // 0x45DCE8
 void EnRecepgirl_SetupWait(EnRecepgirl* self);             // 0x30C31C
 void EnRecepgirl_Wait(EnRecepgirl* self, PlayState* play); // 0x5701B8
 void EnRecepgirl_Talk(EnRecepgirl* self, PlayState* play); // 0x569734

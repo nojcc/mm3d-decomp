@@ -1643,8 +1643,7 @@ void FUN_002bd5c8(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 void FUN_00536e60(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 struct Unk44D95C;
 void FUN_0024c920(struct Unk44D95C* self, struct PlayState* play);
-struct Unk4A4744;
-s32 FUN_003ed100(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk4A4744* self);
+s32 FUN_003ed100(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 void FUN_003ed1cc(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 void FUN_00419fe0(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 s32 FUN_0043fd08(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct EnKame* self);
@@ -1877,15 +1876,15 @@ void FUN_005726d8(void);                                                     // 
 
 void FUN_005d43b4(struct Unk5D43B4* self, s32 n); // 0x5D43B4: sets a decay rate from its number
 s32 FUN_0026b51c(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor* thisx); // 0x26B51C
-void FUN_00247944(void);                                         // 0x247944, a PostLimbDraw, not read yet
-void FUN_0014554c(struct Unk63D460* self);                       // 0x14554C: clears its four words
-void FUN_003e2d88(void* model);                                  // 0x3E2D88: frees a model given directly
-void FUN_003c2d50(void);                                         // 0x3C2D50, an OverrideLimbDraw, not read yet
-void FUN_003c2e1c(void);                                         // 0x3C2E1C, a PostLimbDraw, not read yet
-void FUN_00516e9c(struct PlayState* play, Vec3f* v, Vec3f* pos); // 0x516E9C
-void FUN_005171ec(struct PlayState* play, Vec3f* v, Vec3f* pos); // 0x5171EC
-void FUN_002bc9bc(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx); // 0x2BC9BC, a PostLimbDraw
-void FUN_002ac1b4(void);                                                      // 0x2AC1B4: empty
+void FUN_00247944(void);                   // 0x247944, a PostLimbDraw, not read yet
+void FUN_0014554c(struct Unk63D460* self); // 0x14554C: clears its four words
+void FUN_003e2d88(void* model);            // 0x3E2D88: frees a model given directly
+s32 FUN_003c2d50(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor* thisx); // 0x3C2D50
+void FUN_003c2e1c(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);            // 0x3C2E1C
+void FUN_00516e9c(struct PlayState* play, Vec3f* v, Vec3f* pos);                         // 0x516E9C
+void FUN_005171ec(struct PlayState* play, Vec3f* v, Vec3f* pos);                         // 0x5171EC
+void FUN_002bc9bc(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);            // 0x2BC9BC, a PostLimbDraw
+void FUN_002ac1b4(void);                                                                 // 0x2AC1B4: empty
 void EffectSsDust_Spawn(struct PlayState* play, u16 drawFlags, Vec3f* pos, Vec3f* velocity, Vec3f* accel,
                         Color_RGBA8* primColor, Color_RGBA8* envColor, s16 scale, s16 scaleStep, s16 life,
                         u8 updateMode);                            // 0x209434

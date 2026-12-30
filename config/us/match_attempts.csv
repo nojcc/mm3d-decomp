@@ -16087,3 +16087,9 @@ run,address,name,outcome,words_off,reason
 113,00601220,LayoutFactory::vfunc_04,near_miss,9,"retry (the factory's class is declared, its create functions are pointers to members): the class's address and the adjusted this are in other registers (0x601288); in src/game/grezzo/layout_factory.cpp"
 113,006012bc,LayoutFactory::vfunc_08,match,0,deletes a layout; moved to src/game/grezzo/layout_factory.cpp
 113,001350c8,FUN_001350c8,match,0,frees the factory's buffer and clears its fields; moved to src/game/grezzo/layout_factory.cpp
+113,003c2d50,FUN_003c2d50,match,0,mm's EnTakaraya_OverrideLimbDraw on the limb's matrix; in src/game/actors/En_Takaraya/z_en_takaraya_5.cpp
+113,003c2e1c,FUN_003c2e1c,match,0,mm's EnTakaraya_TransformLimbDraw on the limb's matrix; in src/game/actors/En_Takaraya/z_en_takaraya_5.cpp
+113,003ed100,FUN_003ed100,match,0,mm's EnRecepgirl_OverrideLimbDraw on the limb's matrix; in src/game/actors/En_Recepgirl/z_en_recepgirl_3.cpp
+113,0045dce8,EnRecepgirl_Init,match,0,"mm's, the skeleton made from the object's archive; in src/game/actors/En_Recepgirl/z_en_recepgirl.cpp"
+113,0061c1bc,FUN_0061c1bc,match,0,retry (the table's row was split): sets or clears bit 4 of the camera's flags; in src/game/unsorted/camera_flag_144.cpp
+113,0061c1e0,FUN_0061c1e0,match,0,sets or clears bit 5 of the camera's flags; in src/game/unsorted/camera_flag_144.cpp

@@ -83,8 +83,7 @@ void FUN_00482e58(Actor* thisx, PlayState* play) {
         face->FUN_0021b124(0, D_00625254[self->eyeIndex]);
     }
     face->FUN_0021b098(play);
-    SkelAnime_DrawOpa(&self->skelAnime, &thisx->modelMtx, (void*)FUN_003c2d50, (SkelAnimePostLimbDrawMtx)FUN_003c2e1c,
-                      thisx, 0);
+    SkelAnime_DrawOpa(&self->skelAnime, &thisx->modelMtx, (void*)FUN_003c2d50, FUN_003c2e1c, thisx, 0);
 }
 
 void FUN_0039cfd4(Actor* thisx, PlayState* play) {
