@@ -15943,3 +15943,29 @@ run,address,name,outcome,words_off,reason
 106,0061bb88,FUN_0061bb88,near_miss,41,"retry (the free function is a variable of its own): registers and the layout of the sorted insert (0x61BC84) are left"
 106,002ea968,FUN_002ea968,match,0,"stops the sound FUN_0032d7dc started and brings both musics back; its handle is a SeqPlayerHandle; in src/game/unsorted/stop_music_play_sfx_a47.cpp"
 106,001d5348,Unk7CDB30_Dtor,match,0,"moved beside the destructor of SeqPlayerMgr, so that one object holds the destructor of SeqPlayerHandle; in src/game/unsorted/seq_player_mgr_dtor.cpp"
+107,005383a4,func_80B509A8,match,0,"mm's, line by line; in src/game/actors/En_Gk/z_en_gk_6.cpp"
+107,0052063c,EnAn_HandleSch_80B572D4,match,0,"mm's, with func_80B55F8C and EnAn_IsFacingAndNearPlayer inlined; in src/game/actors/En_An/z_en_an_10.cpp"
+107,002222c4,FUN_002222c4,match,0,mm's func_80126440 with a second quad for the time before; in src/game/z_player_lib_4.cpp
+107,001eee94,func_80831194,match,0,"mm's, without the rumble; the ammunition's countdown starts at -14 (0x1EEFF8); in src/game/unsorted/shot_item_and_ammo.cpp"
+107,005c7310,FUN_005c7310,match,0,finds the part of a UTF-16 path in front of another; built with 4.1; in src/sdk/resolve_parent_parts.cpp
+107,00145bbc,FUN_00145bbc,match,0,joins a freed block with its free neighbours; in src/game/unsorted/unk_145a24.cpp
+107,00145c8c,FUN_00145c8c,match,0,mm's AudioSfx_MuteBanks as a method of the singleton; in src/game/unsorted/unk_7ce458_byte_3c.cpp
+107,002bd14c,EnRailSkb_PostLimbDraw,match,0,"mm's on the limb's matrix, with the ribcage's focus point that mm sets before the limb; in src/game/actors/En_Rail_Skb/z_en_rail_skb_9.cpp"
+107,004075b8,Audio_PlaySfx_Transposed,match,0,"mm's, through the singleton at 0x7CE458; in src/game/unsorted/unk_7ce458_wrappers.cpp"
+107,0028f380,EnVm_PostLimbDraw,near_miss,64,mm's; 4 forms. The game stores the translation matrix from core registers (0x28F3E8 to 0x28F40C); not placed
+107,003e26bc,EnDno_PostLimbDraw,near_miss,34,"mm's; 4 forms. Where the guard is read (0x3E26D8), and y and z of the focus offset are stored together (0x3E27D4); not placed"
+107,0042783c,EnHanabi_Draw,near_miss,139,mm's; 5 forms. The game reaches both tables from one address (0x427860); not placed
+107,00251d2c,Boss07_Wrath_ThrowTop,near_miss,64,"mm's; 3 forms. r6 and r7, and s0 and s1, hold each other's values; not placed"
+107,00464170,EnZoraegg_Draw,near_miss,93,mm's; 4 forms. The game keeps the first stores of the scale and the colour (0x46438C to 0x464400); not placed
+107,0057ac2c,func_80B32928,near_miss,43,"mm's; 3 forms. The game makes a new 0 for unk_89 (0x57AC78), and r6 and r7 are swapped; not placed"
+107,00318050,ObjTokeidai_Counterweight_Init,near_miss,38,"mm's; 3 forms. The order of the constant 0x148 (0x318088), the spotlight's store (0x3180E8) and the two action stores (0x318140 to 0x318154); not placed"
+107,00538c60,FUN_00538c60,near_miss,42,"a helper of the camera's, called at 0x4C677C; 10 forms. The game keeps the addresses of the two eye positions in registers (0x538D00 to 0x538D30), and nothing justifies a local for them; not placed"
+107,00210138,Player_UpdateBunnyEars,near_miss,21,"mm's; 6 forms. The player's offset is in r2, and -0x4400 is made from 0x1800 (0x210340); not placed"
+107,00213b10,FUN_00213b10,near_miss,2,"mm's func_801229FC; 4 forms. The game zeroes r6 and copies it to r7 (0x213B38), the C the other way round; not placed"
+107,001775cc,FUN_001775cc,near_miss,11,"4 forms. Registers from 0x1775D0, two loads (0x177614) and a branch (0x177624); not placed"
+107,0059cb88,FUN_0059cb88,near_miss,55,3 forms. The game stores the matrix helpers' zeros from core registers (0x59CBE8 to 0x59CC68); not placed
+107,004b6d2c,func_80867C8C,near_miss,8,"mm's, through FUN_0021afa4; 9 forms. The position and the scale are in each other's place on the stack (sp + 24 and sp + 56); not placed"
+107,002ec4b4,FUN_002ec4b4,near_miss,71,"mm's func_80ADBE80; 4 forms. Where the cases join, and registers (0x2EC6D8 to 0x2EC6EC); not placed"
+107,003422c8,FUN_003422c8,near_miss,7,"mm's DmStk_ClockTower_DeflectHit; 3 forms. The player and the base at +0xC00 are in each other's registers (0x3422D0, 0x3422DC); not placed"
+107,00245468,EnFz_SkatingAimFreeze,near_miss,20,"mm's, with EnFz_SetYawTowardsPlayer inlined; 3 forms. The game keeps the limits' address in r6, and the limit and the difference are in each other's registers (0x2454A0); not placed"
+107,005467ec,EnFz_AimForSkate,near_miss,15,"retry (mm's EnFz_SetYawTowardsPlayer and its table of limits are known, 0x676248): 3 more forms. The limits' address is in r5 in the game (0x546820); not placed"

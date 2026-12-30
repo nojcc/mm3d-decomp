@@ -29,7 +29,8 @@ void EnRailSkb_Draw(Actor* thisx, PlayState* play) {
 
     FUN_0020cc84(&self->skelAnime, 0, 5, 0.0f, 0.0f, 0.0f, abs / 255.0f, 2);
 
-    SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_002f0a74, FUN_002bd14c, &self->actor, 0);
+    SkelAnime_DrawOpa(&self->skelAnime, &self->actor.modelMtx, (void*)FUN_002f0a74,
+                      (SkelAnimePostLimbDrawMtx)EnRailSkb_PostLimbDraw, &self->actor, 0);
     if (self->drawDmgEffTimer > 0) {
         FUN_0043f288(play, &self->actor, &self->actor.modelMtx, self->bodyPartsPos, self->bodyPartsCount,
                      self->drawDmgEffScale, 0.5f, self->drawDmgEffAlpha, self->drawDmgEffType);

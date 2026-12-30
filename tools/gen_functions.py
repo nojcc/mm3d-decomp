@@ -35,7 +35,6 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # (and for the four thunks at 0x571FEC to 0x572004 that 0x571FBC's row uncovers) changes the pieces and the counts.
 # Delete an address here to give the function its row, then regenerate the table and the report.
 HELD_NAMES = {
-    0x145C8C: "FUN_00145c8c, in 0x145BBC",
     0x1F58F0: "FUN_001f58f0, in 0x1F5850",
     0x3DC94C: "func_80BD6B18, in 0x3DC818",
     0x400604: "EnPoComposer_IdleStill, in 0x400594",

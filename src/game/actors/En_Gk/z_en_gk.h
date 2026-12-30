@@ -42,7 +42,11 @@ typedef struct EnGk {
     /* 0x4E4 */ u16 unk_4E4;
     /* 0x4E6 */ char unk_4E6[0x7C6];
     /* 0xCAC */ s16 animIndex;
-    /* 0xCAE */ char unk_CAE[0x32];
+    /* 0xCAE */ char unk_CAE[0x2];
+    /* 0xCB0 */ Vec3f unk_2E8; // mm's names: where the two bubbles start, and their speeds (0x538468 to 0x5384F8)
+    /* 0xCBC */ Vec3f unk_2F4;
+    /* 0xCC8 */ Vec3f unk_300;
+    /* 0xCD4 */ Vec3f unk_30C;
     /* 0xCE0 */ s16 csId;
     /* 0xCE2 */ char unk_CE2[0x2];
     /* 0xCE4 */ u16 unk_31C;
@@ -50,6 +54,7 @@ typedef struct EnGk {
 
 #define ENGK_GET_SWITCH_FLAG(thisx) (((thisx)->params & 0x3F00) >> 8)
 
+void func_80B509A8(EnGk* self, PlayState* play); // 0x5383A4
 void func_80B52430(EnGk* self, PlayState* play); // 0x3FAD2C
 void func_80B525E0(EnGk* self, PlayState* play); // 0x32226C
 void FUN_00243c5c(EnGk* self, PlayState* play);  // 0x243C5C, mm's func_80B5216C

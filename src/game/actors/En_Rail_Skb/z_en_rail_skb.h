@@ -67,16 +67,16 @@ void func_80B7114C(EnRailSkb* self, PlayState* play);           // 0x3D4340
 void func_80B726B4(EnRailSkb* self, PlayState* play);           // 0x4EAAA8
 void func_80B715AC(EnRailSkb* self, PlayState* play);           // 0x400A60
 void func_80B71EA8(EnRailSkb* self, PlayState* play);           // 0x3D4444
-s32 FUN_002f0a74(struct PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x2F0A74: the limb override
-void FUN_002bd14c(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx);            // 0x2BD14C: called after each limb
-void func_80B71954(EnRailSkb* self, PlayState* play);                             // 0x4823C8
-void FUN_00481db4(EnRailSkb* self, PlayState* play);                              // 0x481DB4: mm's func_80B718C4
-void EnRailSkb_Draw(Actor* thisx, PlayState* play);                               // 0x48126C
-void func_80B713A4(EnRailSkb* self, PlayState* play);                             // 0x3D41D4
-void func_80B717E0(EnRailSkb* self, PlayState* play);                             // 0x400AE8
-void FUN_004bb81c(EnRailSkb* self);                                               // 0x4BB81C
-void func_80B71DF0(EnRailSkb* self);                                              // 0x4A36F8
-void FUN_004e3a30(EnRailSkb* self);                                               // 0x4E3A30, mm's func_80B718B0
+s32 FUN_002f0a74(struct PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx);     // 0x2F0A74: the limb override
+void EnRailSkb_PostLimbDraw(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x2BD14C
+void func_80B71954(EnRailSkb* self, PlayState* play);                                 // 0x4823C8
+void FUN_00481db4(EnRailSkb* self, PlayState* play);                                  // 0x481DB4: mm's func_80B718C4
+void EnRailSkb_Draw(Actor* thisx, PlayState* play);                                   // 0x48126C
+void func_80B713A4(EnRailSkb* self, PlayState* play);                                 // 0x3D41D4
+void func_80B717E0(EnRailSkb* self, PlayState* play);                                 // 0x400AE8
+void FUN_004bb81c(EnRailSkb* self);                                                   // 0x4BB81C
+void func_80B71DF0(EnRailSkb* self);                                                  // 0x4A36F8
+void FUN_004e3a30(EnRailSkb* self);                                                   // 0x4E3A30, mm's func_80B718B0
 
 typedef void (*EnRailSkbUnkFunc)(EnRailSkb*);
 void FUN_004a3690(EnRailSkb* self, PlayState* play); // 0x4A3690, the on-frame half of mm's func_80B713A4

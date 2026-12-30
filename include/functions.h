@@ -1340,19 +1340,21 @@ void FUN_00143790(struct Unk63C420* self, u8 index);  // 0x143790
 void FUN_00143ef4(struct Unk13440C* self);            // 0x143EF4
 void FUN_005d4ad4(struct Unk6A40B0* self);            // 0x5D4AD4: clears its two words
 /* Functions in src/game/unsorted/, or not read yet, that Grezzo's classes and other files call. */
-void FUN_00125d3c(struct Unk63C128* self);                      // 0x125D3C: clears its four words
-void FUN_001108c4(s32 arg0);                                    // 0x1108C4: not read yet
-void FUN_001162b0(void* gameState);                             // 0x1162B0: empty
-struct UiOwner* FUN_0013908c(void);                             // 0x13908C: the game's system
-s32 FUN_001517c0(void* obj);                                    // 0x1517C0: nonzero while obj is busy
-struct Unk63A44C* FUN_00175a88(void);                           // 0x175A88
-void FUN_001c2074(void* obj);                                   // 0x1C2074: initialises a 0x10-byte record
-void FUN_001cc85c(void* self);                                  // 0x1CC85C
-s32 FUN_0022b62c(struct Player* self);                          // 0x22B62C: mm's Player_FriendlyLockOnOrParallel
-s32 Player_UpdateHostileLockOn(struct Player* self);            // 0x22BFA4
-void FUN_001e74a0(struct Player* self, struct PlayState* play); // 0x1E74A0
-s32 FUN_0020ba34(struct Player* player);                        // 0x20BA34
-s32 FUN_0020dc5c(struct PlayState* play, struct Player* self);  // 0x20DC5C: mm's Player_UpdateBodyBurn
+void FUN_00125d3c(struct Unk63C128* self);                       // 0x125D3C: clears its four words
+void FUN_001108c4(s32 arg0);                                     // 0x1108C4: not read yet
+void FUN_001162b0(void* gameState);                              // 0x1162B0: empty
+struct UiOwner* FUN_0013908c(void);                              // 0x13908C: the game's system
+s32 FUN_001517c0(void* obj);                                     // 0x1517C0: nonzero while obj is busy
+struct Unk63A44C* FUN_00175a88(void);                            // 0x175A88
+void FUN_001c2074(void* obj);                                    // 0x1C2074: initialises a 0x10-byte record
+void FUN_001cc85c(void* self);                                   // 0x1CC85C
+s32 FUN_0022b62c(struct Player* self);                           // 0x22B62C: mm's Player_FriendlyLockOnOrParallel
+s32 Player_UpdateHostileLockOn(struct Player* self);             // 0x22BFA4
+void FUN_001e74a0(struct Player* self, struct PlayState* play);  // 0x1E74A0
+s32 FUN_0020ba34(struct Player* player);                         // 0x20BA34
+s32 FUN_0020dc5c(struct PlayState* play, struct Player* self);   // 0x20DC5C: mm's Player_UpdateBodyBurn
+u32 FUN_0021b868(struct Player* self);                           // 0x21B868: mm's Player_IsHoldingHookshot
+bool func_80831194(struct PlayState* play, struct Player* self); // 0x1EEE94
 s32 FUN_00220c90(struct PlayState* play, struct Player* self, s32 arg2); // 0x220C90: mm's func_80850734
 s32 FUN_00230e44(struct PlayState* play, struct Player* self);           // 0x230E44: mm's func_808482E0
 void FUN_0022f6d4(struct PlayState* play, struct Player* self);          // 0x22F6D4: mm's func_80848250
@@ -1457,7 +1459,7 @@ void FUN_00124688(u32 arg0, u32 arg1);
 void AnimPlayerList_Update(void* list);
 struct Unk198784;
 void FUN_00198784(struct Unk198784* self, s32 arg);
-void FUN_0018a728(s32 arg);
+void FUN_0018a728(u16 muteMask); // 0x18A728: where mm calls AudioSfx_MuteBanks
 void FUN_004cb21c(struct Actor* thisx, struct PlayState* play);
 void FUN_002b8038(void);
 void FUN_004ff040(void* owner, s32 count, void** slots);
@@ -2336,7 +2338,9 @@ void FUN_0023fe44(struct Player* self, struct PlayState* play);                 
 void FUN_002229bc(struct PlayState* play, s32 arg1);                                 // 0x2229BC
 struct WeaponInfo;
 s32 func_80126440(struct PlayState* play, ColliderQuad* collider, struct WeaponInfo* weaponInfo, Vec3f* newTip,
-                  Vec3f* newBase);                                                 // 0x216328
+                  Vec3f* newBase); // 0x216328
+s32 FUN_002222c4(struct PlayState* play, ColliderQuad* collider, ColliderQuad* collider2, struct WeaponInfo* weaponInfo,
+                 Vec3f* newTip, Vec3f* newBase);                                   // 0x2222C4
 void FUN_00503698(SkelAnime* s, void* t, s32 i);                                   // 0x503698
 void FUN_0035930c(struct Unk35930C* self, struct PlayState* play);                 // 0x35930C
 void FUN_002c0df0(void* model, s32 arg2, s32 arg3, f32 r, f32 g, f32 b, f32 a);    // 0x2C0DF0

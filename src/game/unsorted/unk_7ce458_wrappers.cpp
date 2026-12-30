@@ -1,6 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
 /* Functions that set, read or call through the singleton at 0x7CE458 (include/unk_7ce458.h). No assert string names
- * the file. */
+ * the file.
+ * Audio_PlaySfx_Transposed (0x4075B8) is from zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0, commit
+ * c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/audio/code_8019AF00.c). MM3D's: sfxId has 32 bits, and PlaySfx takes
+ * the two scales by value (0x40761C), 0 for the reverb and -1 last (0x407608 to 0x407610). */
 #include "global.h"
 #include "unk_7ce458.h"
 #include "unk_weak_ref.h"
@@ -15,8 +18,8 @@ s8 FUN_0016ea5c(void) {
     return Unk7CE458::Get().unk_04[0].unk_25;
 }
 
-void FUN_0018a728(s32 arg) {
-    Unk7CE458::Get().FUN_00145c8c(arg);
+void FUN_0018a728(u16 muteMask) {
+    Unk7CE458::Get().FUN_00145c8c(muteMask);
 }
 
 #ifdef NON_MATCHING
@@ -117,6 +120,11 @@ void FUN_002ea8dc(Vec3f* pos, u32 sfxId) {
 
 void FUN_0032d954(Vec3f* pos, u32 sfxId, s32 arg2) {
     Unk7CE458::Get().PlaySfx(sfxId, pos, 4, 1.0f, 1.0f, arg2, -1);
+}
+
+// mm's: AudioSfx_PlaySfx with the frequency of a semitone.
+void Audio_PlaySfx_Transposed(Vec3f* pos, u32 sfxId, s8 semitone) {
+    Unk7CE458::Get().PlaySfx(sfxId, pos, 4, gPitchFrequencies[semitone + 39], 1.0f, 0, -1);
 }
 
 void FUN_00407658(Vec3f* pos, u32 sfxId, f32 volume) {

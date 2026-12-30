@@ -671,7 +671,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 001455c8,FUN_001455c8,,,
 00145880,FUN_00145880,,,
 00145a24,FUN_00145a24,,,
-00145c8c,FUN_00145c8c,_ZN9Unk7CE45812FUN_00145c8cEi,,
+00145bbc,FUN_00145bbc,,,
+00145c8c,FUN_00145c8c,_ZN9Unk7CE45812FUN_00145c8cEt,AudioSfx_MuteBanks,"mm's body, as a method of the singleton"
 00145d48,FUN_00145d48,_ZN14Unk7CE458Unk04D1Ev,,
 00146004,FUN_00146004,,,
 00146094,FUN_00146094,,,
@@ -1334,7 +1335,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0018953c,Lights_DirectionalSetInfo,,,
 0018a704,FUN_0018a704,,,
 0018a71c,FUN_0018a71c,,View_SetDistortionSpeed,body and call order in the function at 0x177CEC match; the body is too short to prove the name
-0018a728,FUN_0018a728,,,
+0018a728,FUN_0018a728,,AudioSfx_MuteBanks,"passes its mask to FUN_00145c8c, mm's AudioSfx_MuteBanks"
 0018abe8,SaveFile_UpdateWrite,,,
 0018ac84,FUN_0018ac84,,,
 0018ac94,FUN_0018ac94,,,
@@ -2005,6 +2006,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001ee5e0,Color_RGB8_Lerp,,,
 001eea40,FUN_001eea40,,,
 001eea9c,FUN_001eea9c,,,
+001eee94,func_80831194,,,
 001ef018,Message_CloseTextbox,,,
 001ef0a0,FUN_001ef0a0,,Player_Action_33,"the body of mm's with MM3D's differences"
 001ef428,FUN_001ef428,,Play_DisableMotionBlurPriority,"byte match with this counterpart, with the register that 0x1EF074 sets; ambiguous: the game has 2 functions with its code shape, and no placed caller, table or literal pool names it"
@@ -2290,6 +2292,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00222228,SurfaceType_GetSceneExitIndex,,,
 00222240,FUN_00222240,,,
 00222284,DynaPoly_GetActor,,,
+002222c4,FUN_002222c4,,,
 00222514,FUN_00222514,,,
 00222530,FUN_00222530,,BgCheck_EntityRaycastFloor7,"byte match with this counterpart; ambiguous: 2 zeldaret functions and 2 game functions share its code shape, and its only evidence was a call to BgCheck_RaycastFloorImpl, named but not placed, so not itself a checked claim"
 002229bc,FUN_002229bc,,,
@@ -3324,7 +3327,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002bcc84,FUN_002bcc84,,,
 002bcca8,FUN_002bcca8,,,
 002bcff4,FUN_002bcff4,,,
-002bd14c,FUN_002bd14c,,,
+002bd14c,EnRailSkb_PostLimbDraw,,,
 002bd3c0,FUN_002bd3c0,,,
 002bd528,FUN_002bd528,,,
 002bd604,FUN_002bd604,,,
@@ -5551,6 +5554,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 004072a8,FUN_004072a8,,,
 00407310,FUN_00407310,,,
 004073d8,Audio_PlaySubBgm,,,
+004075b8,Audio_PlaySfx_Transposed,,,
 00407658,FUN_00407658,,,
 00407d00,func_80938E00,,,
 00408460,FUN_00408460,,,
@@ -7775,6 +7779,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0051e384,Actor_SetColorFilter,,,
 0051ebec,func_808A6A78,,,
 00520524,BossHakugin_StepVector,,,
+0052063c,EnAn_HandleSch_80B572D4,,,
 0052088c,EnAn_UpdateFace,,,
 00520a2c,FUN_00520a2c,,,
 00520b48,FUN_00520b48,,,
@@ -7917,6 +7922,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00537ee0,FUN_00537ee0,,,
 00537ee8,EnKnight_SpawnDustAtFeet,,,
 0053808c,Boss01_SpawnDustAtFeet,,,
+005383a4,func_80B509A8,,,
 00539090,func_80999A8C,,,
 005390b0,FUN_005390b0,,,
 0053934c,func_80A4EF74,,,
@@ -8969,6 +8975,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005c7164,FUN_005c7164,,,
 005c718c,FUN_005c718c,_ZN9Unk5C718CD1Ev,,
 005c72f8,FUN_005c72f8,,,
+005c7310,FUN_005c7310,,,
 005c741c,FUN_005c741c,,,
 005c7534,FUN_005c7534,,,
 005c7538,FUN_005c7538,,,

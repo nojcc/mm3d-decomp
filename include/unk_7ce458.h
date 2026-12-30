@@ -35,9 +35,9 @@ class Unk7CE458 {
         static Unk7CE458 sInstance;
         return sInstance;
     }
-    Unk7CE458();                // 0x1F25B8
-    ~Unk7CE458();               // 0x1F2674
-    void FUN_00145c8c(s32 arg); // 0x145C8C
+    Unk7CE458();                     // 0x1F25B8
+    ~Unk7CE458();                    // 0x1F2674
+    void FUN_00145c8c(u16 muteMask); // 0x145C8C: mm's AudioSfx_MuteBanks
     // Where mm calls AudioSfx_PlaySfx: MM3D passes the frequency and volume scales by value.
     void PlaySfx(u32 sfxId, Vec3f* pos, s32 token, f32 freqScale, f32 volume, s32 arg5, s32 arg6); // 0x1FDC20
     // 0x21B168: mm's Audio_PlaySfx_AtPosForMetalEffectsWithSyncedFreqAndVolume
@@ -50,7 +50,10 @@ class Unk7CE458 {
     /* 0x30 */ f32 sfxSyncedVolume;                // mm's sSfxSyncedVolume
     /* 0x34 */ f32 sfxSyncedVolumeForMetalEffects; // mm's sSfxSyncedVolumeForMetalEffects
     /* 0x38 */ f32 sfxSyncedFreq;                  // mm's sSfxSyncedFreq
-    /* 0x3C */ u8 unk_3C[7];                       // built by 0x180828
+    /* 0x3C */ u8 sfxBankMuted[7];                 // mm's gSfxBankMuted
 };
+
+// mm's: the frequency of each semitone over that of the 40th.
+extern "C" f32 gPitchFrequencies[128]; // 0x006A3584
 
 #endif

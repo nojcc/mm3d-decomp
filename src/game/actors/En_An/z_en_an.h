@@ -25,6 +25,7 @@ typedef enum EnAnAnimation {
     /*  8 */ ENAN_ANIM_WALK2,
     /*  9 */ ENAN_ANIM_SIT,
     /* 10 */ ENAN_ANIM_SIT_MORPH,
+    /* 23 */ ENAN_ANIM_BROOM_SWEEP = 23,
     /* 28 */ ENAN_ANIM_HUG = 28,
     /* 29 */ ENAN_ANIM_HUG_LOOP
 } EnAnAnimation;
@@ -60,6 +61,7 @@ typedef enum EnAnMouth {
     /* 2 */ ENAN_MOUTH_OPEN
 } EnAnMouth;
 
+#define ENAN_STATE_ENGAGED (1 << 5)
 #define ENAN_STATE_UPDATE_EYES (1 << 8)
 
 #define ENAN_GET_8000(thisx) ((thisx)->params & 0x8000)
@@ -213,7 +215,7 @@ typedef struct EnAn {
     /* 0xF84 */ f32 animPlaySpeed;
     /* 0xF88 */ char unk_F88[0x18];
     /* 0xFA0 */ s16 timePathTimeSpeed; // mm's name
-    /* 0xFA2 */ char unk_FA2[0x2];
+    /* 0xFA2 */ s16 unk_386;           // mm's name
     /* 0xFA4 */ s16 loseAttentionTimer;
     /* 0xFA6 */ s16 savedFaceIndex; // mm's name
     /* 0xFA8 */ s16 faceIndex;      // mm's name, an EnAnFace
@@ -224,7 +226,8 @@ typedef struct EnAn {
     /* 0xFB2 */ s16 unk_FB2;        // the step of the animations FUN_0029c824 plays
     /* 0xFB4 */ MsgScriptCallback msgScriptCallback;
     /* 0xFB8 */ s32 animIndex;
-    /* 0xFBC */ char unk_FBC[0x1C];
+    /* 0xFBC */ char unk_FBC[0x18];
+    /* 0xFD4 */ s32 unk_3BC; // mm's name
     /* 0xFD8 */ s32 unk_3C0; // mm's name, after its offset there
 } EnAn;
 
@@ -235,6 +238,7 @@ extern MsgScript D_0066F972[];                                         // 0x0066
 extern ScheduleScript D_0066F072[];                                    // 0x0066F072, mm's sScheduleScript
 s32 FUN_002edc74(EnAn* self, PlayState* play, ScheduleOutput* output); // 0x2EDC74, mm's EnAn_ProcessScheduleOutput
 void FUN_003715b4(EnAn* self, PlayState* play);                        // 0x3715B4, mm's EnAn_HandleSchedule
+s32 EnAn_HandleSch_80B572D4(EnAn* self, PlayState* play);              // 0x52063C
 void FUN_00348c10(EnAn* self, PlayState* play); // 0x348C10, mm's EnAn_FollowSchedule by its place in EnAn_Talk
 void EnAn_Talk(EnAn* self, PlayState* play);    // 0x51ACCC
 s32 EnAn_MsgEvent_AttendGoron(Actor* thisx, PlayState* play);              // 0x2B3774
