@@ -614,16 +614,18 @@ Camera* Play_GetCamera(struct PlayState* play, s16 camId);                  // 0
 s16 Play_CreateSubCamera(struct PlayState* play);                           // 0x175828
 s32 Play_ChangeCameraStatus(struct PlayState* play, s16 camId, s16 status); // 0x181DFC
 void func_800B3030(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale, s16 scaleStep,
-                   s32 colorIndex, s32 arg7);                        // 0x4E1994: mm's, with one more argument
-f32 Math3D_Dist2DSq(f32 x0, f32 y0, f32 x1, f32 y1);                 // 0x435BFC
-void Player_PlaySfx(struct Player* player, u32 sfxId);               // 0x1D2144
-void FUN_001d8aec(Vec3f* pos, u32 sfxId);                            // 0x1D8AEC, mm's Audio_PlaySfx_GiantsMask
-void Play_EnableMotionBlur(u32 alpha);                               // 0x1AFA94
-void Play_DisableMotionBlur(void);                                   // 0x1BFE14
-void FUN_001ef428(void);                                             // 0x1EF428
-s32 Play_SetCameraRoll(struct PlayState* play, s16 camId, s16 roll); // 0x4A7668
-void Play_SetMotionBlurAlpha(u32 alpha);                             // 0x1B184C
-s32 Math_StepToS(s16* pValue, s16 target, s16 step);                 // 0x1FC440
+                   s32 colorIndex, s32 arg7);                              // 0x4E1994: mm's, with one more argument
+f32 Math3D_Dist2DSq(f32 x0, f32 y0, f32 x1, f32 y1);                       // 0x435BFC
+void Player_PlaySfx(struct Player* player, u32 sfxId);                     // 0x1D2144
+void FUN_001d8aec(Vec3f* pos, u32 sfxId);                                  // 0x1D8AEC, mm's Audio_PlaySfx_GiantsMask
+void Play_EnableMotionBlur(u32 alpha);                                     // 0x1AFA94
+void Play_DisableMotionBlur(void);                                         // 0x1BFE14
+void FUN_001ef428(void);                                                   // 0x1EF428
+s32 Play_SetCameraRoll(struct PlayState* play, s16 camId, s16 roll);       // 0x4A7668
+void Play_CopyCamera(struct PlayState* play, s16 destCamId, s16 srcCamId); // 0x199F68
+s32 FUN_00199f90(Camera* dstCam, Camera* srcCam);                          // 0x199F90: mm's Camera_Copy
+void Play_SetMotionBlurAlpha(u32 alpha);                                   // 0x1B184C
+s32 Math_StepToS(s16* pValue, s16 target, s16 step);                       // 0x1FC440
 void Play_SetRespawnData(struct PlayState* play, s32 respawnMode, u16 entrance, s32 roomIndex, s32 playerParams,
                          Vec3f* pos,
                          s16 yaw);                                                 // 0x486C6C

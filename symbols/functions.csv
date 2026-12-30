@@ -1484,6 +1484,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00199900,FUN_00199900,,,
 00199970,FUN_00199970,,,
 00199b0c,FUN_00199b0c,,,
+00199f68,Play_CopyCamera,,,
+00199f90,FUN_00199f90,,Camera_Copy,"mm's body: the same stores, calls and constants at MM3D's offsets, with its two helpers inlined (read, not matched); Play_CopyCamera, just before it, tail-calls it"
 0019a130,FUN_0019a130,,,
 0019a140,FUN_0019a140,,,
 0019a14c,FUN_0019a14c,,,

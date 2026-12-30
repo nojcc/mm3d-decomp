@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | `.text` | `0x00100000`-`0x0061d000` (5361664 bytes) |
-| Functions | 17619 (17353 ARM, 266 Thumb), 5361644 bytes |
+| Functions | 17620 (17354 ARM, 266 Thumb), 5361644 bytes |
 | Source files named by location strings | 106 |
 | Files with an anchored function | 106 |
 
@@ -30,7 +30,7 @@ end buckets addresses only to help plan where to look.
 |---|---|---|---|---|
 | anchored | loads a location string naming the file | 155 | 0.88% | 108652 |
 | helper | called by anchored functions of exactly one file (ARM calls only) | 437 | 2.48% | 86564 |
-| unknown | no evidence | 17027 | 96.64% | 5166428 |
+| unknown | no evidence | 17028 | 96.64% | 5166428 |
 
 Callers of anchored functions are not counted: shared code such as the archive reader is
 called from everywhere, and would be credited to whichever file happened to call it.
@@ -75,7 +75,7 @@ called from everywhere, and would be credited to whichever file happened to call
 | `0x00160000`-`0x00170000` | 342 | 7 | `MultiTorchModelContainer.cpp` (2), `actor_util.cpp` (1), `FragmentEffectContainer.cpp` (1), `HintMovieManager.cpp` (1), `TextSprite.cpp` (1), `z_lights.cpp` (1) |
 | `0x00170000`-`0x00180000` | 277 | 1 | `EffectMaterialUpdater.cpp` (1) |
 | `0x00180000`-`0x00190000` | 146 | 2 | `z_kankyo.cpp` (1), `z_sram.cpp` (1) |
-| `0x00190000`-`0x001a0000` | 312 | 2 | `Luminary.cpp` (1), `VRBox.cpp` (1) |
+| `0x00190000`-`0x001a0000` | 313 | 2 | `Luminary.cpp` (1), `VRBox.cpp` (1) |
 | `0x001a0000`-`0x001b0000` | 299 | 0 | none |
 | `0x001b0000`-`0x001c0000` | 221 | 1 | `HintMovieManager.cpp` (1) |
 | `0x001c0000`-`0x001d0000` | 301 | 0 | none |

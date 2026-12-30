@@ -11,6 +11,8 @@
  * Play_EnableMotionBlur sets the alpha through it (inlined) where mm stores it directly; Play_DisableMotionBlur and
  * Play_GetActorCsCamSetting are unchanged. Play_SaveCycleSceneFlags is mm's, with Play_GetOriginalSceneId inlined
  * into it; gCommonData.cycleSceneFlags is at 0x13764 of CommonData (include/z3Dsave.h).
+ * Play_CopyCamera calls FUN_00199f90 (mm's Camera_Copy), the function after it; armlink's --branchnop made the tail
+ * call a NOP.
  * FUN_0018efdc has the body of mm's Play_GetActiveCamId. FUN_001ef428 is mm's Play_DisableMotionBlurPriority; it clears
  * the register 0x1EF074 sets, SREG(93). */
 #include "global.h"
@@ -185,6 +187,13 @@ s32 Play_SetCameraRoll(PlayState* self, s16 camId, s16 roll) {
     return 1;
 }
 #endif
+
+void Play_CopyCamera(PlayState* self, s16 destCamId, s16 srcCamId) {
+    s16 srcCamId2 = (srcCamId == CAM_ID_NONE) ? self->activeCamId : srcCamId;
+    s16 destCamId1 = (destCamId == CAM_ID_NONE) ? self->activeCamId : destCamId;
+
+    FUN_00199f90(self->cameraPtrs[destCamId1], self->cameraPtrs[srcCamId2]);
+}
 
 void Play_ClearCamera(PlayState* self, s16 camId) {
     s16 camIdx = (camId == CAM_ID_NONE) ? self->activeCamId : camId;

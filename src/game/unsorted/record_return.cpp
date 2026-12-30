@@ -1,6 +1,6 @@
 /* armcc 5.04 b82 matched TU. */
 /* FUN_001ae1c8: returns by value the 0x14-byte record at +0x24 of its argument (four floats, then two s16); called
- * from Camera_Update, 0x199F68, 0x3DE880 and 0x3E04D8, which all copy the record field by field as well. The game
+ * from Camera_Update, 0x199F90, 0x3DE880 and 0x3E04D8, which all copy the record field by field as well. The game
  * copies it one field at a time through core registers, as a class with its own copy constructor is copied, so the
  * record is declared with one; that needs C++ linkage. Written from the game's code; no assert string names the file.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
