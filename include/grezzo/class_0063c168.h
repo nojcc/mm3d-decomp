@@ -20,12 +20,14 @@ struct Unk63C168 : Unk63C814 {
     /* 0x188 */ UiWidget* unk_188;  // "btn_slider_g"
     /* 0x18C */ UiWidget* unk_18C;  // "gauge_base5"
     /* 0x190 */ UiWidget* icons[7]; // "icon_map_g", "icon_compass_g" and on, the names at 0x61F5C0
-    /* 0x1AC */ char unk_1AC[0x20];
+    /* 0x1AC */ char unk_1AC[0x1C];
+    /* 0x1C8 */ UiWidget* unk_1C8;         // "btn_place_name_g"
     /* 0x1CC */ UiWidget* unk_1CC;         // "touch_rect_l": FUN_0060ad38 tests a point against it and its children
     /* 0x1D0 */ UiWidget* expansionButton; // "btn_expansion_g"
     /* 0x1D4 */ UiWidget* reductionButton; // "btn_reduction_g"
-    /* 0x1D8 */ char unk_1D8[0x8];
-    /* 0x1E0 */ void* unk_1E0; // vfunc_1C takes it and the next one from two of the widgets
+    /* 0x1D8 */ UiWidget* unk_1D8;         // "item_set_base01"
+    /* 0x1DC */ UiWidget* unk_1DC;         // "item_set_base00"
+    /* 0x1E0 */ void* unk_1E0;             // vfunc_1C takes it and the next one from two of the widgets
     /* 0x1E4 */ void* unk_1E4;
     /* 0x1E8 */ char unk_1E8[0xC];
     /* 0x1F4 */ f32 unk_1F4;
@@ -72,6 +74,7 @@ struct Unk63C168 : Unk63C814 {
 };
 
 extern "C" {
+UiWidget* FUN_005f0238(Unk63C168* self, f32 x, f32 y); // 0x5F0238: the widget the point is in, or NULL
 // 0x5F03C4: sets the boss icon's frame from the index, or hides it. It stays still if the index is unk_2C4.
 void FUN_005f03c4(Unk63C168* self, s32 index);
 void FUN_005f0b38(Unk63C168* self, s32 index);    // 0x5F0B38: the same for the player's icon, for an index under 5

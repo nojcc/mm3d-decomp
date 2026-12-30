@@ -15997,3 +15997,9 @@ run,address,name,outcome,words_off,reason
 109,002a9a60,func_80B29EE4,near_miss,12,"retry (the reach test is mm's func_80B288E8): 3 forms, the closest with the position by reference; registers and the order of some loads; not placed"
 109,003c8208,FUN_003c8208,near_miss,62,"mm's EffStk_Draw; 3 forms. The game stores the translation matrix from core registers and reads it back to scale it (0x3C825C to 0x3C82FC), where armcc folds the products; not placed"
 109,00491e70,FUN_00491e70,near_miss,42,"mm's EnMnk_Monkey_RunAndWaitAtEachPoint; 3 forms. The game stores the path index and reads it back (0x491F0C to 0x491F1C), and play and self + 0xC00 are in each other's registers (0x491E78, 0x491EA0); not placed"
+110,005ef4b0,FUN_005ef4b0,match,0,frees what FUN_005ef31c made; in src/game/grezzo/majora_effect.cpp
+110,005ef93c,FUN_005ef93c,match,0,frees what FUN_005ef79c makes; in src/game/grezzo/majora_effect.cpp
+110,005f0238,FUN_005f0238,match,0,the map screen's widget a point is in; in src/game/grezzo/class_0063c168.cpp
+110,005e84e0,FUN_005e84e0,near_miss,14,"moves four corners by each entry's matrix; 9 forms. The entry's pointer and the count are in each other's registers, r8 and r9, and two loads at the loop's head (0x5E850C to 0x5E8524); not placed"
+110,005ee36c,FUN_005ee36c,near_miss,59,"sets up a box from a model's record: its center, half its diagonal and eight corners; 3 forms. The game copies the two vectors with vldmia/vstmia (0x5EE378 to 0x5EE394), armcc with ldm/stm; not placed"
+110,001d0ac4,FUN_001d0ac4,near_miss,10,"reads a sound curve's table; 6 forms, the same on both compilers. 0.5 is in s3 (0x1D0AE8), and 0.0 is loaded before the table is read (0x1D0B1C); not placed"

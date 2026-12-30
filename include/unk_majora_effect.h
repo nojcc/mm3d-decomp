@@ -31,6 +31,8 @@ typedef struct Unk5EF79C {
 } Unk5EF79C;
 
 extern "C" {
+void FUN_005ef4b0(Unk5EF31C* self); // 0x5EF4B0: frees what FUN_005ef31c made
+void FUN_005ef93c(Unk5EF79C* self); // 0x5EF93C: the same for FUN_005ef79c
 extern const Unk79CEC0Desc D_00650040;
 extern const Unk79CEC0Desc D_0064FF1C;
 extern const s32 D_00650194[3];
