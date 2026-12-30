@@ -62,27 +62,28 @@ typedef struct EnKame {
     /* 0xD48 */ ColliderCylinder collider;
 } EnKame;
 
-void EnKame_Damaged(EnKame* self, PlayState* play);              // 0x278458
-void EnKame_Draw(Actor* thisx, PlayState* play);                 // 0x3D0D3C
-void EnKame_DrawSpikedSnapper(Actor* thisx, PlayState* play);    // 0x4CB1B0
-void EnKame_Dead(EnKame* self, PlayState* play);                 // 0x54E850
-void EnKame_SetupDead(EnKame* self, PlayState* play);            // 0x2F93C8
-void EnKame_Walk(EnKame* self, PlayState* play);                 // 0x55F1E4
-void EnKame_PrepareToAttack(EnKame* self, PlayState* play);      // 0x3BAA94
-void EnKame_SetupWalk(EnKame* self);                             // 0x303B94
-void EnKame_SetupPrepareToAttack(EnKame* self);                  // 0x48FE70
-void EnKame_UpdateDamage(EnKame* self, PlayState* play);         // 0x3FD36C
-void EnKame_Idle(EnKame* self, PlayState* play);                 // 0x56C150
-void EnKame_SetupIdle(EnKame* self);                             // 0x30B6EC
-void EnKame_RetreatIntoShell(EnKame* self, PlayState* play);     // 0x2A5CB4
-void EnKame_Attack(EnKame* self, PlayState* play);               // 0x271CA4
-void EnKame_EmergeFromShell(EnKame* self, PlayState* play);      // 0x2C31C0
-void EnKame_Struggle(EnKame* self, PlayState* play);             // 0x2C8604
-void EnKame_Stunned(EnKame* self, PlayState* play);              // 0x564E84
-void EnKame_Flip(EnKame* self, PlayState* play);                 // 0x2A833C
-void EnKame_FlipUpright(EnKame* self, PlayState* play);          // 0x27E49C
-void EnKame_ProcessAttackEffects(EnKame* self, PlayState* play); // 0x48EB88
-void EnKame_BurstIntoFlames(EnKame* self, PlayState* play);      // 0x250A08
+void EnKame_Damaged(EnKame* self, PlayState* play);                        // 0x278458
+void EnKame_Draw(Actor* thisx, PlayState* play);                           // 0x3D0D3C
+s32 FUN_002c1388(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x2C1388: mm's EnKame_OverrideLimbDraw
+void EnKame_DrawSpikedSnapper(Actor* thisx, PlayState* play);              // 0x4CB1B0
+void EnKame_Dead(EnKame* self, PlayState* play);                           // 0x54E850
+void EnKame_SetupDead(EnKame* self, PlayState* play);                      // 0x2F93C8
+void EnKame_Walk(EnKame* self, PlayState* play);                           // 0x55F1E4
+void EnKame_PrepareToAttack(EnKame* self, PlayState* play);                // 0x3BAA94
+void EnKame_SetupWalk(EnKame* self);                                       // 0x303B94
+void EnKame_SetupPrepareToAttack(EnKame* self);                            // 0x48FE70
+void EnKame_UpdateDamage(EnKame* self, PlayState* play);                   // 0x3FD36C
+void EnKame_Idle(EnKame* self, PlayState* play);                           // 0x56C150
+void EnKame_SetupIdle(EnKame* self);                                       // 0x30B6EC
+void EnKame_RetreatIntoShell(EnKame* self, PlayState* play);               // 0x2A5CB4
+void EnKame_Attack(EnKame* self, PlayState* play);                         // 0x271CA4
+void EnKame_EmergeFromShell(EnKame* self, PlayState* play);                // 0x2C31C0
+void EnKame_Struggle(EnKame* self, PlayState* play);                       // 0x2C8604
+void EnKame_Stunned(EnKame* self, PlayState* play);                        // 0x564E84
+void EnKame_Flip(EnKame* self, PlayState* play);                           // 0x2A833C
+void EnKame_FlipUpright(EnKame* self, PlayState* play);                    // 0x27E49C
+void EnKame_ProcessAttackEffects(EnKame* self, PlayState* play);           // 0x48EB88
+void EnKame_BurstIntoFlames(EnKame* self, PlayState* play);                // 0x250A08
 
 static inline void EnKame_SetupStruggle(EnKame* self) {
     FUN_00515538(&self->snapperSkelAnime, ENKAME_ANIM_WIGGLE_LEGS, -3.0f);

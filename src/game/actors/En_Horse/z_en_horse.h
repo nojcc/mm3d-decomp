@@ -125,6 +125,10 @@ typedef struct EnHorse {
     /* 0x11A8 */ s32 unk_560;
     /* 0x11AC */ s32 unk_564;
     /* 0x11B0 */ f32 unk_568;
+    /* 0x11B4 */ char unk_11B4[0x4];
+    /* 0x11B8 */ Vec3f banditPosition;
+    /* 0x11C4 */ char unk_11C4[0xC];
+    /* 0x11D0 */ s16 unk_588;
 } EnHorse;
 
 #ifdef __cplusplus

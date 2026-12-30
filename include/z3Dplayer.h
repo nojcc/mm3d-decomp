@@ -543,7 +543,9 @@ typedef struct Player {
     /* 0x120C8 */ char unk_120C8[0x20]; // MM3D's: a Unk63A7B8
     /* 0x120E8 */ char unk_120E8[0x46C];
     /* 0x12554 */ void* unk_12554; // MM3D's: a model of FUN_00203a30
-    /* 0x12558 */ char unk_12558[0x464];
+    /* 0x12558 */ char unk_12558[0x60];
+    /* 0x125B8 */ Vec3s lookBase; // PLAYER_LOOK_BASE
+    /* 0x125BE */ char unk_125BE[0x3FE];
     /* 0x129BC */ u32 lookFlags; // PLAYER_LOOK_* (PLAYER_LOOK_FLAGS)
     /* 0x129C0 */ char unk_129C0[0xC];
     /* 0x129CC */ struct Input* pad; // the pad state the player reads

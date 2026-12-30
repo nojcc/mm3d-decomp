@@ -19,9 +19,19 @@
  * FUN_004f7144, which the linker inlines).
  * ObjUm_PostMilkRunWaitPathFinished adds 667 to wheelRot (mm's 1000), calls FUN_001b2574(false), sets play->unk_C535 to
  * 0, uses TRANS_TYPE_64 for both transitions (mm's second is TRANS_TYPE_FADE_WHITE), and copies the new time to
- * unk_036A2. */
+ * unk_036A2.
+ * func_80B78EBC (static, inlined in func_80B7A7AC) sets both yaws first (0x2F296C) and also the player's `lookBase`
+ * (0x2F299C).
+ * ObjUm_RunMinigame adds 1333 to wheelRot (0x3DE3A4; mm's 2000), hands play->unk_CCC4 to FUN_0020b9ec (0x3DE3E8), and
+ * ends the run in path state 4 (0x3DE3EC; mm's 1) or OBJUM_PATH_STATE_FINISH; mm's switch is written as an if, as the
+ * game compares 4 first. The flag 31_80 is cleared before seqId is set (0x3DE41C), the last two flag checks are nested
+ * (0x3DE434; as one condition armcc tests both bits at once), and both exits set play->unk_C535 to 0. Each uses one
+ * type for both transitions, TRANS_TYPE_64 in the first (0x3DE490) and TRANS_TYPE_FADE_BLACK in the second (0x3DE460),
+ * where mm uses TRANS_TYPE_64 and then TRANS_TYPE_FADE_WHITE in both. FUN_00247430 is where mm has func_80B78DF0, and
+ * FUN_00549dac, which func_80B7A7AC sets, where it has func_80B7A614. FUN_00549dac uses CopyVec3f. */
 #include "game/actors/Obj_Um/z_obj_um.h"
 #include "game/actors/En_Horse/z_en_horse.h"
+#include "copy_vec3f.h"
 
 extern "C" {
 
@@ -136,6 +146,26 @@ static void ObjUm_RotatePlayer(ObjUm* self, PlayState* play, s16 angle) {
     player->actor.shape.rot.y = player->actor.world.rot.y = player->yaw = self->dyna.actor.shape.rot.y + angle;
 }
 
+static void func_80B78EBC(ObjUm* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    player->yaw = player->actor.focus.rot.y = player->actor.shape.rot.y;
+    player->actor.focus.rot.x = 0;
+    player->actor.focus.rot.z = 0;
+
+    player->headLimbRot.x = 0;
+    player->headLimbRot.y = 0;
+    player->headLimbRot.z = 0;
+
+    player->upperLimbRot.x = 0;
+    player->upperLimbRot.y = 0;
+    player->upperLimbRot.z = 0;
+
+    player->lookBase.y = player->actor.focus.rot.y;
+    player->lookBase.x = 0;
+    player->lookBase.z = 0;
+}
+
 static void func_80B79524(ObjUm* self) {
     Actor_Kill(&self->dyna.actor);
     if (self->donkey != NULL) {
@@ -200,6 +230,151 @@ void func_80B7A070(ObjUm* self, PlayState* play) {
     }
 }
 #endif
+
+void ObjUm_RunMinigame(ObjUm* self, PlayState* play) {
+    ObjUmPathState pathState;
+
+    ObjUm_SetPlayerPosition(self, play);
+    ObjUm_RotatePlayer(self, play, 0x7FFF);
+    self->wheelRot += 1333;
+    self->flags |= OBJ_UM_FLAG_0010;
+    ObjUm_ChangeAnim(self, play, OBJ_UM_ANIM_GALLOP);
+
+    pathState = ObjUm_UpdatePath(self, play);
+    FUN_0020b9ec(play->unk_CCC4, 0);
+
+    if ((pathState == OBJUM_PATH_STATE_4) || (pathState == OBJUM_PATH_STATE_FINISH)) {
+        CLEAR_WEEKEVENTREG(WEEKEVENTREG_31_80);
+        gCommonData.seqId = (u8)NA_BGM_DISABLED;
+        gCommonData.ambienceId = AMBIENCE_ID_DISABLED;
+
+        if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_ESCORTED_CREMIA)) {
+            if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_52_02)) {
+                if (!self->areAllPotsBroken) {
+                    play->nextEntrance = ENTRANCE(MILK_ROAD, 6);
+                    play->transitionType = TRANS_TYPE_64;
+                    play->unk_C535 = 0;
+                    gCommonData.nextTransitionType = TRANS_TYPE_64;
+                    play->transitionTrigger = TRANS_TRIGGER_START;
+                    SET_WEEKEVENTREG(WEEKEVENTREG_ESCORTED_CREMIA);
+                    CLEAR_WEEKEVENTREG(WEEKEVENTREG_52_02);
+                } else {
+                    play->nextEntrance = ENTRANCE(ROMANI_RANCH, 8);
+                    play->transitionType = TRANS_TYPE_FADE_BLACK;
+                    play->unk_C535 = 0;
+                    gCommonData.nextTransitionType = TRANS_TYPE_FADE_BLACK;
+                    play->transitionTrigger = TRANS_TRIGGER_START;
+                    SET_WEEKEVENTREG(WEEKEVENTREG_52_02);
+                    CLEAR_WEEKEVENTREG(WEEKEVENTREG_ESCORTED_CREMIA);
+                }
+            }
+        }
+    } else {
+        Actor_MoveWithGravity(&self->dyna.actor);
+        FUN_00247430(self, play);
+    }
+}
+
+#ifdef NON_MATCHING
+// mm's func_80B7A614, about 57 words off.
+// MM3D's: the cutscene waits for unk_4DC >= 1 (0x549E44; mm's > 0). As it starts, the cart is put on the path's point
+// 35, facing 36, and the two bandits on unk_360[0] and [1] (0x549EE0 to 0x54A004), and the function returns without
+// Actor_MoveWithGravity (0x54A014). There the game keeps the bandits, their parts from 0x1000 and the constant 1 in
+// other registers.
+void FUN_00549dac(ObjUm* self, PlayState* play) {
+    ObjUm_SetPlayerPosition(self, play);
+    ObjUm_RotatePlayer(self, play, 0x7FFF);
+    self->wheelRot += 1333;
+    self->flags |= OBJ_UM_FLAG_0010;
+    self->flags |= OBJ_UM_FLAG_PLAYING_MINIGAME;
+    ObjUm_ChangeAnim(self, play, OBJ_UM_ANIM_GALLOP);
+
+    if ((ObjUm_UpdatePath(self, play) == OBJUM_PATH_STATE_3) && (self->unk_4DC == 0)) {
+        self->unk_4DC = 1;
+    } else if (self->unk_4DC >= 1) {
+        if (self->unk_4DC == 1) {
+            s32 i;
+
+            self->areAllPotsBroken = true;
+
+            for (i = 0; i < ARRAY_COUNT(self->potsLife); i++) {
+                if (self->potsLife[i] != 1) {
+                    self->areAllPotsBroken = false;
+                    break;
+                }
+            }
+
+            self->flags |= OBJ_UM_FLAG_MINIGAME_FINISHED;
+        }
+
+        self->unk_4DC++;
+    }
+
+    if (self->flags & OBJ_UM_FLAG_MINIGAME_FINISHED) {
+        s32 csId = CutsceneManager_GetAdditionalCsId(self->dyna.actor.csId);
+
+        if (self->areAllPotsBroken) {
+            csId = CutsceneManager_GetAdditionalCsId(csId);
+        }
+        if (CutsceneManager_IsNext(csId, 0)) {
+            EnHorse* bandit1;
+            EnHorse* bandit2;
+
+            CutsceneManager_StartWithPlayerCs(csId, &self->dyna.actor);
+            ObjUm_SetupAction(self, ObjUm_RunMinigame);
+            self->flags &= ~OBJ_UM_FLAG_PLAYING_MINIGAME;
+
+            self->pointIndex = 36;
+            {
+                Path* path = &play->setupPathList[self->pathIndex];
+                Vec3s* points = (Vec3s*)Lib_SegmentedToVirtual(path->points);
+                Vec3f nextPos;
+
+                Math_Vec3s_ToVec3f(&self->dyna.actor.world.pos, &points[self->pointIndex - 1]);
+                Math_Vec3s_ToVec3f(&nextPos, &points[self->pointIndex]);
+                self->dyna.actor.world.rot.y = Math_Vec3f_Yaw(&self->dyna.actor.world.pos, &nextPos);
+            }
+
+            bandit1 = self->bandit1;
+            bandit2 = self->bandit2;
+            CopyVec3f(&bandit1->banditPosition, &self->unk_360[0]);
+            CopyVec3f(&bandit2->banditPosition, &self->unk_360[1]);
+            bandit1->unk_588 = bandit2->unk_588 = self->dyna.actor.shape.rot.y;
+            bandit1->unk_55C = bandit2->unk_55C = 0;
+            bandit1->unk_550 = 0;
+            bandit2->unk_550 = 1;
+            FUN_00469694(self, bandit1, bandit2, play);
+            FUN_00469694(self, bandit2, bandit1, play);
+            bandit1->unk_55C += 10;
+            bandit1->unk_560 += 10;
+            bandit2->unk_55C += 10;
+            bandit2->unk_560 += 10;
+            FUN_00247430(self, play);
+            return;
+        }
+        CutsceneManager_Queue(csId, 1);
+    }
+
+    Actor_MoveWithGravity(&self->dyna.actor);
+    FUN_00247430(self, play);
+}
+#endif
+
+void func_80B7A7AC(ObjUm* self, PlayState* play) {
+    Player* player = GET_PLAYER(play);
+
+    self->unk_4DC = 0;
+    self->areAllPotsBroken = false;
+    player->stateFlags1 &= ~PLAYER_STATE1_20;
+    ObjUm_SetPlayerPosition(self, play);
+    ObjUm_RotatePlayer(self, play, 0x7FFF);
+    func_80B78EBC(self, play);
+    self->flags |= OBJ_UM_FLAG_0010;
+    FUN_00247430(self, play);
+    self->flags |= OBJ_UM_FLAG_0004;
+    ObjUm_ChangeAnim(self, play, OBJ_UM_ANIM_GALLOP);
+    ObjUm_SetupAction(self, FUN_00549dac);
+}
 
 void ObjUm_StartCs(ObjUm* self, PlayState* play) {
     Player* player = GET_PLAYER(play);

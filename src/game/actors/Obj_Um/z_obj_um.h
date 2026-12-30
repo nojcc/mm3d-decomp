@@ -14,6 +14,8 @@ struct ObjUm;
 
 typedef void (*ObjUmActionFunc)(struct ObjUm*, PlayState*);
 
+#define MILK_POTS_COUNT 3
+
 typedef struct ObjUm {
     /* 0x000 */ DynaPolyActor dyna;
     /* 0x20C */ ObjUmActionFunc actionFunc;
@@ -29,7 +31,11 @@ typedef struct ObjUm {
     /* 0xE64 */ char unk_E64[0xC];
     /* 0xE70 */ s32 animIndex;
     /* 0xE74 */ Vec3f unk_308; // mm's name, after its offset there; likewise below
-    /* 0xE80 */ char unk_E80[0x10C];
+    /* 0xE80 */ s32 potsLife[MILK_POTS_COUNT];
+    /* 0xE8C */ char unk_E8C[0x38];
+    /* 0xEC4 */ struct EnHorse* bandit1;
+    /* 0xEC8 */ struct EnHorse* bandit2;
+    /* 0xECC */ Vec3f unk_360[16];
     /* 0xF8C */ s32 unk_420;
     /* 0xF90 */ ColliderCylinder banditsCollisions[2];
     /* 0x1040 */ char unk_1040[0xC];
@@ -37,6 +43,9 @@ typedef struct ObjUm {
     /* 0x1050 */ s32 unk_4CC;
     /* 0x1054 */ s32 eyeTexIndex;
     /* 0x1058 */ s32 mouthTexIndex;
+    /* 0x105C */ char unk_105C[0x4];
+    /* 0x1060 */ s32 unk_4DC;
+    /* 0x1064 */ s32 areAllPotsBroken;
 } ObjUm;
 
 typedef enum ObjUmPathState {
@@ -64,13 +73,18 @@ typedef enum ObjUmPathState {
 #define OBJ_UM_FLAG_WAITING (1 << 3)
 #define OBJ_UM_FLAG_0010 (1 << 4)
 #define OBJ_UM_FLAG_DRAWN_FLOOR (1 << 5)
+#define OBJ_UM_FLAG_PLAYING_MINIGAME (1 << 7)
 #define OBJ_UM_FLAG_LOOK_BACK (1 << 11)
+#define OBJ_UM_FLAG_MINIGAME_FINISHED (1 << 13)
 #define OBJ_UM_FLAG_4000 (1 << 14) // MM3D's: ObjUm_StartCs sets it
 
 ObjUmPathState ObjUm_UpdatePath(ObjUm* self, PlayState* play);        // 0x3895EC
 void ObjUm_SetPlayerPosition(ObjUm* self, PlayState* play);           // 0x260BBC
 void ObjUm_ChangeAnim(ObjUm* self, PlayState* play, s32 animIndex);   // 0x5451E8
 void func_80B7A0E0(ObjUm* self, PlayState* play);                     // 0x347070
+void ObjUm_RunMinigame(ObjUm* self, PlayState* play);                 // 0x3DE368
+void FUN_00549dac(ObjUm* self, PlayState* play);                      // 0x549DAC, mm's func_80B7A614
+void func_80B7A7AC(ObjUm* self, PlayState* play);                     // 0x2F28FC
 void func_80B7A860(ObjUm* self, PlayState* play);                     // 0x2A15F0
 void ObjUm_PostMilkRunWaitPathFinished(ObjUm* self, PlayState* play); // 0x248944
 void ObjUm_RanchStartCs(ObjUm* self, PlayState* play);                // 0x34712C
@@ -92,7 +106,8 @@ typedef struct ObjUmBanditData {
 extern ObjUmBanditData D_0068CC64[12];
 
 s32 func_80B78A54(ObjUm* self, PlayState* play, s32 arg2, struct EnHorse* arg3, struct EnHorse* arg4); // 0x4C103C
-s32 FUN_00469694(ObjUm* self, struct EnHorse* bandit1, struct EnHorse* bandit2, PlayState* play);      // 0x469694
+s32 FUN_00247430(ObjUm* self, PlayState* play); // 0x247430, mm's func_80B78DF0
+s32 FUN_00469694(ObjUm* self, struct EnHorse* bandit1, struct EnHorse* bandit2, PlayState* play); // 0x469694
 
 #ifdef __cplusplus
 }

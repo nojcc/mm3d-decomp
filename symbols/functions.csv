@@ -2680,6 +2680,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00259498,func_80BBC298,,,
 00259530,func_80BD1C38,,,
 00259640,BgDyYoseizo_TrainPlayer,,,
+002598a8,FUN_002598a8,,,
 002598c8,func_8089F17C,,,
 00259a08,func_80B9FE5C,,,
 00259c64,EnCha_Ring,,,
@@ -3193,6 +3194,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002ad104,FUN_002ad104,,,
 002ad130,ObjTokeidai_RotateOnMinuteChange,,,
 002ad288,FUN_002ad288,,,
+002ad28c,FUN_002ad28c,,func_80C0ABA8,"its fall, quake and sounds are mm's, and func_80C0AD64 sets off the same chain"
 002ad390,FUN_002ad390,,EnToto_SetupIdle,"En_Toto: the same body as mm's EnToto_SetupIdle"
 002ad3b4,MsgEvent_Jump,,,
 002adce4,FUN_002adce4,,EnInsect_SetupRunFromPlayer,"byte match with this counterpart; ambiguous: 3 zeldaret functions and 2 game functions share its code shape, and no placed caller, table or literal pool, specific callee or location string names it"
@@ -3345,6 +3347,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002c0c84,FUN_002c0c84,,,
 002c0dd8,FUN_002c0dd8,,,
 002c0df0,FUN_002c0df0,,,
+002c1388,FUN_002c1388,,EnKame_OverrideLimbDraw,"EnKame_Draw (0x3D0D3C) draws with it, as mm's does; EnBigpamet has the same code"
 002c1568,FUN_002c1568,,,
 002c157c,Rupees_ChangeBy,,,
 002c1848,FUN_002c1848,,,
@@ -3627,6 +3630,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002ebdfc,func_80BCBD28,,,
 002ec148,func_80BCB230,,,
 002ecaa8,func_80ADC37C,,,
+002ecfb0,func_80ADC034,,,
 002ed16c,FUN_002ed16c,,,
 002ed184,FUN_002ed184,,,
 002ed188,FUN_002ed188,,,
@@ -3677,6 +3681,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 002f20c4,func_80968E38,,,
 002f2198,EnTest4_GetBellTimeAndShrinkScreenBeforeDay3,,,
 002f2380,FUN_002f2380,,,
+002f28fc,func_80B7A7AC,,,
 002f29f0,Player_CsAction_2,,,
 002f2aa8,EnInvadepohDemo_Alien_WaitForObject,,,
 002f2ca4,func_8092CE38,,,
@@ -4902,6 +4907,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003b61c8,EnToto_HandleTalk_SoundCheck_UpdatePlayedFlags,,,
 003b6230,EnBigokuta_OverrideLimbDraw,,,
 003b65d4,EnBigokuta_PostLimbDraw,,,
+003b66b4,FUN_003b66b4,,EnBigpamet_OverrideLimbDraw2,"FUN_00478754 draws with it, as mm's EnBigpamet_Draw does; EnKame has the same code"
 003b6a30,FUN_003b6a30,,,
 003b6a70,func_808B9ED8,,,
 003b6aa4,Camera_CalcSlopeYAdj,,,
@@ -5260,6 +5266,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 003de350,FUN_003de350,,,
 003de358,FUN_003de358,,,
 003de360,FUN_003de360,,,
+003de368,ObjUm_RunMinigame,,,
 003e04c0,FUN_003e04c0,,,
 003e04c8,FUN_003e04c8,,,
 003e04d0,FUN_003e04d0,,,
@@ -8003,6 +8010,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005495b8,FUN_005495b8,,,
 005495d0,SubS_ComputeTrackPointRot,,,
 00549b54,Snap_CheckFlag,,,
+00549dac,FUN_00549dac,,func_80B7A614,"set as the action by mm's func_80B7A7AC, and it sets mm's ObjUm_RunMinigame"
 0054a054,EnInvadepohDemo_SelectCueAction,,,
 0054a280,func_80BFBE70,,,
 0054aa94,Actor_TrackPlayer,_Z17Actor_TrackPlayerP9PlayStateP5ActorP5Vec3sS4_8Vec3fArg,,

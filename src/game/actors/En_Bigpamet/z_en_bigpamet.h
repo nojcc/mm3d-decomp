@@ -42,13 +42,15 @@ typedef struct EnBigpamet {
     /* 0xD38 */ EnBigpametUnkStruct unk_D38[10]; // mm's unk_308
 } EnBigpamet;
 
-void func_80A28A98(EnBigpamet* self, PlayState* play);                                // 0x2C3264
-void func_80A28E40(EnBigpamet* self);                                                 // 0x444010
-void func_80A2844C(EnBigpamet* self, PlayState* play);                                // 0x560A0C
-void func_80A2855C(EnBigpamet* self, PlayState* play);                                // 0x2A5E20
-void func_80A2866C(EnBigpamet* self, PlayState* play);                                // 0x305ED4
-void func_80A2966C(Actor* thisx, PlayState* play);                                    // 0x4F4000
-void func_80A292A8(EnBigpamet* self, PlayState* play);                                // 0x43C44C
+void func_80A28A98(EnBigpamet* self, PlayState* play); // 0x2C3264
+void func_80A28E40(EnBigpamet* self);                  // 0x444010
+void func_80A2844C(EnBigpamet* self, PlayState* play); // 0x560A0C
+void func_80A2855C(EnBigpamet* self, PlayState* play); // 0x2A5E20
+void func_80A2866C(EnBigpamet* self, PlayState* play); // 0x305ED4
+void func_80A2966C(Actor* thisx, PlayState* play);     // 0x4F4000
+void func_80A292A8(EnBigpamet* self, PlayState* play); // 0x43C44C
+// mm's EnBigpamet_OverrideLimbDraw2
+s32 FUN_003b66b4(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx);            // 0x3B66B4
 s32 EnBigpamet_OverrideLimbDraw1(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x4C14B4
 void EnBigpamet_PostLimbDraw1(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx);    // 0x4C15B0
 void func_80A27970(EnBigpamet* self, PlayState* play);                                // 0x4FE624

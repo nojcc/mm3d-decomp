@@ -1620,7 +1620,6 @@ void EffectSsEnFire_SpawnVec3f(struct PlayState* play, struct Actor* actor, Vec3
 struct Unk3A6A1C;
 s32 FUN_00535ca0(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk3A6A1C* self);
 void FUN_005345f0(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
-s32 FUN_003b66b4(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct EnBigpamet* self);
 void FUN_003b67f0(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 struct Unk39FF14;
 s32 FUN_003250a4(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Unk39FF14* self);

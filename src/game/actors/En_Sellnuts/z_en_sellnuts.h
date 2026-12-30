@@ -93,7 +93,8 @@ void FUN_00431f90(Actor* thisx, PlayState* play);      // 0x431F90, mm's EnSelln
 void EnSellnuts_Draw(Actor* thisx, PlayState* play);   // 0x482784, the draw slot of the profile at 0x682F20
 void FUN_00493f90(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x493F90, the draw's limb callback
 
-void FUN_002ecfb0(EnSellnuts* self, PlayState* play); // 0x2ECFB0, where mm sets func_80ADC034
+void func_80ADC034(EnSellnuts* self, PlayState* play); // 0x2ECFB0
+void func_80ADC37C(EnSellnuts* self, PlayState* play); // 0x2ECAA8
 
 static inline s32 FUN_00315444Inline(SkelAnime* skelAnime, AnimationInfoS* animationInfo, s32 animIndex) {
     s32 ret = SubS_ChangeAnimationByInfoS(skelAnime, animationInfo, animIndex);

@@ -1,10 +1,32 @@
 /* armcc 5.04 b82. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Sellnuts/z_en_sellnuts.c.
- * func_80ADC118 (FUN_002ba83c) is NON_MATCHING: see the comment on it. `this` is `self`. */
+ * func_80ADC118 (FUN_002ba83c) is NON_MATCHING: see the comment on it. `this` is `self`.
+ * func_80ADC034, which it sets. MM3D's: unk_364 is added at 2/3 (0x2ECFC0 to 0x2ECFF4) and unk_360 grows by 2/3 of mm's
+ * 0.1 (0x2ED024), the speed is set before unk_360 in the first arm too (0x2ED014), and the height is compared with the
+ * start's and not the other way round (0x2ED040). */
 #include "game/actors/En_Sellnuts/z_en_sellnuts.h"
 
 extern "C" {
+
+void func_80ADC034(EnSellnuts* self, PlayState* play) {
+    self->unk_344 += STEP_30FPS(self->unk_364);
+    if (self->unk_360 >= 1.0f) {
+        self->actor.velocity.y = 5.0f;
+        self->unk_360 = 1.0f;
+    } else {
+        self->actor.velocity.y = 5.0f;
+        self->unk_360 += 0.1f * 2.0f / 3.0f;
+    }
+
+    if (self->actor.world.pos.y > self->actor.home.pos.y + 200.0f) {
+        Math_ApproachF(&self->actor.velocity.y, 0.0f, 0.2f, 1.0f);
+        self->animIndex = ENSELLNUTS_ANIM_10;
+        FUN_00315444Inline(&self->skelAnime, sEnAkindonutsAnimationInfo, ENSELLNUTS_ANIM_10);
+        self->unk_368 = 0;
+        self->actionFunc = func_80ADC37C;
+    }
+}
 
 #ifdef NON_MATCHING
 void FUN_002ba83c(EnSellnuts* self, PlayState* play) {
@@ -39,7 +61,7 @@ void FUN_002ba83c(EnSellnuts* self, PlayState* play) {
         self->unk_360 = 0.3f;
         FUN_00315444Inline(&self->skelAnime, sEnAkindonutsAnimationInfo, ENSELLNUTS_ANIM_9);
         Actor_PlaySfx(&self->actor, NA_SE_EN_AKINDONUTS_HIDE);
-        self->actionFunc = FUN_002ecfb0;
+        self->actionFunc = func_80ADC034;
     }
 }
 #endif
