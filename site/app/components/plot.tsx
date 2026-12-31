@@ -3,7 +3,7 @@ import type { MouseEvent, PointerEvent, ReactNode } from "react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import type { Palette } from "../lib/palette.ts";
-import { readPalette, useDark } from "../lib/palette.ts";
+import { readPalette } from "../lib/palette.ts";
 import { Tooltip } from "./tooltip.tsx";
 
 export interface Size {
@@ -58,7 +58,6 @@ export function Plot<L, T>(props: PlotProps<L, T>) {
   const pointer = useRef("");
   const [size, setSize] = useState<Size | null>(null);
   const [hover, setHover] = useState<Hover<T> | null>(null);
-  const dark = useDark();
 
   useEffect(() => {
     const element = box.current;
@@ -82,7 +81,7 @@ export function Plot<L, T>(props: PlotProps<L, T>) {
     if (!base.current || !size || !laidOut) return;
     palette.current = readPalette(base.current);
     paint(prepare(base.current, size), laidOut, palette.current, size);
-  }, [paint, laidOut, size, dark]);
+  }, [paint, laidOut, size]);
 
   const hovered = hover?.item ?? null;
   useLayoutEffect(() => {
@@ -91,7 +90,7 @@ export function Plot<L, T>(props: PlotProps<L, T>) {
     if (hovered !== null && palette.current) {
       paintHover(context, laidOut, hovered, palette.current, size);
     }
-  }, [paintHover, laidOut, size, hovered, dark]);
+  }, [paintHover, laidOut, size, hovered]);
 
   const find = (event: MouseEvent): Hover<T> | null => {
     if (!laidOut || !box.current) return null;

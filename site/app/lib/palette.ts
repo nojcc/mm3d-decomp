@@ -1,6 +1,4 @@
 /** The theme's colours for drawing on a canvas, which cannot use CSS variables itself. */
-import { useSyncExternalStore } from "react";
-
 import type { Layer } from "../data/domain.ts";
 
 const TOKENS = [
@@ -43,7 +41,7 @@ export const LAYER_TOKENS: Record<Layer, Token> = {
 
 export const tokenColor = (token: Token) => `var(--color-${token})`;
 
-/** The colours as they are now, light or dark. */
+/** The colours in the form a canvas takes. */
 export function readPalette(element: HTMLElement): Palette {
   const probe = document.createElement("span");
   element.after(probe);
@@ -53,23 +51,4 @@ export function readPalette(element: HTMLElement): Palette {
   });
   probe.remove();
   return Object.fromEntries(colors) as Palette;
-}
-
-const query = "(prefers-color-scheme: dark)";
-
-function subscribe(changed: () => void): () => void {
-  const media = matchMedia(query);
-  media.addEventListener("change", changed);
-  return () => {
-    media.removeEventListener("change", changed);
-  };
-}
-
-/** Changes when the reader switches between light and dark, so a canvas knows to draw again. */
-export function useDark(): boolean {
-  return useSyncExternalStore(
-    subscribe,
-    () => matchMedia(query).matches,
-    () => false,
-  );
 }
