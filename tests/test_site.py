@@ -1,8 +1,9 @@
-"""site/build.py: the badge and the site print the same figures, all from the committed report."""
+"""tools/site: the site's data and the badges agree with the committed report, and cover every function once."""
 
 import json
 import os
 import re
+import subprocess
 import sys
 from xml.etree import ElementTree
 
@@ -10,6 +11,10 @@ import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools", "site"))
+import callgraph  # noqa: E402
+import function_table  # noqa: E402
+import history  # noqa: E402
+
 import build as site  # noqa: E402
 
 
@@ -29,26 +34,11 @@ def test_pct(value, text):
     assert site.pct(value) == text
 
 
-@pytest.mark.parametrize("v,top", [(0.066, 0.1), (0.04, 0.05), (0.021, 0.025), (3.2, 5), (0, 1.0)])
-def test_nice_top(v, top):
-    assert site.nice_top(v) == pytest.approx(top)
-
-
-def test_code_map_splits_a_function_across_squares():
-    rows = [
-        dict(address=0x1000, size=0x2000, code=0x1800, thumb=False, kind="func"),
-        dict(address=0x3000, size=0x1000, code=0x1000, thumb=False, kind="pad"),
-    ]
-    funcs = [dict(address=0x1000, status=site.DECOMPILED)]
-    cells = site.code_map(rows, funcs, 0x1000, 0x4000)
-    assert cells == [[0x1000, 0x1000, 0x1000], [0x2000, 0x800, 0x800], [0x3000, 0, 0]]
-
-
 @pytest.fixture(scope="module")
 def built(tmp_path_factory):
     out = str(tmp_path_factory.mktemp("site"))
     site.build(out, repo="owner/repo")
-    with open(os.path.join(ROOT, site.REPORT)) as f:
+    with open(os.path.join(ROOT, history.REPORT)) as f:
         report = json.load(f)
     return out, report
 
@@ -58,31 +48,19 @@ def read(out, name):
         return f.read()
 
 
-def test_badge_and_page_agree_with_the_report(built):
-    out, report = built
-    game = [c for c in report.get("categories", []) if c["id"] == "game"]
-    m = game[0]["measures"] if game else report["measures"]
-    percent = site.pct(100.0 * int(m["matched_code"]) / int(m["total_code"]))
-    assert ">%s</text>" % percent in read(out, "badges/code.svg")
-    count = "%s / %s" % ("{:,}".format(m["matched_functions"]), "{:,}".format(m["total_functions"]))
-    assert ">%s</text>" % count in read(out, "badges/functions.svg")
-    index = read(out, "index.html")
-    assert '<p class="hero-figure">%s</p>' % percent in index
-    assert "{:,}".format(m["matched_functions"]) in index
-    progress = json.loads(read(out, "data/progress.json"))
-    assert progress["percent"] == percent
-    assert progress["matched_code"] == int(m["matched_code"])
+def data(out, name):
+    return json.loads(read(out, "generated/%s.json" % name))
 
 
 def test_badge_images_show_the_report_and_load_nothing(built):
     out, report = built
-    h = site.headline(report)
+    h = history.headline(report)
     texts = {
         "code": ("Code", site.pct(h["matched_code_percent"])),
         "functions": ("Functions", "%s / %s" % (site.num(h["matched_functions"]), site.num(h["total_functions"]))),
     }
     for name, (label, message) in texts.items():
-        svg = read(out, "badges/%s.svg" % name)
+        svg = read(out, "public/badges/%s.svg" % name)
         root = ElementTree.fromstring(svg)
         ns = "{http://www.w3.org/2000/svg}"
         assert root.get("height") == "20"
@@ -104,26 +82,6 @@ def test_badge_draws_every_figure(percent):
     site.badge_svg("Functions", "%s / %s" % (site.num(0), site.num(1234567890)))
 
 
-def test_function_list_matches_the_report(built):
-    out, report = built
-    m = report["measures"]
-    data = json.loads(read(out, "data/functions.json"))
-    assert len(data["rows"]) == m["total_functions"]
-    decompiled = [r for r in data["rows"] if r[4] == site.DECOMPILED]
-    assert len(decompiled) == m["matched_functions"]
-    assert sum(r[2] for r in decompiled) == int(m["matched_code"])
-    assert all(r[5] >= 0 for r in decompiled)
-    addresses = [r[0] for r in data["rows"]]
-    assert addresses == sorted(addresses)
-
-
-def test_no_unescaped_script_end_in_embedded_data(built):
-    out, _ = built
-    index = read(out, "index.html")
-    blob = re.search(r'<script type="application/json" id="site-data">(.*?)</script>', index, re.S).group(1)
-    json.loads(blob)
-
-
 def test_headline_is_the_game_category():
     m = dict(total_code="100", matched_code="10", matched_functions=1, total_functions=10)
     g = dict(total_code="80", matched_code="10", matched_functions=1, total_functions=8)
@@ -133,31 +91,102 @@ def test_headline_is_the_game_category():
         units=[],
         categories=[dict(id="game", name="Game", measures=g), dict(id="runtime", name="Runtime", measures=r)],
     )
-    h = site.headline(report)
+    h = history.headline(report)
     assert h["total_code"] == 80 and h["matched_code_percent"] == 12.5
     assert h["apart"] == [dict(name="Runtime", total_code=20)]
 
 
-def test_treemap_leaves_cover_the_code(built):
+def test_functions_agree_with_the_report(built):
     out, report = built
-    tree = json.loads(read(out, "data/treemap.json"))
-    leaves = tree["leaves"]
-    assert sum(leaf[2] for leaf in leaves) == int(report["measures"]["total_code"])
-    assert all(0 <= leaf[3] <= leaf[2] for leaf in leaves)
-    assert all(0 <= leaf[0] < len(tree["groups"]) for leaf in leaves)
-    # a function not in a source file yet is its own leaf, with its address
-    assert all(leaf[4] for leaf in leaves if leaf[3] == 0 and leaf[1] is None)
+    d, m = data(out, "functions"), report["measures"]
+    n = m["total_functions"]
+    assert {len(d[k]) for k in ("address", "name", "size", "status", "file", "source")} == {n}
+    assert sum(d["size"]) == int(m["total_code"])
+    matched = [i for i, s in enumerate(d["status"]) if s == function_table.MATCHED]
+    assert len(matched) == m["matched_functions"]
+    assert sum(d["size"][i] for i in matched) == int(m["matched_code"])
+    assert all(delta > 0 for delta in d["address"])
+    # a function has a source file exactly when a file has C for it
+    assert all((s >= 0) == (st != function_table.NONE) for s, st in zip(d["source"], d["status"]))
+    assert all(0 <= k < len(d["files"]) for k in d["file"])
+    assert {len(data(out, "metrics")[k]) for k in ("callers", "height")} == {n}
+
+
+def test_calls_point_at_functions(built):
+    out, _ = built
+    counts, deltas = data(out, "calls")["count"], iter(data(out, "calls")["callee"])
+    callers = [0] * len(counts)
+    for n in counts:
+        t = 0
+        for _i in range(n):
+            t += next(deltas)
+            callers[t] += 1
+    assert next(deltas, None) is None
+    assert callers == data(out, "metrics")["callers"]
+
+
+def test_evidence_is_only_for_known_functions(built):
+    out, _ = built
+    e, n = data(out, "evidence"), len(data(out, "functions")["size"])
+    assert all(0 <= i < n for i in e["counterpart"])
+    assert all(0 <= i < n for _pattern, functions in e["gaps"] for i in functions)
+
+
+def test_height_is_the_longest_chain_of_calls():
+    # 1 calls 2 and 3, 2 calls 3; 4 and 5 call each other and 5 calls 1; 6 stands alone
+    calls = {1: [2, 3], 2: [3], 4: [5], 5: [4, 1]}
+    assert function_table.heights([1, 2, 3, 4, 5, 6], calls) == {1: 2, 2: 1, 3: 0, 4: 3, 5: 3, 6: 0}
 
 
 @pytest.mark.parametrize(
-    "path,folder",
+    "path,name",
     [
-        ("src/overlays/actors/ovl_En_Dg/z_en_dg.c", "game/actors/En_Dg"),
-        ("src/overlays/effects/ovl_Effect_Ss_Sbn/z_eff_ss_sbn.c", "game/effects/Effect_Ss_Sbn"),
-        ("src/code/z_actor.c", "game"),
-        ("src/game/actors/En_Kz/z_en_kz.cpp", "game/actors/En_Kz"),
+        ("src/overlays/actors/ovl_En_Dg/z_en_dg.c", "game/actors/En_Dg/z_en_dg"),
+        ("src/code/z_actor.c", "game/z_actor"),
+        ("src/game/actors/En_Kz/z_en_kz.cpp", "game/actors/En_Kz/z_en_kz"),
         ("lib/libc.c", None),
     ],
 )
-def test_counterpart_folder(path, folder):
-    assert site.counterpart_folder(path) == folder
+def test_counterpart_file(path, name):
+    assert function_table.counterpart_file(path) == name
+
+
+def test_the_counterpart_is_the_best_by_the_code_alone():
+    row = dict(alternatives="First 0.90; Second 0.80", counterpart="First", file="src/code/a.c")
+    assert function_table.best_counterpart(row) == (True, "game/a")
+    # the row picked another one, so its file is not the best one's
+    assert function_table.best_counterpart(dict(row, counterpart="Second")) == (True, None)
+    assert function_table.best_counterpart(dict(row, alternatives="First 0.60 not found")) == (False, None)
+    assert function_table.best_counterpart(dict(row, alternatives="")) == (False, None)
+
+
+def test_history_reads_each_version_once(tmp_path, monkeypatch):
+    def git(*args):
+        subprocess.run(["git", "-c", "user.name=n", "-c", "user.email=e", *args], cwd=tmp_path, check=True)
+
+    def commit(text, subject):
+        (tmp_path / "progress" / "report.json").write_text(text)
+        git("add", "-A")
+        git("commit", "-q", "--no-verify", "-m", subject)
+
+    def report(done):
+        measures = dict(total_code="100", matched_code=str(done), matched_functions=1, total_functions=2)
+        return json.dumps(dict(measures=measures, units=[]))
+
+    git("init", "-q")
+    (tmp_path / "progress").mkdir()
+    commit(report(10), "First one")
+    commit("not a report", "Broken")
+    commit(report(30), "Second one")
+    cache = str(tmp_path / "cache" / "history.json")
+    points = history.history(str(tmp_path), cache)
+    assert [(p["subject"], p["matched_code"]) for p in points] == [("First one", 10), ("Second one", 30)]
+    monkeypatch.setattr(history, "headline", None)  # calling it again would fail
+    assert history.history(str(tmp_path), cache) == points
+
+
+def test_call_graph_table_round_trip(tmp_path):
+    refs = {0x20: {(0x10, "call"), (0x20, "call"), (0x30, "address")}, 0x30: {(0x10, "branch"), (0x20, "veneer")}}
+    path = tmp_path / "call_graph.csv"
+    path.write_text(callgraph.render(callgraph.direct_calls(refs)))
+    assert callgraph.load_calls(str(path)) == {0x10: [0x20, 0x30], 0x20: [0x30]}
