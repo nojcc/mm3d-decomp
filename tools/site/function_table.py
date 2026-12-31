@@ -5,7 +5,7 @@ candidates.csv, source_attribution.csv and call_graph.csv, and the progress repo
 only: no game data.
 
 A function's status is what the build and the source show: matched (placed by the build), written (a file has C for
-it that does not match) or none (no C yet).
+it that does not match) or unwritten (no C yet).
 """
 
 import bisect
@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import callgraph  # noqa: E402
 
 # The orders the site's columns index. site/app/data/schema.ts holds the same lists and fails the build if they differ.
-STATUSES = ["matched", "written", "none"]
+STATUSES = ["matched", "written", "unwritten"]
 GROUPS = ["engine", "actors", "effects", "grezzo", "unsorted", "unattributed", "runtime", "sdk"]
 MATCHED, WRITTEN, NONE = range(3)
 REGION = 0x80000  # code in no file yet is grouped by 512 KB of addresses

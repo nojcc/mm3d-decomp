@@ -12,7 +12,7 @@ Writes:
   generated/site.json        the repository, the commit, the headline and the history
   generated/functions.json   every function in .text; metrics.json, calls.json and evidence.json go with it
   public/data/progress.json  the headline and the history, for anyone who wants the numbers
-  public/badges/code.svg     the README's progress badges: the code decompiled, and functions matched out of all
+  public/badges/code.svg     the README's progress badges: the code matched, and functions matched out of all
   public/badges/functions.svg
 
 Reads no game data and needs nothing outside the standard library.
@@ -54,7 +54,7 @@ def num(n):
 
 
 def badges(h):
-    """The README's two progress badges: the share of code decompiled, and functions matched out of
+    """The README's two progress badges: the share of code matched, and functions matched out of
     all of them."""
     return {
         "badges/code.svg": badge_svg("Code", pct(h["matched_code_percent"])),
@@ -151,7 +151,7 @@ def main():
         return 77
     h = build(args.out, repo=args.repo)
     print(
-        "site: %s decompiled, %d of %d functions; data written to %s"
+        "site: %s matched, %d of %d functions; data written to %s"
         % (pct(h["matched_code_percent"]), h["matched_functions"], h["total_functions"], os.path.relpath(args.out))
     )
     return 0
