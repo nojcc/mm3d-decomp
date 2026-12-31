@@ -324,7 +324,7 @@ not assembled again; the others are assembled in parallel.
 
 `tools/check.py` runs every check the project has: formatting and lint (clang-format, ruff,
 shellcheck, pinned in `docker/requirements.txt`), the tests, the leak guard, the report checks,
-the site build, `compile.py --objects` with and without `-DNON_MATCHING`, and, when you have the
+the site's data, `compile.py --objects` with and without `-DNON_MATCHING`, and, when you have the
 game, the full build, `no_game_bytes.py`, the generated files' `--check`s (source locations, code
 layout, runtime library, progress categories) and a fresh progress report compared with the
 committed one. [`CONTRIBUTING.md`](../CONTRIBUTING.md#checks) lists them.
@@ -335,14 +335,15 @@ committed one. [`CONTRIBUTING.md`](../CONTRIBUTING.md#checks) lists them.
   the commit; otherwise the list is rewritten from `build/us/code.ld` and staged). Pre-push runs
   all of them in the build image, on a clean tree. A
   push that changes only files the game build does not read (`docs/` but for the three generated
-  pages, `tools/site/`, `.github/`, `.githooks/`, `tests/`, `README.md`, `CONTRIBUTING.md`,
+  pages, `site/`, `tools/site/`, `.github/`, `.githooks/`, `tests/`, `README.md`, `CONTRIBUTING.md`,
   `LICENSE`, `.gitignore`) skips `objects`, `context`, `build`, `matched`, `names`, `locations` and `report-fresh`; the rest,
-  the leak guards included, still run. Any other file, or a base the remote does not have here,
+  the leak guards included, still run. A push that changes `site/` or `tools/site/` then runs the
+  site's own checks. Any other file, or a base the remote does not have here,
   runs every check.
 - **CI** (`.github/workflows/pr.yml`) never sees the game. On every pull request and push it
   installs the pinned tools and runs `tools/check.py`, where the five checks that need the game
   (`build`, `matched`, `game-bytes`, `locations`, `report-fresh`) skip; a second job downloads the compiler
-  and runs the `objects` check.
+  and runs the `objects` check, and a third runs the site's own checks.
 - **Not checked in CI:** the staleness checks of the runtime-library page
   (`tools/runtime_library.py --check`) and the progress categories
   (`tools/progress_categories.py --check`) read `code.bin`, so they run locally and in the
@@ -352,6 +353,24 @@ committed one. [`CONTRIBUTING.md`](../CONTRIBUTING.md#checks) lists them.
   to `main` directly, after the pre-push hook; CI then runs on the push, and the README's CI badge
   shows its result.
 - On a push to `main`, `progress.yml` uploads the report for decomp.fun, and `pages.yml`
-  publishes the site and the badges from it. Its last job purges GitHub's proxied
+  publishes the site and the badges from it, and again every six hours for the milestones, which come from
+  Linear (the `LINEAR_API_KEY` secret). Its last job purges GitHub's proxied
   copies of the two badge images, which can otherwise stay stale for an hour or more after they
   expire. A copy that is still old after that is a warning, not a failure.
+
+## The project site
+
+`tools/site/build.py` writes the site's data from the committed report and the generated tables
+(`config/us/`, `symbols/`), and the README's badges. `site/` turns it into static pages with React
+Router, TypeScript and Tailwind. The shape of the data is defined once, in `site/app/data/schema.ts`;
+the build stops if the data does not fit it.
+
+```sh
+cd site
+npm ci                  # once, with Node 22.22 or later
+npm run data            # the data and badges
+npm run milestones      # optional: the milestones, with LINEAR_API_KEY in the repository's .env
+npm run dev             # the site while working on it
+npm run build && npm run preview   # the site as it is published, at http://127.0.0.1:4173/mm3d-decomp/
+npm run check           # every check; the browser tests need `npx playwright install chromium` once
+```

@@ -1,17 +1,20 @@
 name: Site
 
-# Builds the project site (tools/site/build.py) and publishes it on GitHub Pages:
-# the landing page, the function list, and badges/code.svg and badges/functions.svg, the
-# README's two progress badges. All of it comes from the committed progress/report.json, in one
-# build, so the badges and the site always show the same figures. The history
-# chart reads that file at each commit that changed it, hence the full checkout.
-# The code views (views/, tools/site/views.py) also read the tables in config/us/ and symbols/, so
-# each push redraws them.
+# Builds the project site (site/) and publishes it on GitHub Pages, with badges/code.svg and
+# badges/functions.svg, the README's two progress badges. tools/site/build.py writes the data for
+# both from the committed progress report and tables, so the badges and the site always show the
+# same figures. The history chart reads the report at each commit that changed it, hence the full
+# checkout.
+# The milestones come from Linear (site/scripts/milestones.ts), which is why the site is also built
+# on a schedule. Without the LINEAR_API_KEY secret, or if Linear does not answer, the published
+# milestones stay.
 # Reads no game data and needs no compiler.
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -40,21 +43,42 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Write the data and badges
+        run: python3 tools/site/build.py
+
+      - name: Install the site's packages
+        working-directory: site
+        run: npm ci --no-fund --no-audit
+
+      - name: Read the milestones
+        working-directory: site
+        env:
+          LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
+        run: npm run milestones
+
       - name: Build the site
-        run: python3 tools/site/build.py --out _site
+        working-directory: site
+        run: npm run build
 
       - name: Read the badges' text
         id: badge
         run: |
           # a badge's title is "Code - 13.5%"
           for b in code functions; do
-            echo "$b=$(sed -n 's|.*<title[^>]*>[A-Za-z]* - \(.*\)</title>.*|\1|p' "_site/badges/$b.svg")" >> "$GITHUB_OUTPUT"
+            echo "$b=$(sed -n 's|.*<title[^>]*>[A-Za-z]* - \(.*\)</title>.*|\1|p' "site/public/badges/$b.svg")" >> "$GITHUB_OUTPUT"
           done
 
       - name: Upload the site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: site/build/pages/mm3d-decomp
 
   deploy:
     needs: build
@@ -73,6 +97,7 @@ jobs:
   # text just published. The site is already published by then, so a slow cache only warns.
   refresh-badge:
     needs: [build, deploy]
+    if: github.event_name != 'schedule' # the badges change only with a push
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
