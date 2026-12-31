@@ -9,6 +9,10 @@ select = ["E", "W", "F", "I", "B"]
 # code at line-length; what it cannot wrap (HTML templates, long comments) may run over.
 ignore = ["B905", "E501"]
 
+[lint.isort]
+# tools/site/build.py. Without this, imports of it sort differently where there is no build/ folder, as in CI.
+known-first-party = ["build"]
+
 [lint.per-file-ignores]
 # Ghidra scripts: Ghidra defines currentProgram, monitor, getFunctionAt, ... before it runs them, and
 # under Jython a bare except is what catches Java exceptions too.
