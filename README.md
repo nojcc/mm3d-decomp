@@ -1,7 +1,7 @@
 # mm3d-decomp
 
 [![Code](https://nojcc.github.io/mm3d-decomp/badges/code.svg)](https://nojcc.github.io/mm3d-decomp/)
-[![Functions](https://nojcc.github.io/mm3d-decomp/badges/functions.svg)](https://nojcc.github.io/mm3d-decomp/functions.html)
+[![Functions](https://nojcc.github.io/mm3d-decomp/badges/functions.svg)](https://nojcc.github.io/mm3d-decomp/functions)
 [![CI](https://github.com/nojcc/mm3d-decomp/actions/workflows/pr.yml/badge.svg)](https://github.com/nojcc/mm3d-decomp/actions/workflows/pr.yml)
 
 **Project site: https://nojcc.github.io/mm3d-decomp/**
@@ -90,7 +90,8 @@ Related work this project draws on (licenses and how each is used are in
 ├── config/                   versions, the md5, us/functions.csv (every function's address and size)
 ├── progress/report.json      the progress report (objdiff)
 ├── docs/                     findings per subsystem, file formats, build docs
-├── tools/                    build helpers, checks, Ghidra scripts, the site builder
+├── tools/                    build helpers, checks, Ghidra scripts, the site's data
+├── site/                     the project site (React, TypeScript, Tailwind)
 ├── tests/                    the test suite CI runs
 ├── compile.py                the build: compile, splice, link, check
 ├── orig/                     your code.bin and exheader (gitignored)
@@ -153,11 +154,11 @@ tools/progress.sh
   functions no C file has yet.
 
 The [project site](https://nojcc.github.io/mm3d-decomp/) and the progress badges above are
-built from this one file by [`tools/site/build.py`](./tools/site/build.py) (`pages.yml`, on every
-push to `main`), so they always agree with it and with each other. The site also charts the
-report's history and lists every function with its status, and its
-[code views](https://nojcc.github.io/mm3d-decomp/views/) draw the call graph and the code that is left
-([`tools/site/views.py`](./tools/site/views.py)).
+built from this one file (`pages.yml`, on every push to `main`), so they always agree with it and with
+each other. The site also charts the report's history and lists every function with its status, and its
+[code views](https://nojcc.github.io/mm3d-decomp/views) draw the call graph and the code that is left.
+[`tools/site/build.py`](./tools/site/build.py) writes its data and [`site/`](./site) holds its pages
+([`docs/build_pipeline.md`](./docs/build_pipeline.md#the-project-site) says how to run it).
 
 On every push to `main`, [`progress.yml`](./.github/workflows/progress.yml) also uploads the report
 as the `us_report` artifact, the form [decomp.fun](https://decomp.fun) reads.

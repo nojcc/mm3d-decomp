@@ -80,7 +80,8 @@ open the repository folder after `python3 compile.py --setup`.
 | `config/us/functions.csv` | every function's address and size (generated, [`docs/function_table.md`](./docs/function_table.md)) |
 | `progress/report.json` | the committed progress report |
 | `docs/` | evidence for names and layouts, per subsystem; build docs (`build_pipeline.md`, `compiler.md`, `versions.md`) |
-| `tools/` | the build's helpers, checks, Ghidra scripts and the site builder |
+| `tools/` | the build's helpers, checks, Ghidra scripts and the site's data |
+| `site/` | the project site ([how to run it](./docs/build_pipeline.md#the-project-site)) |
 | `tests/` | the test suite CI runs |
 | `orig/`, `build/`, `tools_cache/` | your game files, build output and the compiler (all gitignored) |
 
@@ -361,7 +362,7 @@ tools/docker-build.sh python3 tools/check.py --fix --quick  # format C and Pytho
 | `tests` | the pytest suite |
 | `game-data` | the leak guard: no game data, compiler, build output or binary file in your changes |
 | `report` | the report's headline agrees with its detail; the function table covers `.text` |
-| `site` | the project site and badge build |
+| `site` | the project site's data and badges; a push that changes the site also runs its own checks (`site/Dockerfile`) |
 | `objects` | `src/` compiles and every function names a real entry, also with `-DNON_MATCHING` |
 | `build` | the full build and its md5 (needs your `code.bin`) |
 | `matched` | every function matched at the last commit (`config/us/matched.csv`) is still placed by the build; any that is lost is named, with its file (needs your `code.bin`) |

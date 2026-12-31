@@ -22,7 +22,8 @@ Checks, in order:
   report        report_lint.py, text_coverage.py and placed_match.py (every placed C function
                 scores 100% in objdiff) on the committed report, and matched_kept.py --count
                 (config/us/matched.csv lists as many functions as the report)
-  site          the project site and badge build (tools/site/build.py)
+  site          the project site's data and badges (tools/site/build.py); the site made from them has its own checks
+                (site/Dockerfile)
   objects       compile.py --objects: src/ compiles, with and without -DNON_MATCHING, and every
                 function names a real entry (needs the compiler)
   context       compile.py --context-deps: lists the placed functions whose match depends on
@@ -193,7 +194,7 @@ def report(fix):
 
 
 def site(fix):
-    return run([sys.executable, "tools/site/build.py", "--out", os.path.join(ROOT, "build", "site")])
+    return run([sys.executable, "tools/site/build.py"])
 
 
 def objects(fix):

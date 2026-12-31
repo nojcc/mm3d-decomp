@@ -7,12 +7,14 @@ name: CI
 #
 #   checks     tools/check.py, the runner the git hooks use: formatting (clang-format,
 #              ruff), lint (ruff, shellcheck), the tests, the game-data leak guard, the
-#              report lint, the .text coverage check and the site build. Tools pinned
+#              report lint, the .text coverage check and the site's data. Tools pinned
 #              in docker/requirements.txt.
 #   c-objects  downloads the public compiler the way a fresh clone does and compiles
 #              every file in src/, with and without its NON_MATCHING context, then checks that each
 #              C function names an entry of the committed function table and fits it, and lists the
 #              placed functions whose match depends on the context.
+#   site       the project site's own checks: format, lint, types, unit tests, the build and
+#              its tests in a browser (site/Dockerfile).
 #
 # Exit codes: 0 pass, 1 violation, 2 void (the gate could not determine its input),
 # 77 a prerequisite is absent. No code is turned into a pass here: everything these
@@ -72,10 +74,29 @@ jobs:
 
       # The same runner as the git hooks. Without the game, build, names, game-bytes and
       # report-fresh skip; objects and context run in the c-objects job, which has the compiler.
-      - name: Format, lint, tests, leak guard, report checks and the site
+      - name: Format, lint, tests, leak guard, report checks and the site's data
         env:
           DIFF_BASE: ${{ steps.diff_base.outputs.sha }}
         run: python3 tools/check.py --skip objects,context
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (full history for the progress chart)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Write the site's data
+        run: python3 tools/site/build.py
+
+      - name: Check, build and test the site
+        run: docker build site
 
   c-objects:
     runs-on: ubuntu-24.04
