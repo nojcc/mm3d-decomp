@@ -13,7 +13,8 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT"
 if [ "${1:-}" != "--no-regen" ]; then
     python3 compile.py --setup
-    python3 tools/callgraph.py >/dev/null  # config/us/call_graph.csv, which the site's code views read
+    python3 tools/callgraph.py >/dev/null  # config/us/call_graph.csv, which the project site reads
+    python3 tools/unmatched.py             # config/us/unmatched.csv, which the project site reads
     mkdir -p progress
     if command -v objdiff-cli >/dev/null 2>&1; then
         objdiff-cli report generate -p . -o progress/report.json -f json-pretty

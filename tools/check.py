@@ -40,7 +40,7 @@ Checks, in order:
                 layout and runtime-library pages and the progress categories are current; and, where
                 the Ghidra export is present, gen_functions.py --check: config/us/functions.csv is
                 what the generator writes (needs your code.bin)
-  report-fresh  tools/progress.sh regenerates the report and config/us/call_graph.csv; they and
+  report-fresh  tools/progress.sh regenerates the report, config/us/call_graph.csv and unmatched.csv; they and
                 config/us/matched.csv must equal the committed ones, and its matched code must be exactly the placed C functions'
                 (code_progress.py)
 
@@ -267,7 +267,8 @@ def report_fresh(fix):
     have_game()
     run(["sh", "tools/progress.sh"])
     run([sys.executable, "tools/checks/matched_kept.py", "--write"])
-    fresh = ["progress/report.json", "objdiff.json", "config/us/matched.csv", "config/us/call_graph.csv"]
+    fresh = ["progress/report.json", "objdiff.json"]
+    fresh += ["config/us/%s.csv" % name for name in ("matched", "unmatched", "call_graph")]
     r = subprocess.run(["git", "diff", "--quiet", "--", *fresh], cwd=ROOT)
     if r.returncode != 0:
         raise Fail(
