@@ -1882,6 +1882,10 @@ void FUN_00270570(struct EnPoSisters* self, struct PlayState* play);         // 
 void FUN_004ba8b8(struct Actor* thisx, struct PlayState* play);              // 0x4BA8B8, a draw function
 void FUN_005726d8(void);                                                     // 0x5726D8, not read yet
 
+// 0x4DE8B4
+s32 FUN_004de8b4(struct Actor* actor, struct PlayState* play, Model** models, struct Unk63BADC** arg3,
+                 struct Unk63BADC** arg4);
+
 void FUN_005d43b4(struct Unk5D43B4* self, s32 n); // 0x5D43B4: sets a decay rate from its number
 s32 FUN_0026b51c(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor* thisx); // 0x26B51C
 void FUN_00247944(void);                   // 0x247944, a PostLimbDraw, not read yet
