@@ -1,0 +1,23 @@
+/* RVCT 4.1 b1049 matched TU. */
+/* Requests to the ir:USER service (docs/sdk.md), whose command names are Azahar's. No assert string names the file,
+ * so the name is a placeholder. Written from the game's code. */
+#include "global.h"
+#include "sdk/infrared.h"
+#include "sdk/ipc.h"
+#include "sdk/result.h"
+
+extern "C" {
+
+// IRUSER_GetSendEvent (0x1D5D98): command 0xB. The event's handle is word 3 of the answer.
+s32 IRUSER_GetSendEvent(u32* event) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0xB0000;
+    SdkResult result(svcSendSyncRequest(D_006B09B0));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    *event = cmd[3];
+    return cmd[1];
+}
+}
