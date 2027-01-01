@@ -18,6 +18,7 @@ extern Unk6A3EE8 D_006A3EE8;
 
 s32 FSUSER_InitializeWithSdkVersion(u32* session, u32 version);
 s32 FSUSER_InitializeWithSdkVersion_WithSession(u32 session);
+s32 FSUSER_GetPriority(u32* session, u32* priority); // 0x1515F4
 }
 
 #endif
