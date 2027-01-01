@@ -224,6 +224,9 @@ typedef s32 (*PlayerUpperActionFunc)(struct Player* self, struct PlayState* play
 #define PLAYER_ANIMGROUP_wait 0
 #define PLAYER_ANIMGROUP_walk 1
 #define PLAYER_ANIMGROUP_wait2waitR 6
+#define PLAYER_ANIMGROUP_walk_endL 17
+#define PLAYER_ANIMGROUP_walk_endR 18
+#define PLAYER_ANIMGROUP_defense 19
 #define PLAYER_ANIMGROUP_45_turn 25
 #define PLAYER_ANIM_ADJUSTED_SPEED (2.0f / 3.0f) // mm's
 #define PLAYER_ANIM_NORMAL_SPEED (3.0f / 3.0f)
