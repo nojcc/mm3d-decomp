@@ -309,6 +309,7 @@
 #define NA_SE_EN_STALKIDS_APPEAR 0x10004DB
 #define NA_SE_EN_WIZ_DISAPPEAR 0x10004DF    // SFX_FLAG folded in
 #define NA_SE_EV_WATER_LEVEL_DOWN 0x10002B4 // SFX_FLAG folded in
+#define NA_SE_EV_RAINBOW 0x1000408          // SFX_FLAG folded in
 
 // The sequence an object's sound plays in (Audio_PlayObjSoundBgm); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/tables/sequence_table.h.
