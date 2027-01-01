@@ -50,7 +50,7 @@ typedef struct EnTk {
     /* 0xCB0 */ s32 animIndex;
     /* 0xCB4 */ char unk_CB4[0x8];
     /* 0xCBC */ s16 unk_2E4;
-    /* 0xCBE */ char unk_CBE[0x2];
+    /* 0xCBE */ u16 unk_2E6; // mm's name, after its offset there: the text to start
     /* 0xCC0 */ s16 csLength;
     /* 0xCC2 */ char unk_CC2[0x16];
     /* 0xCD8 */ Vec3f unk_300;
@@ -58,7 +58,10 @@ typedef struct EnTk {
     /* 0xCE8 */ s16 unk_310;
     /* 0xCEA */ s16 csIdList[2];
     /* 0xCEE */ s16 unk_316;
-    /* 0xCF0 */ char unk_CF0[0x8];
+    /* 0xCF0 */ char unk_CF0[0x2];
+    /* 0xCF2 */ s16 unk_31A; // mm's names, after their offsets there
+    /* 0xCF4 */ s16 unk_31C;
+    /* 0xCF6 */ char unk_CF6[0x2];
     /* 0xCF8 */ f32 animCurFrame;
     /* 0xCFC */ Vec3f unk_324[6];
     /* 0xD44 */ s32 unk_36C;
@@ -66,6 +69,8 @@ typedef struct EnTk {
 
 void FUN_00370b24(EnTk* self, PlayState* play);  // 0x370B24, mm's func_80AECB6C
 void FUN_002c8bb8(EnTk* self, PlayState* play);  // 0x2C8BB8, mm's func_80AED610
+void FUN_00490f94(EnTk* self, PlayState* play);  // 0x490F94, mm's func_80AEDF5C
+void FUN_004dffb4(EnTk* self, PlayState* play);  // 0x4DFFB4, mm's func_80AEE2C0
 void func_80AEE9B0(EnTk* self, PlayState* play); // 0x44491C
 void FUN_0048dd90(EnTk* self, PlayState* play);  // 0x48DD90, mm's func_80AEEAD4
 
