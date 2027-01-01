@@ -37,6 +37,7 @@ typedef struct BgDblueWaterfall {
 void func_80B84348(BgDblueWaterfall* self, PlayState* play, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7,
                    s32 arg8);                                // 0x4ED360
 void func_80B8484C(BgDblueWaterfall* self, PlayState* play); // 0x311A1C
+void BgDblueWaterfall_Draw(Actor* thisx, PlayState* play);   // 0x4EFDFC
 void FUN_004eff6c(Actor* thisx, PlayState* play);            // 0x4EFF6C
 
 #define BGDBLUEWATERFALL_GET_SWITCH_FLAG(thisx) ((thisx)->params & 0x7F)
