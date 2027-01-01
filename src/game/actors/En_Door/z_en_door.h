@@ -39,7 +39,9 @@ typedef struct EnDoor {
     } typeVar;
     /* 0x1FE */ u8 lockTimer;
     /* 0x1FF */ s8 openTimer; // where EnPamera's func_80BD9338 sets it
-    /* 0x200 */ char unk_200[0xC];
+    /* 0x200 */ char unk_200[0x4];
+    /* 0x204 */ u32 unk_204; // a sound played 8 frames before the open frame, none if 0
+    /* 0x208 */ u32 unk_208; // the sound played at the open frame
     /* 0x20C */ EnDoorActionFunc actionFunc;
     /* 0x210 */ SkelAnime skelAnime;
     /* 0x29C */ SkelJoint jointTable[4];
@@ -47,6 +49,9 @@ typedef struct EnDoor {
     /* 0x43C */ char unk_43C[0x4];
     /* 0x440 */ Unk59DEBC unk_440; // MM3D's: the models of a locked door
 } EnDoor;
+
+// 0x576C58, mm's EnDoor_Open.
+void FUN_00576c58(EnDoor* self, PlayState* play);
 
 s32 FUN_00228510(s8* pValue, s8 target, s8 step);             // 0x228510: mm's Math_StepToC
 void FUN_00589d30(EnDoor* self, PlayState* play);             // 0x589D30, mm's EnDoor_Idle

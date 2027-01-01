@@ -212,7 +212,9 @@ extern Unk6688A0 D_006688A0;
 typedef struct UnkData_007881D8 {
     /* 0x000 */ char unk_000[0x63B];
     /* 0x63B */ u8 unk_63B;
-    /* 0x63C */ char unk_63C[0x11C];
+    /* 0x63C */ char unk_63C[0xF0];
+    /* 0x72C */ u32 unk_72C; // a sound that EnDoor's FUN_00576c58 plays once and clears
+    /* 0x730 */ char unk_730[0x28];
     /* 0x758 */ void* unk_758;
 } UnkData_007881D8;
 
