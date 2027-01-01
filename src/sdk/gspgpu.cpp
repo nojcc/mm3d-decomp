@@ -93,4 +93,20 @@ s32 GSPGPU_SetInternalPriorities(u32* handle, u32 priority, u32 priorityWithDmaR
     }
     return cmd[1];
 }
+
+// GSPGPU_FlushDataCache (0x13F2E8): command 8. The third word is the descriptor of one shared handle, the process's.
+s32 GSPGPU_FlushDataCache(u32* handle, u32 process, const void* address, u32 size) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x80082;
+    cmd[1] = (u32)address;
+    cmd[2] = size;
+    cmd[3] = 0;
+    cmd[4] = process;
+    SdkResult result(svcSendSyncRequest(*handle));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }
