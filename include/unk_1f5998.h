@@ -24,6 +24,11 @@ typedef struct Unk169B44RoomCtx {
     /* 0xE5 */ u8 unk_E5;
 } Unk169B44RoomCtx;
 
+extern "C" {
+void FUN_00169b44(struct PlayState* play, Unk169B44RoomCtx* roomCtx); // 0x169B44
+void FUN_0022e1d4(struct PlayState* play, Unk171C44Room* room);       // 0x22E1D4
+}
+
 struct Unk1F5998Target {
     /* 0x00 */ char unk_00[0xD0];
     /* 0xD0 */ u8 unk_D0;
