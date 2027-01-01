@@ -8,8 +8,8 @@ __svc(0x23) s32 UnkFatalOnFailure_CloseHandle(u32 handle);
 
 extern "C" {
 
-void FUN_00162294(void) {
-    if (Result(PTMU_GetStepHistory()).IsFailure()) {
+void FUN_00162294(u16* steps, u32 hours, s64 start) {
+    if (Result(PTMU_GetStepHistory(steps, hours, start)).IsFailure()) {
         FUN_001622ec();
     }
 }
