@@ -33,14 +33,15 @@ typedef struct {
 } GxCmdlist; // size = 0x44
 
 // A screen's buffer, which FUN_00129390 allocates; its format, size and place are OpenGL's and nngx's numbers.
-typedef struct {
+typedef struct NngxDisplayBuffer {
     /* 0x00 */ u32 name;
     /* 0x04 */ void* data;
     /* 0x08 */ u32 format;
     /* 0x0C */ s32 width;
     /* 0x10 */ s32 height;
     /* 0x14 */ u32 location;
-} NngxDisplayBuffer; // size = 0x18
+    /* 0x18 */ struct NngxDisplayBuffer* next; // in the same bucket, in the order of the names
+} NngxDisplayBuffer;                           // size = 0x1C
 
 // nngx's state: the bound command list, and the screens' width, mode and callbacks.
 typedef struct {
@@ -52,8 +53,8 @@ typedef struct {
     /* 0x013 */ char unk_013[0x89];
     /* 0x09C */ GxCmdlist* boundCmdlist;   // the list nngxBindCmdlist (0x1369F4) bound, which draws append to
     /* 0x0A0 */ GxCmdlist* runningCmdlist; // the list nngxRunCmdlist started
-    /* 0x0A4 */ char unk_0A4[0x80];
-    /* 0x124 */ s32 unk_124; // the index FUN_0011b02c stores at
+    /* 0x0A4 */ NngxDisplayBuffer* displayBuffers[32]; // by the name's low five bits
+    /* 0x124 */ s32 unk_124;                           // the index FUN_0011b02c stores at
     /* 0x128 */ NngxDisplayBuffer* unk_128[3];
     /* 0x134 */ u32 unk_134[3];
     /* 0x140 */ u32 unk_140[3];
