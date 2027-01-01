@@ -20,4 +20,17 @@ SdkResult APT_PreloadLibraryApplet(u32 appId) {
     }
     return cmd[1];
 }
+
+// APT_PrepareToStartLibraryApplet (0x5D0C98): command 0x18.
+SdkResult APT_PrepareToStartLibraryApplet(u32 appId) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x180040;
+    cmd[1] = appId;
+    SdkResult result(svcSendSyncRequest(D_006A454C));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }
