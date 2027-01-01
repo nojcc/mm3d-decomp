@@ -474,7 +474,9 @@ typedef struct PlayState {
     /* 0xC4C8 */ u8 soaringCsOrSoTCsPlaying; // mm's: the Song of Soaring or Song of Time cutscene is playing
     /* 0xC4C9 */ u8 haltAllActors;
     /* 0xC4CA */ u8 unk_C4CA; // FUN_001c030c gives half of it to 0x193DD4
-    /* 0xC4CB */ char unk_C4CB[0x5];
+    /* 0xC4CB */ char unk_C4CB[0x1];
+    /* 0xC4CC */ s16 numSetupActors; // mm's
+    /* 0xC4CE */ char unk_C4CE[0x2];
     /* 0xC4D0 */ u8 roomListCount; // mm's roomList.count
     /* 0xC4D4 */ void* roomList;   // mm's roomList.romFiles
     /* 0xC4D8 */ struct ActorEntry* linkActorEntry;

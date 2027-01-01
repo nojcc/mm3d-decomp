@@ -4,8 +4,6 @@
  * ObjTokeiTobira_StartCutscene. `this` is `self`. IsNext takes 0 and Queue takes 1. */
 #include "game/actors/Obj_Tokei_Tobira/z_obj_tokei_tobira.h"
 
-#define WEEKEVENTREG_59_04 PACK_WEEKEVENTREG_FLAG(59, 0x04)
-
 extern "C" {
 
 void ObjTokeiTobira_StartCutscene(ObjTokeiTobira* self) {
