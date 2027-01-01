@@ -25,7 +25,6 @@ extern char D_006B08AC;
 extern char D_006B08B0;
 extern char D_006B08B4;
 extern char D_006B08B8;
-extern char D_006B094C;
 extern char D_006B09B4;
 void FUN_00105aec(uint8_t value) {
     *(uint8_t*)&D_006A4030 = value;
