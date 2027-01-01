@@ -8,9 +8,10 @@
 extern "C" {
 #endif
 
-s32 GSPGPU_SaveVramSysArea(u32* handle);    // 0x1541A4
-s32 GSPGPU_RestoreVramSysArea(u32* handle); // 0x1541CC
-s32 GSPGPU_TriggerCmdReqQueue(u32* handle); // 0x164F24
+s32 GSPGPU_SaveVramSysArea(u32* handle);            // 0x1541A4
+s32 GSPGPU_RestoreVramSysArea(u32* handle);         // 0x1541CC
+s32 GSPGPU_TriggerCmdReqQueue(u32* handle);         // 0x164F24
+s32 GSPGPU_SetLcdForceBlack(u32* handle, u8 flags); // 0x164EEC
 
 #ifdef __cplusplus
 }
