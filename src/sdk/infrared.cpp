@@ -86,6 +86,18 @@ s32 FUN_00151760(void) {
     return cmd[1];
 }
 
+// FUN_00151790 (0x151790): command 3, probably IRUSER_ClearReceiveBuffer.
+s32 FUN_00151790(void) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x30000;
+    SdkResult result(svcSendSyncRequest(D_006B09B0));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
+
 SdkResult FUN_001d016c(void) {
     RETURN_IF_FAILED(CheckNotLost());
     RETURN_IF_FAILED(CheckReady());
