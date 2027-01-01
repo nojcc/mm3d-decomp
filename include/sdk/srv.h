@@ -18,6 +18,9 @@ extern u32 D_006B08C8;
 
 // 0x114D10
 SdkResult srvEnableNotification(u32* semaphore);
+
+// 0x122BC4
+SdkResult srvReceiveNotification(u32* notificationId);
 }
 
 #endif
