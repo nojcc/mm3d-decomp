@@ -1,7 +1,7 @@
 /* RVCT 4.1 b1049 matched TU. */
-/* Requests to the GSP service (docs/sdk.md): GSPGPU_ReleaseRight (0x13F2C0) and, probably,
- * GSPGPU_UnregisterInterruptRelayQueue (0x12F7A8). No assert string names the file, so the name is a placeholder.
- * Written from the game's code. */
+/* Requests to the GSP service (docs/sdk.md); FUN_0012f7a8 is probably GSPGPU_UnregisterInterruptRelayQueue. No assert
+ * string names the file, so the name is a placeholder. Written from the game's code. */
+#include "sdk/gspgpu.h"
 #include "sdk/ipc.h"
 #include "sdk/result.h"
 #include "types.h"
@@ -23,6 +23,18 @@ s32 GSPGPU_ReleaseRight(u32* handle) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x170000;
+    SdkResult result(svcSendSyncRequest(*handle));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
+
+// GSPGPU_SaveVramSysArea (0x1541A4): command 0x19.
+s32 GSPGPU_SaveVramSysArea(u32* handle) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x190000;
     SdkResult result(svcSendSyncRequest(*handle));
     if (result.IsFailure()) {
         return result.value;

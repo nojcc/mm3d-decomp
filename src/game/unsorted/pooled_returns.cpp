@@ -11,7 +11,7 @@ extern "C" {
 extern char D_0061FBEC;
 extern char D_0061FC0C;
 extern char D_0063DD2C;
-extern char D_006B082C;
+extern u32 D_006B082C;
 extern char D_0072B000;
 extern UiOwner D_0072F444;
 extern char D_00796234;
@@ -57,7 +57,7 @@ u32* FUN_001514b8(void) {
     return &D_00656760;
 }
 
-char* FUN_00154264(void) {
+u32* FUN_00154264(void) {
     return &D_006B082C;
 }
 
