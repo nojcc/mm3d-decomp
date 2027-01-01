@@ -2313,6 +2313,9 @@ s32 FUN_00209614(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor*
 void FUN_0020bea8(struct PlayState* play, struct Player* player);                        // 0x20BEA8: mm's func_8082DD2C
 void FUN_00211734(struct PlayState* play, struct Player* player); // 0x211734: mm's Player_DetachHeldActor
 void FUN_00200ab4(struct PlayState* play, struct Player* player); // 0x200AB4: mm's func_808353DC
+void FUN_001d8850(struct Player* self, struct PlayState* play); // 0x1D8850: mm's Player_Action_64
+void FUN_001efd08(struct Player* self, struct PlayState* play); // 0x1EFD08: where mm has Player_Action_11
+void FUN_001e5b1c(struct Player* self, struct PlayState* play); // 0x1E5B1C: where mm has Player_Action_12
 void FUN_001fe9bc(struct Player* self, struct PlayState* play);   // 0x1FE9BC: mm's func_80839ED0
 s32 FUN_0022a6b4(struct Player* self, struct PlayState* play);    // 0x22A6B4: mm's Player_ActionHandler_Talk
 s32 FUN_0022ef94(struct Player* self, struct PlayState* play);    // 0x22EF94: mm's Player_ActionHandler_2
@@ -2457,12 +2460,6 @@ void Player_StartMode_Telescope(struct PlayState* play, struct Player* self);   
 void FUN_002218c8(struct Actor* thisx, struct PlayState* play);                     // 0x2218C8: the telescope's update
 void FUN_00234cd8(struct Player* self, struct PlayState* play);                     // 0x234CD8
 void FUN_0022f83c(struct Player* self, struct PlayState* play);                     // 0x22F83C
-
-// The actions FUN_001fe9bc leaves alone: 0x1D8850 is mm's Player_Action_64; 0x1EFD08 and 0x1E5B1C are where mm has
-// Player_Action_11 and Player_Action_12.
-void FUN_001d8850(struct Player* self, struct PlayState* play);
-void FUN_001efd08(struct Player* self, struct PlayState* play);
-void FUN_001e5b1c(struct Player* self, struct PlayState* play);
 
 void FUN_0020af60(struct Unk20AF60* self, s32 index, const Color_RGBAf* color);     // 0x20AF60
 void FUN_0020af68(void* self, s32 index, const Color_RGBAf* color);                 // 0x20AF68
