@@ -9,12 +9,17 @@
 extern "C" {
 #endif
 
+#define ENPM_GET_PATH_INDEX(thisx) ((thisx)->params & 0xFF)
+
 // mm's, and MM3D's from 14 on.
 typedef enum EnPmAnimation {
     /*  0 */ ENPM_ANIM_0,
     /*  2 */ ENPM_ANIM_2 = 2,
-    /*  4 */ ENPM_ANIM_4 = 4,
+    /*  3 */ ENPM_ANIM_3,
+    /*  4 */ ENPM_ANIM_4,
+    /* 11 */ ENPM_ANIM_11 = 11,
     /* 13 */ ENPM_ANIM_13 = 13,
+    /* 16 */ ENPM_ANIM_16 = 16,
     /* 18 */ ENPM_ANIM_18 = 18,
     /* 19 */ ENPM_ANIM_19
 } EnPmAnimation;
@@ -26,7 +31,9 @@ typedef struct EnPm {
     /* 0xB60 */ Path* timePath;
     /* 0xB64 */ char unk_B64[0x5C];
     /* 0xBC0 */ u16 unk_356; // mm's name, after its offset there
-    /* 0xBC2 */ char unk_BC2[0x1E];
+    /* 0xBC2 */ char unk_BC2[0x12];
+    /* 0xBD4 */ s16 unk_36C; // mm's name, after its offset there
+    /* 0xBD6 */ char unk_BD6[0xA];
     /* 0xBE0 */ s16 unk_378; // mm's name, after its offset there
     /* 0xBE2 */ char unk_BE2[0x2];
     /* 0xBE4 */ MsgScriptCallback msgScriptCallback;
@@ -42,6 +49,7 @@ s32 FUN_003e3148(struct Actor* thisx, PlayState* play);  // 0x3E3148
 void FUN_00223534(PlayState* play, Actor* actor, SkelAnime* skelAnime, f32 moveDiffScale);
 
 extern s32 D_00680AA8[]; // 0x00680AA8, a path's limit for each schedule result
+s32 func_80AF95E8(EnPm* self, PlayState* play, ScheduleOutput* scheduleOutput); // 0x260748
 s32 func_80AF8ED4(EnPm* self, PlayState* play, ScheduleOutput* scheduleOutput, u8 actorCategory,
                   s16 actorId); // 0x260510
 
