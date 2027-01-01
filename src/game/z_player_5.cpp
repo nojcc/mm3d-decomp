@@ -1,21 +1,33 @@
-/* armcc 5.04 b82 NON_MATCHING. */
+/* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_player_actor/z_player.c.
  * FUN_00507e14, mm's Player_CsAnim_PlayLoopNormalAdjustedOnceFinished: 0x48BBF0 calls it where Player_CsAction_19 does.
- * MM3D clears unk_89 (0x507E64) and plays sounds for four animations (0x507E84 to 0x507F8C). */
+ * MM3D clears unk_89 (0x507E64) and plays sounds for four animations (0x507E84 to 0x507F8C).
+ * FUN_0050b05c is mm's Player_CsAnim_ReplacePlayLoop, the ninth entry of mm's sPlayerCsActionAnimFuncs and of the
+ * game's (0x68FD24). The helpers are mm's. MM3D's: they clear skelAnime.unk_89 after the animation starts (0x50B080).
+ */
 #include "global.h"
 
 extern "C" {
 
-#ifdef NON_MATCHING
-// 2 words off: the zero for unk_89 is in the other register (0x507E60).
 static inline void Player_AnimReplace_PlayLoopSetSpeed(PlayState* play, Player* self, s32 animIndex, s32 movementFlags,
                                                        f32 playSpeed) {
     FUN_00219ac4(&self->skelAnime, play, animIndex, playSpeed);
-    self->skelAnime.unk_89 = 0;
+    SkelAnime_SetUnk89(&self->skelAnime, 0);
     FUN_0021e194(play, self, movementFlags);
 }
 
+static inline void Player_AnimReplace_PlayLoop(PlayState* play, Player* self, s32 animIndex, s32 movementFlags) {
+    Player_AnimReplace_PlayLoopSetSpeed(play, self, animIndex, movementFlags, PLAYER_ANIM_NORMAL_SPEED);
+}
+
+void FUN_0050b05c(PlayState* play, Player* self, s32 animIndex) {
+    Player_AnimReplace_PlayLoop(play, self, animIndex,
+                                ANIM_FLAG_4 | ANIM_FLAG_ENABLE_MOVEMENT | ANIM_FLAG_NOMOVE | ANIM_FLAG_80);
+}
+
+#ifdef NON_MATCHING
+// 0 words off now that Player_AnimReplace_PlayLoopSetSpeed uses SkelAnime_SetUnk89; still to be placed.
 static inline void Player_AnimReplace_PlayLoopAdjusted(PlayState* play, Player* self, s32 animIndex,
                                                        s32 movementFlags) {
     Player_AnimReplace_PlayLoopSetSpeed(play, self, animIndex, movementFlags, PLAYER_ANIM_ADJUSTED_SPEED);
