@@ -383,6 +383,23 @@ typedef struct Unk79C518 {
     /* 0x01 */ char unk_01[0x1F];
 } Unk79C518;                     // size = 0x20
 extern Unk79C518 D_0079C518[12]; // 0x0079C518
+
+// A color that FUN_0014ee5c fills a lane with.
+typedef struct Unk79BBCCFill {
+    /* 0x00 */ Color_RGBAf color;
+    /* 0x10 */ char unk_10[0x4];
+} Unk79BBCCFill; // size = 0x14
+
+extern Unk79BBCCFill D_0079BBCC[2][8]; // 0x0079BBCC: sixteen made and destroyed together (0x6189D8)
+
+// How many fills of each of D_0079BBCC's two lists are in use.
+typedef struct Unk687C2C {
+    /* 0x0 */ s32 unk_0;
+    /* 0x4 */ s32 unk_4;
+} Unk687C2C;
+
+extern Unk687C2C D_00687C2C; // 0x00687C2C
+
 union SceneCmd;
 extern s32 (*D_00692758[32])(char* scene, struct PlayState* play, union SceneCmd* cmd); // 0x00692758: by its code
 struct EnInvadepohEffect;
