@@ -74,4 +74,18 @@ s32 APT_IsRegistered(s32 appId, s8* out) {
     memcpy(out, &cmd[2], sizeof(*out));
     return cmd[1];
 }
+
+// APT_SleepSystem (0x130270): command 0x42, which takes two words.
+SdkResult APT_SleepSystem(u32 unk_0, u32 unk_4) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x420080;
+    cmd[1] = unk_0;
+    cmd[2] = unk_4;
+    SdkResult result(svcSendSyncRequest(D_006A454C));
+    if (result.IsFailure()) {
+        return result;
+    }
+    return cmd[1];
+}
 }

@@ -93,6 +93,9 @@ s32 FUN_0013f418(void);            // 0x13F418
 void FUN_0013f67c(s32 enable);     // 0x13F67C
 SdkResult FUN_005d07fc(u32 appId); // 0x5D07FC
 SdkResult FUN_005d0b24(u32 appId); // 0x5D0B24
+
+// 0x130270
+SdkResult APT_SleepSystem(u32 unk_0, u32 unk_4);
 }
 
 // The three results after which a request is sent again.
