@@ -498,7 +498,9 @@ typedef struct Player {
     /* 0x11E90 */ char unk_11E90[0x1];
     /* 0x11E91 */ u8 unk_B2B;    // mm's: EnOt's func_80B5CEC8 sets 29 near the seahorse
     /* 0x11E92 */ s16 unk_11E92; // FUN_003e07f0 sets it to 58
-    /* 0x11E94 */ char unk_11E94[0x14];
+    /* 0x11E94 */ char unk_11E94[0xC];
+    /* 0x11EA0 */ f32 unk_B38; // mm's name, at mm's offset plus 0x11368 like unk_B40 (FUN_00221488)
+    /* 0x11EA4 */ char unk_11EA4[0x4];
     /* 0x11EA8 */ f32 unk_B40; // mm's name, at mm's offset plus 0x11368 like turnRate (Player_UpperAction_4)
     /* 0x11EAC */ char unk_11EAC[0x4];
     /* 0x11EB0 */ f32 unk_B48; // mm's name, at mm's offset plus 0x11368

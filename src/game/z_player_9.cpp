@@ -13,7 +13,10 @@
  * 1 (0x230F9C), unk_C535 is cleared, and nextCutsceneIndex is set after the transition (0x230FCC to 0x230FEC). The
  * small fanfare's range starts at item 5 (0x230F58), as mm's does with GI_RUPEE_PURPLE, whose id here is 0xBA.
  * FUN_0021ea8c is mm's Player_Action_19: Player_UpperAction_5 ends it too, beside mm's Player_UpperAction_3
- * (FUN_00200c00), and unk_89 is cleared after the change of animation (0x21EB9C). */
+ * (FUN_00200c00), and unk_89 is cleared after the change of animation (0x21EB9C).
+ * FUN_00221488 is mm's func_80839CD8: the phase wraps by unk_12AA1 (0x2214BC; mm's 29), FUN_0022db94 picks the Giant's
+ * Mask's animation 0x26 or rows 45 and 46 of D_0068E024 (0x2214F4, 0x2215B8), -1 plays nothing (0x22153C), and unk_89
+ * is cleared (0x22158C). */
 #include "z3Dplayer.h"
 #include "global.h"
 
@@ -211,5 +214,54 @@ void FUN_0021ea8c(Player* self, PlayState* play) {
             SkelAnime_SetUnk89(&self->skelAnime, 0);
         }
     }
+}
+
+// mm's func_80839CD8.
+void FUN_00221488(Player* self, PlayState* play) {
+    s32 anim;
+    f32 var_fv0 = self->unk_B38 - 3.0f;
+
+    if (var_fv0 < 0.0f) {
+        var_fv0 += self->unk_12AA1;
+    }
+
+    if (var_fv0 < 14.0f) {
+        if (FUN_0022db94(self)) {
+            if (self->currentMask == PLAYER_MASK_GIANT) {
+                anim = 0x26;
+            } else {
+                anim = D_0068E024[45][self->modelAnimType];
+            }
+        } else {
+            anim = D_0068E024[PLAYER_ANIMGROUP_walk_endL][self->modelAnimType];
+        }
+        var_fv0 = 11.0f - var_fv0;
+        if (var_fv0 < 0.0f) {
+            var_fv0 = -var_fv0 * 1.375f;
+        }
+        var_fv0 /= 11.0f;
+    } else {
+        if (FUN_0022db94(self)) {
+            if (self->currentMask == PLAYER_MASK_GIANT) {
+                anim = 0x26;
+            } else {
+                anim = D_0068E024[46][self->modelAnimType];
+            }
+        } else {
+            anim = D_0068E024[PLAYER_ANIMGROUP_walk_endR][self->modelAnimType];
+        }
+        var_fv0 = 26.0f - var_fv0;
+        if (var_fv0 < 0.0f) {
+            var_fv0 = -var_fv0 * 2;
+        }
+        var_fv0 /= 12.0f;
+    }
+
+    if (anim != -1) {
+        PlayerAnimation_Change(play, &self->skelAnime, anim, 1.0f, 0.0f, FUN_00224424(&self->skelAnime, anim),
+                               ANIMMODE_ONCE, 4.0f * var_fv0);
+        SkelAnime_SetUnk89(&self->skelAnime, 0);
+    }
+    self->yaw = self->actor.shape.rot.y;
 }
 }
