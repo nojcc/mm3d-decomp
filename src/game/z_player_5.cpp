@@ -3,12 +3,23 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_player_actor/z_player.c.
  * FUN_00507e14, mm's Player_CsAnim_PlayLoopNormalAdjustedOnceFinished: 0x48BBF0 calls it where Player_CsAction_19 does.
  * MM3D clears unk_89 (0x507E64) and plays sounds for four animations (0x507E84 to 0x507F8C).
- * FUN_0050b05c is mm's Player_CsAnim_ReplacePlayLoop, the ninth entry of mm's sPlayerCsActionAnimFuncs and of the
- * game's (0x68FD24). The helpers are mm's. MM3D's: they clear skelAnime.unk_89 after the animation starts (0x50B080).
- */
+ * FUN_005034ac and FUN_0050b05c are mm's Player_CsAnim_ReplacePlayOnce and Player_CsAnim_ReplacePlayLoop, the seventh
+ * and ninth entries of mm's sPlayerCsActionAnimFuncs and of the game's (0x68FD1C, 0x68FD24). The helpers are mm's.
+ * MM3D's: they clear skelAnime.unk_89 after the animation starts (0x5034D0, 0x50B080). */
 #include "global.h"
 
 extern "C" {
+
+static inline void Player_AnimReplace_PlayOnceSetSpeed(PlayState* play, Player* self, s32 animIndex, s32 movementFlags,
+                                                       f32 playSpeed) {
+    FUN_00228fcc(&self->skelAnime, play, animIndex, playSpeed);
+    SkelAnime_SetUnk89(&self->skelAnime, 0);
+    FUN_0021e194(play, self, movementFlags);
+}
+
+static inline void Player_AnimReplace_PlayOnce(PlayState* play, Player* self, s32 animIndex, s32 movementFlags) {
+    Player_AnimReplace_PlayOnceSetSpeed(play, self, animIndex, movementFlags, PLAYER_ANIM_NORMAL_SPEED);
+}
 
 static inline void Player_AnimReplace_PlayLoopSetSpeed(PlayState* play, Player* self, s32 animIndex, s32 movementFlags,
                                                        f32 playSpeed) {
@@ -19,6 +30,11 @@ static inline void Player_AnimReplace_PlayLoopSetSpeed(PlayState* play, Player* 
 
 static inline void Player_AnimReplace_PlayLoop(PlayState* play, Player* self, s32 animIndex, s32 movementFlags) {
     Player_AnimReplace_PlayLoopSetSpeed(play, self, animIndex, movementFlags, PLAYER_ANIM_NORMAL_SPEED);
+}
+
+void FUN_005034ac(PlayState* play, Player* self, s32 animIndex) {
+    Player_AnimReplace_PlayOnce(play, self, animIndex,
+                                ANIM_FLAG_4 | ANIM_FLAG_ENABLE_MOVEMENT | ANIM_FLAG_NOMOVE | ANIM_FLAG_80);
 }
 
 void FUN_0050b05c(PlayState* play, Player* self, s32 animIndex) {
