@@ -1497,8 +1497,8 @@ void FUN_0014d774(struct Unk14D774* self, u8* data); // 0x14D774
 void Actor_SetSpeeds(struct Actor* actor, f32 speed);
 struct Unk25839C;
 void FUN_0057fc40(struct Unk25839C* self, struct PlayState* play); // 0x57FC40
-struct Unk281C84;
-void FUN_00281d48(struct Unk281C84* self, struct PlayState* play); // 0x281D48
+struct Boss05;
+void FUN_00281d48(struct Boss05* self, struct PlayState* play); // 0x281D48
 struct EnPoSisters;
 void FUN_0024f320(struct EnPoSisters* self, struct PlayState* play); // 0x24F320: mm's EnPoSisters_Investigating
 void FUN_0053c7f8(struct EnPoSisters* self, struct PlayState* play); // 0x53C7F8: mm's EnPoSisters_AimlessIdleFlying
