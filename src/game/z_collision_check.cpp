@@ -21,7 +21,8 @@
  * FUN_001743c0 has the body of mm's CollisionCheck_InitContext. CollisionCheck_ClearContext also clears MM3D's 16 pairs
  * of actors (0x174460 to 0x1744DC) and their count (0x1743F8).
  * CollisionCheck_RedBloodUnused's call of CollisionCheck_SpawnRedBlood (FUN_004745cc, the next
- * function) is the nop the linker leaves for a branch to the next function (0x4745C8). */
+ * function) is the nop the linker leaves for a branch to the next function (0x4745C8).
+ * FUN_004f0404 (0x4F0404) has the body of mm's CollisionCheck_RedBlood and calls FUN_004745cc the same way. */
 #include "global.h"
 
 extern "C" {
@@ -904,6 +905,11 @@ void CollisionCheck_ClearContext(PlayState* play, CollisionCheckContext* colChkC
 }
 
 void CollisionCheck_RedBloodUnused(PlayState* play, Collider* col, Vec3f* v) {
+    FUN_004745cc(play, v);
+}
+
+// 0x4F0404: the body of mm's CollisionCheck_RedBlood.
+void FUN_004f0404(PlayState* play, Collider* col, Vec3f* v) {
     FUN_004745cc(play, v);
 }
 
