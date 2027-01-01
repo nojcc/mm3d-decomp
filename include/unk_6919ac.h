@@ -5,10 +5,10 @@
 #include "global.h"
 
 typedef struct Unk6919AC {
-    /* 0x0 */ void (*unk_0)(void* arg0, void* arg1);
-    /* 0x4 */ void (*unk_4)(void* arg0, void* arg1);
-    /* 0x8 */ void (*unk_8)(void* arg0, void* arg1);
-    /* 0xC */ void (*unk_C)(void* arg0, void* arg1);
+    /* 0x0 */ ActorFunc unk_0; // mm's sPlayerCallInitFunc
+    /* 0x4 */ ActorFunc unk_4; // mm's sPlayerCallDestroyFunc
+    /* 0x8 */ ActorFunc unk_8; // mm's sPlayerCallUpdateFunc
+    /* 0xC */ ActorFunc unk_C; // mm's sPlayerCallDrawFunc
 } Unk6919AC;
 
 #ifdef __cplusplus

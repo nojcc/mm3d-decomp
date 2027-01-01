@@ -2114,6 +2114,7 @@ void FUN_001b8d7c(void);                                                        
 struct Unk1B8F74* FUN_001b8f74(struct Unk1B8F74Owner* self, u32 id);               // 0x1B8F74
 void FUN_00226e64(struct PlayState* play, struct Player* player, s32 anim, f32 a); // 0x226E64
 s32 Player_GetIdleAnim(struct Player* self);
+void FUN_001f8e28(struct Actor* thisx, struct PlayState* play); // 0x1F8E28: mm's Player_Draw
 void FUN_0032d0f0(void* self, struct CsCmdActorCue* cue);         // 0x32D0F0
 void FUN_0054f770(void);                                          // 0x54F770
 s32 FUN_004e45b8(void* self, void* play, s32 worn, f32 dist);     // 0x4E45B8
