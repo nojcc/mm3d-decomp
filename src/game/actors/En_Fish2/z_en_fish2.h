@@ -63,12 +63,17 @@ typedef struct EnFish2 {
 #define FISH2_ANIM_0 0 // mm's EnFish2Animation
 #define FISH2_ANIM_2 2
 #define FISH2_ANIM_3 3
+#define FISH2_ANIM_5 5
 void func_80B28B5C(EnFish2* self);                     // 0x309D74
 void EnFish2_ChangeAnim(EnFish2* self, s32 animIndex); // 0x2F6608
 
+extern f32 D_00675C30[]; // mm's D_80B2B370
 extern s32 sEnFish2Animations[];
 extern u8 sEnFish2AnimationModes[];
 
+s32 func_80B28478(EnFish2* self);                   // 0x2B9C24
+void func_80B289DC(EnFish2* self, PlayState* play); // 0x3F9F2C
+void FUN_005390c8(EnFish2* self, PlayState* play);  // 0x5390C8, mm's func_80B293C4
 void FUN_002a9a60(EnFish2* self, PlayState* play);  // 0x2A9A60
 void func_80B28C14(EnFish2* self, PlayState* play); // 0x566C9C
 void func_80B297FC(EnFish2* self, PlayState* play); // 0x2C7C9C
