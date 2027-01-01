@@ -77,6 +77,15 @@ void FUN_0012b4f0(Unk727970* self, bool async) {
     }
 }
 
+// 0x59C844: draws the tile at (48, 16) of 16 by 16, or at (24, 56) of 8 by 8, by unk_837.
+void FUN_0059c844(Unk727970* self, const Vec2f* pos) {
+    if (self->unk_837) {
+        FUN_0059d144(self, pos->x, pos->z, 16, 16, 48, 16, 0, 1.0f, 1.0f, 1.0f, self->unk_82C);
+    } else {
+        FUN_0059d144(self, pos->x, pos->z, 8, 8, 24, 56, 0, 1.0f, 1.0f, 1.0f, self->unk_82C);
+    }
+}
+
 #ifdef NON_MATCHING
 // The three draw one of the radar's icons, of 16 by 16 or 8 by 8. 2 (0x59CD1C) and 4 words off: the registers of the
 // tile's corner and size, and the order of their stores.
