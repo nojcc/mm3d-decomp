@@ -5,7 +5,7 @@
 
 extern "C" {
 
-void FUN_00380d54(Boss05* self) {
+void FUN_00380d54(Boss05* self, PlayState* play) {
     self->actionFunc = FUN_00281d48;
     Animation_MorphToLoop(&self->skelAnime, 8, -10.0f);
     self->timers[0] = (s16)(Rand_ZeroFloat(25.0f) + 25.0f) * 3.0f * 0.5f + 0.5f;
