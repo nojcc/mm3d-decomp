@@ -28,6 +28,9 @@ s32 FUN_001bd15c(s64* time);             // 0x1BD15C: the day
 s32 FUN_001bd1b4(const s64* time);       // 0x1BD1B4: the hour
 s32 FUN_001bd2cc(s64* time);             // 0x1BD2CC
 Unk19890C FUN_0019890c(const s64* time); // 0x19890C
+
+// 0x17B73C: writes the time it is, "yyyy:mm:dd hh:mm:ss"
+void FUN_0017b73c(char* buffer);
 }
 
 #endif
