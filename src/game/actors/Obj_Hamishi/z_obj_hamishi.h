@@ -11,7 +11,7 @@ extern "C" {
 
 typedef struct ObjHamishi {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ void* model;
+    /* 0x1F8 */ Model* model;
     /* 0x1FC */ char unk_1FC[0x6A];
     /* 0x266 */ u8 unk_266; // mm's unk_1A2
 } ObjHamishi;
