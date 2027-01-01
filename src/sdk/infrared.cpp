@@ -1,6 +1,7 @@
 /* RVCT 4.1 b1049 matched TU. */
-/* Sends through the infrared service and releases what has been read (docs/sdk.md). No assert string names the file, so
- * the name is a placeholder. Written from the game's code. */
+/* Sends through the infrared service, releases what has been read and makes requests to ir:USER (docs/sdk.md). No
+ * assert string names the file, so the name is a placeholder. Written from the game's code. */
+#include "sdk/ipc.h"
 #include "sdk/infrared.h"
 #include "unk_6b0970.h"
 
@@ -48,6 +49,18 @@ static inline InfraredResult CheckConnected(void) {
     }
 
 extern "C" {
+
+// IRUSER_Disconnect (0x151700): command 9.
+SdkResult IRUSER_Disconnect(void) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x90000;
+    SdkResult result(svcSendSyncRequest(D_006B09B0));
+    if (result.IsFailure()) {
+        return result;
+    }
+    return cmd[1];
+}
 
 SdkResult FUN_001d016c(void) {
     RETURN_IF_FAILED(CheckNotLost());
