@@ -2,6 +2,7 @@
 /* FUN_00369780 (0x369780): sets the frame of its eyes from a table, hides a part of the model in one state, turns it
  * and draws the skeleton. Written from the game's code. */
 #include "global.h"
+#include "game/actors/En_Tk/z_en_tk.h"
 
 typedef struct Unk369780 {
     /* 0x000 */ Actor actor;

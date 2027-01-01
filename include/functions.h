@@ -1772,7 +1772,6 @@ void FUN_00478754(struct EnBigpamet* self, struct PlayState* play);
 void FUN_0055e6f0(struct EnWf* self, struct PlayState* play);
 void FUN_003422c8(struct DmStk* self, struct PlayState* play);
 s32 FUN_004ac700(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
-void FUN_0048c7a4(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 s32 FUN_0028f310(struct PlayState* play, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 void FUN_0028f380(void* arg0, s32 limbIndex, MtxF* mtx, struct Actor* thisx);
 void FUN_002a3b70(struct EnKnight* self, struct PlayState* play);
