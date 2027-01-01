@@ -26,6 +26,7 @@ extern "C" {
 bool FUN_001658f4(Unk165890* file, s32 offset, s32 whence);             // 0x1658F4: seeks
 bool FUN_00165890(Unk165890* file, void* dst, u32 size, u32* readSize); // 0x165890: reads
 bool FUN_001556b0(Unk1556B0* self, void* buffer, u32 bufferSize);       // 0x1556B0
+bool FUN_00155758(Unk1556B0* self, void* buffer, u32 bufferSize);       // 0x155758
 }
 #endif
 
