@@ -96,4 +96,18 @@ s32 Y2RU_SetInputFormat(u8 format) {
     }
     return cmd[1];
 }
+
+// Y2RU_SetOutputFormat (0x17B52C): command 0x3. The value is copied into the command word from the stack
+// (0x17B53C).
+s32 Y2RU_SetOutputFormat(u8 format) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x30040;
+    memcpy(&cmd[1], &format, sizeof(format));
+    SdkResult result(svcSendSyncRequest(D_006A4080));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }

@@ -1821,7 +1821,7 @@ s32 Y2RU_SetReceiving(u32 handle, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 Y2RU_SetInputLines(u16 lines);
 s32 Y2RU_SetInputFormat(u8 format);
 s32 Y2RU_StopConversion();
-s32 Y2RU_SetOutputFormat();
+s32 Y2RU_SetOutputFormat(u8 format);
 s32 Y2RU_IsBusyConversion(s8* out);
 s32 Y2RU_SetBlockAlignment();
 s32 Y2RU_SetInputLineWidth();

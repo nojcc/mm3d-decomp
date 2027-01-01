@@ -78,8 +78,8 @@ void FUN_001636e4(void) {
     }
 }
 
-void FUN_00163700(void) {
-    if (Result(Y2RU_SetOutputFormat()).IsFailure()) {
+void FUN_00163700(u8 format) {
+    if (Result(Y2RU_SetOutputFormat(format)).IsFailure()) {
         FUN_001622ec();
     }
 }
