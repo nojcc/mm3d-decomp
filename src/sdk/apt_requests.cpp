@@ -129,4 +129,18 @@ SdkResult APT_PrepareToCloseApplication(bool cancelPreload) {
     }
     return cmd[1];
 }
+
+// APT_SetScreenCapturePostPermission (0x108C90): command 0x55. The permission is copied into its word through the
+// argument's address (ldrb/strb at 0x108CA0).
+SdkResult APT_SetScreenCapturePostPermission(u8 permission) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x550040;
+    memcpy(&cmd[1], &permission, sizeof(permission));
+    SdkResult result(svcSendSyncRequest(D_006A454C));
+    if (result.IsFailure()) {
+        return result;
+    }
+    return cmd[1];
+}
 }
