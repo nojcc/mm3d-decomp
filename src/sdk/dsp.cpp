@@ -8,6 +8,18 @@
 
 extern "C" {
 
+// DSP_UnloadComponent (0x151C84): command 0x12.
+s32 DSP_UnloadComponent(u32* handle) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x120000;
+    SdkResult result(svcSendSyncRequest(*handle));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
+
 // DSP_ForceHeadphoneOut (0x151CAC): command 0x20. Its byte is copied from the parameter.
 s32 DSP_ForceHeadphoneOut(u32* session, s8 force) {
     u32* cmd = GetCommandBuffer();
