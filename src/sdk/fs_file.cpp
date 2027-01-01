@@ -17,3 +17,16 @@ s32 Unk63AE28Client::SetPriority(u32 priority) {
     }
     return cmd[1];
 }
+
+// FSFILE_OpenLinkFile (0x5C6CFC): command 0x080C. The new handle is word 3 of the answer.
+s32 Unk63AE28Client::OpenLinkFile(u32* linkHandle) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x80C0000;
+    SdkResult result(svcSendSyncRequest(handle));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    *linkHandle = cmd[3];
+    return cmd[1];
+}
