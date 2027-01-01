@@ -474,6 +474,8 @@ typedef f32 (*Unk7C45E0Func)(f32);
 extern Unk7C45E0Func D_007C45E0[128]; // 0x7C45E0: the curve functions, by number (FUN_001c6830)
 extern u8 D_00685A50;
 
+extern f32 D_00623938[8]; // 0x00623938: four pairs of texture coordinates
+
 #ifdef __cplusplus
 }
 #endif

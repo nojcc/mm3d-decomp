@@ -2477,6 +2477,12 @@ struct Unk168600* FUN_002371a4(void);                                           
 void FUN_00239334(struct Unk168600* self, MtxF* mtx, s32 id, f32 scale, f32 frame); // 0x239334
 s32 FUN_005bfb38(PlayState* play); // 0x5BFB38: the map's chests whose switch is not set
 
+// 0x420A2C
+void EffectSsExtra_Update(struct PlayState* play, u32 index, struct EffectSs* self);
+
+// 0x42095C
+void FUN_0042095c(struct PlayState* play, u32 index, struct EffectSs* self);
+
 #ifdef __cplusplus
 }
 
