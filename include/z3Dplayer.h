@@ -51,6 +51,7 @@
 #define PLAYER_LOOK_200000 0x200000  // FUN_0022ac64 sets it as A or B is pressed and clears it at the next call
 #define PLAYER_LOOK_1000 0x1000      // FUN_0023121c sets these two
 #define PLAYER_LOOK_20000000 0x20000000
+#define PLAYER_LOOK_80000000 0x80000000 // FUN_0046aebc clears it
 
 // From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: actor.shape.face, for the player.
 typedef enum PlayerFace {

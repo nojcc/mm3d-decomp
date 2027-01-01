@@ -52,6 +52,9 @@
  * (0x41A330-0x41A338) are stopped.
  * FUN_004de99c (0x4DE99C) is where mm has Player_CsAnim_PlayOnceSlowMorphAdjustedReset: its helper, with an
  * animation index.
+ * FUN_0046aebc (0x46AEBC), in D_0068FE10, does mm's func_8085929C while func_801242B4 is true (mm's tests are inside
+ * the cue's own function), also clearing a look flag (0x46AF14-0x46AF1C), and otherwise what mm's
+ * Player_CsAnimHelper_PlayOnceSlowMorphAdjustedReset does, with the animation 113.
  * Player_StartMode_D (entry 13 of the start modes' table at 0x6909B8): unchanged; FUN_00494680 is where mm calls
  *   func_8083A878.
  * FUN_004ac530 (mm's Player_CsAction_40, entry 102 of D_0068FE10, at 0x690140): it does not clear
@@ -497,5 +500,24 @@ void FUN_004ac530(PlayState* play, Player* self, CsCmdActorCue* cue) {
 // FUN_004de99c (0x4DE99C): where mm has Player_CsAnim_PlayOnceSlowMorphAdjustedReset.
 void FUN_004de99c(PlayState* play, Player* self, s32 animIndex) {
     Player_CsAnimHelper_PlayOnceSlowMorphAdjustedReset(play, self, animIndex);
+}
+
+// mm's func_8085929C. MM3D's also clears PLAYER_LOOK_80000000, and its animation is the index 0x15F.
+static inline void func_8085929C(PlayState* play, Player* self) {
+    self->stateFlags1 |= PLAYER_STATE1_8000000;
+    self->stateFlags2 |= PLAYER_STATE2_400;
+    self->stateFlags1 &= ~(PLAYER_STATE1_40000 | PLAYER_STATE1_80000);
+    self->lookFlags &= ~PLAYER_LOOK_80000000;
+    FUN_00231990(play, self, 0x15F);
+    self->speedXZ = 0.0f;
+}
+
+// FUN_0046aebc (0x46AEBC).
+void FUN_0046aebc(PlayState* play, Player* self, CsCmdActorCue* cue) {
+    if (func_801242B4(self)) {
+        func_8085929C(play, self);
+    } else {
+        Player_CsAnimHelper_PlayOnceSlowMorphAdjustedReset(play, self, 113);
+    }
 }
 }
