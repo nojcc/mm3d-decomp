@@ -41,4 +41,16 @@ s32 GSPGPU_SaveVramSysArea(u32* handle) {
     }
     return cmd[1];
 }
+
+// GSPGPU_RestoreVramSysArea (0x1541CC): command 0x1A.
+s32 GSPGPU_RestoreVramSysArea(u32* handle) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x1A0000;
+    SdkResult result(svcSendSyncRequest(*handle));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }
