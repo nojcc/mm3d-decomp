@@ -582,7 +582,7 @@ typedef struct PlayState {
     /* 0xCDEC */ s16 unk_CDEC; // where MM3D keeps EnDinofos's file-level count of Dinolfos breathing fire
     /* 0xCDEE */ char unk_CDEE[0xA];
     /* 0xCDF8 */ u16 unk_CDF8; // FUN_002cd774 sets it by the cue of its channel
-    /* 0xCDFA */ char unk_CDFA[0x2];
+    /* 0xCDFA */ u16 unk_CDFA; // FUN_00288528 sets it to 2
     /* 0xCDFC */ u16 unk_CDFC; // and this one for the cue 10
     /* 0xCDFE */ char unk_CDFE[0x6];
     /* 0xCE04 */ s32 unk_CE04; // where MM3D keeps EnEncount3's file-level D_809AD810, a Garo is out
