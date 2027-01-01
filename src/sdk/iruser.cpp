@@ -33,4 +33,17 @@ SdkResult IRUSER_ReleaseReceivedData(s32 count) {
     }
     return cmd[1];
 }
+
+// IRUSER_GetReceiveEvent (0x1D95D0): command 0xA. The event's handle is word 3 of the answer.
+s32 IRUSER_GetReceiveEvent(u32* event) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0xA0000;
+    SdkResult result(svcSendSyncRequest(D_006B09B0));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    *event = cmd[3];
+    return cmd[1];
+}
 }
