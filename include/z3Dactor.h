@@ -931,6 +931,7 @@ typedef struct PlayerImpact {
 #define CLEAR_TAG_PARAMS(type) (type)
 #define DEKU_FLOWER_PARAMS(type) (((type) << 7) & 0xFF80)
 #define DEKU_FLOWER_TYPE_PINK 0
+#define DEKU_FLOWER_TYPE_PINK_WITH_INITIAL_BOUNCE 1
 #define DOOR_GET_TRANSITION_ID(thisx) ((u16)(thisx)->params >> 10)
 #define ENSW_GETS_3(params) ((params & 3) & 0xFF)
 #define ENSW_GETS_3FC(params) ((params & 0xFC) >> 2) // mm reads 8 bits, MM3D 6
