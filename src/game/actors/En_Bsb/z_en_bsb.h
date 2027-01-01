@@ -32,7 +32,9 @@ typedef struct EnBsb {
     /* 0x284 */ char unk_284[0x8E8];
     /* 0xB6C */ s32 unk_B6C; // frames FUN_003bba58 counts down before its talk
     /* 0xB70 */ EnBsbActionFunc actionFunc;
-    /* 0xB74 */ char unk_B74[0xC];
+    /* 0xB74 */ char unk_B74[0x8];
+    /* 0xB7C */ u8 playedSfx; // mm's
+    /* 0xB7D */ char unk_B7D[0x3];
     /* 0xB80 */ s16 unk_0294;
     /* 0xB82 */ s16 cueId;
     /* 0xB84 */ char unk_B84[0xC];
@@ -67,7 +69,9 @@ typedef struct EnBsb {
     /* 0xC14 */ f32 drawDmgEffScale;
     /* 0xC18 */ f32 drawDmgEffFrozenSteamScale;
     /* 0xC1C */ Vec3f bodyPartsPos[ENBSB_BODYPART_MAX];
-    /* 0xCE8 */ char unk_CE8[0xD8E];
+    /* 0xCE8 */ char unk_CE8[0xB38];
+    /* 0x1820 */ ColliderJntSph collider; // mm's
+    /* 0x1840 */ char unk_1840[0x236];
     /* 0x1A76 */ s16 subCamId;
 } EnBsb;
 
@@ -76,6 +80,7 @@ s32 EnBsb_OverrideLimbDrawOpa(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* 
 // mm's EnBsb_ChangeAnim, with its -2.0f morph frames passed in.
 void EnBsb_ChangeAnim(EnBsb* self, s32 animIndex, f32 morphFrames); // 0x2F62FC
 void func_80C0B31C(PlayState* play, EnBsb* self, Vec3f* pos);       // 0x374A88
+void func_80C0BFE8(EnBsb* self, PlayState* play);                   // 0x4AE9F0
 void func_80C0C238(EnBsb* self, PlayState* play);                   // 0x37CC34
 void FUN_003bba58(EnBsb* self, PlayState* play);                    // 0x3BBA58
 void func_80C0C364(EnBsb* self, PlayState* play);                   // 0x3E5BC0
