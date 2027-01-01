@@ -13,6 +13,9 @@ s32 GSPGPU_RestoreVramSysArea(u32* handle);         // 0x1541CC
 s32 GSPGPU_TriggerCmdReqQueue(u32* handle);         // 0x164F24
 s32 GSPGPU_SetLcdForceBlack(u32* handle, u8 flags); // 0x164EEC
 
+// 0x114FF0
+s32 GSPGPU_SetInternalPriorities(u32* handle, u32 priority, u32 priorityWithDmaRequest);
+
 #ifdef __cplusplus
 }
 #endif

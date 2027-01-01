@@ -79,4 +79,18 @@ s32 GSPGPU_SetLcdForceBlack(u32* handle, u8 flags) {
     }
     return cmd[1];
 }
+
+// GSPGPU_SetInternalPriorities (0x114FF0): command 0x1E. FUN_00108a10 passes it one of three pairs of priorities.
+s32 GSPGPU_SetInternalPriorities(u32* handle, u32 priority, u32 priorityWithDmaRequest) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x1E0080;
+    cmd[1] = priority;
+    cmd[2] = priorityWithDmaRequest;
+    SdkResult result(svcSendSyncRequest(*handle));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }
