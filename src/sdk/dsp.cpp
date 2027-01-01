@@ -8,6 +8,25 @@
 
 extern "C" {
 
+// DSP_LoadComponent (0x151C24): command 0x11. The two masks are copied from their parameters, the component is sent as
+// a buffer the service reads, and one byte of the answer is copied out (0x151C6C).
+s32 DSP_LoadComponent(u32* session, const void* component, u32 size, u16 programMask, u16 dataMask, s8* loaded) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x1100C2;
+    cmd[1] = size;
+    memcpy(&cmd[2], &programMask, sizeof(programMask));
+    memcpy(&cmd[3], &dataMask, sizeof(dataMask));
+    cmd[4] = IPC_Desc_Buffer(size, IPC_BUFFER_R);
+    cmd[5] = (u32)component;
+    SdkResult result(svcSendSyncRequest(*session));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    memcpy(loaded, &cmd[2], sizeof(*loaded));
+    return cmd[1];
+}
+
 // DSP_UnloadComponent (0x151C84): command 0x12.
 s32 DSP_UnloadComponent(u32* handle) {
     u32* cmd = GetCommandBuffer();
