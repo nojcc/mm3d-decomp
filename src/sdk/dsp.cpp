@@ -46,4 +46,20 @@ s32 DSP_GetSemaphoreHandle(u32* session, u32* semaphore) {
     *semaphore = cmd[3];
     return cmd[1];
 }
+
+// DSP_RegisterInterruptEvents (0x17AC78): command 0x15. The handle follows a descriptor word of 0.
+s32 DSP_RegisterInterruptEvents(u32* session, u32 handle, u32 interrupt, u32 channel) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x150082;
+    cmd[1] = interrupt;
+    cmd[2] = channel;
+    cmd[3] = 0;
+    cmd[4] = handle;
+    SdkResult result(svcSendSyncRequest(*session));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }
