@@ -111,6 +111,9 @@ void FUN_004ae710(EnBigslime* self);                            // 0x4AE710, mm'
 void EnBigslime_DamageGekko(EnBigslime* self, PlayState* play); // 0x2798D8
 void EnBigslime_UpdateEffects(EnBigslime* self);                // 0x43CB90
 void EnBigslime_UpdateCameraGrabPlayer(EnBigslime* self, PlayState* play); // 0x4CFBF4
+// 0x43CD5C, mm's EnBigslime_SetSysMatrix; alpha is not read
+void FUN_0043cd5c(Vec3f* pos, PlayState* play, Model* shadowModel, f32 scaleX, f32 scaleZ, f32 scaleY, s16 rotation,
+                  f32 alpha);
 }
 
 static inline void EnBigslime_GekkoSfxOutsideBigslime(EnBigslime* self, u32 sfxId) {
