@@ -4,8 +4,9 @@
  * FUN_0048c7a4 (0x48C7A4) is mm's EnTk_PostLimbDraw. `this` is `self`. MM3D's: the limb's matrix is an argument; the
  * limbs are 17 and 1 (0x48C7FC, 0x48C804); no display list is drawn; D_80AEFA84 is a static built on first use.
  * D_80AEF8E8 and func_80AED38C are the file's context: the game keeps mm's array at 0x685FD0, just before the guard of
- * the static vector at 0x685FD4 (0x48C83C). MM3D's func_80AED38C, inlined at 0x370D0C, reads the array with the index
- * itself, keeps the elapsed time as a float (0x370D6C) and always starts from the output's time0.
+ * the static vector at 0x685FD4 (0x48C83C), so it has one element where mm's has two. MM3D's func_80AED38C, inlined at
+ * 0x370D0C, reads it with the index itself, not mm's index + 1 (0x370D14, 0x370D34), keeps the elapsed time as a float
+ * (0x370D6C) and always starts from the output's time0.
  * Matrix_MultZero copies each float with CopyF32, matching the ldr and str pairs at 0x48C80C to 0x48C820 (CONTRIBUTING
  * section 6). */
 #include "game/actors/En_Tk/z_en_tk.h"
