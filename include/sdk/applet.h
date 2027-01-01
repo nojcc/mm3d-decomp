@@ -108,6 +108,9 @@ SdkResult APT_SetScreenCapturePostPermission(u8 permission);
 
 // 0x115420
 SdkResult APT_CancelLibraryApplet(bool all);
+
+// 0x115374
+SdkResult APT_Initialize(u32 appId, u32 attributes, u32* signalEvent, u32* resumeEvent);
 }
 
 // The three results after which a request is sent again.
