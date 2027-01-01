@@ -208,4 +208,23 @@ SdkResult APT_CancelParameter(u32 checkSender, u32 sender, u32 checkReceiver, u3
     memcpy(canceled, &cmd[2], sizeof(*canceled));
     return cmd[1];
 }
+
+// APT_GetAppletManInfo (0x13FB64): command 5. The position is sent as one byte, copied from its parameter, and the
+// answer's first value is one byte too (0x13FBA0).
+SdkResult APT_GetAppletManInfo(u8 position, u8* outPosition, u32* requestedAppId, u32* homeMenuAppId,
+                               u32* currentAppId) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x50040;
+    memcpy(&cmd[1], &position, sizeof(position));
+    SdkResult result(svcSendSyncRequest(D_006A454C));
+    if (result.IsFailure()) {
+        return result;
+    }
+    memcpy(outPosition, &cmd[2], sizeof(*outPosition));
+    *requestedAppId = cmd[3];
+    *homeMenuAppId = cmd[4];
+    *currentAppId = cmd[5];
+    return cmd[1];
+}
 }
