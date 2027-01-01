@@ -164,4 +164,18 @@ s32 Y2RU_GetTransferEndEvent(u32* out) {
     *out = cmd[3];
     return cmd[1];
 }
+
+// Y2RU_SetStandardCoefficient (0x17B688): command 0x20. The value is copied into the command word from the stack
+// (0x17B698).
+s32 Y2RU_SetStandardCoefficient(u8 coefficient) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x200040;
+    memcpy(&cmd[1], &coefficient, sizeof(coefficient));
+    SdkResult result(svcSendSyncRequest(D_006A4080));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }
