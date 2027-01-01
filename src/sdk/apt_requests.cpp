@@ -21,6 +21,20 @@ s32 APT_NotifyToWait(u32 appId) {
     return cmd[1];
 }
 
+// APT_ReplySleepQuery (0x13FB20): command 0x3E. The reply is sent as one byte, copied from its parameter.
+s32 APT_ReplySleepQuery(u32 appId, s32 reply) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x3E0080;
+    cmd[1] = appId;
+    memcpy(&cmd[2], &reply, sizeof(u8));
+    SdkResult result(svcSendSyncRequest(D_006A454C));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
+
 // APT_PrepareToStartSystemApplet (0x13FC54): command 0x19.
 SdkResult APT_PrepareToStartSystemApplet(u32 appId) {
     u32* cmd = GetCommandBuffer();
