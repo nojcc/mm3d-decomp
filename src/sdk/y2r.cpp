@@ -225,4 +225,23 @@ s32 Y2RU_SetSendingU(u32 handle, s32 buffer, s32 size, s32 transferUnit, s32 tra
     }
     return cmd[1];
 }
+
+// Y2RU_SetSendingV (0x17B370): command 0x12. The halfwords are copied from their parameters, and the process handle
+// follows a descriptor word of 0.
+s32 Y2RU_SetSendingV(u32 handle, s32 buffer, s32 size, s32 transferUnit, s32 transferGap) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x120102;
+    cmd[1] = buffer;
+    cmd[2] = size;
+    memcpy(&cmd[3], &transferUnit, sizeof(s16));
+    memcpy(&cmd[4], &transferGap, sizeof(s16));
+    cmd[5] = 0;
+    cmd[6] = handle;
+    SdkResult result(svcSendSyncRequest(D_006A4080));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }
