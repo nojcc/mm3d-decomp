@@ -68,4 +68,18 @@ s32 Y2RU_SetRotation(u8 rotation) {
     }
     return cmd[1];
 }
+
+// Y2RU_SetInputLines (0x17B484): command 0x1C. The value is copied into the command word from the stack
+// (0x17B494).
+s32 Y2RU_SetInputLines(u16 lines) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x1C0040;
+    memcpy(&cmd[1], &lines, sizeof(lines));
+    SdkResult result(svcSendSyncRequest(D_006A4080));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }

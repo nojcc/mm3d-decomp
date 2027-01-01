@@ -60,8 +60,8 @@ void FUN_00163670(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #endif
 
-void FUN_001636ac(void) {
-    if (Result(Y2RU_SetInputLines()).IsFailure()) {
+void FUN_001636ac(u16 lines) {
+    if (Result(Y2RU_SetInputLines(lines)).IsFailure()) {
         FUN_001622ec();
     }
 }

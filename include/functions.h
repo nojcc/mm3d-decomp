@@ -1818,7 +1818,7 @@ s32 Y2RU_SetSendingU(u32 handle, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 Y2RU_SetSendingV(u32 handle, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 Y2RU_SetSendingY(u32 handle, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 Y2RU_SetReceiving(u32 handle, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-s32 Y2RU_SetInputLines();
+s32 Y2RU_SetInputLines(u16 lines);
 s32 Y2RU_SetInputFormat();
 s32 Y2RU_StopConversion();
 s32 Y2RU_SetOutputFormat();
