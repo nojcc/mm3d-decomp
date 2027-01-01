@@ -2378,18 +2378,20 @@ void FUN_0014e9d4(void);                           // 0x14E9D4: what the game's 
 s16 Camera_SetFinishedFlag(struct Camera* camera); // 0x22A3AC
 void FUN_00486f04(Vec3f* pos, u32 sfxId);          // 0x486F04
 void FUN_00183de0(struct PlayState* play, struct View* view,
-                  struct PlayUnk100* gfxCtx);                 // 0x183DE0: mm's Environment_DrawRainImpl
-void FUN_0015e914(void);                                      // 0x15E914
-void FUN_0015dbd4(struct PlayState* play);                    // 0x15DBD4
-void FUN_0015e8c8(void);                                      // 0x15E8C8
-u16 FUN_00176460(struct PlayState* play);                     // 0x176460
-s32 FUN_00177a40(ObjectContext* objectCtx);                   // 0x177A40
-s32 FUN_0016092c(struct PlayState* play);                     // 0x16092C
-s32 FUN_00160ab4(ObjectContext* objectCtx);                   // 0x160AB4
-void FUN_00169bcc(void* roomCtx, ObjectContext* objectCtx);   // 0x169BCC
-void Play_Update(struct PlayState* play);                     // 0x15F4FC
-void Play_Draw(struct PlayState* play);                       // 0x15E9EC
-void FUN_00192c18(void* heap, void* block, const char* name); // 0x192C18: names a heap's block
+                  struct PlayUnk100* gfxCtx);                                // 0x183DE0: mm's Environment_DrawRainImpl
+void FUN_0015e914(void);                                                     // 0x15E914
+void FUN_0015dbd4(struct PlayState* play);                                   // 0x15DBD4
+void FUN_0015e8c8(void);                                                     // 0x15E8C8
+u16 FUN_00176460(struct PlayState* play);                                    // 0x176460
+s32 FUN_00177a40(ObjectContext* objectCtx);                                  // 0x177A40
+s32 FUN_0016092c(struct PlayState* play);                                    // 0x16092C
+s32 FUN_00160ab4(ObjectContext* objectCtx);                                  // 0x160AB4
+void FUN_00169bcc(void* roomCtx, ObjectContext* objectCtx);                  // 0x169BCC
+void FUN_00169b44(struct PlayState* play, struct Unk169B44RoomCtx* roomCtx); // 0x169B44
+void FUN_0022e1d4(struct PlayState* play, struct Unk171C44Room* room);       // 0x22E1D4
+void Play_Update(struct PlayState* play);                                    // 0x15F4FC
+void Play_Draw(struct PlayState* play);                                      // 0x15E9EC
+void FUN_00192c18(void* heap, void* block, const char* name);                // 0x192C18: names a heap's block
 // EnPoh calls it too (mm's func_80B2DDF8).
 void EnBigpo_AdjustPoAlpha(void* self, s32 alphaDiff); // 0x2AF040
 // MM3D's: a second form of Cutscene_ActorTranslateAndYaw (0x296A54), not byte-identical to it. DemoGetitem calls it
