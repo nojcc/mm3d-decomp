@@ -54,4 +54,18 @@ s32 Y2RU_StopConversion(void) {
     }
     return cmd[1];
 }
+
+// Y2RU_SetRotation (0x17B2D8): command 0x5. The value is copied into the command word from the stack
+// (0x17B2E8).
+s32 Y2RU_SetRotation(u8 rotation) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x50040;
+    memcpy(&cmd[1], &rotation, sizeof(rotation));
+    SdkResult result(svcSendSyncRequest(D_006A4080));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }

@@ -1813,7 +1813,7 @@ void FUN_00528848(struct Unk4C8100* self, struct PlayState* play);
 void FUN_00556fb8(struct EnThiefbird* self, struct PlayState* play);
 void EnFirefly_DisturbDiveAttack(struct EnFirefly* self, struct PlayState* play);
 s32 PTMU_GetStepHistory();
-s32 Y2RU_SetRotation();
+s32 Y2RU_SetRotation(u8 rotation);
 s32 Y2RU_SetSendingU(u32 handle, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 Y2RU_SetSendingV(u32 handle, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 Y2RU_SetSendingY(u32 handle, s32 arg1, s32 arg2, s32 arg3, s32 arg4);

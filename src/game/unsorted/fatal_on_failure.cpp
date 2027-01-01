@@ -14,8 +14,8 @@ void FUN_00162294(void) {
     }
 }
 
-void FUN_001635a0(void) {
-    if (Result(Y2RU_SetRotation()).IsFailure()) {
+void FUN_001635a0(u8 rotation) {
+    if (Result(Y2RU_SetRotation(rotation)).IsFailure()) {
         FUN_001622ec();
     }
 }
