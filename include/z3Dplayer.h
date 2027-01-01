@@ -509,8 +509,9 @@ typedef struct Player {
     /* 0x11ECA */ s16 unk_B62; // mm's name, at mm's offset plus 0x11368 like turnRate
     /* 0x11ECC */ char unk_11ECC[0x1];
     /* 0x11ECD */ u8 unk_11ECD; // FUN_00227a68 sets it to 60, or 10
-    /* 0x11ECE */ char unk_11ECE[0x4];
-    /* 0x11ED2 */ s16 fallDistance; // mm's, at mm's offset plus 0x11368 like turnRate
+    /* 0x11ECE */ char unk_11ECE[0x2];
+    /* 0x11ED0 */ s16 fallStartHeight; // mm's
+    /* 0x11ED2 */ s16 fallDistance;    // mm's, at mm's offset plus 0x11368 like turnRate
     /* 0x11ED4 */ char unk_11ED4[0x8];
     /* 0x11EDC */ s32 unk_11EDC; // the floor's kind: FUN_00220374 picks its dust by it
     /* 0x11EE0 */ u8 unk_B74;    // mm's names, after their offsets there (func_800B8D50)

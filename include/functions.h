@@ -2458,6 +2458,9 @@ void FUN_002218c8(struct Actor* thisx, struct PlayState* play);                 
 void FUN_00234cd8(struct Player* self, struct PlayState* play);                     // 0x234CD8
 void FUN_0022f83c(struct Player* self, struct PlayState* play);                     // 0x22F83C
 
+// 0x1EF548
+s32 FUN_001ef548(struct Player* self, struct PlayState* play);
+
 void FUN_0020af60(struct Unk20AF60* self, s32 index, const Color_RGBAf* color);     // 0x20AF60
 void FUN_0020af68(void* self, s32 index, const Color_RGBAf* color);                 // 0x20AF68
 void FUN_002310a0(struct Unk2310A0* self);                                          // 0x2310A0
