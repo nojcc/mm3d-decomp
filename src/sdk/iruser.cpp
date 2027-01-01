@@ -46,4 +46,17 @@ s32 IRUSER_GetReceiveEvent(u32* event) {
     *event = cmd[3];
     return cmd[1];
 }
+
+// IRUSER_RequireConnection (0x1D960C): command 0x6. Its byte is copied from its parameter (0x1D961C).
+s32 IRUSER_RequireConnection(u8 value) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x60040;
+    memcpy(&cmd[1], &value, sizeof(value));
+    SdkResult result(svcSendSyncRequest(D_006B09B0));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }
