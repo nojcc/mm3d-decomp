@@ -10,7 +10,10 @@
  * Boss05_WalkingHead_IsLookingAtPlayer and Boss05_WalkingHead_SetupSpottedPlayer inlined. MM3D's: the sound is its own
  * id (0x281EE4), the skeleton is updated through FUN_004cfab0 (0x281EF8), the setup of the idle state is a call
  * (0x281FA0), the yaw difference has no local of its own (0x281FA4), the morph is FUN_00515538 by animation index 4 and
- * the timer is 1.5 times as long (0x282004). */
+ * the timer is 1.5 times as long (0x282004).
+ * FUN_00281d48 (0x281D48) is mm's Boss05_WalkingHead_Idle with Boss05_WalkingHead_SetupWalk and
+ * Boss05_WalkingHead_TrySpottingPlayer inlined. MM3D's: the skeleton is updated through FUN_004cfab0 (0x281D58), the
+ * walk is animation index 9 (0x281DBC) and the walk timer is 1.5 times as long, rounded (0x281DF0, 0x281DF8). */
 #include "game/actors/Boss_05/z_boss_05.h"
 
 extern "C" {
@@ -99,6 +102,28 @@ static void Boss05_WalkingHead_TrySpottingPlayer(Boss05* self, PlayState* play) 
         (fabsf(self->dyna.actor.playerHeightRel) < 70.0f)) {
         Boss05_WalkingHead_SetupSpottedPlayer(self, play);
     }
+}
+
+static void Boss05_WalkingHead_SetupWalk(Boss05* self, PlayState* play) {
+    self->actionFunc = FUN_00281edc;
+    Animation_MorphToLoop(&self->skelAnime, 9, 0.0f);
+    self->timers[0] = TRUNCF_BINANG(Rand_ZeroFloat(80.0f) + 60.0f) * 3.0f * 0.5f + 0.5f;
+    self->walkTargetPos.x = Rand_CenteredFloat(400.0f) + self->dyna.actor.world.pos.x;
+    self->walkTargetPos.z = Rand_CenteredFloat(400.0f) + self->dyna.actor.world.pos.z;
+    self->walkAngularVelocityY = 0.0f;
+}
+
+void FUN_00281d48(Boss05* self, PlayState* play) {
+    FUN_004cfab0(&self->skelAnime);
+    Math_ApproachZeroF(&self->dyna.actor.speed, 1.0f, 2.5f);
+    Math_ApproachS(&self->dyna.actor.shape.rot.x, 0, 2, 0x400);
+    Math_ApproachS(&self->dyna.actor.shape.rot.z, 0, 2, 0x400);
+
+    if (self->timers[0] == 0) {
+        Boss05_WalkingHead_SetupWalk(self, play);
+    }
+
+    Boss05_WalkingHead_TrySpottingPlayer(self, play);
 }
 
 void FUN_00281edc(Boss05* self, PlayState* play) {
