@@ -62,7 +62,7 @@ typedef struct EnHorse {
     /* 0x2A4 */ char unk_2A4[0x4];
     /* 0x2A8 */ char jointTable[0x548];
     /* 0x7F0 */ char morphTable[0x548];
-    /* 0xD38 */ char unk_D38[0x1F0];
+    /* 0xD38 */ FaceAnimations faceAnims;
     /* 0xF28 */ u32 unk_F28; // MM3D's; the cutscene jump sets its low three bits and clears them on landing
     /* 0xF2C */ char unk_F2C[0x4];
     /* 0xF30 */ f32 unk_F30; // MM3D's; the root joint matrix's y when the cutscene jump starts
@@ -142,6 +142,9 @@ extern s32* sAnimationHeaders[];         // 0x00679174, by type then ENHORSE_ANI
 extern f32 sPlaybackSpeeds[];            // 0x00679188, by ENHORSE_ANIM_*
 extern u8 sIdleAnimIndices[];            // 0x0067914C, ENHORSE_ANIM_* bytes (mm's s32)
 extern s32 gHorsePlayedEponasSong;       // 0x00688580
+
+// FUN_0039c118 (0x39C118): mm's EnHorse_Destroy.
+void FUN_0039c118(Actor* thisx, PlayState* play);
 
 void FUN_004d7220(PlayState* play, f32 arg1, Vec3f* pos); // 0x4D7220: where mm calls func_800B1598
 void FUN_0051236c(EnHorse* self);                         // 0x51236C: where mm calls EnHorse_StartWalkingInterruptable

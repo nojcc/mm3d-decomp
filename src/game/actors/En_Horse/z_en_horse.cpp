@@ -21,8 +21,11 @@
  * func_808843B4 plays the gallop sound every 11 frames as mm's does, through func_8087C1C0 (so at the horse's
  * world.pos).
  * func_80884194 plays its animation at 1.5 (0x36CC5C), mm at 1.0. FUN_004a781c (mm's func_80884564) sets the shape
- * up only while the actor's unk_1D8 is 0 (0x4A782C) and has no morph (0x4A788C), where mm's is -3.0. */
+ * up only while the actor's unk_1D8 is 0 (0x4A782C) and has no morph (0x4A788C), where mm's is -3.0.
+ * FUN_0039c118 is mm's EnHorse_Destroy with MM3D's additions; CopyVec3f copies a vector where the game's bytes copy its
+ * floats through core registers (CONTRIBUTING section 6). */
 #include "game/actors/En_Horse/z_en_horse.h"
+#include "copy_vec3f.h"
 #include "game/actors/Obj_Um/z_obj_um.h"
 
 extern "C" {
@@ -300,5 +303,47 @@ void FUN_004a781c(EnHorse* self, PlayState* play, CsCmdActorCue* cue) {
     FUN_0046bf8c(&self->skelAnime, ENHORSE_ANIM_LINK_CHILD_00BDE0, 1.0f, 0.0f,
                  FUN_00240c08(&self->skelAnime, ENHORSE_ANIM_LINK_CHILD_00BDE0), ANIMMODE_ONCE, 0.0f);
     func_8087C1C0(self);
+}
+
+// FUN_0039c118 (0x39C118), mm's EnHorse_Destroy. MM3D first puts the horse's place in the save when the action is 2, 3
+// or 7 to 16 (0x39C120 to 0x39C1AC). While ENHORSE_DRAW is set it copies unk_228 to unk_21C before it stops the sounds
+// there (0x39C1BC to 0x39C1D8), with CopyVec3f: the game copies the floats through core registers. It frees the
+// skeleton with FUN_001fd148 (0x39C1E4) and, for a horse of type 2, the face animations (0x39C1F8).
+void FUN_0039c118(Actor* thisx, PlayState* play) {
+    EnHorse* self = (EnHorse*)thisx;
+
+    switch (self->action) {
+        case 2:
+        case ENHORSE_ACTION_FOLLOW_PLAYER:
+        case ENHORSE_ACTION_MOUNTED_IDLE:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+        case 15:
+        case 16:
+            gCommonData.save.horsePos.x = self->actor.world.pos.x;
+            gCommonData.save.horsePos.y = self->actor.world.pos.y;
+            gCommonData.save.horsePos.z = self->actor.world.pos.z;
+            gCommonData.save.horseYaw = self->actor.shape.rot.y;
+            break;
+    }
+
+    if (self->stateFlags & ENHORSE_DRAW) {
+        CopyVec3f(&self->unk_21C, &self->unk_228);
+        AudioSfx_StopByPos(&self->unk_21C);
+    }
+
+    FUN_001fd148(&self->skelAnime);
+    if (self->type == HORSE_TYPE_2) {
+        FUN_001fdb54(&self->faceAnims);
+    }
+
+    Collider_DestroyCylinder(play, &self->collider1);
+    Collider_DestroyCylinder(play, &self->collider2);
+    Collider_DestroyJntSph(play, &self->colliderJntSph);
 }
 }
