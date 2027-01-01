@@ -361,6 +361,9 @@ extern struct ColliderSphereInit D_00689F28;
 extern struct ColliderSphereInit D_00689F60;
 extern struct InitChainEntry D_0065C308[];
 extern struct InitChainEntry D_0065C32C[];
+// mm's sInitChain and sQuadInit of Arrow_Fire (FUN_003f0a00)
+extern InitChainEntry DAT_0065c274[];
+extern ColliderQuadInit DAT_0065c298;
 extern s32 D_0066BBDC[];
 extern struct InitChainEntry D_0068A764[];
 extern s16 D_0068977E[];

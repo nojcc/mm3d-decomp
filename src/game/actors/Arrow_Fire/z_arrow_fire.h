@@ -24,12 +24,16 @@ typedef struct ArrowFire {
     /* 0x310 */ s16 radius;
     /* 0x312 */ u16 timer;
     /* 0x314 */ u8 alpha;
+    /* 0x315 */ char unk_315[0x3];
+    /* 0x318 */ Model* model; // MM3D only
 } ArrowFire;
 
 // The player's stateFlags1 bits while FUN_00381e3c keeps the fire alive (MM3D only).
 #define ARROW_FIRE_KEEP_STATE1 0x300006C0
 
 void FUN_00381e3c(ArrowFire* self, PlayState* play);  // 0x381E3C
+void FUN_003f0a00(Actor* thisx, PlayState* play);     // 0x3F0A00: mm's ArrowFire_Init
+void FUN_0058bcec(ArrowFire* self, PlayState* play);  // 0x58BCEC: mm's FireArrow_ChargeAndWait
 void FireArrow_Hit(ArrowFire* self, PlayState* play); // 0x25DFC4
 void FireArrow_Fly(ArrowFire* self, PlayState* play); // 0x25DBB4
 
