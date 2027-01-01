@@ -1729,8 +1729,6 @@ void FUN_0057200c(struct EnStoneheishi* self, struct PlayState* play);
 struct Unk3EB540;
 void FUN_00382138(struct Unk3EB540* self, struct PlayState* play);
 void FUN_00355f28(struct EnFsn* self, struct PlayState* play);
-struct Unk4FF9AC;
-void FUN_004f8064(struct Unk4FF9AC* self, struct PlayState* play);
 struct Unk5F5204;
 struct Unk5F5370;
 struct Unk5F7EAC;
