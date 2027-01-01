@@ -43,3 +43,17 @@ s32 Unk63AE28Client::GetSize(s64* size) {
     *size = *(s64*)&cmd[2];
     return cmd[1];
 }
+
+// FSFILE_SetSize (0x5C6E50): command 0x0805. The size is sent low word first.
+s32 Unk63AE28Client::SetSize(s64 size) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x8050080;
+    cmd[1] = (u32)size;
+    cmd[2] = (u32)(size >> 32);
+    SdkResult result(svcSendSyncRequest(handle));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
