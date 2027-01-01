@@ -1824,7 +1824,7 @@ s32 Y2RU_StopConversion();
 s32 Y2RU_SetOutputFormat(u8 format);
 s32 Y2RU_IsBusyConversion(s8* out);
 s32 Y2RU_SetBlockAlignment(u8 alignment);
-s32 Y2RU_SetInputLineWidth();
+s32 Y2RU_SetInputLineWidth(u16 width);
 s32 Y2RU_GetTransferEndEvent(u32* out);
 s32 Y2RU_SetStandardCoefficient();
 s32 Y2RU_SetTransferEndInterrupt(bool enable);
