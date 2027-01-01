@@ -13,6 +13,9 @@
  * once it ends) and inlines EnBbfall_SetupDown (static here), which plays the flying animation by index, sets the
  * timer to 300 (mm's 200) and stores speed, timer, gravity and the flame's scale before the flame's opacity and acFlags
  * (mm: opacity and acFlags right after the timer).
+ * EnBbfall_Frozen (0x56544C) inlines EnBbfall_Thaw and EnBbfall_SetupDead (static here); EnBbfall_SetupDead's
+ * func_800BE5CC is FUN_004cfa54 and its timer is 23 (mm's 15: 20 fps to 30 fps). It stores the speed before the
+ * timer (0x565560) and the gravity before the velocity and the speed (0x5655A8 to 0x5655BC).
  * EnBbfall_Destroy also frees MM3D's pair of models at 0x7B4 (0x3CB8F4), the model at 0x7B8 (0x3CB918), the four at
  * 0x7BC (0x3CB938) and the skeleton (0x3CB954). */
 #include "game/actors/En_Bbfall/z_en_bbfall.h"
@@ -171,6 +174,61 @@ void EnBbfall_Damage(EnBbfall* self, PlayState* play) {
     if ((self->actor.bgCheckFlags & BGCHECKFLAG_GROUND) && (self->actor.speed < 0.1f)) {
         if (EnBbfall_IsTouchingLava(self, play)) {
             EnBbfall_SetupSinkIntoLava(self);
+        } else {
+            EnBbfall_SetupDown(self);
+        }
+    }
+}
+
+static void EnBbfall_Thaw(EnBbfall* self, PlayState* play) {
+    if (self->drawDmgEffType == ACTOR_DRAW_DMGEFF_FROZEN_NO_SFX) {
+        self->drawDmgEffType = ACTOR_DRAW_DMGEFF_FIRE;
+        self->drawDmgEffAlpha = 0.0f;
+        Actor_SpawnIceEffects(play, &self->actor, self->bodyPartsPos, BUBBLE_BODYPART_MAX, 2, 0.2f, 0.15f);
+        self->actor.flags |= ACTOR_FLAG_HOOKSHOT_PULLS_ACTOR;
+    }
+}
+
+static void EnBbfall_SetupDead(EnBbfall* self, PlayState* play) {
+    Vec3f* bodyPartVelocity;
+    Vec3f posDiff;
+    f32 magnitude;
+    s32 i;
+
+    FUN_004cfa54(&self->actor, &self->collider, 0);
+    self->actor.speed = 0.0f;
+    self->timer = 23;
+    self->actor.shape.rot.x += 0x4E20;
+    SoundSource_PlaySfxAtFixedWorldPos(play, &self->actor.world.pos, 40, NA_SE_EN_BUBLE_DEAD);
+    Item_DropCollectibleRandom(play, &self->actor, &self->actor.world.pos, 0x70);
+    self->actor.gravity = -1.5f;
+    self->actor.velocity.y = 0.0f;
+    self->actor.speed = 0.0f;
+    self->bodyPartDrawStatus = BBFALL_BODY_PART_DRAW_STATUS_DEAD;
+
+    bodyPartVelocity = &self->bodyPartsVelocity[0];
+    for (i = 0; i < BUBBLE_BODYPART_MAX; i++, bodyPartVelocity++) {
+        Math_Vec3f_Diff(&self->bodyPartsPos[i], &self->actor.world.pos, &posDiff);
+        magnitude = Math3D_Vec3fMagnitude(&posDiff);
+        if (magnitude > 1.0f) {
+            magnitude = 2.5f / magnitude;
+        }
+
+        bodyPartVelocity->x = posDiff.x * magnitude;
+        bodyPartVelocity->z = posDiff.z * magnitude;
+        bodyPartVelocity->y = Rand_ZeroFloat(3.5f) + 10.0f;
+    }
+
+    self->actionFunc = EnBbfall_Dead;
+}
+
+void EnBbfall_Frozen(EnBbfall* self, PlayState* play) {
+    DECR(self->timer);
+
+    if (self->timer == 0) {
+        EnBbfall_Thaw(self, play);
+        if (self->actor.colChkInfo.health == 0) {
+            EnBbfall_SetupDead(self, play);
         } else {
             EnBbfall_SetupDown(self);
         }
