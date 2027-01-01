@@ -1453,7 +1453,7 @@ bool UiWidget_SetMessage(UiLayout* self, UiWidget* widget, s32 messageId, s32 co
 
 struct Player* FUN_002f3c4c(struct PlayState* play); // 0x2F3C4C
 s32 FUN_001c12b0(void);
-void FUN_0026991c(void* value);
+void FUN_0026991c(u32 seqId);
 s32 FUN_0011ea34(void);
 s32 FUN_0011ee4c(void);
 s32 FUN_0011e700(void);

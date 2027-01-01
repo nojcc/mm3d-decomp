@@ -243,8 +243,8 @@ uint8_t FUN_001b8398(void) {
     return sKankyoData.unk_02;
 }
 
-void FUN_0026991c(void* value) {
-    D_007881D8.unk_758 = value;
+void FUN_0026991c(u32 seqId) {
+    D_007881D8.unk_758 = seqId;
 }
 
 void FUN_002af714(s32 value) {

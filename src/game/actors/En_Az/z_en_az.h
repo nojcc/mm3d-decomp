@@ -47,6 +47,8 @@ void EnAz_Draw(Actor* thisx, PlayState* play);   // 0x3528FC
 void func_80A97C4C(EnAz* self, PlayState* play); // 0x5676D0
 void func_80A95CEC(EnAz* self, PlayState* play); // 0x557F18
 void func_80A95E88(EnAz* self, PlayState* play); // 0x30C6FC
+void FUN_002564c4(EnAz* self, PlayState* play);  // 0x2564C4: mm's func_80A97AB4
+void FUN_0021296c(EnAz* self, PlayState* play);  // 0x21296C: mm's func_80A979F4
 
 #ifdef __cplusplus
 }
