@@ -23,8 +23,16 @@ typedef struct ObjWarpstone {
     /* 0x266 */ u8 modelIndex;
     /* 0x267 */ u8 unk_267;
     /* 0x268 */ ObjWarpstoneActionFunc actionFunc;
-} ObjWarpstone; // size = 0x26C (at least)
+    /* 0x26C */ struct Model* models[3]; // MM3D's, made by its Init
+    /* 0x278 */ char unk_278[0x8];
+    /* 0x280 */ CmabResource* anims[3]; // MM3D's: material animations 0 to 2 of the actor's object
+    /* 0x28C */ u8 unk_28C;             // MM3D's: set when the opening cutscene starts the animations
+} ObjWarpstone;                         // size = 0x290
 
-extern "C" s32 FUN_0030e7b8(ObjWarpstone* self, PlayState* play); // 0x30E7B8
+extern "C" {
+
+s32 ObjWarpstone_BeginOpeningCutscene(ObjWarpstone* self, PlayState* play); // 0x30E7B8
+s32 FUN_00577bfc(ObjWarpstone* self, PlayState* play);                      // 0x577BFC
+}
 
 #endif
