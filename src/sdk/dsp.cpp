@@ -75,4 +75,19 @@ s32 DSP_SetSemaphore(u32* session, u16 value) {
     }
     return cmd[1];
 }
+
+// DSP_RecvDataIsReady (0x192CA8): command 0x2. The register number is copied into the command word from the stack
+// (0x192CBC), and only the answer's byte is read (0x192CD4).
+s32 DSP_RecvDataIsReady(u32* session, u16 registerNumber, u8* isReady) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x20040;
+    memcpy(&cmd[1], &registerNumber, sizeof(registerNumber));
+    SdkResult result(svcSendSyncRequest(*session));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    memcpy(isReady, &cmd[2], sizeof(*isReady));
+    return cmd[1];
+}
 }
