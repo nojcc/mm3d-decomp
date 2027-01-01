@@ -1841,6 +1841,7 @@ s32 APT_IsRegistered(s32, s8* out);
 s8 APT_IsRegistered_Locked(s32 arg0);
 s32 CFGU_GetConfigInfoBlk2(void* out, u32 size, u32 id);
 s32 Y2RU_DriverFinalize(void);
+s32 Y2RU_DriverInitialize(void);
 void y2rExit(u32* handle);
 void FUN_001622ec(void);                                       // 0x1622EC
 void Input_ReadTouch(struct TouchInput* self);                 // 0x11618C
