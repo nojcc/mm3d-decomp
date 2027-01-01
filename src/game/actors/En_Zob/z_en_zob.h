@@ -62,6 +62,12 @@ void EnZob_ChangeAnim(EnZob* self, s16 animIndex, u8 animMode, f32 morphFrames);
 void FUN_00282a34(EnZob* self, PlayState* play);                                 // 0x282A34, mm's func_80BA0A04
 void EnZob_Update(Actor* thisx, PlayState* play);                                // 0x3AC824
 
+// 0x575780, where mm has func_80BA0610
+void FUN_00575780(EnZob* self, PlayState* play);
+
+// 0x381F78, mm's func_80BA06BC
+void FUN_00381f78(EnZob* self, PlayState* play);
+
 #ifdef __cplusplus
 }
 #endif
