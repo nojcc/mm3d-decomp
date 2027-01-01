@@ -1863,8 +1863,8 @@ void FUN_005dfeb0(struct Unk5DFEB0* self, void* item);          // 0x5DFEB0
 void FUN_001fbeb8(void* owner, ...);                            // 0x1FBEB8: the models, up to NULL
 void FUN_004e1938(EffectBlure* self);                           // 0x4E1938
 struct Unk5DFDDC;
-s32 FUN_005dfddc(struct Unk5DFDDC* self, s32 arg); // 0x5DFDDC
-u32 FUN_005dc82c(u32 size, u32 count);             // 0x5DC82C: (size + 1) * count
+s32 FUN_005dfddc(struct Unk5DFDDC* self, MtxF* mtx); // 0x5DFDDC
+u32 FUN_005dc82c(u32 size, u32 count);               // 0x5DC82C: (size + 1) * count
 #ifdef __cplusplus
 class Unk5DC840;
 void FUN_005dc840(Unk5DC840* self); // 0x5DC840

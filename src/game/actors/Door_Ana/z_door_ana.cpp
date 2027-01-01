@@ -133,7 +133,7 @@ void DoorAna_Init(Actor* thisx, PlayState* play) {
 
         Actor_SetScale(thisx, 0);
         DoorAna_SetupAction(self, DoorAna_WaitClosed);
-        FUN_005ef200(self->unk_258, 1, 0, play);
+        FUN_005ef200(&self->unk_258, 1, 0, play);
     } else {
         DoorAna_SetupAction(self, DoorAna_WaitOpen);
     }
