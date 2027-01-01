@@ -1828,7 +1828,7 @@ s32 Y2RU_SetInputLineWidth(u16 width);
 s32 Y2RU_GetTransferEndEvent(u32* out);
 s32 Y2RU_SetStandardCoefficient(u8 coefficient);
 s32 Y2RU_SetTransferEndInterrupt(bool enable);
-s32 Y2RU_SetAlpha();
+s32 Y2RU_SetAlpha(u16 alpha);
 void FUN_0013caf0(s32 result, u32 pc);
 void FUN_00192e1c(s32 result, u32 pc); // 0x192E1C: a fatal error report, through 0x121BFC
 void FUN_0013f6f4(void);
