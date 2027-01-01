@@ -7,6 +7,10 @@
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6).
  * EnSt_Init: when params & 0x3F is 0x3F and params & 0x7E00 is set, the switch is
  * ((params >> 9) & 0x3F) + 0x3F; mm uses params & 0x3F only. The object is GAMEPLAY_KEEP.
+ * func_808A701C (0x51E3DC): MM3D first counts unk_30E down and returns while it is set (0x51E3F0); while the body
+ * parts burn out, material constant 4 and the scale follow unk_318 / 15 (0x51E5F8 to 0x51E650); the timer after
+ * func_808A576C is 15 (mm 10, 20 fps to 30 fps). The count of burnt-out parts is zeroed just before its loop
+ * (0x51E444; mm at its declaration).
  */
 #include "game/actors/En_St/z_en_st.h"
 
@@ -102,4 +106,45 @@ void func_808A52A8(EnSt* self, PlayState* play) {
     }
 }
 #endif
+
+void func_808A701C(EnSt* self, PlayState* play) {
+    s32 i;
+
+    if (self->unk_30E != 0) {
+        self->unk_30E--;
+        return;
+    }
+
+    if (self->unk_18C & 0x40) {
+        s32 bodyPartsCount;
+        f32 temp;
+
+        if (DECR(self->unk_318) == 0) {
+            self->unk_18C |= 0x20;
+        }
+
+        bodyPartsCount = 0;
+        for (i = 0; i < ENST_BODYPART_MAX; i++) {
+            if (DECR(self->unk_31C[i]) == 0) {
+                bodyPartsCount++;
+            }
+        }
+
+        temp = self->unk_318 * (1.0f / 15.0f);
+        FUN_001e4d54(FUN_001f26c8(self->skelAnime.model), 4);
+        FUN_005e7cdc(FUN_001f26c8(self->skelAnime.model), 4, 0.0f, 0.0f, 0.0f, temp);
+        Actor_SetScale(&self->actor, temp * 0.04f);
+
+        if (bodyPartsCount == ENST_BODYPART_MAX) {
+            Item_DropCollectibleRandom(play, NULL, &self->actor.world.pos, 0);
+            Actor_Kill(&self->actor);
+        }
+    } else if (DECR(self->unk_318) == 0) {
+        self->unk_18C |= 0x40;
+        if (self->drawDmgEffType == ACTOR_DRAW_DMGEFF_BLUE_FIRE) {
+            func_808A576C(self);
+            self->unk_318 = 15;
+        }
+    }
+}
 }
