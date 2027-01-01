@@ -151,4 +151,17 @@ s32 Y2RU_SetInputLineWidth(u16 width) {
     }
     return cmd[1];
 }
+
+// Y2RU_GetTransferEndEvent (0x17B64C): command 0xF.
+s32 Y2RU_GetTransferEndEvent(u32* out) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0xF0000;
+    SdkResult result(svcSendSyncRequest(D_006A4080));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    *out = cmd[3];
+    return cmd[1];
+}
 }
