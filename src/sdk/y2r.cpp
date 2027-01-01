@@ -42,4 +42,16 @@ SdkResult Y2RU_StartConversion_CheckResult(void) {
     Sdk_PanicIfFailed(result);
     return 0;
 }
+
+// Y2RU_StopConversion (0x17B4FC): command 0x27.
+s32 Y2RU_StopConversion(void) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x270000;
+    SdkResult result(svcSendSyncRequest(D_006A4080));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }
