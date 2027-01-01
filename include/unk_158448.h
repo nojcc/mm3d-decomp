@@ -7,6 +7,7 @@
 #include "global.h"
 #include "grezzo/button_listener.h"
 #include "grezzo/class_00639d78.h"
+#include "grezzo/class_0063badc.h"
 #include "grezzo/class_0063c814.h"
 #include "grezzo/class_0063ceb8.h"
 #include "grezzo/class_0063c7e4.h"
@@ -22,7 +23,7 @@ struct Unk158448Book {
 struct Unk158448Page {
     /* 0x00 */ void* data;
     /* 0x04 */ u32 size;
-    /* 0x08 */ char texture[0x58];
+    /* 0x08 */ Unk63BADC texture;
 
     Unk158448Page(); // 0x134144
 }; // size = 0x60
