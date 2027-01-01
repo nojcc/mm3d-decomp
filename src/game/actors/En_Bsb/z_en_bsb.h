@@ -38,7 +38,8 @@ typedef struct EnBsb {
     /* 0xB90 */ s32 unk_02A4;
     /* 0xB94 */ char unk_B94[6];
     /* 0xB9A */ u8 unk_02AE;
-    /* 0xB9B */ char unk_B9B[5];
+    /* 0xB9B */ char unk_B9B[1];
+    /* 0xB9C */ s32 unk_02B0; // mm's name: the limb of a severed part, or 0
     /* 0xBA0 */ s16 unk_02B4; // mm's name
     /* 0xBA2 */ char unk_BA2[0x2];
     /* 0xBA4 */ s16 switchFlag1;
@@ -55,7 +56,9 @@ typedef struct EnBsb {
     /* 0xBCC */ char unk_BCC[0x18];
     /* 0xBE4 */ Vec3f unk_02F8; // mm's name
     /* 0xBF0 */ Vec3f unk_0304; // mm's name
-    /* 0xBFC */ char unk_BFC[0x12];
+    /* 0xBFC */ Vec3s unk_0310; // mm's names: the rotations added to two limbs and to a severed part
+    /* 0xC02 */ Vec3s unk_0316;
+    /* 0xC08 */ Vec3s unk_031C;
     /* 0xC0E */ s16 drawDmgEffTimer;
     /* 0xC10 */ s16 drawDmgEffType;
     /* 0xC12 */ char unk_C12[0x2];
@@ -65,6 +68,8 @@ typedef struct EnBsb {
     /* 0xCE8 */ char unk_CE8[0xD8E];
     /* 0x1A76 */ s16 subCamId;
 } EnBsb;
+
+s32 EnBsb_OverrideLimbDrawOpa(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x29CEEC
 
 // mm's EnBsb_ChangeAnim, with its -2.0f morph frames passed in.
 void EnBsb_ChangeAnim(EnBsb* self, s32 animIndex, f32 morphFrames); // 0x2F62FC
