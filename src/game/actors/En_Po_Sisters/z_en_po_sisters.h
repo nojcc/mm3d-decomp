@@ -30,6 +30,7 @@ typedef struct EnPoSisters {
         s16 fleeTimer;
         s16 spinTimer;
         s16 spinupTimer;
+        s16 deathTimer;
     };
     /* 0x290 */ union {
         s16 invisibleTimer;
@@ -51,6 +52,7 @@ typedef struct EnPoSisters {
 
 // From mm's z_en_po_sisters.h.
 #define POE_SISTERS_MEG_REAL 0
+#define POE_SISTERS_MEG_CLONE2 2
 
 // From mm's z_en_po_sisters.c.
 #define POE_SISTERS_FLAG_CHECK_AC (1 << 0)
@@ -68,6 +70,7 @@ void FUN_00252660(EnPoSisters* self, PlayState* play);                        //
 void FUN_00379554(EnPoSisters* self, PlayState* play);                        // 0x379554: mm's SetupSpinBackToVisible
 void EnPoSisters_PoeSpawn(EnPoSisters* self, PlayState* play);                // 0x2540A4
 void FUN_00414658(EnPoSisters* self, PlayState* play);                        // 0x414658: mm's MegCloneVanish
+void FUN_0027c49c(EnPoSisters* self, PlayState* play);                        // 0x27C49C: mm's Flee
 void FUN_00555bd4(EnPoSisters* self, PlayState* play);                        // 0x555BD4: mm's DeathStage1
 void EnPoSisters_SpinToInvis(EnPoSisters* self, PlayState* play);             // 0x2FA38C
 void EnPoSisters_MegCloneWaitForSpinBack(EnPoSisters* self, PlayState* play); // 0x3031E8
