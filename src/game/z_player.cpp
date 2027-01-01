@@ -50,6 +50,8 @@
  * FUN_0041a2dc (0x41A2DC) is where mm has Player_StartMode_KnockedOver: FUN_002395a0 (mm's func_80833B18) takes one
  * more argument, and then the sounds 0x1000801 plus the age's voice offset (0x41A314-0x41A328) and 0x1000040
  * (0x41A330-0x41A338) are stopped.
+ * FUN_004de99c (0x4DE99C) is where mm has Player_CsAnim_PlayOnceSlowMorphAdjustedReset: its helper, with an
+ * animation index.
  * Player_StartMode_D (entry 13 of the start modes' table at 0x6909B8): unchanged; FUN_00494680 is where mm calls
  *   func_8083A878.
  * FUN_004ac530 (mm's Player_CsAction_40, entry 102 of D_0068FE10, at 0x690140): it does not clear
@@ -490,5 +492,10 @@ static inline void Player_CsAnimHelper_PlayOnceSlowMorphAdjustedReset(PlayState*
 void FUN_004ac530(PlayState* play, Player* self, CsCmdActorCue* cue) {
     FUN_002246a0(self, 0x215);
     Player_CsAnimHelper_PlayOnceSlowMorphAdjustedReset(play, self, 0x10E);
+}
+
+// FUN_004de99c (0x4DE99C): where mm has Player_CsAnim_PlayOnceSlowMorphAdjustedReset.
+void FUN_004de99c(PlayState* play, Player* self, s32 animIndex) {
+    Player_CsAnimHelper_PlayOnceSlowMorphAdjustedReset(play, self, animIndex);
 }
 }
