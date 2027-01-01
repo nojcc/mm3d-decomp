@@ -29,7 +29,8 @@ typedef void (*EnBsbActionFunc)(struct EnBsb*, PlayState*);
 typedef struct EnBsb {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
-    /* 0x284 */ char unk_284[0x8EC];
+    /* 0x284 */ char unk_284[0x8E8];
+    /* 0xB6C */ s32 unk_B6C; // frames FUN_003bba58 counts down before its talk
     /* 0xB70 */ EnBsbActionFunc actionFunc;
     /* 0xB74 */ char unk_B74[0xC];
     /* 0xB80 */ s16 unk_0294;
@@ -50,7 +51,8 @@ typedef struct EnBsb {
     /* 0xBB4 */ char unk_BB4[0x2];
     /* 0xBB6 */ s16 alpha;
     /* 0xBB8 */ s16 csId;
-    /* 0xBBA */ char unk_BBA[0xA];
+    /* 0xBBA */ char unk_BBA[0x8];
+    /* 0xBC2 */ s16 unk_BC2; // the cutscene of FUN_003bba58's talk
     /* 0xBC4 */ s32 animIndex;
     /* 0xBC8 */ s32 unk_02DC; // mm's name; stored as a word
     /* 0xBCC */ char unk_BCC[0x18];
@@ -75,6 +77,7 @@ s32 EnBsb_OverrideLimbDrawOpa(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* 
 void EnBsb_ChangeAnim(EnBsb* self, s32 animIndex, f32 morphFrames); // 0x2F62FC
 void func_80C0B31C(PlayState* play, EnBsb* self, Vec3f* pos);       // 0x374A88
 void func_80C0C238(EnBsb* self, PlayState* play);                   // 0x37CC34
+void FUN_003bba58(EnBsb* self, PlayState* play);                    // 0x3BBA58
 void func_80C0C364(EnBsb* self, PlayState* play);                   // 0x3E5BC0
 void func_80C0CB3C(EnBsb* self, PlayState* play);                   // 0x379AA4
 void func_80C0CD04(EnBsb* self, PlayState* play);                   // 0x46C508
