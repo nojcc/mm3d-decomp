@@ -1,12 +1,25 @@
 /* RVCT 4.1 b1049 matched TU. */
-/* Starts a conversion through y2r:u (docs/sdk.md). No assert string names the file, so the name is a placeholder.
- * Written from the game's code. */
+/* Requests to y2r:u, and a wrapper that starts a conversion through it (docs/sdk.md). No assert string names the file,
+ * so the name is a placeholder. Written from the game's code. */
+#include "sdk/ipc.h"
 #include "global.h"
 #include "sdk/error.h"
 
 extern "C" {
 
 SdkResult Y2RU_StartConversion(void); // 0x17B568
+
+// Y2RU_DriverFinalize (0x12EC88): command 0x2C.
+s32 Y2RU_DriverFinalize(void) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x2C0000;
+    SdkResult result(svcSendSyncRequest(D_006A4080));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 
 SdkResult Y2RU_StartConversion_CheckResult(void) {
     SdkResult result(Y2RU_StartConversion());
