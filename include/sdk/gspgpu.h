@@ -19,6 +19,9 @@ s32 GSPGPU_SetInternalPriorities(u32* handle, u32 priority, u32 priorityWithDmaR
 // 0x13F2E8
 s32 GSPGPU_FlushDataCache(u32* handle, u32 process, const void* address, u32 size);
 
+// 0x13F27C
+s32 GSPGPU_AcquireRight(u32* handle, u32 process, s8 flags);
+
 #ifdef __cplusplus
 }
 #endif
