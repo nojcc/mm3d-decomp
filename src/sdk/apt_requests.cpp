@@ -115,4 +115,18 @@ SdkResult APT_Enable(u32 attributes) {
     }
     return cmd[1];
 }
+
+// APT_PrepareToCloseApplication (0x108C54): command 0x22. The flag is copied into its word through the argument's
+// address (ldrb/strb at 0x108C64).
+SdkResult APT_PrepareToCloseApplication(bool cancelPreload) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x220040;
+    memcpy(&cmd[1], &cancelPreload, sizeof(cancelPreload));
+    SdkResult result(svcSendSyncRequest(D_006A454C));
+    if (result.IsFailure()) {
+        return result;
+    }
+    return cmd[1];
+}
 }
