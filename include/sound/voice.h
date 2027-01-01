@@ -306,6 +306,19 @@ struct Unk63B5F4 : Unk1B5D68, Unk1D0F1C {
     /* 0x1C18 */ Unk5D912C tracks[4];
 }; // size = 0x1CA8 (at least)
 
+// What FUN_001ccab4 takes by value when it hands a stream's voice a block to play.
+struct Unk1CCAB4Params {
+    /* 0x00 */ u32 unk_00;
+    /* 0x04 */ u32 unk_04;    // where in the block it starts
+    /* 0x08 */ void** unk_08; // one for each channel
+    /* 0x0C */ s32 unk_0C;
+};
+
+extern "C" bool FUN_001ccab4(Unk63B5F4* self, s32 arg1, s32 arg2, u32 size, Unk1CCAB4Params params, s32 arg4, s32 arg5,
+                             s32 arg6, s32 arg7); // 0x1CCAB4
+extern "C" void FUN_001c316c(Unk63B5F4* self, s32 arg1, s32 arg2, u32 size, Unk1CCAB4Params params,
+                             s32 arg4); // 0x1C316C
+
 // What a sequence's voice keeps of a bank: where it is.
 struct Unk5D5420 {
     Unk5D5420(); // 0x1C20A4
