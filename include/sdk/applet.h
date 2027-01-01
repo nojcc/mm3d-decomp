@@ -24,6 +24,9 @@ extern AppletState D_006A3DD8;
 // 0x13F4FC and 0x154C30 read it at +8 from D_006A3DD8.
 extern u32 D_006A3DE0;
 
+// The applet service's session, which the requests use.
+extern u32 D_006A454C;
+
 // The rest of the applet library's state, after AppletState and its lock.
 typedef struct Unk6A3DF8 {
     /* 0x00 */ s8 unk_00;
