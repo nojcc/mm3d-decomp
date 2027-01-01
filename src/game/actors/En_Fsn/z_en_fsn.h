@@ -23,7 +23,8 @@ typedef enum EnFsnCutsceneState {
 // MM3D's offsets; mm's fields from cutsceneState on sit 0x710 further on.
 typedef struct EnFsn {
     /* 0x000 */ Actor actor;
-    /* 0x1F8 */ char unk_1F8[0xE4];
+    /* 0x1F8 */ char unk_1F8[0x58];
+    /* 0x250 */ SkelAnime skelAnime;
     /* 0x2DC */ EnFsnActionFunc actionFunc;
     /* 0x2E0 */ EnFsnActionFunc prevActionFunc; // Used to return to correct browsing function
     /* 0x2E4 */ char unk_2E4[0x9C];
@@ -52,7 +53,8 @@ typedef struct EnFsn {
     /* 0xADA */ char unk_ADA[0x2];
     /* 0xADC */ StickDirectionPrompt stickLeftPrompt;
     /* 0xB14 */ StickDirectionPrompt stickRightPrompt;
-    /* 0xB4C */ char unk_B4C[0x12];
+    /* 0xB4C */ char unk_B4C[0x10];
+    /* 0xB5C */ s16 animIndex;
     /* 0xB5E */ u16 flags;
 } EnFsn;
 
@@ -61,8 +63,14 @@ typedef struct EnFsn {
 #define ENFSN_GAVE_KEATONS_MASK (1 << 2)
 #define ENFSN_GAVE_LETTER_TO_MAMA (1 << 3)
 #define ENFSN_OFFER_FINAL_PRICE (1 << 6)
+#define ENFSN_HAGGLE (1 << 7)
 #define ENFSN_ANGRY (1 << 8)
 #define ENFSN_CALM_DOWN (1 << 9)
+
+// mm's FsnAnimation, as far as it is used
+#define FSN_ANIM_HANDS_ON_COUNTER_LOOP 5
+#define FSN_ANIM_SLAM_COUNTER_LOOP 11
+#define FSN_ANIM_MAKE_OFFER 12
 
 void EnFsn_UpdateCursorPos(EnFsn* self, PlayState* play); // 0x3DA870
 void EnFsn_BrowseShelf(EnFsn* self, PlayState* play);     // 0x4256EC
@@ -72,6 +80,7 @@ void FUN_002dcf8c(EnFsn* self, PlayState* play);          // 0x2DCF8C, where mm 
 void FUN_003ce5cc(EnFsn* self, PlayState* play);          // 0x3CE5CC, where mm sets EnFsn_SetupDeterminePrice
 
 void FUN_002dd480(EnFsn* self, PlayState* play); // 0x2DD480
+void FUN_002dd584(EnFsn* self, PlayState* play); // 0x2DD584, mm's EnFsn_Haggle
 
 #ifdef __cplusplus
 }
