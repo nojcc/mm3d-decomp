@@ -50,16 +50,17 @@ typedef struct EnNeoReeba {
     /* 0x685 */ s8 deathTimer; // MM3D's: frames from the death effects' end to Actor_Kill (-1 until they end)
 } EnNeoReeba;                  // size = 0x688
 
-void EnNeoReeba_Init(Actor* thisx, PlayState* play);                // 0x45BFFC
-void FUN_0045c230(Actor* thisx, PlayState* play);                   // 0x45C230
-void EnNeoReeba_Update(Actor* thisx, PlayState* play);              // 0x4A1BFC
-void EnNeoReeba_Draw(Actor* thisx, PlayState* play);                // 0x4A1968
-void EnNeoReeba_SetupWaitUnderground(EnNeoReeba* self);             // 0x4DA88C
-void EnNeoReeba_WaitUnderground(EnNeoReeba* self, PlayState* play); // 0x45C258
-void EnNeoReeba_ChooseAction(EnNeoReeba* self, PlayState* play);    // 0x3A0804
-void EnNeoReeba_Sink(EnNeoReeba* self, PlayState* play);            // 0x363724
-void EnNeoReeba_RiseOutOfGround(EnNeoReeba* self, PlayState* play); // 0x3FE7BC
-void EnNeoReeba_Move(EnNeoReeba* self, PlayState* play);            // 0x3FE864
+void EnNeoReeba_Init(Actor* thisx, PlayState* play);                  // 0x45BFFC
+void FUN_0045c230(Actor* thisx, PlayState* play);                     // 0x45C230
+void EnNeoReeba_Update(Actor* thisx, PlayState* play);                // 0x4A1BFC
+void EnNeoReeba_Draw(Actor* thisx, PlayState* play);                  // 0x4A1968
+s32 FUN_00480270(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x480270
+void EnNeoReeba_SetupWaitUnderground(EnNeoReeba* self);               // 0x4DA88C
+void EnNeoReeba_WaitUnderground(EnNeoReeba* self, PlayState* play);   // 0x45C258
+void EnNeoReeba_ChooseAction(EnNeoReeba* self, PlayState* play);      // 0x3A0804
+void EnNeoReeba_Sink(EnNeoReeba* self, PlayState* play);              // 0x363724
+void EnNeoReeba_RiseOutOfGround(EnNeoReeba* self, PlayState* play);   // 0x3FE7BC
+void EnNeoReeba_Move(EnNeoReeba* self, PlayState* play);              // 0x3FE864
 // Where mm calls EnNeoReeba_SetupChooseAction; its code is also EnWallmas_SetupReturnToCeiling's shape.
 void FUN_00480414(EnNeoReeba* self);                                 // 0x480414
 void EnNeoReeba_ReturnHome(EnNeoReeba* self, PlayState* play);       // 0x42E744
