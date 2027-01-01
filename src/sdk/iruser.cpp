@@ -59,4 +59,17 @@ s32 IRUSER_RequireConnection(u8 value) {
     }
     return cmd[1];
 }
+
+// IRUSER_GetConnectionStatusEvent (0x1D9648): command 0xC. The event's handle is word 3 of the answer.
+s32 IRUSER_GetConnectionStatusEvent(u32* event) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0xC0000;
+    SdkResult result(svcSendSyncRequest(D_006B09B0));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    *event = cmd[3];
+    return cmd[1];
+}
 }
