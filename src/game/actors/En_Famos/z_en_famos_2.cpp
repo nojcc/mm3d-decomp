@@ -6,8 +6,6 @@
  * the timer is 6 (mm's 4, at 30 frames a second). The fall sound has SFX_FLAG folded in. */
 #include "game/actors/En_Famos/z_en_famos.h"
 
-#define NA_SE_EN_LAST1_FALL_OLD 0x10009FE
-
 extern "C" {
 
 static void EnFamos_SetupAttack(EnFamos* self) {
