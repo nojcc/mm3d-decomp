@@ -118,6 +118,7 @@ struct Unk63B0D4 {
     s32 FUN_0060b788(u32 id, void* out);              // 0x60B788
     s32 FUN_0060b7e0(u32 id, Unk60D1E8Out* out);      // 0x60B7E0
     bool FUN_001802a0(u32 fileId, Unk1802A0Out* out); // 0x1802A0: where a file is
+    s32 FUN_001802fc(u32 id, Unk19944COut* out);      // 0x1802FC: the ids an item of kind 1 has
     u32 FUN_0060ce48();                               // 0x60CE48: how many items of kind 6
     u32 FUN_0060cf3c();                               // 0x60CF3C: how many of kind 5
 
@@ -323,6 +324,9 @@ bool FUN_0016a880(Unk63B168Lookup* self, u32 archiveId, u32 waveIndex); // 0x16A
 s32 FUN_001805e8(Unk17CF94* self, Unk1805E8Out* out, s32 index, s32 arg3); // 0x1805E8
 // 0x155954: loads the item and what it uses, up to kind, for the entry
 bool FUN_00155954(Unk63B168Lookup* self, u32 id, struct Unk5D1114Entry* entry, s32 kind, s32 arg4);
+// 0x17CDD8: loads a file for the entry, and gives it
+void* FUN_0017cdd8(Unk63B168Lookup* self, u32 fileId, struct Unk5D1114Entry* entry, s32 arg3, s32 arg4);
+bool FUN_0016639c(Unk63B168Lookup* self, u32 id, struct Unk5D1114Entry* entry, s32 kind, s32 arg4); // 0x16639C
 bool FUN_005d580c(Unk63B168Lookup* self, const void* bank, struct Unk5D1114Entry* entry); // 0x5D580C: a bank's waves
 bool FUN_005d592c(void* self, const void* file, s32 index, void* pool); // 0x5D592C: loads the wave of a wave sound
 void* FUN_005d6054(const void* file, s32 index, Unk63B0D4* archive, Unk63B168Lookup* lookup); // 0x5D6054: that wave
