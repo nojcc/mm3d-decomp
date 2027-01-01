@@ -152,7 +152,8 @@ typedef struct ScheduleStep {
     /* 0x32 */ uint8_t rewards[2]; // items; 0xFF none
     /* 0x34 */ char unk_34[0x10];
     /* 0x44 */ uint32_t heardDescription; // shown while only heard of
-    /* 0x48 */ char unk_48[0xC];
+    /* 0x48 */ uint16_t unk_48[3];        // FUN_001bb1bc lists the steps that hold an id in one of them
+    /* 0x4E */ char unk_4E[0x6];
     /* 0x54 */ uint32_t failedTitle;
     /* 0x58 */ uint32_t failedDescription;
 } ScheduleStep; // size = 0x5C
@@ -468,6 +469,9 @@ void ScheduleData_Event(ScheduleEventQueue* queue, s32 kind, s32 operation, s32 
 ScheduleEventQueue* FUN_001cfcac(void);       // 0x1CFCAC: returns the queue at 0x6B7C58, built on first use
 s32 FUN_001bb178(ScheduleEventQueue* queue);  // 0x1BB178: whether it is empty
 void FUN_00112998(ScheduleEventQueue* queue); // 0x112998: empties it
+
+// 0x1BB1BC: the steps with an id in unk_48, at most max of them; returns how many.
+s32 FUN_001bb1bc(ScheduleData* self, u16 id, s32* steps, s32 max);
 
 static inline u8 ScheduleStepLinks_Person(ScheduleStepLinks* links, s32 i) {
     return links->people[i] != 0 ? links->people[i] - 1 : 0xFF;
