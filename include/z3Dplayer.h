@@ -606,6 +606,16 @@ extern s8 D_0068DFFD[];                  // mm's sActionHandlerListIdle
 extern BlureColors D_006908D1[];         // mm's D_8085CF88
 extern PlayerCsActionEntry D_0068FE10[]; // mm's sPlayerCsActionInitFuncs
 extern PlayerCsActionEntry D_00690330[]; // mm's sPlayerCsActionUpdateFuncs
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, src/overlays/actors/ovl_player_actor/z_player.c: struct_8085E368,
+// where Player_CsAction_19's sparkle appears.
+typedef struct struct_8085E368 {
+    /* 0x0 */ Vec3s base;
+    /* 0x6 */ Vec3s range;
+} struct_8085E368; // size = 0xC
+
+extern s32 D_00691170[];             // animation indices by form (mm's D_8085E354)
+extern struct_8085E368 D_00691184[]; // by form (mm's D_8085E368)
 // mm's GetItemEntry, as far as FUN_00230e44 (0x230EA4, 0x230F10) and FUN_001fb9f8 (0x1FBAE4) read it.
 typedef struct GetItemEntry {
     /* 0x0 */ u8 itemId; // mm's name

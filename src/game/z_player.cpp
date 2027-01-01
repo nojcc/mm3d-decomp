@@ -55,6 +55,9 @@
  * FUN_0046aebc (0x46AEBC), in D_0068FE10, does mm's func_8085929C while func_801242B4 is true (mm's tests are inside
  * the cue's own function), also clearing a look flag (0x46AF14-0x46AF1C), and otherwise what mm's
  * Player_CsAnimHelper_PlayOnceSlowMorphAdjustedReset does, with the animation 113.
+ * FUN_0048bbf0 (0x48BBF0), entry 22 of D_00690330: mm's Player_CsAction_19, unchanged; FUN_00507e14 is mm's
+ *   Player_CsAnim_PlayLoopNormalAdjustedOnceFinished, with an animation index. The two colours (0x68D7C0, 0x68D7C4) are
+ *   the function's statics here: the game reaches the second from the first's address (0x48BCC8).
  * Player_StartMode_D (entry 13 of the start modes' table at 0x6909B8): unchanged; FUN_00494680 is where mm calls
  *   func_8083A878.
  * FUN_004ac530 (mm's Player_CsAction_40, entry 102 of D_0068FE10, at 0x690140): it does not clear
@@ -518,6 +521,28 @@ void FUN_0046aebc(PlayState* play, Player* self, CsCmdActorCue* cue) {
         func_8085929C(play, self);
     } else {
         Player_CsAnimHelper_PlayOnceSlowMorphAdjustedReset(play, self, 113);
+    }
+}
+
+// FUN_0048bbf0 (0x48BBF0): mm's Player_CsAction_19.
+void FUN_0048bbf0(PlayState* play, Player* self, CsCmdActorCue* cue) {
+    static Color_RGBA8 sPrimColor = { 255, 255, 255, 0 }; // mm's D_8085E3A4
+    static Color_RGBA8 sEnvColor = { 0, 128, 128, 0 };    // mm's D_8085E3A8
+    struct_8085E368* posInfo;
+    Vec3f effectPos;
+    Vec3f randPos;
+
+    FUN_00507e14(play, self, D_00691170[self->transformation]);
+
+    if (self->rightHandType != 0xFF) {
+        self->rightHandType = 0xFF;
+    } else {
+        posInfo = &D_00691184[self->transformation];
+        randPos.x = Rand_CenteredFloat(posInfo->range.x) + posInfo->base.x;
+        randPos.y = Rand_CenteredFloat(posInfo->range.y) + posInfo->base.y;
+        randPos.z = Rand_CenteredFloat(posInfo->range.z) + posInfo->base.z;
+        FUN_0022452c(&self->shieldMf, &randPos, &effectPos);
+        EffectSsKirakira_SpawnDispersed(play, &effectPos, &gZeroVec3f, &gZeroVec3f, &sPrimColor, &sEnvColor, 600, -10);
     }
 }
 }
