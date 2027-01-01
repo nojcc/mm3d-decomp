@@ -624,7 +624,9 @@ typedef struct PlayState {
     /* 0xD878 */ struct EnKnight* sWideKnightInstance; // where MM3D keeps Boss06's file-level sWideKnightInstance
     /* 0xD87C */ struct EnKnight* sIgosHeadInstance;   // where MM3D keeps Boss06's file-level sIgosHeadInstance
     /* 0xD880 */ Actor* unk_D880;                      // the actor FUN_0055d560 keeps here while it stops
-    /* 0xD884 */ char unk_D884[0x177A];
+    /* 0xD884 */ char unk_D884[0x1770];
+    /* 0xEFF4 */ struct MirRay3* sMirRayInstance; // where MM3D keeps En_Knight's file-level sMirRayInstance
+    /* 0xEFF8 */ char unk_EFF8[0x6];
     /* 0xEFFE */ s16 sOdolwaBugCount; // where MM3D keeps Boss01's file-level sOdolwaBugCount
     /* 0xF000 */ char unk_F000[0x16];
     /* 0xF016 */ u16 unk_F016; // whether the shared memory entry 0x163 has been freed (FUN_0045ab58)
