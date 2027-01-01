@@ -94,6 +94,7 @@ typedef struct MessageContext {
 // MessageContext.ocarinaMode; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64ocarina.h, as far as
 // it is used.
 #define OCARINA_MODE_NONE 0x00
+#define OCARINA_MODE_ACTIVE 0x01
 #define OCARINA_MODE_EVENT 0x03
 #define OCARINA_MODE_END 0x04
 #define OCARINA_MODE_PLAYED_SUNS 0x0A
