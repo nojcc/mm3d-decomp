@@ -1463,6 +1463,8 @@ s32 FUN_0011e88c(void);
 u16 FUN_00233274(s32 a, s32 b, s32 c); // 0x233274: packs three numbers of 7, 5 and 4 bits
 void FUN_0046bfb8(void);
 void EffectSsSolderSrchBall_Update(struct PlayState* play, u32 index, struct EffectSs* self);
+void FUN_004f3a48(struct PlayState* play, u32 index, struct EffectSs* self); // 0x4F3A48
+void FUN_004f3d60(struct PlayState* play, u32 index, struct EffectSs* self); // 0x4F3D60
 void FUN_00500e44(void);
 void FUN_0052dea0(void);
 void FUN_00124688(u32 arg0, u32 arg1);

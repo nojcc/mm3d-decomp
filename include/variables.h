@@ -354,6 +354,10 @@ extern struct ColliderCylinderInit D_00679FC4;
 extern struct InitChainEntry D_0067A108[];
 extern struct ColliderCylinderInit D_00679FFC;
 extern struct AnimationInfo D_0066A374[];
+
+extern f32 DAT_00798a38[12]; // 0x798A38: the positions FUN_00476f8c gives its drawer
+extern f32 DAT_00623e4c[8];  // 0x623E4C: four pairs of texture coordinates
+
 extern s32 D_00686248[];
 extern struct AnimationInfo D_006828BC[];
 extern struct InitChainEntry D_00679008[];
