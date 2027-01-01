@@ -94,6 +94,9 @@ void func_80B7AB78(ObjUm* self, PlayState* play);                     // 0x373B3
 void func_80B7ABE4(ObjUm* self, PlayState* play);                     // 0x24889C
 void ObjUm_PostMilkRunStartCs(ObjUm* self, PlayState* play);          // 0x248A68
 
+// FUN_00373a18 (0x373A18): mm's func_80B7A240.
+void FUN_00373a18(ObjUm* self, PlayState* play);
+
 // mm's struct, with bytes for the first three
 typedef struct ObjUmBanditData {
     /* 0x0 */ u8 unk_00;
