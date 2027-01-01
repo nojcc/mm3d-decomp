@@ -20,4 +20,17 @@ s32 DSP_ForceHeadphoneOut(u32* session, s8 force) {
     }
     return cmd[1];
 }
+
+// DSP_SetSemaphoreMask (0x17AC0C): command 0x17. The mask is copied from the parameter.
+s32 DSP_SetSemaphoreMask(u32* session, u16 mask) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x170040;
+    memcpy(&cmd[1], &mask, sizeof(mask));
+    SdkResult result(svcSendSyncRequest(*session));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }
