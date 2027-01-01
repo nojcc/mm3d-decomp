@@ -119,4 +119,20 @@ s32 DSP_RecvData(u32* session, u16 registerNumber, u16* data) {
     memcpy(data, &cmd[2], sizeof(*data));
     return cmd[1];
 }
+
+// DSP_FlushDataCache (0x1B4484): command 0x13. The process's handle follows a descriptor word of 0.
+s32 DSP_FlushDataCache(u32* session, u32 process, u32 address, u32 size) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x130082;
+    cmd[1] = address;
+    cmd[2] = size;
+    cmd[3] = 0;
+    cmd[4] = process;
+    SdkResult result(svcSendSyncRequest(*session));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }
