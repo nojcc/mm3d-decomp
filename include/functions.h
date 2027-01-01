@@ -2449,6 +2449,7 @@ void FUN_00228a98(struct Player* self, struct PlayState* play);                 
 s32 Player_UpperAction_5(struct Player* self, struct PlayState* play);              // 0x22BD10
 s32 Player_UpperAction_16(struct Player* self, struct PlayState* play);             // 0x23DA58
 s32 FUN_00224718(struct Player* self, struct PlayState* play);                      // 0x224718
+s32 FUN_001ef548(struct Player* self, struct PlayState* play); // 0x1EF548: mm's Player_UpperAction_CarryActor
 void Player_Action_ExitGrotto(struct Player* self, struct PlayState* play);         // 0x3425F0
 s32 SaveFile_UpdateWrite(struct SaveWriter* writer);                                // 0x18ABE8
 s32 FUN_00494680(struct PlayState* play, struct Player* self, f32 arg2);            // 0x494680
@@ -2457,9 +2458,6 @@ void Player_StartMode_Telescope(struct PlayState* play, struct Player* self);   
 void FUN_002218c8(struct Actor* thisx, struct PlayState* play);                     // 0x2218C8: the telescope's update
 void FUN_00234cd8(struct Player* self, struct PlayState* play);                     // 0x234CD8
 void FUN_0022f83c(struct Player* self, struct PlayState* play);                     // 0x22F83C
-
-// 0x1EF548
-s32 FUN_001ef548(struct Player* self, struct PlayState* play);
 
 void FUN_0020af60(struct Unk20AF60* self, s32 index, const Color_RGBAf* color);     // 0x20AF60
 void FUN_0020af68(void* self, s32 index, const Color_RGBAf* color);                 // 0x20AF68
