@@ -18,4 +18,17 @@ SdkResult srvEnableNotification(u32* semaphore) {
     *semaphore = cmd[3];
     return cmd[1];
 }
+
+// srvReceiveNotification (0x122BC4): command 0xB.
+SdkResult srvReceiveNotification(u32* notificationId) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0xB0000;
+    SdkResult result(svcSendSyncRequest(D_006B08C8));
+    if (result.IsFailure()) {
+        return result;
+    }
+    *notificationId = cmd[2];
+    return cmd[1];
+}
 }
