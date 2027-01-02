@@ -1034,6 +1034,10 @@ extern char DAT_0072f7f0[];                                // the heap EnJso_Ini
 // Called where EnJso_FallDownAndTalk opens the hint (MM3D only).
 void FUN_00231fc8(struct Player* player, s32 arg1); // 0x231FC8
 void FUN_0020b9ec(void* arg0, s32 arg1);            // 0x20B9EC
+
+// 0x231FB8: calls FUN_00231fc8 on the player with 4
+void FUN_00231fb8(struct PlayState* play);
+
 // Where mm calls AudioSfx_SetChannelIO (EnJso_DashAttack), with the actor's position for its projected one.
 void FUN_001aed18(Vec3f* pos, u32 sfxId, s32 arg2);                                  // 0x1AED18
 void Effect_Init(struct PlayState* play);                                            // 0x137F28
