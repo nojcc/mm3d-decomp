@@ -25,7 +25,7 @@ extern void (*D_007B28E8[8])(void); // called after it is loaded again
 
 s32 DSP_LoadComponent(void* session, const void* component, u32 size, u16 programMask, u16 dataMask,
                       s8* loaded);                 // 0x151C24
-s32 DSP_UnloadComponent(void* session);            // 0x151C84
+s32 DSP_UnloadComponent(u32* session);             // 0x151C84
 s32 DSP_ForceHeadphoneOut(u32* session, s8 force); // 0x151CAC
 Result DSP_ReadPipeIfPossible(void* session, s32 channel, s32 peer, void* buffer, u32 size,
                               u16* read); // 0x192D34
