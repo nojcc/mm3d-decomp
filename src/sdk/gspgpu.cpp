@@ -109,4 +109,20 @@ s32 GSPGPU_FlushDataCache(u32* handle, u32 process, const void* address, u32 siz
     }
     return cmd[1];
 }
+
+// GSPGPU_AcquireRight (0x13F27C): command 0x16. The flags byte is copied into its word through the argument's address
+// (ldrb/strb at 0x13F290); the zero is the descriptor of one shared handle, the process's.
+s32 GSPGPU_AcquireRight(u32* handle, u32 process, s8 flags) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x160042;
+    memcpy(&cmd[1], &flags, sizeof(flags));
+    cmd[2] = 0;
+    cmd[3] = process;
+    SdkResult result(svcSendSyncRequest(*handle));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }
