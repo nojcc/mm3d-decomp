@@ -31,6 +31,18 @@ s32 Unk63AE28Client::OpenLinkFile(u32* linkHandle) {
     return cmd[1];
 }
 
+// FSFILE_Close (0x5C6D8C): command 0x0808.
+s32 Unk63AE28Client::Close() {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x8080000;
+    SdkResult result(svcSendSyncRequest(handle));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
+
 // FSFILE_GetSize (0x5C6E18): command 0x0804. The size is words 2 and 3 of the answer.
 s32 Unk63AE28Client::GetSize(s64* size) {
     u32* cmd = GetCommandBuffer();

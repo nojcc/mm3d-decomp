@@ -9035,7 +9035,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 005c6ccc,FSFILE_SetPriority,_ZN15Unk63AE28Client11SetPriorityEj,,IPC command 0x080A0040 on a handle
 005c6cfc,FSFILE_OpenLinkFile,_ZN15Unk63AE28Client12OpenLinkFileEPj,,sends the FS file command 0x080C0000 and returns the reply handle
 005c6d34,FSFILE_Read,_ZN15Unk63AE28Client4ReadEPixPvj,,IPC command 0x080200C2 on a handle
-005c6d8c,FSFILE_Close,,,
+005c6d8c,FSFILE_Close,_ZN15Unk63AE28Client5CloseEv,,
 005c6db8,FSFILE_Write,,,
 005c6e18,FSFILE_GetSize,_ZN15Unk63AE28Client7GetSizeEPx,,IPC command 0x08040000 on a handle
 005c6e50,FSFILE_SetSize,_ZN15Unk63AE28Client7SetSizeEx,,IPC command 0x08050080 on a handle
