@@ -23,10 +23,17 @@ typedef struct EnBaba {
     /* 0x290 */ char unk_290[0x5B0];
     /* 0x840 */ ColliderCylinder collider;
     /* 0x898 */ u16 textId;
-    /* 0x89A */ char unk_89A[0x2];
+    /* 0x89A */ u8 msgFading;
+    /* 0x89B */ char unk_89B[0x1];
     /* 0x89C */ struct Path* path;
     /* 0x8A0 */ s16 waypoint;
-    /* 0x8A2 */ char unk_8A2[0x138];
+    /* 0x8A2 */ char unk_8A2[0x22];
+    /* 0x8C4 */ Vec3s headRot;
+    /* 0x8CA */ Vec3s torsoRot;
+    /* 0x8D0 */ char unk_8D0[0x12];
+    /* 0x8E2 */ s16 fidgetTableY[14];
+    /* 0x8FE */ s16 fidgetTableZ[14];
+    /* 0x91A */ char unk_91A[0xC0];
     /* 0x9DA */ u16 stateFlags;
 } EnBaba;
 
@@ -41,12 +48,13 @@ typedef struct EnBaba {
 // mm's sAnimationInfo in z_en_baba.c.
 extern AnimationInfo sEnBabaAnimationInfo[]; // 0x00670788
 
-void EnBaba_HandleConversation(EnBaba* self, PlayState* play); // 0x29C8C0
-void FUN_0035320c(Actor* thisx, PlayState* play);              // 0x35320C, mm's EnBaba_Destroy
-void EnBaba_Talk(EnBaba* self, PlayState* play);               // 0x2B49C8
-void EnBaba_FollowSchedule(EnBaba* self, PlayState* play);     // 0x2B4444
-void EnBaba_Idle(EnBaba* self, PlayState* play);               // 0x2D8340
-void EnBaba_GiveBlastMask(EnBaba* self, PlayState* play);      // 0x2B43E4
+void EnBaba_HandleConversation(EnBaba* self, PlayState* play);                        // 0x29C8C0
+void FUN_0035320c(Actor* thisx, PlayState* play);                                     // 0x35320C, mm's EnBaba_Destroy
+void EnBaba_Talk(EnBaba* self, PlayState* play);                                      // 0x2B49C8
+void EnBaba_FollowSchedule(EnBaba* self, PlayState* play);                            // 0x2B4444
+void EnBaba_Idle(EnBaba* self, PlayState* play);                                      // 0x2D8340
+void EnBaba_GiveBlastMask(EnBaba* self, PlayState* play);                             // 0x2B43E4
+s32 EnBaba_OverrideLimbDraw(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x535308
 
 #ifdef __cplusplus
 }
