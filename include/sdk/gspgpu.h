@@ -10,6 +10,7 @@ extern "C" {
 
 s32 GSPGPU_SaveVramSysArea(u32* handle);    // 0x1541A4
 s32 GSPGPU_RestoreVramSysArea(u32* handle); // 0x1541CC
+s32 GSPGPU_TriggerCmdReqQueue(u32* handle); // 0x164F24
 
 #ifdef __cplusplus
 }

@@ -53,4 +53,16 @@ s32 GSPGPU_RestoreVramSysArea(u32* handle) {
     }
     return cmd[1];
 }
+
+// GSPGPU_TriggerCmdReqQueue (0x164F24): command 0xC.
+s32 GSPGPU_TriggerCmdReqQueue(u32* handle) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0xC0000;
+    SdkResult result(svcSendSyncRequest(*handle));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }
