@@ -62,6 +62,18 @@ SdkResult IRUSER_Disconnect(void) {
     return cmd[1];
 }
 
+// IRUSER_FinalizeIrNop (0x151730): command 2.
+s32 IRUSER_FinalizeIrNop(void) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x20000;
+    SdkResult result(svcSendSyncRequest(D_006B09B0));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
+
 SdkResult FUN_001d016c(void) {
     RETURN_IF_FAILED(CheckNotLost());
     RETURN_IF_FAILED(CheckReady());
