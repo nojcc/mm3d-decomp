@@ -9,7 +9,8 @@
  * FUN_00260fb8 (0x260FB8) and FUN_005925f0 (0x5925F0): EnSsh_Drop waits 5 frames between sounds (0x261118; mm: 3);
  * the zero vector of the shockwave is a Vec3fCtor, stored as three floats (0x261048), and its position is copied
  * through core registers (0x261054 to 0x261088), which CopyF32 gives; frameRatio is read through the address of the
- * skeleton's unk_3C (0x5925F8); and EnSsh_IsCloseToHome compares the difference of the heights with 0 (0x5926A4). */
+ * skeleton's unk_3C (0x5925F8); and EnSsh_IsCloseToHome compares the difference of the heights with 0 (0x5926A4).
+ * FUN_00317048 (0x317048) is mm's EnSsh_Start, with EnSsh_Land and EnSsh_Wait inlined. */
 #include "game/actors/En_Ssh/z_en_ssh.h"
 #include "z3Deffect.h"
 
@@ -184,6 +185,18 @@ void FUN_005925f0(EnSsh* self, PlayState* play) {
         EnSsh_SetupAction(self, EnSsh_Wait);
     } else {
         self->actor.velocity.y = 4.0f * frameRatio;
+    }
+}
+
+void FUN_00317048(EnSsh* self, PlayState* play) {
+    if (!EnSsh_IsCloseToGround(self)) {
+        EnSsh_SetupAction(self, EnSsh_Wait);
+        EnSsh_Wait(self, play);
+    } else {
+        EnSsh_SetLandAnimation(self);
+        self->stateFlags |= SSH_STATE_GROUND_START;
+        EnSsh_SetupAction(self, EnSsh_Land);
+        EnSsh_Land(self, play);
     }
 }
 }
