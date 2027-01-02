@@ -916,7 +916,14 @@ void FUN_003e2df0(MtxF* mtx, u16 angle, s32 mode); // 0x3E2DF0 (Matrix_RotateXS 
 void FUN_003e2f04(MtxF* mtx, u16 angle, s32 mode); // 0x3E2F04 (Matrix_RotateYS on a matrix of the caller's)
 void FUN_0021e974(MtxF* mtx, s32 mode, f32 rad);   // 0x21E974 (where mm's EnFu_OverrideLimbDraw calls Matrix_RotateXS)
 void EffectSsDeadDb_Spawn(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, Color_RGBA8* prim,
-                          Color_RGBA8* env, s16 scale, s16 scaleStep, s32 life);                      // 0x31B3A0
+                          Color_RGBA8* env, s16 scale, s16 scaleStep, s32 life); // 0x31B3A0
+
+// 0x476158
+void FUN_00476158(struct PlayState* play, u32 index, struct EffectSs* self);
+
+// 0x4763E0
+void FUN_004763e0(struct PlayState* play, u32 index, struct EffectSs* self);
+
 struct Actor* func_800BC270(struct PlayState* play, struct Actor* actor, f32 distance, u32 dmgFlags); // 0x498CE0
 struct Actor* func_800BC444(struct PlayState* play, struct Actor* actor, f32 distance);               // 0x4E8E90
 void Inventory_DeleteItem(s16 item, s16 slot);                                                        // 0x1AFC8C
