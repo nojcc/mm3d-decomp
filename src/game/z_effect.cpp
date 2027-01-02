@@ -7,6 +7,7 @@
  * sEffectInfoTable is game data (symbols/data.csv). */
 #include "global.h"
 #include "z_eff_shield_particle.h"
+#include "z_eff_spark.h"
 
 extern "C" {
 
@@ -16,11 +17,6 @@ extern "C" {
 #define TIRE_MARK_COUNT 15
 
 #define TOTAL_EFFECT_COUNT SPARK_COUNT + BLURE_COUNT + SHIELD_PARTICLE_COUNT + TIRE_MARK_COUNT
-
-// MM3D's sizes, from sEffectInfoTable; the fields (words and floats) are not needed here.
-typedef struct EffectSpark {
-    /* 0x000 */ u32 unk_000[0x54C / 4];
-} EffectSpark; // size = 0x54C
 
 typedef struct EffectStatus {
     /* 0x0 */ u8 active;
