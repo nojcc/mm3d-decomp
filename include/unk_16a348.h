@@ -39,7 +39,10 @@ struct Unk1667E4 {
 extern "C" {
 u32 FUN_0016a348(Unk16A348<3>* self);           // 0x16A348: unk_4 of the entry of type 0x2001
 u32 FUN_0015a94c(Unk16A348<3>* self);           // 0x15A94C: its unk_8
+u32 FUN_0016a388(Unk16A348<3>* self);           // 0x16A388: unk_8 of the entry of type 0x2000
+u32 FUN_0016a3c0(Unk16A348<3>* self);           // 0x16A3C0: its unk_4
 void FUN_001667e4(Unk1667E4* self, void* data); // 0x1667E4
+void FUN_001667f0(Unk1667E4* self, void* data); // 0x1667F0
 }
 #endif
 
