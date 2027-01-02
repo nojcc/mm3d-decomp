@@ -192,4 +192,18 @@ s32 Y2RU_SetTransferEndInterrupt(bool enable) {
     }
     return cmd[1];
 }
+
+// Y2RU_SetAlpha (0x17B700): command 0x22. The value is copied into the command word from the stack
+// (0x17B710).
+s32 Y2RU_SetAlpha(u16 alpha) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x220040;
+    memcpy(&cmd[1], &alpha, sizeof(alpha));
+    SdkResult result(svcSendSyncRequest(D_006A4080));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }

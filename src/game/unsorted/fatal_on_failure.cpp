@@ -130,8 +130,8 @@ void FUN_001637f4(bool enable) {
     }
 }
 
-void FUN_00163810(void) {
-    if (Result(Y2RU_SetAlpha()).IsFailure()) {
+void FUN_00163810(u16 alpha) {
+    if (Result(Y2RU_SetAlpha(alpha)).IsFailure()) {
         FUN_001622ec();
     }
 }
