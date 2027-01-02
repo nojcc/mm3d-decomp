@@ -663,8 +663,10 @@ typedef struct PlayState {
     /* 0xF0E8 */ char unk_F0E8[0x1E04];
     /* 0x10EEC */ s32 sPoolHitByIceArrow; // where MM3D keeps EnWizFire's file-level sPoolHitByIceArrow
     /* 0x10EF0 */ char unk_10EF0[0x4];
-    /* 0x10EF4 */ u8 unk_10EF4;
-    /* 0x10EF5 */ char unk_10EF5[0x2F];
+    /* 0x10EF4 */ u8 unk_10EF4; // where MM3D keeps EnInvadepoh's file-level sInvasionState
+    /* 0x10EF5 */ char unk_10EF5[0x23];
+    /* 0x10F18 */ u8 invadepohAlienStateFlags[8]; // and its sAlienStateFlags
+    /* 0x10F20 */ char unk_10F20[0x4];
     /* 0x10F24 */ EnInvadepohEffect invadepohEffects[10]; // where MM3D keeps EnInvadepoh's file-level sEffects
     /* 0x10FC4 */ void* unk_10FC4;
     /* 0x10FC8 */ char unk_10FC8[0x4];
