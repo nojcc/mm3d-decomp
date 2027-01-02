@@ -1190,6 +1190,9 @@ static inline void Mtx_RotateYSInline(MtxF* cmf, s16 y, s32 mode) {
     }
 }
 
+// mm's Matrix_RotateYS with MTXMODE_APPLY on a matrix of the caller's, out of line (0x4C3C00).
+void FUN_004c3c00(MtxF* mtx, s16 y);
+
 // mm's Matrix_RotateXS on a matrix of the caller's, inline; MM3D's takes the sine and cosine of the angle in radians.
 static inline void Mtx_RotateXS(MtxF* cmf, s16 x, s32 mode) {
     f32 sin;
