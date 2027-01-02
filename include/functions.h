@@ -2181,7 +2181,7 @@ s32 Math3D_LineVsSph(Spheref* sphere, Linef* line);
 u32 FUN_00198b5c(struct Unk19416C* self);                                            // 0x198B5C
 char* FUN_0014867c(s32 area);                                                        // 0x14867C
 void* FUN_0017d650(void);                                                            // 0x17D650
-char* FUN_00154264(void);                                                            // 0x154264
+u32* FUN_00154264(void);                                                             // 0x154264
 void* FUN_001efc7c(LightContext* lightCtx, struct PlayUnk100* arg1, s32 arg2);       // 0x1EFC7C
 struct Unk168600* FUN_00168600(struct Unk168600* self);                              // 0x168600
 void FUN_001682a8(struct Unk168600* self, struct PlayState* play);                   // 0x1682A8

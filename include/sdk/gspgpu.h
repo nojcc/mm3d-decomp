@@ -1,0 +1,17 @@
+// Requests to the gsp::Gpu service (docs/sdk.md), with libctru's names. Written from the game's code.
+#ifndef MM3D_SDK_GSPGPU_H
+#define MM3D_SDK_GSPGPU_H
+
+#include "types.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+s32 GSPGPU_SaveVramSysArea(u32* handle); // 0x1541A4
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

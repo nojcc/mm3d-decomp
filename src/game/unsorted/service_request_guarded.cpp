@@ -4,11 +4,11 @@
  * 0x5D0698). The game has a byte-identical copy at 0x13F164. Written from the game's code: no zeldaret counterpart. No
  * assert string names the file, so the name is a placeholder. */
 #include "global.h"
+#include "sdk/gspgpu.h"
 
 extern "C" {
 
-s32 FUN_00154010(void);                   // 0x154010
-s32 GSPGPU_SaveVramSysArea(void* handle); // 0x1541A4
+s32 FUN_00154010(void); // 0x154010
 
 s32 FUN_0013ef4c(void) {
     if (!FUN_00154010()) {
