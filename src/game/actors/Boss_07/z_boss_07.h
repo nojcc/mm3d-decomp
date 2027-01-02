@@ -39,6 +39,7 @@ typedef enum MajorasIncarnationTauntSubAction {
 #define gMajorasWrathIdleAnim 23
 #define gMajorasIncarnationFallOverLoopAnim 40
 #define gMajorasMaskFloatingAnim 48
+#define MAJORAS_MASK_EYE_DULL 1 // mm's
 // mm's animations of Boss07_Wrath_SetupAttack, by index.
 #define gMajorasWrathKickAnim 10
 #define gMajorasWrathShortSingleWhipAttackAnim 15
@@ -97,7 +98,9 @@ typedef struct Boss07 {
     /* 0x566C */ Vec3f incarnationFeetPos[MAJORAS_INCARNATION_FOOT_MAX];
     /* 0x5684 */ char unk_5684[0x188];
     /* 0x580C */ f32 tentacleLengthScale;
-    /* 0x5810 */ char unk_5810[0x60];
+    /* 0x5810 */ char unk_5810[0x10];
+    /* 0x5820 */ s32 maskEyeTexIndex; // mm's; FUN_00302fac dulls it
+    /* 0x5824 */ char unk_5824[0x4C];
     /* 0x5870 */ s16 angularVelocity;
     /* 0x5872 */ char unk_5872[0x4252];
     /* 0x9AC4 */ u32 cutsceneTimer; // mm's: also counts animation loops
@@ -124,6 +127,7 @@ void FUN_0055d5d8(Boss07* self, PlayState* play); // 0x55D5D8, the action mm's B
 void Boss07_Wrath_SetupAttack(Boss07* self, PlayState* play, s32 arg2); // 0x3046E8
 void Boss07_Mask_SetupIdle(Boss07* self, PlayState* play);              // 0x3E8714
 void FUN_002c5c54(Boss07* self, PlayState* play);                       // 0x2C5C54, mm's Boss07_Mask_Idle
+void FUN_00302fac(Boss07* self, PlayState* play);                       // 0x302FAC, mm's Boss07_Mask_Stunned
 void FUN_0037e0f8(Boss07* self, PlayState* play);                       // 0x37E0F8, mm's Boss07_Mask_Damaged
 void Boss07_Mask_SetupDamaged(Boss07* self, PlayState* play, u8 damage, Actor* hitActor); // 0x46CBCC
 
