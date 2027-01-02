@@ -7,6 +7,19 @@
 
 extern "C" {
 
+// FSUSER_SetPriority (0x1131A0): command 0x862, with the priority.
+s32 FSUSER_SetPriority(u32* session, u32 priority) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x8620040;
+    cmd[1] = priority;
+    SdkResult result(svcSendSyncRequest(*session));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
+
 // FSUSER_GetPriority (0x1515F4): command 0x863.
 s32 FSUSER_GetPriority(u32* session, u32* priority) {
     u32* cmd = GetCommandBuffer();
