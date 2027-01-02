@@ -33,4 +33,17 @@ s32 DSP_SetSemaphoreMask(u32* session, u16 mask) {
     }
     return cmd[1];
 }
+
+// DSP_GetSemaphoreHandle (0x17AC44): command 0x16.
+s32 DSP_GetSemaphoreHandle(u32* session, u32* semaphore) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x160000;
+    SdkResult result(svcSendSyncRequest(*session));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    *semaphore = cmd[3];
+    return cmd[1];
+}
 }
