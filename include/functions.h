@@ -653,6 +653,8 @@ void FUN_001b6518(struct ModelMaterial* self, s8 value);         // 0x1B6518
 void FUN_0021a1e4(void* self, Vec3f* pos, MtxF* mtx, Vec3f* scale, struct Color_RGBAf* color, void* arg5, void* arg6,
                   void* arg7);                        // 0x21A1E4
 void FUN_0021a1d4(void* self, const f32* coords);     // 0x21A1D4: takes four pairs of floats
+extern const f32 DAT_00623448[8];                     // four such pairs, EffectSsFhgFlash_Init's
+void FUN_004d7ea8(struct PlayState* play, u32 index, struct EffectSs* self); // 0x4D7EA8, mm's EffectSsFhgFlash_Draw
 f32 FUN_00333c4c(struct PlayState* play, Vec3f* pos); // 0x333C4C
 void EffectSsIceSmoke_Spawn(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel, s16 scale); // 0x4B5EA4
 void Audio_MuteSeqPlayerBgmSub(s8 isMuted);                                                                // 0x487048
