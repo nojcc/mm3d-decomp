@@ -1538,6 +1538,8 @@ void FUN_00177bb4(s32* value, s32 target, s32 scale, s32 maxStep); // 0x177BB4
 uint32_t FUN_0015a3dc(class SfxPlayMgr* self);                     // 0x15A3DC
 void FUN_00174264(void);                                           // 0x174264
 void FUN_0018e9f0(struct PlayState* play, s32 room, s32 arg2);     // 0x18E9F0, where mm calls MapDisp_SwapRooms
+void FUN_0018eb1c(struct Actor* actor); // 0x18EB1C: clears the third sub-camera's focal actor when it is the actor
+void FUN_0018efb0(struct Actor* actor); // 0x18EFB0: the same for the focal actor at sCutsceneMgr.play's +0x98C
 s32 FUN_001775cc(struct PlayState* play);                          // 0x1775CC
 s32 FUN_00175ae0(struct PlayState* play);                          // 0x175AE0
 bool FUN_00177940(struct PlayState* play); // 0x177940: doesn't read play, which 0x160ECC passes (0x160FD0)
