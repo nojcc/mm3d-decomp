@@ -11,7 +11,9 @@
  * FUN_0022dd30 (0x1EF278); and the jump off the floor tests the boots and has a second sound (0x1EF340 to 0x1EF390). In
  * FUN_00230e44: texts 0x1C and 0x1D queue events for the notebook first (0x230EA4 to 0x230EFC), Audio_PlayFanfare takes
  * 1 (0x230F9C), unk_C535 is cleared, and nextCutsceneIndex is set after the transition (0x230FCC to 0x230FEC). The
- * small fanfare's range starts at item 5 (0x230F58), as mm's does with GI_RUPEE_PURPLE, whose id here is 0xBA. */
+ * small fanfare's range starts at item 5 (0x230F58), as mm's does with GI_RUPEE_PURPLE, whose id here is 0xBA.
+ * FUN_0021ea8c is mm's Player_Action_19: Player_UpperAction_5 ends it too, beside mm's Player_UpperAction_3
+ * (FUN_00200c00), and unk_89 is cleared after the change of animation (0x21EB9C). */
 #include "z3Dplayer.h"
 #include "global.h"
 
@@ -177,5 +179,37 @@ s32 FUN_00230e44(PlayState* play, Player* self) {
     }
 
     return false;
+}
+
+// mm's Player_Action_19.
+void FUN_0021ea8c(Player* self, PlayState* play) {
+    Player_DecelerateToZero(self);
+
+    if (self->av1.actionVar1 == 0) {
+        D_0068D59C.upperBodyIsBusy = FUN_001df294(self, play);
+        if ((self->upperActionFunc == FUN_00200c00) || (self->upperActionFunc == Player_UpperAction_5) ||
+            (Player_TryActionInterrupt(play, self, &self->skelAnimeUpper, 4.0f) > PLAYER_INTERRUPT_NEW_ACTION)) {
+            FUN_001d2ec8(play, self, (void*)FUN_001dd828, 1);
+        }
+    } else {
+        s32 interruptResult;
+
+        self->stateFlags1 |= PLAYER_STATE1_400000;
+
+        interruptResult = Player_TryActionInterrupt(play, self, &self->skelAnime, 4.0f);
+
+        if ((interruptResult != PLAYER_INTERRUPT_NEW_ACTION) &&
+            ((interruptResult > PLAYER_INTERRUPT_NEW_ACTION) || PlayerAnimation_Update(play, &self->skelAnime))) {
+            s32 anim;
+            f32 endFrame;
+
+            FUN_001d2ec8(play, self, (void*)FUN_0021ba40, 1);
+            FUN_00230d7c(self);
+            anim = D_0068E024[PLAYER_ANIMGROUP_defense][self->modelAnimType];
+            endFrame = FUN_00224424(&self->skelAnime, anim);
+            PlayerAnimation_Change(play, &self->skelAnime, anim, 1.0f, endFrame, endFrame, ANIMMODE_ONCE, 0.0f);
+            SkelAnime_SetUnk89(&self->skelAnime, 0);
+        }
+    }
 }
 }
