@@ -22,6 +22,7 @@ extern u16 sATan2Tbl[];        // sys_math_atan.c's arctangent table
 extern AnimationInfoS sEnAkindonutsAnimationInfo[]; // 0x00682DB0
 extern AnimationInfoS sEnTrtAnimationInfo[];        // 0x00686508, mm's sAnimationInfo of z_en_trt.c
 extern AnimationInfoS sEnSGoroAnimationInfo[];      // 0x00684B68, mm's sAnimationInfo of z_en_s_goro.c
+extern AnimationInfoS sEnFsnAnimationInfo[];        // 0x00675D88, mm's sAnimationInfo of z_en_fsn.c
 extern s16 gDungeonBossWarpSceneId;                 // 0x006688AA, the boss room the player left by a blue warp
 
 // A global object at 0x006A3A48 whose type is not known yet. The fields are the ones matched code reads or writes:
