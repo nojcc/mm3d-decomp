@@ -9,7 +9,8 @@ __svc(0x32) s32 svcSendSyncRequest(u32 handle);
 
 // A thread's local storage.
 struct ThreadLocalStorage {
-    /* 0x00 */ char unk_00[0x5C];
+    /* 0x00 */ u32 unk_00[16]; // the thread's storage slots; FUN_00121904 clears them
+    /* 0x40 */ char unk_40[0x1C];
     /* 0x5C */ void* exceptionGlobals; // the C++ exception globals; FUN_00121950 sets it up
     /* 0x60 */ char unk_60[0x20];
     /* 0x80 */ u32 commandBuffer[64]; // where a request to a service is written and its answer read
