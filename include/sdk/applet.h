@@ -99,6 +99,9 @@ SdkResult APT_SleepSystem(u32 unk_0, u32 unk_4);
 
 // 0x1302A8
 SdkResult APT_InquireNotification(u32 appId, u8* notification);
+
+// 0x1302EC
+SdkResult APT_Enable(u32 attributes);
 }
 
 // The three results after which a request is sent again.

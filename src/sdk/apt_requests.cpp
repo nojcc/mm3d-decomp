@@ -114,4 +114,17 @@ SdkResult APT_InquireNotification(u32 appId, u8* notification) {
     memcpy(notification, &cmd[2], sizeof(*notification));
     return cmd[1];
 }
+
+// APT_Enable (0x1302EC): command 3.
+SdkResult APT_Enable(u32 attributes) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x30040;
+    cmd[1] = attributes;
+    SdkResult result(svcSendSyncRequest(D_006A454C));
+    if (result.IsFailure()) {
+        return result;
+    }
+    return cmd[1];
+}
 }
