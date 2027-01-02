@@ -36,7 +36,14 @@ typedef struct EffectSs {
     /* 0x64 */ class Unk63C030** unk_64; // FUN_001fd604's drawers, set by EffectSs_Spawn (0x22181C)
     /* 0x68 */ struct Model* unk_68;
     /* 0x6C */ s32 unk_6C;
-} EffectSs; // size = 0x70 (at least; mm's is 0x60)
+    /* 0x70 */ struct EffectSs* next; // MM3D's: the entries are in lists
+    /* 0x74 */ struct EffectSs* prev;
+    /* 0x78 */ s32 unk_78; // its index in the table (0x175790)
+} EffectSs;                // size = 0x7C (0x138ECC; mm's is 0x60)
+
+// The heads of two of the lists (FUN_001d8e78).
+extern EffectSs D_007962C0; // 0x7962C0, entries without a model
+extern EffectSs D_0079633C; // 0x79633C, entries that keep theirs
 
 typedef enum EffectSsType {
     /* 0x00 */ EFFECT_SS_DUST,

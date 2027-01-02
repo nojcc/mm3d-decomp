@@ -1065,6 +1065,10 @@ s32 Actor_TextboxIsClosing(struct Actor* actor, struct PlayState* play);        
 void Message_ContinueTextbox(struct PlayState* play, u16 textId);                      // 0x1CEC1C
 void Message_StartTextbox(struct PlayState* play, u16 textId, struct Actor* actor);    // 0x21B8EC
 void EffectSs_Spawn(struct PlayState* play, s32 type, s32 priority, void* initParams); // 0x22166C
+
+// 0x1D8E78 (mm's EffectSs_Delete): stops the entry's sounds, resets it and moves it to another list
+s32 FUN_001d8e78(struct EffectSs* effectSs, s32 arg1);
+
 s16 Math_Atan2S_XY(f32 x, f32 y);                                            // 0x1BEEE0, runs on into Math_Atan2S
 f32 Math3D_Cos(Vec3f* a, Vec3f* b);                                          // 0x246674
 VecSph OLib_Vec3fToVecSph(Vec3f* vec);                                       // 0x1C84DC
