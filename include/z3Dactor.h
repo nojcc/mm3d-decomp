@@ -527,6 +527,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_GRASSHOPPER 0xB1   // EnGrasshopper_Init
 #define ACTOR_ITEM_ETCETERA 0x5A    // mm's 0x80
 #define ACTOR_EN_SW 0x40            // mm's 0x50
+#define ACTOR_EN_KNIGHT 0xBA        // mm's 0x115
 #define ACTOR_EN_MKK 0xFF           // mm's 0x164
 #define ACTOR_EFF_CHANGE 0xFB       // mm's 0x160
 #define ACTOR_EN_TORCH2 0x1F        // mm's 0x21

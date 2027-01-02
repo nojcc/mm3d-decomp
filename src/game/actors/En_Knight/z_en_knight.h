@@ -32,7 +32,7 @@ typedef struct EnKnight {
     /* 0x222 */ s16 yawToPlayer;
     /* 0x224 */ char unk_224[0x8];
     /* 0x22C */ f32 bodyAlpha;
-    /* 0x230 */ char unk_230[0x4];
+    /* 0x230 */ f32 shadowAlphaFactor; // mm's
     /* 0x234 */ s16 neckYaw;
     /* 0x236 */ s16 neckYawTarget;
     /* 0x238 */ s16 neckRoll;
@@ -52,7 +52,8 @@ typedef struct EnKnight {
     /* 0x39C */ f32 animMovementX;
     /* 0x3A0 */ f32 animMovementZ;
     /* 0x3A4 */ Vec3f feetPositions[2];
-    /* 0x3BC */ char unk_3BC[0xD00];
+    /* 0x3BC */ SkelJoint jointTable[32];
+    /* 0xA3C */ SkelJoint morphTable[32];
     /* 0x10BC */ EnKnightActionFunc actionFunc;
     /* 0x10C0 */ char unk_10C0[0x4];
     /* 0x10C4 */ u8 unk_10C4; // MM3D's: chooses between two sets of animations
