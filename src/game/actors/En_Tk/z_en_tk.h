@@ -31,6 +31,8 @@ struct EnTk;
 
 typedef void (*EnTkActionFunc)(struct EnTk*, PlayState*);
 
+#define ENTK_GET_SWITCH_FLAG(thisx) (((thisx)->params >> 4) & 0x7F) // mm's
+
 typedef struct EnTk {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
@@ -74,6 +76,8 @@ typedef struct EnTk {
     /* 0xDD4 */ f32 timePathElapsedTime; // MM3D's is a float (0x370D6C); mm's an s32
 } EnTk;
 
+void FUN_00370b24(EnTk* self, PlayState* play);  // 0x370B24, mm's func_80AECB6C
+void FUN_002c8bb8(EnTk* self, PlayState* play);  // 0x2C8BB8, mm's func_80AED610
 void func_80AEE9B0(EnTk* self, PlayState* play); // 0x44491C
 void FUN_0048dd90(EnTk* self, PlayState* play);  // 0x48DD90, mm's func_80AEEAD4
 
