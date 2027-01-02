@@ -110,4 +110,17 @@ s32 Y2RU_SetOutputFormat(u8 format) {
     }
     return cmd[1];
 }
+
+// Y2RU_IsBusyConversion (0x17B598): command 0x28. Only the answer's byte is read (0x17B5C0).
+s32 Y2RU_IsBusyConversion(s8* out) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x280000;
+    SdkResult result(svcSendSyncRequest(D_006A4080));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    memcpy(out, &cmd[2], sizeof(*out));
+    return cmd[1];
+}
 }
