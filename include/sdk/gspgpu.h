@@ -8,7 +8,8 @@
 extern "C" {
 #endif
 
-s32 GSPGPU_SaveVramSysArea(u32* handle); // 0x1541A4
+s32 GSPGPU_SaveVramSysArea(u32* handle);    // 0x1541A4
+s32 GSPGPU_RestoreVramSysArea(u32* handle); // 0x1541CC
 
 #ifdef __cplusplus
 }
