@@ -33,4 +33,17 @@ SdkResult APT_PrepareToStartSystemApplet(u32 appId) {
     }
     return cmd[1];
 }
+
+// APT_ReplySleepNotificationComplete (0x13FC8C): command 0x3F.
+s32 APT_ReplySleepNotificationComplete(u32 appId) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x3F0040;
+    cmd[1] = appId;
+    SdkResult result(svcSendSyncRequest(D_006A454C));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }
