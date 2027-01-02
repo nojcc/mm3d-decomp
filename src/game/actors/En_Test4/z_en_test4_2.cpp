@@ -40,7 +40,7 @@ void EnTest4_HandleDayNightSwap(EnTest4* self, PlayState* play) {
         // No scripted cutscene
         if ((play->enTest4CsIdList[self->daytimeIndex] >= 0) && !(play->actorCtx.flags & ACTORCTX_FLAG_TELESCOPE_ON)) {
             // Day-Night transition cutscene
-            self->actionFunc = FUN_00385898;
+            self->actionFunc = EnTest4_HandleCutscene;
             play->sCurCsId = play->enTest4CsIdList[self->daytimeIndex];
             self->transitionCsTimer = 0;
             self->unk_208 = 0;
