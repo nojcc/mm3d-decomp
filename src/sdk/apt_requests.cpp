@@ -169,4 +169,20 @@ SdkResult APT_CancelLibraryApplet(bool all) {
     }
     return cmd[1];
 }
+
+// APT_Initialize (0x115374): command 2. The two handles of the answer are the signal and resume events.
+SdkResult APT_Initialize(u32 appId, u32 attributes, u32* signalEvent, u32* resumeEvent) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x20080;
+    cmd[1] = appId;
+    cmd[2] = attributes;
+    SdkResult result(svcSendSyncRequest(D_006A454C));
+    if (result.IsFailure()) {
+        return result;
+    }
+    *signalEvent = cmd[3];
+    *resumeEvent = cmd[4];
+    return cmd[1];
+}
 }
