@@ -2114,6 +2114,7 @@ void func_800BA798(struct PlayState* play, struct ActorContext* actorCtx);      
 void FUN_005f0c34(void* self, s32 index);                                                               // 0x5F0C34
 s32 FUN_001cdb04(struct Unk639D78* self);                                                               // 0x1CDB04
 void FUN_0016b9b8(void* p, u32 size);                                                                   // 0x16B9B8
+void FUN_00180aec(u32 b, u32 a, u32 c); // 0x180AEC: adds a request to copy c bytes from a to b to the command list
 s32 GSPGPU_FlushDataCache_WithSession(void* p, u32 size); // 0x12F5C8: returns the result code
 u32 FUN_0013ef14(u32 addr);                               // 0x13EF14: a virtual address's physical one
 uint32_t FUN_001bd8b8(char* self);                        // 0x1BD8B8: a texture's height
