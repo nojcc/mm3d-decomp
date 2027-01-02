@@ -22,6 +22,9 @@ s32 GSPGPU_FlushDataCache(u32* handle, u32 process, const void* address, u32 siz
 // 0x13F27C
 s32 GSPGPU_AcquireRight(u32* handle, u32 process, s8 flags);
 
+// 0x1541F4
+s32 GSPGPU_RegisterInterruptRelayQueue(u32* handle, u32 eventHandle, u32 flags, u32* memHandle, u32* threadId);
+
 #ifdef __cplusplus
 }
 #endif

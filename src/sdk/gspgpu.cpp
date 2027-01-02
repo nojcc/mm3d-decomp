@@ -125,4 +125,21 @@ s32 GSPGPU_AcquireRight(u32* handle, u32 process, s8 flags) {
     }
     return cmd[1];
 }
+
+// GSPGPU_RegisterInterruptRelayQueue (0x1541F4): command 0x13. The event handle follows a descriptor word of 0.
+s32 GSPGPU_RegisterInterruptRelayQueue(u32* handle, u32 eventHandle, u32 flags, u32* memHandle, u32* threadId) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x130042;
+    cmd[1] = flags;
+    cmd[2] = 0;
+    cmd[3] = eventHandle;
+    SdkResult result(svcSendSyncRequest(*handle));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    *threadId = cmd[2];
+    *memHandle = cmd[4];
+    return cmd[1];
+}
 }
