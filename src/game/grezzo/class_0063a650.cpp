@@ -1,7 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
 /* The class at vtable 0x63A650 (include/grezzo/class_0063a650.h), a screen. No assert string names the file, so the
  * name is a placeholder (docs/grezzo_classes.md). No zeldaret counterpart. FUN_0060a8fc (0x60A8FC) tells which
- * masks' cells are lit, where mm's KaleidoScope_DrawMaskSelect reads gMaskPlayerFormSlotRestrictions. */
+ * masks' cells are lit, where mm's KaleidoScope_DrawMaskSelect reads gMaskPlayerFormSlotRestrictions.
+ * OnButton (0x5BCFD0) is written from the game's code: it lets a held button go and, when the touch ends on it, presses
+ * the game's buttons for unk_48's two, or for the cell that unk_261 names. */
 #include "grezzo/class_0063a650.h"
 
 void Unk63A650::vfunc_08() {
@@ -68,6 +70,32 @@ void Unk63A650::vfunc_28(UiScreenContext* context) {
 
 Vec3f* Unk63A650::vfunc_4C(s32 column, s32 row) {
     return &cellPositions[row][column];
+}
+
+bool Unk63A650::OnButton(UiStateLayout* button, f32 x, f32 y, bool arg3, bool arg4, UiScreenContext* context) {
+    UiStateLayout* held = GetHeldButton();
+    s32 column;
+    s32 row;
+    bool isCell = FindCell(button, &column, &row);
+
+    if (!arg3) {
+        if (held == button) {
+            if (!isCell) {
+                button->SetState(0);
+            }
+            D_00656010 = NULL;
+            if (!arg4) {
+                if (unk_48[0] == button) {
+                    FUN_00609f28(&D_00729000, 2);
+                } else if (unk_48[1] == button || (isCell && unk_261[0] == column && unk_261[1] == row)) {
+                    FUN_00609f28(&D_00729000, 1);
+                }
+            }
+        }
+    } else if (arg4 && held == button && !isCell) {
+        button->SetState(0);
+    }
+    return false;
 }
 
 bool Unk63A650::FUN_0060a8fc(UiScreenContext* context, u8 item) {
