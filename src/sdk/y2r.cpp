@@ -123,4 +123,18 @@ s32 Y2RU_IsBusyConversion(s8* out) {
     memcpy(out, &cmd[2], sizeof(*out));
     return cmd[1];
 }
+
+// Y2RU_SetBlockAlignment (0x17B5D4): command 0x7. The value is copied into the command word from the stack
+// (0x17B5E4).
+s32 Y2RU_SetBlockAlignment(u8 alignment) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x70040;
+    memcpy(&cmd[1], &alignment, sizeof(alignment));
+    SdkResult result(svcSendSyncRequest(D_006A4080));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }

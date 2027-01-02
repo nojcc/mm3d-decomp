@@ -93,8 +93,8 @@ s8 Y2RU_IsBusyConversion_ByValue(void) {
     return out;
 }
 
-void FUN_00163760(void) {
-    if (Result(Y2RU_SetBlockAlignment()).IsFailure()) {
+void FUN_00163760(u8 alignment) {
+    if (Result(Y2RU_SetBlockAlignment(alignment)).IsFailure()) {
         FUN_001622ec();
     }
 }
