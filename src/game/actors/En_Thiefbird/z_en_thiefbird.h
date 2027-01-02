@@ -9,8 +9,22 @@
 extern "C" {
 #endif
 
-#define EN_THIEFBIRD_BODYPART_9 9
-#define EN_THIEFBIRD_BODYPART_MAX 11
+#define TAKKURI_LIMB_STOLEN_ITEM 3 // MM3D's number (0x3EF0F0); mm's is 16
+
+typedef enum EnThiefbirdBodyPart {
+    /*  0 */ EN_THIEFBIRD_BODYPART_0,
+    /*  1 */ EN_THIEFBIRD_BODYPART_1,
+    /*  2 */ EN_THIEFBIRD_BODYPART_2,
+    /*  3 */ EN_THIEFBIRD_BODYPART_3,
+    /*  4 */ EN_THIEFBIRD_BODYPART_4,
+    /*  5 */ EN_THIEFBIRD_BODYPART_5,
+    /*  6 */ EN_THIEFBIRD_BODYPART_6,
+    /*  7 */ EN_THIEFBIRD_BODYPART_7,
+    /*  8 */ EN_THIEFBIRD_BODYPART_8,
+    /*  9 */ EN_THIEFBIRD_BODYPART_9,
+    /* 10 */ EN_THIEFBIRD_BODYPART_10,
+    /* 11 */ EN_THIEFBIRD_BODYPART_MAX
+} EnThiefbirdBodyPart;
 
 struct EnThiefbird;
 
@@ -30,8 +44,9 @@ typedef struct EnThiefbird {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ SkelAnime skelAnime;
     /* 0x284 */ char unk_284[0x680];
-    /* 0x904 */ void* unk_904; // mm's unk_3E8
-    /* 0x908 */ char unk_908[0x1C];
+    /* 0x904 */ struct Model* unk_904; // mm's unk_3E8: the stolen item it holds
+    /* 0x908 */ char unk_908[0x18];
+    /* 0x920 */ s32 unk_920; // MM3D's: picks the held model's offset, turns and scale (0x3EF110)
     /* 0x924 */ EnThiefbirdActionFunc actionFunc;
     /* 0x928 */ u8 drawDmgEffType;
     /* 0x929 */ char unk_929[0x1];
@@ -62,6 +77,9 @@ void func_80C124B0(EnThiefbird* self, PlayState* play); // 0x27C2C0
 void func_80C127F4(EnThiefbird* self, PlayState* play); // 0x2C3364
 
 extern Vec3f D_80C13920; // 0x0079B9CC, mm's file static (the point the bird flies off to)
+
+// 0x3EF0CC, mm's EnThiefbird_PostLimbDraw
+void FUN_003ef0cc(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx);
 
 #ifdef __cplusplus
 }
