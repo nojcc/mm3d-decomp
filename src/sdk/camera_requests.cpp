@@ -19,4 +19,17 @@ SdkResult FUN_00154de4(u8* cameras) {
     memcpy(cameras, &cmd[2], sizeof(*cameras));
     return cmd[1];
 }
+
+// FUN_00154e20 (0x154E20): command 0x3D. Its byte is copied from the parameter.
+SdkResult FUN_00154e20(u8 cameras) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x3D0040;
+    memcpy(&cmd[1], &cameras, sizeof(cameras));
+    SdkResult result(svcSendSyncRequest(D_006B094C));
+    if (result.IsFailure()) {
+        return result;
+    }
+    return cmd[1];
+}
 }
