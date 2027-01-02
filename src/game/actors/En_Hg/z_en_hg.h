@@ -28,6 +28,7 @@ typedef struct EnHg {
     /* 0x6C4 */ SkelJoint morphTable[18];
     /* 0xA6C */ char unk_A6C[0xC];
     /* 0xA78 */ u16 csIdList[4];
+    /* 0xA80 */ u8 unk_A80; // set when the Song of Healing is played out of human form
 } EnHg;
 
 typedef enum EnHgCsIndex {
@@ -65,6 +66,7 @@ void EnHg_PlayCutscene(EnHg* self, PlayState* play);    // 0x35CE68
 void EnHg_SetupChasePlayer(EnHg* self);             // 0x45A06C
 void EnHg_ChasePlayer(EnHg* self, PlayState* play); // 0x35CD58
 void FUN_002df7c0(Actor* thisx, PlayState* play);   // 0x2DF7C0, mm's EnHg_Destroy
+void FUN_0029839c(EnHg* self, PlayState* play);     // 0x29839C, as mm's EnHg_ReactToHit
 
 static inline void EnHg_SetupWait(EnHg* self) {
     FUN_0043f6ec(&self->actor, &self->skelAnime, sEnHgAnimationInfo, HG_ANIM_IDLE);
