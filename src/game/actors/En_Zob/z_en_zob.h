@@ -68,6 +68,10 @@ void FUN_00575780(EnZob* self, PlayState* play);
 // 0x381F78, mm's func_80BA06BC
 void FUN_00381f78(EnZob* self, PlayState* play);
 
+void func_80BA0318(EnZob* self, PlayState* play); // 0x30F0CC
+void FUN_00589270(EnZob* self, PlayState* play);  // 0x589270, mm's func_80BA0728
+void FUN_00585118(EnZob* self, PlayState* play);  // 0x585118, mm's func_80BA0374
+
 #ifdef __cplusplus
 }
 #endif
