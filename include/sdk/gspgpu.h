@@ -16,6 +16,9 @@ s32 GSPGPU_SetLcdForceBlack(u32* handle, u8 flags); // 0x164EEC
 // 0x114FF0
 s32 GSPGPU_SetInternalPriorities(u32* handle, u32 priority, u32 priorityWithDmaRequest);
 
+// 0x13F2E8
+s32 GSPGPU_FlushDataCache(u32* handle, u32 process, const void* address, u32 size);
+
 #ifdef __cplusplus
 }
 #endif
