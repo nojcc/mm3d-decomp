@@ -20,6 +20,7 @@ SdkResult IRUSER_SendIrNop(const void* buffer, s32 size);
 SdkResult FUN_001d9588(const void* buffer, s32 size); // 0x1D9588: probably IRUSER_SendIrNopLarge
 SdkResult IRUSER_ReleaseReceivedData(s32 count);
 SdkResult IRUSER_Disconnect(void);                    // 0x151700
+s32 FUN_00151760(void);                               // 0x151760
 SdkResult FUN_001d016c(void);                         // 0x1D016C
 SdkResult FUN_001d5d44(const void* buffer, s32 size); // 0x1D5D44
 }
