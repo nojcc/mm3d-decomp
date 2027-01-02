@@ -202,4 +202,22 @@ SdkResult APT_GetLockHandle(u32* lockHandle, u32 flags, u32* unk_8, u32* unk_C) 
     *lockHandle = cmd[5];
     return cmd[1];
 }
+
+// APT_CancelParameter (0x13FA38): command 0xF. The two checks are sent as one byte each, copied through their
+// arguments' addresses (ldrb/strb at 0x13FA4C and 0x13FA58), and one byte of the answer is copied out (0x13FA78).
+SdkResult APT_CancelParameter(u32 checkSender, u32 sender, u32 checkReceiver, u32 receiver, s8* canceled) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0xF0100;
+    memcpy(&cmd[1], &checkSender, sizeof(u8));
+    cmd[2] = sender;
+    memcpy(&cmd[3], &checkReceiver, sizeof(u8));
+    cmd[4] = receiver;
+    SdkResult result(svcSendSyncRequest(D_006A454C));
+    if (result.IsFailure()) {
+        return result;
+    }
+    memcpy(canceled, &cmd[2], sizeof(*canceled));
+    return cmd[1];
+}
 }
