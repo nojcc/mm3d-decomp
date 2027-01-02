@@ -6,13 +6,13 @@
 
 extern "C" {
 
-void FUN_001bdfc4(void* a, void* b, const char* fmt, va_list args); // 0x1BDFC4
+void FUN_001bdfc4(char* buffer, u32 size, const char* fmt, va_list args); // 0x1BDFC4
 
-void FUN_001939f4(void* a, void* b, const char* fmt, ...) {
+void FUN_001939f4(char* buffer, u32 size, const char* fmt, ...) {
     va_list args;
 
     va_start(args, fmt);
-    FUN_001bdfc4(a, b, fmt, args);
+    FUN_001bdfc4(buffer, size, fmt, args);
     va_end(args);
 }
 }

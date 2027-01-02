@@ -2390,6 +2390,10 @@ void FUN_00169bcc(void* roomCtx, ObjectContext* objectCtx);   // 0x169BCC
 void Play_Update(struct PlayState* play);                     // 0x15F4FC
 void Play_Draw(struct PlayState* play);                       // 0x15E9EC
 void FUN_00192c18(void* heap, void* block, const char* name); // 0x192C18: names a heap's block
+
+// 0x1939F4: formats into the buffer
+void FUN_001939f4(char* buffer, u32 size, const char* fmt, ...);
+
 // EnPoh calls it too (mm's func_80B2DDF8).
 void EnBigpo_AdjustPoAlpha(void* self, s32 alphaDiff); // 0x2AF040
 // MM3D's: a second form of Cutscene_ActorTranslateAndYaw (0x296A54), not byte-identical to it. DemoGetitem calls it
