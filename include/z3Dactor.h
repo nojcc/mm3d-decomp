@@ -374,6 +374,12 @@ typedef struct FaceChange {
     /* 0x2 */ s16 timer;
 } FaceChange; // size = 0x4
 
+// mm's: how an animation moves the actor (z64animation.h).
+#define ANIM_FLAG_4 (1 << 2)
+#define ANIM_FLAG_ENABLE_MOVEMENT (1 << 3)
+#define ANIM_FLAG_NOMOVE (1 << 4)
+#define ANIM_FLAG_80 (1 << 7)
+
 // How an animation plays (Animation_ChangeImpl); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64animation.h.
 typedef enum AnimationMode {
