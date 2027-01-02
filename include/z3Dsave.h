@@ -572,6 +572,7 @@ typedef enum WeekEventRegHorseRaceState {
 #define WEEKEVENTREG_89_40 PACK_WEEKEVENTREG_FLAG(89, 0x40)
 #define WEEKEVENTREG_90_01 PACK_WEEKEVENTREG_FLAG(90, 0x01)
 #define WEEKEVENTREG_POSTMAN_RECEIVED_LETTER_TO_KAFEI PACK_WEEKEVENTREG_FLAG(90, 0x08)
+#define WEEKEVENTREG_60_04 PACK_WEEKEVENTREG_FLAG(60, 0x04)
 #define EVENTINF_GET_7_E0 ((gCommonData.save.eventInf[7] & 0xE0) >> 5)
 #define EVENTINF_SET_7_E0(day, temp)                   \
     (temp) = gCommonData.save.eventInf[7] & (u8)~0xE0; \
