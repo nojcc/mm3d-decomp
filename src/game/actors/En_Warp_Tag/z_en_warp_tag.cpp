@@ -18,7 +18,6 @@ extern "C" {
 s32 Actor_OfferOcarinaInteractionNearby(Actor* actor, PlayState* play, f32 xzRange); // 0x47281C
 extern u8 D_809C1000[];                                                              // 0x00686E40
 
-#define OCARINA_MODE_ACTIVE 0x01
 #define OCARINA_MODE_PLAYED_STORMS 0x09
 
 void EnWarpTag_Unused809C0A20(EnWarptag* self, PlayState* play) {
