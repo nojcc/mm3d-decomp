@@ -351,6 +351,7 @@ typedef struct BlureColors {
 
 // mm's: the speed follows the stick along a curve (Player_GetMovementSpeedAndYaw's speedMode).
 #define SPEED_MODE_CURVED 0.018f
+#define SPEED_MODE_LINEAR 0.0f // mm's
 
 // The player code's static variables, as far as the C reads them.
 typedef struct PlayerStatics {
@@ -634,5 +635,8 @@ extern AnimSfxEntry D_00690B9C[]; // MM3D's, for the giant's mask
 extern AnimSfxEntry D_00690B6C[]; // MM3D's, for FUN_002302b4's other animation
 extern s32 D_0068D820[];          // mm's D_8085CFBC, as animation indices
 extern s32 D_0068D828[];          // mm's D_8085CFC4
+
+// mm's sActionHandlerList10
+extern s8 DAT_0068d5e0[];
 
 #endif
