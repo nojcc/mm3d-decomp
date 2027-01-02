@@ -106,6 +106,18 @@ typedef struct {
     /* 0x00 */ Vec3f pos;
     /* 0x0C */ Vec3f velocity;
     /* 0x18 */ Vec3f accel;
+    /* 0x24 */ s16 scale;
+    /* 0x26 */ s16 scaleStep;
+    /* 0x28 */ s16 alpha;
+    /* 0x2A */ s16 alphaStep;
+    /* 0x2C */ s16 fadeDelay;
+    /* 0x30 */ s32 life;
+} EffectSsDFireInitParams; // size = 0x34
+
+typedef struct {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ Vec3f velocity;
+    /* 0x18 */ Vec3f accel;
     /* 0x24 */ Color_RGBA8 primColor;
     /* 0x28 */ Color_RGBA8 envColor;
     /* 0x2C */ s16 scale;
@@ -365,6 +377,13 @@ void EffectSsBlast_SpawnWhiteCustomScale(struct PlayState* play, Vec3f* pos, Vec
 void EffectSsGRipple_Spawn(struct PlayState* play, Vec3f* pos, s16 radius, s16 radiusMax, s16 life); // 0x1F4CB4
 void EffectSsEnIce_Spawn(struct PlayState* play, Vec3f* pos, f32 scale, Vec3f* velocity, Vec3f* accel,
                          Color_RGBA8* primColor, Color_RGBA8* envColor, s32 life); // 0x49A5B4
+
+// 0x3F33F4
+u32 EffectSsDFire_Init(struct PlayState* play, u32 index, EffectSs* self, void* initParamsx);
+// 0x4C9D48: EffectSsDFire's draw
+void FUN_004c9d48(struct PlayState* play, u32 index, EffectSs* self);
+// 0x4C9EF0
+void EffectSsDFire_Update(struct PlayState* play, u32 index, EffectSs* self);
 
 #ifdef __cplusplus
 }
