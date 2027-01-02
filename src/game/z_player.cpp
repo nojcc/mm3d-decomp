@@ -47,6 +47,9 @@
  *   is called where mm calls func_80847880, and FUN_0040e820 where it calls func_80859300.
  * FUN_00234cd8 (0x234CD8) is the action FUN_0022f83c sets: when the animation ends, it goes back to FUN_0022f83c or on
  * to FUN_001fc924, with the form's animation from D_0068F20C. It is written from the game's code.
+ * FUN_0041a2dc (0x41A2DC) is where mm has Player_StartMode_KnockedOver: FUN_002395a0 (mm's func_80833B18) takes one
+ * more argument, and then the sounds 0x1000801 plus the age's voice offset (0x41A314-0x41A328) and 0x1000040
+ * (0x41A330-0x41A338) are stopped.
  * Player_StartMode_D (entry 13 of the start modes' table at 0x6909B8): unchanged; FUN_00494680 is where mm calls
  *   func_8083A878.
  * FUN_004ac530 (mm's Player_CsAction_40, entry 102 of D_0068FE10, at 0x690140): it does not clear
@@ -464,6 +467,14 @@ void Player_StartMode_D(PlayState* play, Player* self) {
     if (FUN_00494680(play, self, 180.0f)) {
         self->av2.actionVar2 = -20;
     }
+}
+
+// FUN_0041a2dc (0x41A2DC): where mm has Player_StartMode_KnockedOver. It gives the same knockback, and then stops two
+// sounds.
+void FUN_0041a2dc(PlayState* play, Player* self) {
+    FUN_002395a0(play, self, 1, 2.0f, 2.0f, self->actor.shape.rot.y + 0x8000, 0, 0);
+    FUN_001e11e8(self->ageProperties->voiceSfxIdOffset + 0x01000801);
+    FUN_001e11e8(0x1000040);
 }
 
 // mm's Player_CsAnimHelper_PlayOnceSlowMorphAdjustedReset.
