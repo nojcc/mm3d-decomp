@@ -45,4 +45,17 @@ SdkResult FUN_00154e5c(u8* cameras) {
     memcpy(cameras, &cmd[2], sizeof(*cameras));
     return cmd[1];
 }
+
+// FUN_00154e98 (0x154E98): command 0x13. Its byte is copied from the parameter.
+SdkResult FUN_00154e98(u8 cameras) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x130040;
+    memcpy(&cmd[1], &cameras, sizeof(cameras));
+    SdkResult result(svcSendSyncRequest(D_006B094C));
+    if (result.IsFailure()) {
+        return result;
+    }
+    return cmd[1];
+}
 }
