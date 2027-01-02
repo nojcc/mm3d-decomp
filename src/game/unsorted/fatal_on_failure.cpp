@@ -118,8 +118,8 @@ void Y2RU_GetTransferEndEvent_ToEvent(u32* handle) {
     *handle = newHandle;
 }
 
-void FUN_001637d8(void) {
-    if (Result(Y2RU_SetStandardCoefficient()).IsFailure()) {
+void FUN_001637d8(u8 coefficient) {
+    if (Result(Y2RU_SetStandardCoefficient(coefficient)).IsFailure()) {
         FUN_001622ec();
     }
 }

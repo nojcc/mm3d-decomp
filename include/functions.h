@@ -1828,7 +1828,7 @@ s32 Y2RU_IsBusyConversion(s8* out);
 s32 Y2RU_SetBlockAlignment(u8 alignment);
 s32 Y2RU_SetInputLineWidth(u16 width);
 s32 Y2RU_GetTransferEndEvent(u32* out);
-s32 Y2RU_SetStandardCoefficient();
+s32 Y2RU_SetStandardCoefficient(u8 coefficient);
 s32 Y2RU_SetTransferEndInterrupt(bool enable);
 s32 Y2RU_SetAlpha();
 void FUN_0013caf0(s32 result, u32 pc);
