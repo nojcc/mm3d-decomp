@@ -26,7 +26,7 @@ void FUN_00299988(Unk299988* self, PlayState* play) {
 
 void FUN_002999ec(void* self, PlayState* play) {
     if (gCommonData.save.rupeeAccumulator == 0) {
-        FUN_0026991c((void*)0x1000038);
+        FUN_0026991c(0x1000038);
         play->nextEntrance = 0x9C10;
         play->transitionType = 64;
         play->unk_C535 = 0;

@@ -216,7 +216,7 @@ typedef struct UnkData_007881D8 {
     /* 0x63C */ char unk_63C[0xF0];
     /* 0x72C */ u32 unk_72C; // a sound that EnDoor's FUN_00576c58 plays once and clears
     /* 0x730 */ char unk_730[0x28];
-    /* 0x758 */ void* unk_758;
+    /* 0x758 */ u32 unk_758; // a sequence, set by FUN_0026991c
 } UnkData_007881D8;
 
 extern UnkData_007881D8 D_007881D8;
