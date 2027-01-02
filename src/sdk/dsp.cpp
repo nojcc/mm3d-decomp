@@ -104,4 +104,19 @@ s32 DSP_ConvertProcessAddressFromDspDram(u32* session, u32 address, u32* out) {
     *out = cmd[2];
     return cmd[1];
 }
+
+// DSP_RecvData (0x192DD8): command 0x1. The register number is copied into the command word from the stack
+// (0x192DEC), and only the answer's halfword is read (0x192E04).
+s32 DSP_RecvData(u32* session, u16 registerNumber, u16* data) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x10040;
+    memcpy(&cmd[1], &registerNumber, sizeof(registerNumber));
+    SdkResult result(svcSendSyncRequest(*session));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    memcpy(data, &cmd[2], sizeof(*data));
+    return cmd[1];
+}
 }
