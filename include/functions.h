@@ -1396,9 +1396,12 @@ void FUN_0021fad8(struct Player* self,
                   struct PlayState* play); // 0x21FAD8: stands for mm's Player_AnimSfx_PlayFloorLand
 s32 FUN_0022b518(struct PlayState* play, Actor* csActor, u8 csAction); // 0x22B518: stands for mm's Player_TryCsAction
 void FUN_0021ba40(struct Player* self, struct PlayState* play);        // 0x21BA40, an action function not read yet
-void FUN_0023ac3c(struct Player* self, struct PlayState* play);        // 0x23AC3C: mm's Player_Action_85
-void FUN_0023af14(struct PlayState* play, Vec3f* pos, s16 arg2);       // 0x23AF14: mm's EffectSsStick_Spawn
-void FUN_0020347c(Vec3f* pos, u32 sfxId, s32 arg2, f32 arg3);          // 0x20347C
+
+// 0x221488, mm's func_80839CD8
+void FUN_00221488(struct Player* self, struct PlayState* play);
+void FUN_0023ac3c(struct Player* self, struct PlayState* play);  // 0x23AC3C: mm's Player_Action_85
+void FUN_0023af14(struct PlayState* play, Vec3f* pos, s16 arg2); // 0x23AF14: mm's EffectSsStick_Spawn
+void FUN_0020347c(Vec3f* pos, u32 sfxId, s32 arg2, f32 arg3);    // 0x20347C
 void Play_SaveAtStatue(struct PlayState* play, u16 entrance);
 void FUN_002240e8(void* model, f32 x, f32 y, f32 z);                       // 0x2240E8: sets a model's translation
 void FUN_0022df90(struct Player* self, struct PlayState* play);            // 0x22DF90, where mm calls func_8083A794
