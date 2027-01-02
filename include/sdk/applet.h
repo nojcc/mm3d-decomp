@@ -102,6 +102,9 @@ SdkResult APT_InquireNotification(u32 appId, u8* notification);
 
 // 0x1302EC
 SdkResult APT_Enable(u32 attributes);
+
+// 0x108C90
+SdkResult APT_SetScreenCapturePostPermission(u8 permission);
 }
 
 // The three results after which a request is sent again.
