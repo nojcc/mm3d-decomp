@@ -60,4 +60,18 @@ s32 APT_ReplySleepNotificationComplete(u32 appId) {
     }
     return cmd[1];
 }
+
+// APT_IsRegistered (0x1549D4): command 0x9. Its byte is copied out of the answer.
+s32 APT_IsRegistered(s32 appId, s8* out) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x90040;
+    cmd[1] = appId;
+    SdkResult result(svcSendSyncRequest(D_006A454C));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    memcpy(out, &cmd[2], sizeof(*out));
+    return cmd[1];
+}
 }
