@@ -21,6 +21,9 @@ SdkResult srvEnableNotification(u32* semaphore);
 
 // 0x122BC4
 SdkResult srvReceiveNotification(u32* notificationId);
+
+// 0x193954
+SdkResult srvPublishToSubscriber(u32 notificationId, u32 flags);
 }
 
 #endif
