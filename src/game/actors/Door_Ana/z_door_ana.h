@@ -4,6 +4,7 @@
 #define MM3D_Z_DOOR_ANA_H
 
 #include "global.h"
+#include "unk_005ef2a4.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -18,7 +19,7 @@ typedef struct DoorAna {
     /* 0x1F8 */ ColliderCylinder bombCollider;
     /* 0x250 */ DoorAnaActionFunc actionFunc;
     /* 0x254 */ void* model;
-    /* 0x258 */ char unk_258[0x8]; // what FUN_005ef200 loads and FUN_005ef2bc frees
+    /* 0x258 */ Unk5EF2A4 unk_258; // what FUN_005ef200 loads and FUN_005ef2bc frees
 } DoorAna;
 
 #define DOORANA_TYPE_BITMASK 0x300

@@ -9,6 +9,7 @@
  * Written from the game's code. */
 #include "global.h"
 #include "game/actors/En_Invadepoh/z_en_invadepoh.h"
+#include "unk_005ef2a4.h"
 
 typedef struct Unk1DA138 {
     /* 0x0 */ char unk_0[0xD];
@@ -34,11 +35,6 @@ typedef struct Unk4D28F0 {
     /* 0x0 */ char unk_0[0xBD0];
     /* 0xBD0 */ Unk4D28F0Obj* unk_BD0;
 } Unk4D28F0;
-
-typedef struct Unk5EF2A4 {
-    /* 0x0 */ Unk5DFDDC* unk_0;
-    /* 0x4 */ u8 unk_4;
-} Unk5EF2A4;
 
 extern "C" {
 
@@ -103,9 +99,9 @@ void FUN_005ef2a4(Unk5EF2A4* self) {
     }
 }
 
-void FUN_005ef304(Unk5EF2A4* self, s32 arg) {
+void FUN_005ef304(Unk5EF2A4* self, MtxF* mtx) {
     if (self->unk_4) {
-        FUN_005dfddc(self->unk_0, arg);
+        FUN_005dfddc(self->unk_0, mtx);
     }
 }
 }
