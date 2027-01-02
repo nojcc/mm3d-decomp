@@ -895,6 +895,9 @@ void FUN_001f0738(MtxF* mtx, Vec3f pos,
                   Vec3s* rot); // 0x1F0738 (mm's Matrix_SetTranslateRotateYXZ on a matrix of the caller's)
 void Collider_UpdateSpheres(s32 limb, ColliderJntSph* jntSph, MtxF* mtx); // 0x50D064: mm's, with the limb's matrix
 void Collider_UpdateSpheresElement(ColliderJntSph* jntSph, s32 index, struct Actor* actor); // 0x514D78
+
+// 0x4CFA54: turns the actor toward what hit the ColliderJntSph's element at `index`; mm's func_800BE5CC
+void FUN_004cfa54(struct Actor* actor, ColliderJntSph* collider, s32 index);
 void FUN_002272ec(MtxF* src, Vec3s* dest, s32 flag); // 0x2272EC (mm's Matrix_MtxFToYXZRot)
 void* FUN_00110220(void);                            // 0x110220 (MM3D only: the effect manager unk_998 belongs to)
 void FUN_005db6dc(void* manager, void* arg1);        // 0x5DB6DC (MM3D only: frees unk_998)
