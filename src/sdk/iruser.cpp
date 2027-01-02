@@ -20,4 +20,17 @@ s32 IRUSER_GetSendEvent(u32* event) {
     *event = cmd[3];
     return cmd[1];
 }
+
+// IRUSER_ReleaseReceivedData (0x1D5DD4): command 0x19.
+SdkResult IRUSER_ReleaseReceivedData(s32 count) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x190040;
+    cmd[1] = count;
+    SdkResult result(svcSendSyncRequest(D_006B09B0));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }
