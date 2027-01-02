@@ -12,7 +12,7 @@ typedef struct Unk6A3EA4 {
     /* 0x03 */ s8 headphone; // passed to DSP_ForceHeadphoneOut after a reload
     /* 0x04 */ u16 programMask;
     /* 0x06 */ u16 dataMask;
-    /* 0x08 */ void* session;
+    /* 0x08 */ u32* session;
     /* 0x0C */ char unk_0C[0xC];
     /* 0x18 */ const void* component;
     /* 0x1C */ u32 componentSize;
@@ -24,9 +24,9 @@ extern void (*D_007B28C8[8])(void); // called before the program is unloaded
 extern void (*D_007B28E8[8])(void); // called after it is loaded again
 
 s32 DSP_LoadComponent(void* session, const void* component, u32 size, u16 programMask, u16 dataMask,
-                      s8* loaded);                  // 0x151C24
-s32 DSP_UnloadComponent(void* session);             // 0x151C84
-s32 DSP_ForceHeadphoneOut(void* session, s8 force); // 0x151CAC
+                      s8* loaded);                 // 0x151C24
+s32 DSP_UnloadComponent(void* session);            // 0x151C84
+s32 DSP_ForceHeadphoneOut(u32* session, s8 force); // 0x151CAC
 Result DSP_ReadPipeIfPossible(void* session, s32 channel, s32 peer, void* buffer, u32 size,
                               u16* read); // 0x192D34
 }
