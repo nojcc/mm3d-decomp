@@ -88,4 +88,18 @@ SdkResult APT_SleepSystem(u32 unk_0, u32 unk_4) {
     }
     return cmd[1];
 }
+
+// APT_InquireNotification (0x1302A8): command 0xB. The notification is one byte of the answer.
+SdkResult APT_InquireNotification(u32 appId, u8* notification) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0xB0040;
+    cmd[1] = appId;
+    SdkResult result(svcSendSyncRequest(D_006A454C));
+    if (result.IsFailure()) {
+        return result;
+    }
+    memcpy(notification, &cmd[2], sizeof(*notification));
+    return cmd[1];
+}
 }
