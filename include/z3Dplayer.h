@@ -365,7 +365,10 @@ typedef struct PlayerStatics {
     /* 0x054 */ f32 waterSpeedFactor; // mm's sWaterSpeedFactor
     /* 0x058 */ char unk_058[0xF0];
     /* 0x148 */ f32 unk_148; // FUN_0022ac64's top speed for the animation
-    /* 0x14C */ char unk_14C[0xE0];
+    /* 0x14C */ char unk_14C[0x34];
+    /* 0x180 */ f32 unk_180; // added to the speed of a throw with the Giant's Mask (FUN_0025f1d8)
+    /* 0x184 */ f32 unk_184; // the upward speed of that throw
+    /* 0x188 */ char unk_188[0xA4];
     /* 0x22C */ s32 upperBodyIsBusy; // mm's sUpperBodyIsBusy (Player_TryActionInterrupt)
     /* 0x230 */ s32 floorType;       // mm's sPlayerFloorType
     /* 0x234 */ char unk_234[0x24];
