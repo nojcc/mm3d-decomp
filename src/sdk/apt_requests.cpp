@@ -185,4 +185,21 @@ SdkResult APT_Initialize(u32 appId, u32 attributes, u32* signalEvent, u32* resum
     *resumeEvent = cmd[4];
     return cmd[1];
 }
+
+// APT_GetLockHandle (0x1153C4): command 1. The lock's handle is the answer's last word, after the two others are
+// stored.
+SdkResult APT_GetLockHandle(u32* lockHandle, u32 flags, u32* unk_8, u32* unk_C) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x10040;
+    cmd[1] = flags;
+    SdkResult result(svcSendSyncRequest(D_006A454C));
+    if (result.IsFailure()) {
+        return result;
+    }
+    *unk_8 = cmd[2];
+    *unk_C = cmd[3];
+    *lockHandle = cmd[5];
+    return cmd[1];
+}
 }

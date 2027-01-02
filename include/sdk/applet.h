@@ -111,6 +111,9 @@ SdkResult APT_CancelLibraryApplet(bool all);
 
 // 0x115374
 SdkResult APT_Initialize(u32 appId, u32 attributes, u32* signalEvent, u32* resumeEvent);
+
+// 0x1153C4
+SdkResult APT_GetLockHandle(u32* lockHandle, u32 flags, u32* unk_8, u32* unk_C);
 }
 
 // The three results after which a request is sent again.
