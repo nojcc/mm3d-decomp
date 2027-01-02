@@ -1,9 +1,9 @@
 /* armcc 5.04 b82 matched TU. */
-/* A book's pages on the screens (include/unk_158448.h): its constructor (0x12601C), its draw (0x133C68), the buttons
- * while a page is up (0x143AB8), freeing the book (0x143D14) and taking its pages from the file (0x143DF0).
- * Slots 0 and 1 (0x5F8CDC, 0x5F8AF0) take the touches; slot 1 reads the held button before it tests arg3 (0x5F8B44).
- * show_two_by_index.cpp has two more, apart because armcc would inline them here. No assert string names the file, so
- * the name is a placeholder. Written from the game's code: no zeldaret counterpart. */
+/* A book's pages on the screens (include/unk_158448.h): its constructor (0x12601C), a page's (0x134144), its draw
+ * (0x133C68), the buttons while a page is up (0x143AB8), freeing the book (0x143D14) and taking its pages from the file
+ * (0x143DF0). Slots 0 and 1 (0x5F8CDC, 0x5F8AF0) take the touches; slot 1 reads the held button before it tests arg3
+ * (0x5F8B44). show_two_by_index.cpp has two more, apart because armcc would inline them here. No assert string names
+ * the file, so the name is a placeholder. Written from the game's code: no zeldaret counterpart. */
 #include "unk_158448.h"
 #include "grezzo/class_0063a0dc.h"
 #include "grezzo/class_0063cedc.h"
@@ -27,10 +27,14 @@ static inline s32 ReadPages(Unk158448Page* pages, Unk158448Book* book) {
 
         pages[i].data = cur;
         pages[i].size = size;
-        Texture_Load(pages[i].texture, cur);
+        Texture_Load(&pages[i].texture, cur);
         cur = (u32*)((u8*)cur + size);
     }
     return count;
+}
+
+// 0x134144: the pictures' array is built with it (0x126054-0x126064).
+Unk158448Page::Unk158448Page() : data(NULL), size(0) {
 }
 
 Unk158448::Unk158448()
@@ -132,7 +136,7 @@ void FUN_00143d14(Unk158448* self) {
     for (s32 i = 0; i < self->count; i++) {
         self->pages[i].data = NULL;
         self->pages[i].size = 0;
-        FUN_001562f0(self->pages[i].texture);
+        FUN_001562f0(&self->pages[i].texture);
     }
     FUN_001dace8(D_0072F7F0, self->book);
     self->book = NULL;

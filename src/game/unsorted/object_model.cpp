@@ -10,7 +10,7 @@ extern "C" {
 
 Model* FUN_00231cb0(PlayState* play, void* arg1, s32 objectId, s32 cmbIndex, s32 cmabIndex) {
     ZARInfo* zarInfo = &Object_GetLoadedEntry(play, Object_GetSlot(&play->objectCtx, objectId))->zarInfo;
-    Model* model = (Model*)FUN_001fd6f4(FUN_001f19e8(), ZARInfo_GetCMBByIndex(zarInfo, cmbIndex, 1), arg1);
+    Model* model = FUN_001fd6f4(FUN_001f19e8(), ZARInfo_GetCMBByIndex(zarInfo, cmbIndex, 1), arg1);
 
     if (cmabIndex >= 0) {
         model->materialAnim->SetAnim(FUN_001f269c(zarInfo, cmabIndex));

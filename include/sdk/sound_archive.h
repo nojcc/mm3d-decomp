@@ -274,6 +274,21 @@ struct Unk180248Out {
     /* 0x18 */ char unk_18[0x4];
 }; // size = 0x1C
 
+// What FUN_0019944c gives for a sound of kind 1: up to four ids among its values.
+struct Unk19944COut {
+    Unk19944COut() : unk_00(0), unk_14(0), unk_18(0), unk_19(false) {
+        for (s32 i = 0; i < 4; i++) {
+            unk_04[i] = -1;
+        }
+    }
+
+    /* 0x00 */ u32 unk_00;
+    /* 0x04 */ s32 unk_04[4]; // -1 for none
+    /* 0x14 */ u32 unk_14;
+    /* 0x18 */ u8 unk_18;
+    /* 0x19 */ bool unk_19;
+};
+
 // Where a file is: in the archive, or outside it with a path.
 struct Unk1802A0Out {
     Unk1802A0Out() : size(0xFFFFFFFF), offset(0xFFFFFFFF), path(NULL) {
@@ -285,6 +300,7 @@ struct Unk1802A0Out {
 };
 
 extern "C" {
+bool FUN_0019944c(Unk1BD798* self, u32 id, Unk19944COut* out);           // 0x19944C: an entry of kind 1's ids
 s32 FUN_001bd83c(u32* p, u32* out, s32 key);                             // 0x1BD83C: a key's value in a list of them
 bool FUN_0016aaf0(Unk1BD798* self, u32 id, Unk180248Out* out);           // 0x16AAF0: an entry of kind 1
 s32 FUN_00199244(Unk1BD798* self, u32 id, u32* fileId);                  // 0x199244: one of kind 3

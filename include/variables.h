@@ -22,6 +22,7 @@ extern u16 sATan2Tbl[];        // sys_math_atan.c's arctangent table
 extern AnimationInfoS sEnAkindonutsAnimationInfo[]; // 0x00682DB0
 extern AnimationInfoS sEnTrtAnimationInfo[];        // 0x00686508, mm's sAnimationInfo of z_en_trt.c
 extern AnimationInfoS sEnSGoroAnimationInfo[];      // 0x00684B68, mm's sAnimationInfo of z_en_s_goro.c
+extern AnimationInfoS sEnFsnAnimationInfo[];        // 0x00675D88, mm's sAnimationInfo of z_en_fsn.c
 extern s16 gDungeonBossWarpSceneId;                 // 0x006688AA, the boss room the player left by a blue warp
 
 // A global object at 0x006A3A48 whose type is not known yet. The fields are the ones matched code reads or writes:
@@ -212,8 +213,10 @@ extern Unk6688A0 D_006688A0;
 typedef struct UnkData_007881D8 {
     /* 0x000 */ char unk_000[0x63B];
     /* 0x63B */ u8 unk_63B;
-    /* 0x63C */ char unk_63C[0x11C];
-    /* 0x758 */ void* unk_758;
+    /* 0x63C */ char unk_63C[0xF0];
+    /* 0x72C */ u32 unk_72C; // a sound that EnDoor's FUN_00576c58 plays once and clears
+    /* 0x730 */ char unk_730[0x28];
+    /* 0x758 */ u32 unk_758; // a sequence, set by FUN_0026991c
 } UnkData_007881D8;
 
 extern UnkData_007881D8 D_007881D8;
@@ -250,9 +253,11 @@ typedef struct UnkData_006A403C {
 
 extern UnkData_006A403C D_006A403C;
 
+struct ThreadLocalStorage;
+
 typedef struct UnkData_006A404C {
-    /* 0x0 */ void* unk_0; // an object FUN_0012a0f4 calls through its vtable
-    /* 0x4 */ void* unk_4; // the thread local storage of the thread that called FUN_00108314
+    /* 0x0 */ void* unk_0;                      // an object FUN_0012a0f4 calls through its vtable
+    /* 0x4 */ struct ThreadLocalStorage* unk_4; // the thread local storage of the thread that called FUN_00108314
 } UnkData_006A404C;
 
 extern UnkData_006A404C D_006A404C;
@@ -354,6 +359,10 @@ extern struct ColliderCylinderInit D_00679FC4;
 extern struct InitChainEntry D_0067A108[];
 extern struct ColliderCylinderInit D_00679FFC;
 extern struct AnimationInfo D_0066A374[];
+
+extern f32 DAT_00798a38[12]; // 0x798A38: the positions FUN_00476f8c gives its drawer
+extern f32 DAT_00623e4c[8];  // 0x623E4C: four pairs of texture coordinates
+
 extern s32 D_00686248[];
 extern struct AnimationInfo D_006828BC[];
 extern struct InitChainEntry D_00679008[];
@@ -361,6 +370,9 @@ extern struct ColliderSphereInit D_00689F28;
 extern struct ColliderSphereInit D_00689F60;
 extern struct InitChainEntry D_0065C308[];
 extern struct InitChainEntry D_0065C32C[];
+// mm's sInitChain and sQuadInit of Arrow_Fire (FUN_003f0a00)
+extern InitChainEntry DAT_0065c274[];
+extern ColliderQuadInit DAT_0065c298;
 extern s32 D_0066BBDC[];
 extern struct InitChainEntry D_0068A764[];
 extern s16 D_0068977E[];
@@ -383,6 +395,23 @@ typedef struct Unk79C518 {
     /* 0x01 */ char unk_01[0x1F];
 } Unk79C518;                     // size = 0x20
 extern Unk79C518 D_0079C518[12]; // 0x0079C518
+
+// A color that FUN_0014ee5c fills a lane with.
+typedef struct Unk79BBCCFill {
+    /* 0x00 */ Color_RGBAf color;
+    /* 0x10 */ char unk_10[0x4];
+} Unk79BBCCFill; // size = 0x14
+
+extern Unk79BBCCFill D_0079BBCC[2][8]; // 0x0079BBCC: sixteen made and destroyed together (0x6189D8)
+
+// How many fills of each of D_0079BBCC's two lists are in use.
+typedef struct Unk687C2C {
+    /* 0x0 */ s32 unk_0;
+    /* 0x4 */ s32 unk_4;
+} Unk687C2C;
+
+extern Unk687C2C D_00687C2C; // 0x00687C2C
+
 union SceneCmd;
 extern s32 (*D_00692758[32])(char* scene, struct PlayState* play, union SceneCmd* cmd); // 0x00692758: by its code
 struct EnInvadepohEffect;
@@ -448,7 +477,7 @@ extern struct Unk6A39F8 {
 } D_006A39F8;                                              // 0x006A39F8
 extern OsCriticalSection D_007B377C;                       // 0x007B377C: a ring's lock (FUN_0016b5ac)
 extern u32 D_006A0160;                                     // 0x006A0160
-extern char D_006A4080;                                    // 0x006A4080: the color conversion service's session
+extern u32 D_006A4080;                                     // 0x006A4080: the color conversion service's handle
 extern char D_007B2D30;                                    // 0x007B2D30
 extern char D_007B2E14;                                    // 0x007B2E14
 extern char D_007C2D58;                                    // 0x007C2D58
@@ -473,6 +502,8 @@ extern const s32 DAT_00620c38[];           // 0x00620C38: the regions of the fai
 typedef f32 (*Unk7C45E0Func)(f32);
 extern Unk7C45E0Func D_007C45E0[128]; // 0x7C45E0: the curve functions, by number (FUN_001c6830)
 extern u8 D_00685A50;
+
+extern f32 D_00623938[8]; // 0x00623938: four pairs of texture coordinates
 
 #ifdef __cplusplus
 }

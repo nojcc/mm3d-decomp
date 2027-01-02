@@ -63,6 +63,8 @@ typedef enum EnAnMouth {
 
 #define ENAN_STATE_ENGAGED (1 << 5)
 #define ENAN_STATE_UPDATE_EYES (1 << 8)
+// mm's name
+#define ENAN_STATE_DRAW_TRAY (1 << 11)
 
 #define ENAN_GET_8000(thisx) ((thisx)->params & 0x8000)
 
@@ -209,7 +211,9 @@ typedef struct EnAn {
     /* 0x314 */ s32 msgScriptPos;
     /* 0x318 */ char unk_318[0x4];
     /* 0x31C */ Actor* lookAtActor;
-    /* 0x320 */ char unk_320[0xC5C];
+    /* 0x320 */ char unk_320[0x87C];
+    /* 0xB9C */ FaceAnimations faceAnims;
+    /* 0xD8C */ FaceAnimations unk_D8C;
     /* 0xF7C */ u16 stateFlags;
     /* 0xF7E */ char unk_F7E[0x6];
     /* 0xF84 */ f32 animPlaySpeed;
@@ -226,7 +230,11 @@ typedef struct EnAn {
     /* 0xFB2 */ s16 unk_FB2;        // the step of the animations FUN_0029c824 plays
     /* 0xFB4 */ MsgScriptCallback msgScriptCallback;
     /* 0xFB8 */ s32 animIndex;
-    /* 0xFBC */ char unk_FBC[0x18];
+    /* 0xFBC */ char unk_FBC[0x8];
+    /* 0xFC4 */ s32 trayTexScrollTimer1; // mm's name
+    /* 0xFC8 */ s32 forceDraw;           // mm's name
+    /* 0xFCC */ s32 unk_FCC;
+    /* 0xFD0 */ char unk_FD0[0x4];
     /* 0xFD4 */ s32 unk_3BC; // mm's name
     /* 0xFD8 */ s32 unk_3C0; // mm's name, after its offset there
 } EnAn;
@@ -243,6 +251,12 @@ void FUN_00348c10(EnAn* self, PlayState* play); // 0x348C10, mm's EnAn_FollowSch
 void EnAn_Talk(EnAn* self, PlayState* play);    // 0x51ACCC
 s32 EnAn_MsgEvent_AttendGoron(Actor* thisx, PlayState* play);              // 0x2B3774
 s32 EnAn_MsgEvent_ReceiveLetterFromPostman(Actor* thisx, PlayState* play); // 0x2B3C34
+
+// 0x3514CC, mm's EnAn_Draw
+void FUN_003514cc(Actor* thisx, PlayState* play);
+
+// 0x532568, the limb callback FUN_003514cc draws the skeleton with
+void FUN_00532568(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx);
 
 #ifdef __cplusplus
 }

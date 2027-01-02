@@ -1,6 +1,6 @@
 /* RVCT 4.1 b1049 matched TU. */
-/* Sends through the infrared service and releases what has been read (docs/sdk.md). No assert string names the file, so
- * the name is a placeholder. Written from the game's code. */
+/* Sends through the infrared service and releases what has been read (docs/sdk.md). No assert string names the file,
+ * so the name is a placeholder. Written from the game's code. */
 #include "sdk/infrared.h"
 #include "unk_6b0970.h"
 
@@ -55,7 +55,7 @@ SdkResult FUN_001d016c(void) {
     RETURN_IF_FAILED(CheckNotConnecting());
     InfraredResult result(0);
     if (D_006B0970.readCount > 0) {
-        result = IRUSER_ReleaseReceivedData(D_006B0970.readCount);
+        result = FUN_001d5dd4(D_006B0970.readCount);
         if (!result.IsFailure()) {
             D_006B0970.readCount = 0;
         } else {

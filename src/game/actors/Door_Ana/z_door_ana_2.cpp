@@ -13,7 +13,7 @@ void FUN_0038db98(Actor* thisx, PlayState* play) {
     if (DOORANA_GET_TYPE(&self->actor) == DOORANA_TYPE_HIDDEN_BOMB) {
         Collider_DestroyCylinder(play, &self->bombCollider);
     }
-    FUN_005ef2bc(self->unk_258);
+    FUN_005ef2bc(&self->unk_258);
     FUN_004d196c(&self->actor, &self->model, NULL);
 }
 #endif

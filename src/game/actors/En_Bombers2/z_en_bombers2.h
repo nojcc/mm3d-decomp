@@ -18,10 +18,14 @@ typedef struct EnBombers2 {
     /* 0x1F8 */ SkelAnime skelAnime;
     /* 0x284 */ SkelJoint jointTable[OBJECT_CS_LIMB_MAX];
     /* 0x5F8 */ SkelJoint morphTable[OBJECT_CS_LIMB_MAX];
-    /* 0x96C */ ZARInfo* zarInfo;    // MM3D's: the object's archive, for the skeleton
-    /* 0x970 */ char unk_970[0x1F0]; // MM3D's: set up by SkelAnime_SetFaceAnimations from skelAnime
+    /* 0x96C */ ZARInfo* zarInfo;         // MM3D's: the object's archive, for the skeleton
+    /* 0x970 */ FaceAnimations faceAnims; // MM3D's: set up by SkelAnime_SetFaceAnimations from skelAnime
     /* 0xB60 */ EnBombers2ActionFunc actionFunc;
-    /* 0xB64 */ char unk_B64[0x14];
+    /* 0xB64 */ s16 headRotZ; // mm's names, from here to unk_296
+    /* 0xB66 */ s16 headRotX;
+    /* 0xB68 */ char unk_B68[0xA];
+    /* 0xB72 */ s16 unk_296;
+    /* 0xB74 */ char unk_B74[0x4];
     /* 0xB78 */ Vec3f walkTarget;
     /* 0xB84 */ s32 animPhase;
     /* 0xB88 */ u8 hasMovedAside;
@@ -73,6 +77,9 @@ void EnBombers2_SetupAwaitTalk(EnBombers2* self);                           // 0
 void EnBombers2_Talking(EnBombers2* self, PlayState* play);                 // 0x568F44
 void EnBombers2_AwaitTalk(EnBombers2* self, PlayState* play);               // 0x56F0A0
 void EnBombers2_Init(Actor* thisx, PlayState* play);                        // 0x423434
+
+s32 FUN_00423660(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx); // 0x423660
+void FUN_00479b90(Actor* thisx, PlayState* play);                     // 0x479B90
 
 #ifdef __cplusplus
 }

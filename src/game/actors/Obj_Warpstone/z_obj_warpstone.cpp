@@ -1,14 +1,43 @@
-/* armcc 5.04 b82 NON_MATCHING. */
+/* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Obj_Warpstone/z_obj_warpstone.c.
  * FUN_004bfbfc, mm's ObjWarpstone_Update. `this` is `self`. MM3D's: unk_267 is a state (0x4BFC10): the statue saves for
  * the entrance that bits 4 to 8 of params choose, waits for the write and says so (0x4BFCB8 to 0x4BFD94, 0x4BFE30), and
  * wakes up after the text is closed when it was not awake, if bit 9 is clear. FUN_002130a4 stands where mm calls
  * CollisionCheck_SetOC (0x4BFEE8).
- * Bit 0x10 of unk_12CB is set with the entrance (0x4BFD34), and FUN_0030e7b8 becomes the action (0x4BFDC0). */
+ * Bit 0x10 of unk_12CB is set with the entrance (0x4BFD34), and ObjWarpstone_BeginOpeningCutscene becomes the action
+ * (0x4BFDC0).
+ * ObjWarpstone_BeginOpeningCutscene (0x30E7B8): MM3D also starts the material animation of each of the three models,
+ * once and at speed 1 (0x30E800 to 0x30E8D8), and sets unk_28C. It tests csId for being negative (0x30E7C8; mm's
+ * compares with CS_ID_NONE), and stops the talk cutscene, if that one is running, before it queues its own
+ * (0x30E8F4). */
 #include "game/actors/Obj_Warpstone/z_obj_warpstone.h"
 
 extern "C" {
+
+s32 ObjWarpstone_BeginOpeningCutscene(ObjWarpstone* self, PlayState* play) {
+    if ((self->dyna.actor.csId < 0) || CutsceneManager_IsNext(self->dyna.actor.csId, 0)) {
+        CutsceneManager_StartWithPlayerCs(self->dyna.actor.csId, &self->dyna.actor);
+        self->actionFunc = FUN_00577bfc;
+        Actor_PlaySfx(&self->dyna.actor, NA_SE_EV_OWL_WARP_SWITCH_ON);
+        self->models[0]->materialAnim->SetAnim(self->anims[0]);
+        self->models[0]->materialAnim->SetSpeed(1.0f);
+        self->models[0]->materialAnim->SetLoop(0);
+        self->models[1]->materialAnim->SetAnim(self->anims[1]);
+        self->models[1]->materialAnim->SetSpeed(1.0f);
+        self->models[1]->materialAnim->SetLoop(0);
+        self->models[2]->materialAnim->SetAnim(self->anims[2]);
+        self->models[2]->materialAnim->SetSpeed(1.0f);
+        self->models[2]->materialAnim->SetLoop(0);
+        self->unk_28C = 1;
+    } else {
+        if (CutsceneManager_GetCurrentCsId() == CS_ID_GLOBAL_TALK) {
+            CutsceneManager_Stop(CS_ID_GLOBAL_TALK);
+        }
+        CutsceneManager_Queue(self->dyna.actor.csId, 1);
+    }
+    return true;
+}
 
 #ifdef NON_MATCHING
 // About 28 words off: two registers, and the order in which the table is copied and its index worked out (0x4BFD3C).
@@ -48,7 +77,7 @@ void FUN_004bfbfc(Actor* thisx, PlayState* play) {
             } else if (Actor_TalkOfferAccepted(&self->dyna.actor, &play->state)) {
                 if (!OBJ_WARPSTONE_GET_200(&self->dyna.actor) &&
                     !GET_OWL_STATUE_ACTIVATED(OBJ_WARPSTONE_GET_OWL_WARP_ID(&self->dyna.actor))) {
-                    self->actionFunc = FUN_0030e7b8;
+                    self->actionFunc = ObjWarpstone_BeginOpeningCutscene;
                 } else {
                     self->isTalking = true;
                 }

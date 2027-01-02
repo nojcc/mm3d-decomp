@@ -15,7 +15,6 @@ typedef void (*EnBbActionFunc)(struct EnBb*, PlayState*);
 
 #define BB_BODY_PART_DRAW_STATUS_ALIVE 0
 #define BB_BODY_PART_DRAW_STATUS_DEAD 1
-#define NA_SE_EN_BUBLE_DEAD 0x1000536
 
 #define EN_BB_ATTACK_RANGE(thisx) (((thisx)->params >> 8) & 0xFF)
 

@@ -270,7 +270,7 @@ void EnInvadepohDemo_Ufo_Init(EnInvadepohDemo* self, PlayState* play) {
     self->drawFlags |= DRAW_FLAG_SHOULD_DRAW;
     zarInfo = &Object_GetLoadedEntry(play, Object_GetSlot(&play->objectCtx, GAMEPLAY_KEEP))->zarInfo;
     cmb = ZARInfo_GetCMBByIndex(zarInfo, 163, 1);
-    self->model = (Model*)FUN_001fd6f4(FUN_001f19e8(), cmb, self->actor.unk_17C);
+    self->model = FUN_001fd6f4(FUN_001f19e8(), cmb, self->actor.unk_17C);
     self->model->materialAnim->SetAnim(FUN_001f269c(zarInfo, 74));
     self->model->materialAnim->SetSpeed(1.0f);
     self->model->materialAnim->SetLoop(true);

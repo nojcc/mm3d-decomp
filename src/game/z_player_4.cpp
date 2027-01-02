@@ -19,7 +19,12 @@
  *   plays nothing (0x231B70).
  * - FUN_0023a368 (mm's Player_Action_40): both animations are -1 (0x23A394, 0x23A3D0), and the count is 23 (mm's 15).
  * - FUN_0023d798 (mm's Player_Action_39): the frame test is FUN_0022dc64 (0x23D7D8); FUN_001f1664 is mm's
- *   func_808309CC. */
+ *   func_808309CC.
+ * - FUN_00417334 (mm's Player_Action_WaitForCutscene): unchanged; FUN_001f8e28 is the draw function that mm's
+ *   func_80859CE0 sets, and mm's Player_Action_CsAction is inlined (0x41739C-0x417420).
+ * - FUN_0025f1d8 (mm's Player_Action_42, throwing): the frame test of the interrupt is FUN_0022dd30 (0x25F244); the
+ *   throw is at frame 2 (mm's 3; 0x25F290), and with the Giant's Mask both speeds come from D_0068D59C
+ *   (0x25F2A8-0x25F2C0). */
 #include "global.h"
 #include "grezzo/unk_00729000.h"
 
@@ -81,12 +86,6 @@ void FUN_0020d75c(Player* self, PlayState* play) {
     }
 
     FUN_001dec28(play, self, NULL, &D_00690330[self->csAction]);
-}
-
-// mm's func_8082DE50.
-static inline void func_8082DE50(PlayState* play, Player* self) {
-    FUN_0020bea8(play, self);
-    FUN_00211734(play, self);
 }
 
 // mm's func_8082DAD4.
@@ -279,4 +278,56 @@ void FUN_00227a68(Player* self, PlayState* play) {
     func_808345A8(self);
 }
 #endif
+
+// mm's func_80859CE0.
+static inline void func_80859CE0(PlayState* play, Player* self, s32 arg2) {
+    self->actor.draw = FUN_001f8e28;
+}
+
+// mm's Player_Action_WaitForCutscene.
+void FUN_00417334(Player* self, PlayState* play) {
+    if ((DECR(self->av2.csDelayTimer) == 0) && Player_StartCsAction(play, self)) {
+        func_80859CE0(play, self, 0);
+        FUN_001d2ec8(play, self, (void*)FUN_0020d75c, 0);
+        FUN_0020d75c(self, play);
+    }
+}
+
+// mm's func_808409A8.
+static inline void func_808409A8(PlayState* play, Player* self, f32 speed, f32 yVelocity) {
+    Actor* heldActor = self->heldActor;
+
+    if (!func_808313A8(play, self, heldActor)) {
+        heldActor->world.rot.y = self->actor.shape.rot.y;
+        heldActor->speed = speed;
+        heldActor->velocity.y = yVelocity;
+        FUN_001f1664(play, self);
+        Player_PlaySfx(self, NA_SE_PL_THROW);
+        Player_AnimSfx_PlayVoice(self, NA_SE_VO_LI_SWORD_N);
+    }
+}
+
+// mm's Player_Action_42 (throwing).
+void FUN_0025f1d8(Player* self, PlayState* play) {
+    f32 speedTarget;
+    s16 yawTarget;
+
+    Player_DecelerateToZero(self);
+
+    if (PlayerAnimation_Update(play, &self->skelAnime) ||
+        ((FUN_0022dd30(&self->skelAnime, 8.0f) >= 0.0f) &&
+         Player_GetMovementSpeedAndYaw(self, &speedTarget, &yawTarget, SPEED_MODE_CURVED, play))) {
+        FUN_002265d0(self, play);
+    } else if (FUN_0022dc64(&self->skelAnime, 2.0f, 1.0f)) {
+        f32 speed = 8.0f;
+        f32 yVelocity = 12.0f;
+
+        if (self->currentMask == PLAYER_MASK_GIANT) {
+            speed = D_0068D59C.unk_180;
+            yVelocity = D_0068D59C.unk_184;
+        }
+
+        func_808409A8(play, self, self->speedXZ + speed, yVelocity);
+    }
+}
 }

@@ -68,6 +68,7 @@
 #define NA_SE_EV_BUTTERFRY_TO_FAIRY 0x100033D
 #define NA_SE_PL_SIT_ON_HORSE 0x1000033
 #define NA_SE_EV_CONVEYOR_SHUTTER_OPEN 0x1000401
+#define NA_SE_EV_ROOM_CARTAIN 0x1000403
 // EnElfgrp's fairy group, played every frame; the N64 game's 0x2988 with SFX_FLAG off.
 #define NA_SE_SY_SPIRAL_DASH 0x10007C5
 #define NA_SE_EV_KID_HORSE_NEIGH 0x100029A
@@ -110,6 +111,7 @@
 #define NA_SE_EN_MIZUBABA1_MOUTH 0x10004C8
 #define NA_SE_EN_MIZUBABA1_ATTACK 0x10004C9
 #define NA_SE_EN_COMMON_WEAKENED 0x1000483 // the N64 game's passes NA_SE_EN_COMMON_WEAKENED - SFX_FLAG
+#define NA_SE_EN_LAST1_FALL_OLD 0x10009FE  // likewise
 #define NA_SE_EN_STALKID_ATTACK 0x1000499
 #define NA_SE_EN_STALKID_APPEAR 0x10005EE
 #define NA_SE_EN_STALKID_DAMAGE 0x100049A
@@ -151,6 +153,7 @@
 #define NA_SE_EN_EYEGOLE_WALK 0x100066E
 #define NA_SE_EN_EYEGOLE_STAND 0x100066F
 #define NA_SE_EN_EYEGOLE_SIT 0x1000670
+#define NA_SE_EN_STAL_FREEZE_LIGHTS 0x10006B4
 #define NA_SE_EV_EXPLOSION 0x1000258
 #define NA_SE_EN_FALL_WALK 0x10004FC
 #define NA_SE_EN_FLOORMASTER_ATTACK 0x1000598
@@ -168,9 +171,11 @@
 #define NA_SE_EV_BOSS_WARP_HOLE 0x100040E
 #define NA_SE_EV_WARP_HOLE 0x100027B        // the N64 game's passes NA_SE_EV_WARP_HOLE - SFX_FLAG
 #define NA_SE_EV_WARP_HOLE_ENERGY 0x100040D // the N64 game's passes NA_SE_EV_WARP_HOLE_ENERGY - SFX_FLAG
-#define NA_SE_EV_HANKO 0x10003E9            // EnOssan_Hello's stamp; the N64 game's 0x2993
-#define NA_SE_SY_CURSOR 0x1000775           // the shop cursor's move; the N64 game's 0x4809.
-#define NA_SE_SY_DECIDE 0x1000774           // a shop item chosen; the N64 game's 0x4808.
+// ObjWarpstone_BeginOpeningCutscene's switch sound; the N64 game's passes NA_SE_EV_OWL_WARP_SWITCH_ON - SFX_FLAG.
+#define NA_SE_EV_OWL_WARP_SWITCH_ON 0x10003BD
+#define NA_SE_EV_HANKO 0x10003E9  // EnOssan_Hello's stamp; the N64 game's 0x2993
+#define NA_SE_SY_CURSOR 0x1000775 // the shop cursor's move; the N64 game's 0x4809.
+#define NA_SE_SY_DECIDE 0x1000774 // a shop item chosen; the N64 game's 0x4808.
 #define NA_SE_SY_FOUND 0x1000798
 #define NA_SE_SY_MESSAGE_PASS 0x1000784 // a message box advanced (Message_ShouldAdvance)
 #define NA_SE_SY_MESSAGE_END 0x100078D  // a message box closed (Message_CloseTextbox); MM3D's id
@@ -302,6 +307,7 @@
 #define NA_SE_EN_ANSATSUSYA_MOVING 0x1000625 // SFX_FLAG folded in
 #define NA_SE_EN_ANSATSUSYA_SKIP 0x1000629   // SFX_FLAG folded in
 #define NA_SE_EN_BUBLE_DOWN 0x1000535
+#define NA_SE_EN_BUBLE_DEAD 0x1000536
 #define NA_SE_EN_DEKU_WAKEUP 0x100064A // MM3D's id
 #define NA_SE_EN_FROG_JUMP 0x10005C3   // the N64 game's 0x395B + 0xFFCC68
 #define NA_SE_EN_PO_FLY 0x10004D9      // SFX_FLAG folded in
@@ -309,6 +315,7 @@
 #define NA_SE_EN_STALKIDS_APPEAR 0x10004DB
 #define NA_SE_EN_WIZ_DISAPPEAR 0x10004DF    // SFX_FLAG folded in
 #define NA_SE_EV_WATER_LEVEL_DOWN 0x10002B4 // SFX_FLAG folded in
+#define NA_SE_EV_RAINBOW 0x1000408          // SFX_FLAG folded in
 
 // The sequence an object's sound plays in (Audio_PlayObjSoundBgm); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/tables/sequence_table.h.

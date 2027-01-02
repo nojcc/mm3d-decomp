@@ -13,6 +13,11 @@ struct EnZo;
 
 typedef void (*EnZoActionFunc)(struct EnZo*, PlayState*);
 
+// mm's ZoraLimb as far as it is used, with MM3D's numbers (FUN_005361dc).
+#define ZORA_LIMB_TORSO 8
+#define ZORA_LIMB_HEAD 9
+#define ZORA_LIMB_LEFT_UPPER_ARM 13
+#define ZORA_LIMB_RIGHT_UPPER_ARM 17
 #define ZORA_LIMB_MAX 21 // MM3D's count; mm's is 20
 
 #define ENZO_GET_PATH_INDEX(thisx) (((thisx)->params & 0x7E00) >> 9)
@@ -31,7 +36,13 @@ typedef struct EnZo {
     /* 0x2EE */ char unk_2EE[0x1E];
     /* 0x30C */ SkelJoint jointTable[ZORA_LIMB_MAX];
     /* 0x750 */ SkelJoint morphTable[ZORA_LIMB_MAX];
-    /* 0xB94 */ char unk_B94[0x138];
+    /* 0xB94 */ char unk_B94[0x6];
+    /* 0xB9A */ Vec3s headRot;
+    /* 0xBA0 */ Vec3s upperBodyRot;
+    /* 0xBA6 */ char unk_BA6[0x12];
+    /* 0xBB8 */ s16 fidgetTableY[ZORA_LIMB_MAX];
+    /* 0xBE2 */ s16 fidgetTableZ[ZORA_LIMB_MAX];
+    /* 0xC0C */ char unk_C0C[0xC0];
 } EnZo; // size = 0xCCC
 
 // mm's AnimationInfoS as MM3D lays out En_Zo's: the animation is an index and the mode comes second.
@@ -65,6 +76,8 @@ extern DamageTable sEnZoDamageTable;                        // 0x0079BAE0
 void EnZo_Init(Actor* thisx, PlayState* play);    // 0x2E9670
 void EnZo_Walk(EnZo* self, PlayState* play);      // 0x52A880
 void FUN_002e980c(Actor* thisx, PlayState* play); // 0x2E980C, mm's EnZo_Destroy
+// 0x5361DC, mm's EnZo_OverrideLimbDraw
+s32 FUN_005361dc(PlayState* play, s32 limbIndex, MtxF* mtx, Actor* thisx);
 
 #ifdef __cplusplus
 }

@@ -12,7 +12,6 @@ extern "C" {
 #ifdef NON_MATCHING
 // About 38 words off: the game loads the 1 for unk_89 again (0x398644), and the registers of the constants differ.
 extern ColliderJntSphInit D_00675C20;
-extern f32 D_00675C30[];
 
 void EnFish2_Init(Actor* thisx, PlayState* play) {
     EnFish2* self = (EnFish2*)thisx;

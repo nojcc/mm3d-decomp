@@ -12,7 +12,7 @@ extern const char D_0061FC8C[]; // "y2r:u"
 void y2rInit(u32* handle, const char* name);
 
 void FUN_001512fc(void) {
-    y2rInit((u32*)&D_006A4080, D_0061FC8C);
+    y2rInit(&D_006A4080, D_0061FC8C);
     FUN_001637f4(true);
     Y2RU_GetTransferEndEvent_ToEvent(&D_00656760);
     Sdk_FatalIfFailed(UnkY2rOpen_ClearEvent(D_00656760));

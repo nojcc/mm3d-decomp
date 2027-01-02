@@ -49,6 +49,19 @@ typedef enum SkyboxConfig {
     /* 0x1C */ SKYBOX_CONFIG_MAX
 } SkyboxConfig;
 
+// One of the scene's light settings, MM3D's, as far as FUN_00246398 reads it; the colors lie as in PlayState's current
+// settings (play + 0x8800).
+typedef struct EnvLightSettings {
+    /* 0x00 */ u8 ambientColor[3];
+    /* 0x03 */ u8 unk_03[3];
+    /* 0x06 */ char unk_06[0x3];
+    /* 0x09 */ u8 light1Color[3];
+    /* 0x0C */ char unk_0C[0x3];
+    /* 0x0F */ u8 light2Color[3];
+    /* 0x12 */ u8 fogColor[3];
+    /* 0x15 */ char unk_15[0xB];
+} EnvLightSettings; // size = 0x20
+
 typedef struct EnvironmentContext {
     /* 0x00 */ char unk_00[0x18];
     /* 0x18 */ u8 unk_18; // FUN_0018ba88 sets it to 1, keeping the last value in unk_19
@@ -60,6 +73,8 @@ typedef struct EnvironmentContext {
     /* 0x56 */ u8 changeLightNextConfig;
     /* 0x57 */ char unk_57[0xB5];
     /* 0x10C */ f32 unk_10C; // FUN_0018bee4 steps it with Math_SmoothStepToF
+    /* 0x110 */ char unk_110[0x38];
+    /* 0x148 */ EnvLightSettings* lightSettingsList; // mm's envCtx.lightSettingsList
 } EnvironmentContext;
 
 // z_kankyo's .data. sInitSkyboxConfig is the byte at +0x12; sTimeJump is the u16 at +0x14.

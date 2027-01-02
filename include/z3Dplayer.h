@@ -51,6 +51,28 @@
 #define PLAYER_LOOK_200000 0x200000  // FUN_0022ac64 sets it as A or B is pressed and clears it at the next call
 #define PLAYER_LOOK_1000 0x1000      // FUN_0023121c sets these two
 #define PLAYER_LOOK_20000000 0x20000000
+#define PLAYER_LOOK_80000000 0x80000000 // FUN_0046aebc clears it
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, include/z64player.h: actor.shape.face, for the player.
+typedef enum PlayerFace {
+    /*  0 */ PLAYER_FACE_NEUTRAL,
+    /*  1 */ PLAYER_FACE_NEUTRAL_BLINKING_HALF,
+    /*  2 */ PLAYER_FACE_NEUTRAL_BLINKING_CLOSED,
+    /*  3 */ PLAYER_FACE_NEUTRAL_2,
+    /*  4 */ PLAYER_FACE_NEUTRAL_BLINKING_HALF_2,
+    /*  5 */ PLAYER_FACE_NEUTRAL_BLINKING_CLOSED_2,
+    /*  6 */ PLAYER_FACE_LOOK_LEFT,
+    /*  7 */ PLAYER_FACE_SURPRISED,
+    /*  8 */ PLAYER_FACE_HURT,
+    /*  9 */ PLAYER_FACE_GASP,
+    /* 10 */ PLAYER_FACE_LOOK_RIGHT,
+    /* 11 */ PLAYER_FACE_LOOK_LEFT_2,
+    /* 12 */ PLAYER_FACE_EYES_CLOSED_MOUTH_OPEN,
+    /* 13 */ PLAYER_FACE_OPENING,
+    /* 14 */ PLAYER_FACE_EYES_AND_MOUTH_OPEN,
+    /* 15 */ PLAYER_FACE_SMILE,
+    /* 16 */ PLAYER_FACE_MAX
+} PlayerFace;
 
 // The mask the player wears (Player_GetMask); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64player.h, where each is GET_MASK_FROM_IA of its item action. func_80894454 compares with
@@ -151,6 +173,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE1_TALKING (1 << 6)
 #define PLAYER_STATE1_100 (1 << 8)
 #define PLAYER_STATE1_DEAD (1 << 7)
+#define PLAYER_STATE1_Z_TARGETING (1 << 15)
 #define PLAYER_STATE1_CARRYING_ACTOR (1 << 11)
 #define PLAYER_STATE1_CHARGING_SPIN_ATTACK (1 << 12)
 #define PLAYER_STATE1_2000 (1 << 13)
@@ -189,6 +212,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE2_USING_OCARINA (1 << 27)
 #define PLAYER_STATE2_200000 (1 << 21)
 #define PLAYER_STATE2_20000000 (1 << 29)
+#define PLAYER_STATE3_20 (1 << 5)
 #define PLAYER_STATE3_40 (1 << 6)
 #define PLAYER_STATE3_80 (1 << 7)
 #define PLAYER_STATE3_100 (1 << 8)
@@ -224,6 +248,9 @@ typedef s32 (*PlayerUpperActionFunc)(struct Player* self, struct PlayState* play
 #define PLAYER_ANIMGROUP_wait 0
 #define PLAYER_ANIMGROUP_walk 1
 #define PLAYER_ANIMGROUP_wait2waitR 6
+#define PLAYER_ANIMGROUP_walk_endL 17
+#define PLAYER_ANIMGROUP_walk_endR 18
+#define PLAYER_ANIMGROUP_defense 19
 #define PLAYER_ANIMGROUP_45_turn 25
 #define PLAYER_ANIM_ADJUSTED_SPEED (2.0f / 3.0f) // mm's
 #define PLAYER_ANIM_NORMAL_SPEED (3.0f / 3.0f)
@@ -329,14 +356,23 @@ typedef struct BlureColors {
 
 // mm's: the speed follows the stick along a curve (Player_GetMovementSpeedAndYaw's speedMode).
 #define SPEED_MODE_CURVED 0.018f
+#define SPEED_MODE_LINEAR 0.0f // mm's
 
 // The player code's static variables, as far as the C reads them.
 typedef struct PlayerStatics {
-    /* 0x000 */ char unk_000[0x54];
+    /* 0x000 */ char unk_000[0x3];
+    /* 0x003 */ u8 unk_003; // FUN_001fe9bc gives 0x003 to 0x006 back to Player::unk_11E3F
+    /* 0x004 */ u8 unk_004;
+    /* 0x005 */ u8 unk_005;
+    /* 0x006 */ u8 unk_006;
+    /* 0x007 */ char unk_007[0x4D];
     /* 0x054 */ f32 waterSpeedFactor; // mm's sWaterSpeedFactor
     /* 0x058 */ char unk_058[0xF0];
     /* 0x148 */ f32 unk_148; // FUN_0022ac64's top speed for the animation
-    /* 0x14C */ char unk_14C[0xE0];
+    /* 0x14C */ char unk_14C[0x34];
+    /* 0x180 */ f32 unk_180; // added to the speed of a throw with the Giant's Mask (FUN_0025f1d8)
+    /* 0x184 */ f32 unk_184; // the upward speed of that throw
+    /* 0x188 */ char unk_188[0xA4];
     /* 0x22C */ s32 upperBodyIsBusy; // mm's sUpperBodyIsBusy (Player_TryActionInterrupt)
     /* 0x230 */ s32 floorType;       // mm's sPlayerFloorType
     /* 0x234 */ char unk_234[0x24];
@@ -474,7 +510,7 @@ typedef struct Player {
     /* 0x11E3C */ s8 unk_ADC;               // mm's name, at mm's offset plus 0x11360
     /* 0x11E3D */ s8 unk_ADD;               // mm's name; func_8083FCF0 reads it signed (0x21FC94)
     /* 0x11E3E */ u8 controlStickDataIndex; // where controlStickSpinAngles was written last
-    /* 0x11E3F */ char unk_11E3F[0x1];
+    /* 0x11E3F */ u8 unk_11E3F;
     /* 0x11E40 */ s8 controlStickSpinAngles[6]; // mm keeps 4; its frames are shorter
     /* 0x11E46 */ char unk_11E46[0x6];
     /* 0x11E4C */ union {
@@ -495,7 +531,9 @@ typedef struct Player {
     /* 0x11E90 */ char unk_11E90[0x1];
     /* 0x11E91 */ u8 unk_B2B;    // mm's: EnOt's func_80B5CEC8 sets 29 near the seahorse
     /* 0x11E92 */ s16 unk_11E92; // FUN_003e07f0 sets it to 58
-    /* 0x11E94 */ char unk_11E94[0x14];
+    /* 0x11E94 */ char unk_11E94[0xC];
+    /* 0x11EA0 */ f32 unk_B38; // mm's name, at mm's offset plus 0x11368 like unk_B40 (FUN_00221488)
+    /* 0x11EA4 */ char unk_11EA4[0x4];
     /* 0x11EA8 */ f32 unk_B40; // mm's name, at mm's offset plus 0x11368 like turnRate (Player_UpperAction_4)
     /* 0x11EAC */ char unk_11EAC[0x4];
     /* 0x11EB0 */ f32 unk_B48; // mm's name, at mm's offset plus 0x11368
@@ -509,8 +547,9 @@ typedef struct Player {
     /* 0x11ECA */ s16 unk_B62; // mm's name, at mm's offset plus 0x11368 like turnRate
     /* 0x11ECC */ char unk_11ECC[0x1];
     /* 0x11ECD */ u8 unk_11ECD; // FUN_00227a68 sets it to 60, or 10
-    /* 0x11ECE */ char unk_11ECE[0x4];
-    /* 0x11ED2 */ s16 fallDistance; // mm's, at mm's offset plus 0x11368 like turnRate
+    /* 0x11ECE */ char unk_11ECE[0x2];
+    /* 0x11ED0 */ s16 fallStartHeight; // mm's
+    /* 0x11ED2 */ s16 fallDistance;    // mm's, at mm's offset plus 0x11368 like turnRate
     /* 0x11ED4 */ char unk_11ED4[0x8];
     /* 0x11EDC */ s32 unk_11EDC; // the floor's kind: FUN_00220374 picks its dust by it
     /* 0x11EE0 */ u8 unk_B74;    // mm's names, after their offsets there (func_800B8D50)
@@ -584,6 +623,16 @@ extern s8 D_0068DFFD[];                  // mm's sActionHandlerListIdle
 extern BlureColors D_006908D1[];         // mm's D_8085CF88
 extern PlayerCsActionEntry D_0068FE10[]; // mm's sPlayerCsActionInitFuncs
 extern PlayerCsActionEntry D_00690330[]; // mm's sPlayerCsActionUpdateFuncs
+
+// From zeldaret/mm (CC0-1.0), commit c632c7afa7c1, src/overlays/actors/ovl_player_actor/z_player.c: struct_8085E368,
+// where Player_CsAction_19's sparkle appears.
+typedef struct struct_8085E368 {
+    /* 0x0 */ Vec3s base;
+    /* 0x6 */ Vec3s range;
+} struct_8085E368; // size = 0xC
+
+extern s32 D_00691170[];             // animation indices by form (mm's D_8085E354)
+extern struct_8085E368 D_00691184[]; // by form (mm's D_8085E368)
 // mm's GetItemEntry, as far as FUN_00230e44 (0x230EA4, 0x230F10) and FUN_001fb9f8 (0x1FBAE4) read it.
 typedef struct GetItemEntry {
     /* 0x0 */ u8 itemId; // mm's name
@@ -602,5 +651,8 @@ extern AnimSfxEntry D_00690B9C[]; // MM3D's, for the giant's mask
 extern AnimSfxEntry D_00690B6C[]; // MM3D's, for FUN_002302b4's other animation
 extern s32 D_0068D820[];          // mm's D_8085CFBC, as animation indices
 extern s32 D_0068D828[];          // mm's D_8085CFC4
+
+// mm's sActionHandlerList10
+extern s8 DAT_0068d5e0[];
 
 #endif

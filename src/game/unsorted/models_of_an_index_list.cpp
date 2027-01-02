@@ -6,7 +6,7 @@ extern "C" {
 
 ZARInfo* FUN_004ee530(Actor* actor, PlayState* play, s32 count, void** models, s32* indices, s32 withUnk17C) {
     ZARInfo* zarInfo;
-    void* mgr;
+    Unk1097F4* mgr;
     s32 made = 0;
     s32 i;
 

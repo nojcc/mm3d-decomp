@@ -43,6 +43,7 @@
 // An entrance: the scene's entrance group and the spawn in it; from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64scene.h, with the scenes MM3D's C names.
 #define ENTR_SCENE_CUTSCENE 0x0E
+#define ENTR_SCENE_TREASURE_CHEST_SHOP 0x14
 #define ENTR_SCENE_CURIOSITY_SHOP 0x07
 #define ENTR_SCENE_STOCK_POT_INN 0x5E
 #define ENTR_SCENE_NORTH_CLOCK_TOWN 0x6B
@@ -453,8 +454,9 @@ typedef struct PlayState {
     /* 0xC2BE */ u16 unk_C2BE;
     /* 0xC2C0 */ char unk_C2C0[0x4];
     /* 0xC2C4 */ int8_t prevRoomNum; // mm's roomCtx.prevRoom.num, the room left last
-    /* 0xC2C5 */ char unk_C2C5[0x6B];
-    /* 0xC330 */ s32 roomCtxStatus; // mm's roomCtx.status: 0 once a room change has finished
+    /* 0xC2C5 */ char unk_C2C5[0x63];
+    /* 0xC328 */ struct Model* roomModels[2]; // FUN_00169b44 deletes them (0x169B88)
+    /* 0xC330 */ s32 roomCtxStatus;           // mm's roomCtx.status: 0 once a room change has finished
     /* 0xC334 */ char unk_C334[0xF0];
     /* 0xC424 */ TransitionActorList transitionActors;
     /* 0xC42C */ void (*playerInit)(struct Player* player, struct PlayState* play, void* skeleton); // mm's
@@ -474,7 +476,9 @@ typedef struct PlayState {
     /* 0xC4C8 */ u8 soaringCsOrSoTCsPlaying; // mm's: the Song of Soaring or Song of Time cutscene is playing
     /* 0xC4C9 */ u8 haltAllActors;
     /* 0xC4CA */ u8 unk_C4CA; // FUN_001c030c gives half of it to 0x193DD4
-    /* 0xC4CB */ char unk_C4CB[0x5];
+    /* 0xC4CB */ char unk_C4CB[0x1];
+    /* 0xC4CC */ s16 numSetupActors; // mm's
+    /* 0xC4CE */ char unk_C4CE[0x2];
     /* 0xC4D0 */ u8 roomListCount; // mm's roomList.count
     /* 0xC4D4 */ void* roomList;   // mm's roomList.romFiles
     /* 0xC4D8 */ struct ActorEntry* linkActorEntry;
@@ -582,8 +586,8 @@ typedef struct PlayState {
     /* 0xCDEC */ s16 unk_CDEC; // where MM3D keeps EnDinofos's file-level count of Dinolfos breathing fire
     /* 0xCDEE */ char unk_CDEE[0xA];
     /* 0xCDF8 */ u16 unk_CDF8; // FUN_002cd774 sets it by the cue of its channel
-    /* 0xCDFA */ char unk_CDFA[0x2];
-    /* 0xCDFC */ u16 unk_CDFC; // and this one for the cue 10
+    /* 0xCDFA */ u16 unk_CDFA; // where MM3D keeps DmChar01's file-level D_80AAAE26
+    /* 0xCDFC */ u16 unk_CDFC; // and FUN_002cd774 sets this one for the cue 10
     /* 0xCDFE */ char unk_CDFE[0x6];
     /* 0xCE04 */ s32 unk_CE04; // where MM3D keeps EnEncount3's file-level D_809AD810, a Garo is out
     /* 0xCE08 */ u8 unk_CE08;
@@ -624,7 +628,9 @@ typedef struct PlayState {
     /* 0xD878 */ struct EnKnight* sWideKnightInstance; // where MM3D keeps Boss06's file-level sWideKnightInstance
     /* 0xD87C */ struct EnKnight* sIgosHeadInstance;   // where MM3D keeps Boss06's file-level sIgosHeadInstance
     /* 0xD880 */ Actor* unk_D880;                      // the actor FUN_0055d560 keeps here while it stops
-    /* 0xD884 */ char unk_D884[0x177A];
+    /* 0xD884 */ char unk_D884[0x1770];
+    /* 0xEFF4 */ struct MirRay3* sMirRayInstance; // where MM3D keeps En_Knight's file-level sMirRayInstance
+    /* 0xEFF8 */ char unk_EFF8[0x6];
     /* 0xEFFE */ s16 sOdolwaBugCount; // where MM3D keeps Boss01's file-level sOdolwaBugCount
     /* 0xF000 */ char unk_F000[0x16];
     /* 0xF016 */ u16 unk_F016; // whether the shared memory entry 0x163 has been freed (FUN_0045ab58)
@@ -661,8 +667,10 @@ typedef struct PlayState {
     /* 0xF0E8 */ char unk_F0E8[0x1E04];
     /* 0x10EEC */ s32 sPoolHitByIceArrow; // where MM3D keeps EnWizFire's file-level sPoolHitByIceArrow
     /* 0x10EF0 */ char unk_10EF0[0x4];
-    /* 0x10EF4 */ u8 unk_10EF4;
-    /* 0x10EF5 */ char unk_10EF5[0x2F];
+    /* 0x10EF4 */ u8 unk_10EF4; // where MM3D keeps EnInvadepoh's file-level sInvasionState
+    /* 0x10EF5 */ char unk_10EF5[0x23];
+    /* 0x10F18 */ u8 invadepohAlienStateFlags[8]; // and its sAlienStateFlags
+    /* 0x10F20 */ char unk_10F20[0x4];
     /* 0x10F24 */ EnInvadepohEffect invadepohEffects[10]; // where MM3D keeps EnInvadepoh's file-level sEffects
     /* 0x10FC4 */ void* unk_10FC4;
     /* 0x10FC8 */ char unk_10FC8[0x4];

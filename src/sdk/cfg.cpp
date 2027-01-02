@@ -16,7 +16,6 @@ extern "C" {
 extern CfgServiceName D_00639498; // "cfg:i"
 extern CfgServiceName D_006394A0; // "cfg:s"
 extern CfgUsers D_006A4554;       // of cfg:u
-extern u32 D_006A455C;            // the session the requests use
 extern s32 D_006B0950;            // the users of cfg:i
 extern CfgUsers D_006B0954;       // of cfg:s
 extern u32 D_006B09A8;            // cfg:i's session

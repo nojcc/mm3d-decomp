@@ -21,8 +21,8 @@ typedef struct GspCaptureInfo {
 extern "C" {
 #endif
 
-void GSPGPU_ImportDisplayCaptureInfo(char* session, GspCaptureInfo* out); // 0x17BB6C
-void FUN_00164e24(GspCaptureInfo* out);                                   // 0x164E24: the capture information, checked
+void GSPGPU_ImportDisplayCaptureInfo(u32* handle, GspCaptureInfo* out); // 0x17BB6C
+void FUN_00164e24(GspCaptureInfo* out);                                 // 0x164E24: the capture information, checked
 
 #ifdef __cplusplus
 }

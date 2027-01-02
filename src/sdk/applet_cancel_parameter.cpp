@@ -6,7 +6,7 @@
 
 extern "C" {
 
-s32 APT_CancelParameter_Locked(u32 checkSender, u32 sender, u32 checkReceiver, u32 receiver) {
+s32 APT_CancelParameter_Locked(u8 checkSender, u32 sender, u8 checkReceiver, u32 receiver) {
     s8 canceled;
 
     FUN_0013f6f4();

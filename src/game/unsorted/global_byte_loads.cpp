@@ -19,14 +19,10 @@ extern char D_0063CCDC;
 extern char D_006A4030;
 extern char D_006A41B4;
 extern char D_006A453C;
-extern char D_006A454C;
-extern char D_006B0838;
 extern char D_006B08AC;
 extern char D_006B08B0;
 extern char D_006B08B4;
 extern char D_006B08B8;
-extern char D_006B094C;
-extern char D_006B09B4;
 void FUN_00105aec(uint8_t value) {
     *(uint8_t*)&D_006A4030 = value;
 }
@@ -243,8 +239,8 @@ uint8_t FUN_001b8398(void) {
     return sKankyoData.unk_02;
 }
 
-void FUN_0026991c(void* value) {
-    D_007881D8.unk_758 = value;
+void FUN_0026991c(u32 seqId) {
+    D_007881D8.unk_758 = seqId;
 }
 
 void FUN_002af714(s32 value) {

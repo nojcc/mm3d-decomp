@@ -8,7 +8,10 @@
  * the view mode is 2, by a second copy of func_80831814 (0x2D4E0C, 0x2D4EBC), which also calls FUN_001f59d0 and
  * FUN_002229bc (0x2D4EA0).
  * FUN_001e5c90's animations are numbers (0x1E5CA8), as are its groups 31 to 33 (0x1E5CC0, 0x1E5D54, 0x1E5D78).
- * mm's tests of tatlTextId and of Player_CheckHostileLockOn are not in FUN_002d4d3c. */
+ * mm's tests of tatlTextId and of Player_CheckHostileLockOn are not in FUN_002d4d3c.
+ * FUN_00541cf0 is mm's Player_Action_41, with func_808313A8 and func_80831814 inlined. MM3D's: a bomb (0x541DB0) also
+ * gets the player's rise of the last frame less 4 as its velocity (0x541DB8 to 0x541DC8). FUN_0022dc64 with a speed
+ * of 1.0f is where mm has PlayerAnimation_OnFrame (0x541D70). */
 #include "z3Dplayer.h"
 #include "global.h"
 #include "grezzo/unk_00729000.h"
@@ -84,6 +87,28 @@ void FUN_001e5c90(Player* self, PlayState* play) {
 
         self->actor.flags &= ~ACTOR_FLAG_TALK;
         Camera_SetFinishedFlag(Play_GetCamera(play, CAM_ID_MAIN));
+    }
+}
+
+void FUN_00541cf0(Player* self, PlayState* play) {
+    Player_DecelerateToZero(self);
+
+    if (PlayerAnimation_Update(play, &self->skelAnime)) {
+        FUN_002265d0(self, play);
+    } else if (FUN_0022dc64(&self->skelAnime, 4.0f, 1.0f)) {
+        Actor* heldActor = self->heldActor;
+
+        if (!func_808313A8(play, self, heldActor)) {
+            heldActor->velocity.y = 0.0f;
+            heldActor->speed = 0.0f;
+            FUN_001f1664(play, self);
+
+            if (heldActor->id == ACTOR_EN_BOM_CHU) {
+                func_80831814(self, play, PLAYER_VIEW_NONE);
+            } else if (heldActor->id == ACTOR_EN_BOM) {
+                heldActor->velocity.y = self->actor.world.pos.y - self->actor.prevPos.y - 4.0f;
+            }
+        }
     }
 }
 }

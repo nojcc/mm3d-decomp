@@ -13,14 +13,6 @@ struct Unk19926COut {
     /* 0x9 */ bool unk_9;
 };
 
-struct Unk19944COut {
-    /* 0x00 */ u32 unk_00;
-    /* 0x04 */ s32 unk_04[4];
-    /* 0x14 */ u32 unk_14;
-    /* 0x18 */ u8 unk_18;
-    /* 0x19 */ bool unk_19;
-};
-
 struct Unk60C5E4 {
     /* 0x0 */ u32 unk_0;
     /* 0x4 */ u32 unk_4;

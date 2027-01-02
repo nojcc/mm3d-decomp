@@ -13,7 +13,7 @@ void FUN_005efbf8(ModelPair* pair, PlayState* play, void* arg2, s32 cmbIndex, s3
     AnimPlayer* anim;
 
     pair->cmb = ZARInfo_GetCMBByIndex(zarInfo, cmbIndex, 1);
-    pair->model = (Model*)FUN_001fd6f4(FUN_001f19e8(), pair->cmb, arg2);
+    pair->model = FUN_001fd6f4(FUN_001f19e8(), pair->cmb, arg2);
     FUN_005ec12c(pair->model, 2);
     anim = pair->model->materialAnim;
     anim->SetAnim(FUN_001f269c(zarInfo, cmabIndex));

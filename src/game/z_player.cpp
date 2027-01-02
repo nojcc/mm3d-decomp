@@ -47,6 +47,17 @@
  *   is called where mm calls func_80847880, and FUN_0040e820 where it calls func_80859300.
  * FUN_00234cd8 (0x234CD8) is the action FUN_0022f83c sets: when the animation ends, it goes back to FUN_0022f83c or on
  * to FUN_001fc924, with the form's animation from D_0068F20C. It is written from the game's code.
+ * FUN_0041a2dc (0x41A2DC) is where mm has Player_StartMode_KnockedOver: FUN_002395a0 (mm's func_80833B18) takes one
+ * more argument, and then the sounds 0x1000801 plus the age's voice offset (0x41A314-0x41A328) and 0x1000040
+ * (0x41A330-0x41A338) are stopped.
+ * FUN_004de99c (0x4DE99C) is where mm has Player_CsAnim_PlayOnceSlowMorphAdjustedReset: its helper, with an
+ * animation index.
+ * FUN_0046aebc (0x46AEBC), in D_0068FE10, does mm's func_8085929C while func_801242B4 is true (mm's tests are inside
+ * the cue's own function), also clearing a look flag (0x46AF14-0x46AF1C), and otherwise what mm's
+ * Player_CsAnimHelper_PlayOnceSlowMorphAdjustedReset does, with the animation 113.
+ * FUN_0048bbf0 (0x48BBF0), entry 22 of D_00690330: mm's Player_CsAction_19, unchanged; FUN_00507e14 is mm's
+ *   Player_CsAnim_PlayLoopNormalAdjustedOnceFinished, with an animation index. The two colours (0x68D7C0, 0x68D7C4) are
+ *   the function's statics here: the game reaches the second from the first's address (0x48BCC8).
  * Player_StartMode_D (entry 13 of the start modes' table at 0x6909B8): unchanged; FUN_00494680 is where mm calls
  *   func_8083A878.
  * FUN_004ac530 (mm's Player_CsAction_40, entry 102 of D_0068FE10, at 0x690140): it does not clear
@@ -416,6 +427,22 @@ void Player_CsAction_9(PlayState* play, Player* self, CsCmdActorCue* cue) {
     FUN_00231adc(self, play, -6.0f);
 }
 
+// 0x40E804: the body of mm's Player_CsAction_11; FUN_001efa70 is mm's func_80840F90.
+void FUN_0040e804(PlayState* play, Player* self, CsCmdActorCue* cue) {
+    FUN_001efa70(play, self, cue, 0.0f, 0, 0);
+}
+
+// 0x4D0704: the body of mm's Player_CsAction_12; FUN_001efa70 is mm's func_80840F90.
+void FUN_004d0704(PlayState* play, Player* self, CsCmdActorCue* cue) {
+    self->actor.shape.face = PLAYER_FACE_SMILE;
+    FUN_001efa70(play, self, cue, 0.0f, 0, 0);
+}
+
+// 0x3B7A34: the body of mm's Player_CsAction_13; FUN_001efa70 is mm's func_80840F90.
+void FUN_003b7a34(PlayState* play, Player* self, CsCmdActorCue* cue) {
+    FUN_001efa70(play, self, cue, 0.0f, 0, 1);
+}
+
 void FUN_0023ac3c(Player* self, PlayState* play) {
     s32 animFinished = PlayerAnimation_Update(play, &self->skelAnime);
 
@@ -450,6 +477,14 @@ void Player_StartMode_D(PlayState* play, Player* self) {
     }
 }
 
+// FUN_0041a2dc (0x41A2DC): where mm has Player_StartMode_KnockedOver. It gives the same knockback, and then stops two
+// sounds.
+void FUN_0041a2dc(PlayState* play, Player* self) {
+    FUN_002395a0(play, self, 1, 2.0f, 2.0f, self->actor.shape.rot.y + 0x8000, 0, 0);
+    FUN_001e11e8(self->ageProperties->voiceSfxIdOffset + 0x01000801);
+    FUN_001e11e8(0x1000040);
+}
+
 // mm's Player_CsAnimHelper_PlayOnceSlowMorphAdjustedReset.
 static inline void Player_CsAnimHelper_PlayOnceSlowMorphAdjustedReset(PlayState* play, Player* self, s32 animIndex) {
     FUN_00371f38(self);
@@ -463,5 +498,51 @@ static inline void Player_CsAnimHelper_PlayOnceSlowMorphAdjustedReset(PlayState*
 void FUN_004ac530(PlayState* play, Player* self, CsCmdActorCue* cue) {
     FUN_002246a0(self, 0x215);
     Player_CsAnimHelper_PlayOnceSlowMorphAdjustedReset(play, self, 0x10E);
+}
+
+// FUN_004de99c (0x4DE99C): where mm has Player_CsAnim_PlayOnceSlowMorphAdjustedReset.
+void FUN_004de99c(PlayState* play, Player* self, s32 animIndex) {
+    Player_CsAnimHelper_PlayOnceSlowMorphAdjustedReset(play, self, animIndex);
+}
+
+// mm's func_8085929C. MM3D's also clears PLAYER_LOOK_80000000, and its animation is the index 0x15F.
+static inline void func_8085929C(PlayState* play, Player* self) {
+    self->stateFlags1 |= PLAYER_STATE1_8000000;
+    self->stateFlags2 |= PLAYER_STATE2_400;
+    self->stateFlags1 &= ~(PLAYER_STATE1_40000 | PLAYER_STATE1_80000);
+    self->lookFlags &= ~PLAYER_LOOK_80000000;
+    FUN_00231990(play, self, 0x15F);
+    self->speedXZ = 0.0f;
+}
+
+// FUN_0046aebc (0x46AEBC).
+void FUN_0046aebc(PlayState* play, Player* self, CsCmdActorCue* cue) {
+    if (func_801242B4(self)) {
+        func_8085929C(play, self);
+    } else {
+        Player_CsAnimHelper_PlayOnceSlowMorphAdjustedReset(play, self, 113);
+    }
+}
+
+// FUN_0048bbf0 (0x48BBF0): mm's Player_CsAction_19.
+void FUN_0048bbf0(PlayState* play, Player* self, CsCmdActorCue* cue) {
+    static Color_RGBA8 sPrimColor = { 255, 255, 255, 0 }; // mm's D_8085E3A4
+    static Color_RGBA8 sEnvColor = { 0, 128, 128, 0 };    // mm's D_8085E3A8
+    struct_8085E368* posInfo;
+    Vec3f effectPos;
+    Vec3f randPos;
+
+    FUN_00507e14(play, self, D_00691170[self->transformation]);
+
+    if (self->rightHandType != 0xFF) {
+        self->rightHandType = 0xFF;
+    } else {
+        posInfo = &D_00691184[self->transformation];
+        randPos.x = Rand_CenteredFloat(posInfo->range.x) + posInfo->base.x;
+        randPos.y = Rand_CenteredFloat(posInfo->range.y) + posInfo->base.y;
+        randPos.z = Rand_CenteredFloat(posInfo->range.z) + posInfo->base.z;
+        FUN_0022452c(&self->shieldMf, &randPos, &effectPos);
+        EffectSsKirakira_SpawnDispersed(play, &effectPos, &gZeroVec3f, &gZeroVec3f, &sPrimColor, &sEnvColor, 600, -10);
+    }
 }
 }

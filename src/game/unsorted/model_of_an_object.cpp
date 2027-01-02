@@ -12,7 +12,7 @@ extern "C" {
 
 void* FUN_004c15c4(Actor* self, PlayState* play, s32 cmbIndex) {
     ZARInfo* zarInfo;
-    void* mgr;
+    Unk1097F4* mgr;
 
     self->unk_1D6 = 1;
     FUN_001f13a4(&play->objectCtx, self->objectSlot);
@@ -25,7 +25,7 @@ void* FUN_0016083c(PlayState* play, s16 objectId, s32 cmbIndex, void* arg3) {
     s32 slot = Object_GetSlot(&play->objectCtx, objectId);
     ZARInfo* zarInfo;
     void* model;
-    void* mgr;
+    Unk1097F4* mgr;
 
     zarInfo = LoadObject(play, slot);
     mgr = FUN_001f19e8();

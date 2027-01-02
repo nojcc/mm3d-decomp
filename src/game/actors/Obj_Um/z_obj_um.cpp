@@ -199,6 +199,44 @@ static void ObjUm_RanchWaitPathFinished(ObjUm* self, PlayState* play) {
     }
 }
 
+// mm's ObjUm_PreMilkRunDialogueHandler. MM3D's also turns the player with the cart and resets where the player looks
+// (0x373A68 to 0x373AC4), and clears the look-back flag after its stores (0x373AF8 to 0x373B08).
+static void ObjUm_PreMilkRunDialogueHandler(ObjUm* self, PlayState* play) {
+    ObjUm_SetPlayerPosition(self, play);
+    ObjUm_RotatePlayer(self, play, 0);
+    func_80B78EBC(self, play);
+    self->flags |= OBJ_UM_FLAG_0004;
+
+    switch (Message_GetCurrentTextId()) {
+        case 0x33B8:
+            self->unk_4CC = 0;
+            self->mouthTexIndex = 3;
+            break;
+
+        case 0x33B9:
+            self->unk_4CC = 2;
+            self->mouthTexIndex = 0;
+            break;
+
+        default:
+            self->unk_4CC = 0;
+            self->mouthTexIndex = 0;
+            self->flags &= ~OBJ_UM_FLAG_LOOK_BACK;
+            break;
+    }
+}
+
+// FUN_00373a18 (0x373A18): mm's func_80B7A240. It compares lastTime with CURRENT_TIME in that order (0x373A34).
+void FUN_00373a18(ObjUm* self, PlayState* play) {
+    ObjUm_ChangeAnim(self, play, OBJ_UM_ANIM_IDLE);
+    if (self->lastTime != CURRENT_TIME) {
+        ObjUm_SetupAction(self, FUN_00248704);
+    }
+
+    self->lastTime = CURRENT_TIME;
+    ObjUm_PreMilkRunDialogueHandler(self, play);
+}
+
 void ObjUm_RanchStartCs(ObjUm* self, PlayState* play) {
     ObjUm_ChangeAnim(self, play, OBJ_UM_ANIM_IDLE);
 

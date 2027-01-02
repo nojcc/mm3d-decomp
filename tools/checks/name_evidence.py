@@ -161,7 +161,7 @@ def main():
             cand[a] = (name, unit, cp, game)
     # a source of evidence (a caller, the function whose pool holds the address, a table) is itself a claim: it
     # counts only when its own name is trusted, i.e. unambiguous or evidenced. Grow the trusted set to a fixpoint.
-    trusted = {a for a in placed if a not in cand and not AUTO.match(names.get(a, "FUN_"))}
+    trusted = {a for a in placed if a not in cand and not AUTO.match(names.get(a, "FUN_%08x" % a))}
 
     def evidence(a):
         name, unit, _cp, _game = cand[a]

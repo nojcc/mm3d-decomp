@@ -32,7 +32,7 @@ typedef struct EnKnight {
     /* 0x222 */ s16 yawToPlayer;
     /* 0x224 */ char unk_224[0x8];
     /* 0x22C */ f32 bodyAlpha;
-    /* 0x230 */ char unk_230[0x4];
+    /* 0x230 */ f32 shadowAlphaFactor; // mm's
     /* 0x234 */ s16 neckYaw;
     /* 0x236 */ s16 neckYawTarget;
     /* 0x238 */ s16 neckRoll;
@@ -48,23 +48,37 @@ typedef struct EnKnight {
     /* 0x2D4 */ char unk_2D4[0xB4];
     /* 0x388 */ u8 isHeadless;
     /* 0x389 */ u8 igosCurtainReaction;
-    /* 0x38A */ char unk_38A[0x12];
+    /* 0x38A */ u8 lightRayDamageTimer;
+    /* 0x38B */ u8 retreatWhileShielding;
+    /* 0x38C */ char unk_38C[0xD];
+    /* 0x399 */ u8 drawDmgEffState;
+    /* 0x39A */ char unk_39A[0x2];
     /* 0x39C */ f32 animMovementX;
     /* 0x3A0 */ f32 animMovementZ;
     /* 0x3A4 */ Vec3f feetPositions[2];
-    /* 0x3BC */ char unk_3BC[0xD00];
+    /* 0x3BC */ SkelJoint jointTable[32];
+    /* 0xA3C */ SkelJoint morphTable[32];
     /* 0x10BC */ EnKnightActionFunc actionFunc;
     /* 0x10C0 */ char unk_10C0[0x4];
     /* 0x10C4 */ u8 unk_10C4; // MM3D's: chooses between two sets of animations
-    /* 0x10C5 */ char unk_10C5[0x27];
+    /* 0x10C5 */ char unk_10C5[0x17];
+    /* 0x10DC */ Vec3f retreatTowards;
+    /* 0x10E8 */ char unk_10E8[0x4];
     /* 0x10EC */ f32 blureAlpha;
     /* 0x10F0 */ Vec3f blureTranslation;
     /* 0x10FC */ Vec3f blureRotation;
-    /* 0x1108 */ char unk_1108[0x2BC];
+    /* 0x1108 */ char unk_1108[0x8];
+    /* 0x1110 */ f32 shieldLightReflectionScale;
+    /* 0x1114 */ char unk_1114[0x148];
+    /* 0x125C */ ColliderJntSph bodyCollider;
+    /* 0x127C */ char unk_127C[0x148];
     /* 0x13C4 */ u8 inCurtainReaction;
     /* 0x13C5 */ char unk_13C5[0x9];
     /* 0x13CE */ s16 subCamId;
-    /* 0x13D0 */ char unk_13D0[0x34];
+    /* 0x13D0 */ char unk_13D0[0x24];
+    /* 0x13F4 */ u32 walkSfx;
+    /* 0x13F8 */ u32 pauseSfx;
+    /* 0x13FC */ char unk_13FC[0x8];
     /* 0x1404 */ u32 attackSfx;
 } EnKnight;
 
@@ -98,6 +112,12 @@ typedef enum {
 #define KNIGHT_SUB_ACTION_CURTAIN_REACT_BEGIN 1
 #define KNIGHT_SUB_ACTION_CURTAIN_REACT_PERFORM 2
 
+// mm's sub-actions of EnKnight_Retreat (z_en_knight.c).
+#define KNIGHT_SUB_ACTION_RETREAT_0 0
+#define KNIGHT_SUB_ACTION_RETREAT_1 1
+#define KNIGHT_SUB_ACTION_RETREAT_2 2
+#define KNIGHT_SUB_ACTION_RETREAT_3 3
+
 // The first of mm's sub-actions of EnKnight_IgosSitting and of EnKnight_CaptainsHatCS (z_en_knight.c).
 #define KNIGHT_SUB_ACTION_IGOS_SITTING_0 0
 #define KNIGHT_SUB_ACTION_CAPTAINS_HAT_CS_IGOS_SITTING 0
@@ -117,6 +137,8 @@ typedef enum {
 #define KNIGHT_ANIM_IDLE 63
 #define KNIGHT_ANIM_IDLE_10C4 8
 
+void EnKnight_Retreat(EnKnight* self, PlayState* play);                             // 0x54BDCC
+void EnKnight_Strafe(EnKnight* self, PlayState* play);                              // 0x56A8AC
 void EnKnight_Dead(EnKnight* self, PlayState* play);                                // 0x2509C8
 void EnKnight_BreathAttack(EnKnight* self, PlayState* play);                        // 0x37D9E4
 void EnKnight_SpawnBreathEffects(EnKnight* self, PlayState* play, s16 pitchOffset); // 0x2F4E10

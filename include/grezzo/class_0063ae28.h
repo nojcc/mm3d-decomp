@@ -1,8 +1,8 @@
 // The class whose vtable address point is 0x63AE28 (header at 0x63AE20), a file over a kernel session handle (the
 // nn SDK's file classes, by their IPC: each slot puts a command in the thread's buffer and sends it with svc 0x32;
 // the command numbers are the 3DS FS file session's: 0x0802 Read, 0x0804 GetSize, 0x0805 SetSize, 0x080A
-// SetPriority, 0x080C OpenLinkFile). Its slots make a client on the handle and call it; the code at 0x113170, 0x5C6A84
-// and 0x5C6B28 refers to it. No assert string names it.
+// SetPriority, 0x080C OpenLinkFile, 0x0808 Close). Its slots make a client on the handle and call it; the code at
+// 0x113170, 0x5C6A84 and 0x5C6B28 refers to it. No assert string names it.
 #ifndef MM3D_CLASS_0063AE28_H
 #define MM3D_CLASS_0063AE28_H
 
@@ -17,6 +17,7 @@ struct Unk63AE28Client {
     s32 SetSize(s64 size);                                       // 0x5C6E50: command 0x08050080
     s32 SetPriority(u32 priority);                               // 0x5C6CCC: command 0x080A0040
     s32 OpenLinkFile(u32* linkHandle);                           // 0x5C6CFC: command 0x080C0000
+    s32 Close();                                                 // 0x5C6D8C: command 0x08080000
 
     /* 0x00 */ u32 handle;
 };

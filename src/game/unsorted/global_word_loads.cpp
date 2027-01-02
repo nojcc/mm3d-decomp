@@ -2,6 +2,7 @@
 /* Loads one word from a global. No assert string names the file. */
 #include "global.h"
 #include "sdk/applet.h"
+#include "sdk/ipc.h"
 #include "unk_6a41c4.h"
 #include "unk_7c2a54.h"
 
@@ -11,7 +12,7 @@ uint32_t FUN_00105e44(void) {
     return D_006A3A48.unk_18;
 }
 
-void* FUN_00114328(void) {
+ThreadLocalStorage* FUN_00114328(void) {
     return D_006A404C.unk_4;
 }
 

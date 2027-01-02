@@ -97,6 +97,7 @@ vaddr,name,unit
 006237b0,D_006237B0,
 006237f8,D_006237F8,
 00623840,D_00623840,
+00623938,D_00623938,
 00623958,D_00623958,
 006239a0,D_006239A0,
 00623a08,D_00623A08,
@@ -106,6 +107,7 @@ vaddr,name,unit
 00623bc0,D_00623BC0,
 00623c2c,D_00623C2C,
 00623c4c,D_00623C4C,
+00623ddc,D_00623DDC,
 00623dfc,D_00623DFC,
 00623e6c,D_00623E6C,
 00623edc,D_00623EDC,
@@ -113,6 +115,8 @@ vaddr,name,unit
 00623f4c,D_00623F4C,
 00623fc4,D_00623FC4,
 00623fdc,sMouthIndices,src/game/actors/En_An/z_en_an_9
+0062401c,sEyeTextures,src/game/actors/En_An/z_en_an_11
+00624038,DAT_00624038,src/game/actors/En_An/z_en_an_11
 00624048,D_00624048,
 00624050,.constdata,src/game/actors/En_And/z_en_and_2
 00624068,D_00624068,
@@ -129,6 +133,8 @@ vaddr,name,unit
 006244e4,D_006244E4,src/game/actors/En_Door/z_en_door
 006244f2,sAnimations,src/game/actors/En_Door/z_en_door
 006244fc,D_006244FC,src/game/actors/En_Door/z_en_door
+0062450a,sAnimOpenFrames,src/game/actors/En_Door/z_en_door
+00624514,sAnimCloseFrames,src/game/actors/En_Door/z_en_door
 006245c0,.constdata,src/game/actors/En_Elf/z_en_elf_2
 006245f0,.constdata,src/game/actors/En_Elf/z_en_elf
 006246ec,D_006246EC,
@@ -210,6 +216,8 @@ vaddr,name,unit
 006308a0,D_006308A0,
 006308c8,D_006308C8,
 00630930,D_00630930,
+006309bc,.constdata,src/game/unsorted/unk_005ed098
+006309dc,.constdata,src/game/unsorted/unk_005ecf8c
 00630aa8,D_00630AA8,
 00630ab0,D_00630AB0,
 00630cb9,D_00630CB9,
@@ -887,6 +895,7 @@ vaddr,name,unit
 0066fd64,sEnAndAnimationInfo,
 0066fe04,sEnAniInitChain,
 0066fe0c,sEnAniCylinderInit,
+0066fe68,sAnimationInfo,src/game/actors/En_Aob_01/z_en_aob_01
 00670030,D_00670030,
 00670300,sEnAttackNiwInitChain,
 0067031c,D_0067031C,
@@ -1013,6 +1022,7 @@ vaddr,name,unit
 00675c98,sEnFloormasCylinderInit,
 00675cfc,D_808D3900,src/game/actors/En_Floormas/z_en_floormas
 00675d38,D_00675D38,
+00675d88,sEnFsnAnimationInfo,
 00675f14,D_80964C24,src/game/actors/En_Fu/z_en_fu
 00675f18,_ZGVD_80964C34,src/game/actors/En_Fu/z_en_fu
 00675f1c,_ZGVD_80964C28,src/game/actors/En_Fu/z_en_fu
@@ -1059,6 +1069,7 @@ vaddr,name,unit
 0067870c,sCylinderInit,src/game/actors/En_Hakurock/z_en_hakurock_2
 00678744,sDamageTable,src/game/actors/En_Hakurock/z_en_hakurock_2
 00678784,D_80B23AA0,
+006789d0,sHasSoundPlayed,src/game/actors/En_Hg/z_en_hg
 006789d4,sCylinderInit,src/game/actors/En_Hg/z_en_hg_6
 00678a0c,sDamageTable,src/game/actors/En_Hg/z_en_hg_6
 00678a2c,sColChkInfoInit2,src/game/actors/En_Hg/z_en_hg_6
@@ -1112,6 +1123,7 @@ vaddr,name,unit
 0067a120,D_0067A120,
 0067a138,D_0067A138,
 0067a170,D_0067A170,
+0067a1a8,sAlienSpawnTimes,src/game/actors/En_Invadepoh/z_en_invadepoh_3
 0067a418,sAlienEyeBeamOffsetX,src/game/actors/En_Invadepoh_Demo/z_en_invadepoh_demo
 0067a41c,sCueTypes,src/game/actors/En_Invadepoh_Demo/z_en_invadepoh_demo
 0067a430,sInitFuncs,src/game/actors/En_Invadepoh_Demo/z_en_invadepoh_demo
@@ -1460,6 +1472,7 @@ vaddr,name,unit
 00684b3c,sColChkInfoInit,src/game/actors/En_S_Goro/z_en_s_goro_5
 00684b46,sDamageTable,src/game/actors/En_S_Goro/z_en_s_goro_5
 00684b68,sEnSGoroAnimationInfo,
+00684f20,sInitChain,src/game/actors/En_Takaraya/z_en_takaraya_6
 00684f28,D_80ADFB2C,
 00684f46,D_80ADFB50,
 00684f90,sEnTalkGibudAnimationInfo,
@@ -1485,6 +1498,11 @@ vaddr,name,unit
 00685d80,sEnTgColChkInfoInit,
 00685d8c,sEnTgAnimationInfo,
 00685e94,D_80C13664,src/game/actors/En_Thiefbird/z_en_thiefbird
+00685ebc,sLimbToBodyParts,src/game/actors/En_Thiefbird/z_en_thiefbird_5
+00685ecc,DAT_00685ecc,src/game/actors/En_Thiefbird/z_en_thiefbird_5
+00685ed6,DAT_00685ed6,src/game/actors/En_Thiefbird/z_en_thiefbird_5
+00685ee0,DAT_00685ee0,src/game/actors/En_Thiefbird/z_en_thiefbird_5
+00685eec,DAT_00685eec,src/game/actors/En_Thiefbird/z_en_thiefbird_5
 00685f40,D_80896B3C,src/game/actors/En_Tite/z_en_tite_4
 00685f44,D_80896B40,src/game/actors/En_Tite/z_en_tite_4
 00685f48,_ZGVsAccel,src/game/actors/En_Tite/z_en_tite_4
@@ -1494,6 +1512,8 @@ vaddr,name,unit
 00685fac,sInitChain,src/game/actors/En_Tite/z_en_tite_4
 00685fbc,sLimbToBodyParts1,src/game/actors/En_Tite/z_en_tite_4
 00685fc6,sLimbToBodyParts2,src/game/actors/En_Tite/z_en_tite_4
+00685fd0,D_80AEF8E8,src/game/actors/En_Tk/z_en_tk_6
+00685fd4,_ZGVD_80AEFA84,src/game/actors/En_Tk/z_en_tk_6
 00686024,D_00686024,
 0068623c,D_80AEFA78,src/game/actors/En_Tk/z_en_tk_5
 00686248,D_00686248,
@@ -1722,6 +1742,8 @@ vaddr,name,unit
 0068d588,sPlayerCsIdToCsCamId,src/game/z_play
 0068d59c,D_0068D59C,
 0068d5fc,D_0068D5FC,
+0068d7c0,sPrimColor,src/game/z_player
+0068d7c4,sEnvColor,src/game/z_player
 0068d820,D_0068D820,
 0068d828,D_0068D828,
 0068dfea,D_0068DFEA,
@@ -1743,6 +1765,8 @@ vaddr,name,unit
 00690b6c,D_00690B6C,
 00690b7c,D_00690B7C,
 00690b9c,D_00690B9C,
+00691170,D_00691170,
+00691184,D_00691184,
 0069159c,sPlayerDListGroups,
 006919ac,D_006919AC,
 006919c6,D_006919C6,
@@ -1870,6 +1894,7 @@ vaddr,name,unit
 006b08b4,D_006B08B4,
 006b08b8,D_006B08B8,
 006b08c0,D_006B08C0,
+006b08c8,D_006B08C8,
 006b08d0,_ZGVsSoundThreadList,src/sound/command_lists
 006b08d4,_ZGVsLoaderList,src/sound/command_lists
 006b08d8,D_006B08D8,
@@ -1953,6 +1978,8 @@ vaddr,name,unit
 0078aac0,sAccel,src/game/actors/Door_Warp1/z_door_warp1
 0078aacc,sEffectContext,src/game/z_effect
 00796234,D_00796234,
+007962c0,D_007962C0,
+0079633c,D_0079633C,
 007963b8,D_007963B8,
 00797b24,D_00797B24,
 00797ee4,D_00797EE4,
@@ -2040,6 +2067,7 @@ vaddr,name,unit
 0079b9cc,D_80C13920,
 0079b9d8,sAccel,src/game/actors/En_Tite/z_en_tite_4
 0079b9e4,D_80896B44,src/game/actors/En_Tite/z_en_tite_4
+0079b9f0,D_80AEFA84,src/game/actors/En_Tk/z_en_tk_6
 0079b9fc,sSelectedItemPosition,src/game/actors/En_Trt/z_en_trt_15
 0079ba14,D_80A8B250,src/game/actors/En_Tru/z_en_tru
 0079ba20,D_80A8B3D8,src/game/actors/En_Tru/z_en_tru

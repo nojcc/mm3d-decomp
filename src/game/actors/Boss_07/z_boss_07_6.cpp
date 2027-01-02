@@ -1,13 +1,18 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Boss_07/z_boss_07.c.
- * Boss07_Mask_SetupIdle and Boss07_Mask_SetupDamaged. `this` is `self`. MM3D's differences:
+ * Boss07_Mask_SetupIdle, Boss07_Mask_SetupDamaged and Boss07_Mask_Stunned (FUN_00302fac). `this` is `self`. MM3D's
+ * differences:
  * - the idle timer is 1.5 times a random 40 to 100 (0x3E8734 to 0x3E8758), mm's a random 60 to 210, and the timers of
  *   the damage are 60 and 45 for mm's 40 and 30;
  * - while the player has PLAYER_STATE3_200, damage throws the mask at 20 away from the view's eye, up to 2500
  *   to either side, and leaves angularVelocity as it is (0x46CC18 to 0x46CC9C), and a hit without
  *   damage sets the direction too, from the player's position to the vector at Actor+0xF0 (0x46CCE4 to 0x46CD0C);
- * - damage without that flag gives the speed 30 only when hitActor is set (0x46CCA4). */
+ * - damage without that flag gives the speed 30 only when hitActor is set (0x46CCA4).
+ * FUN_00302fac (0x302FAC) is mm's Boss07_Mask_Stunned, with Boss07_SmoothStop and Boss07_Mask_SetupIdle inlined.
+ * MM3D's: the skeleton is updated by FUN_004cfab0, the step is sREG(33) + 0.5 (0x302FCC to 0x302FF0), the eye dulls
+ * past 45 frames, mm's 30 (0x3030F0), and timers[2] is 150, mm's 100 (0x30313C). The sounds have SFX_FLAG
+ * folded in. */
 #include "game/actors/Boss_07/z_boss_07.h"
 
 extern "C" {
@@ -78,5 +83,30 @@ void Boss07_Mask_SetupDamaged(Boss07* self, PlayState* play, u8 damage, Actor* h
     }
 
     self->timers[1] = 45;
+}
+
+void FUN_00302fac(Boss07* self, PlayState* play) {
+    FUN_004cfab0(&self->skelAnime);
+    Audio_PlaySfx_AtPos(&D_00774F0C, NA_SE_EN_COMMON_WEAKENED);
+    Boss07_SmoothStop(self, sREG(33) + 0.5f);
+    Math_ApproachS(&self->actor.shape.rot.x, -0x1000 + 0x4B0 * Math_SinS(self->frameCounter * 0xBB8), 5, 0x800);
+    Math_ApproachS(&self->actor.shape.rot.z, -0x1000 + 0x3E8 * Math_SinS(self->frameCounter * 0x9C4), 5, 0x800);
+
+    if (self->actor.world.pos.y > 51.0f) {
+        Actor_PlaySfx(&self->actor, NA_SE_EN_LAST1_FALL_OLD);
+    }
+
+    Math_ApproachF(&self->actor.world.pos.y, 50.0f + 10.0f * Math_SinS(self->frameCounter * 0x5DC), 0.1f,
+                   self->speedToTarget);
+    Math_ApproachF(&self->speedToTarget, 15.0f, 1.0f, 1.0f);
+
+    if ((self->timers[0] > 45) || ((self->timers[0] & 2) != 0)) {
+        self->maskEyeTexIndex = MAJORAS_MASK_EYE_DULL;
+    }
+
+    if (self->timers[0] == 0) {
+        Boss07_Mask_SetupIdle(self, play);
+        self->timers[2] = 150;
+    }
 }
 }

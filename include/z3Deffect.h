@@ -32,11 +32,18 @@ typedef struct EffectSs {
     /* 0x5E */ u8 priority;
     /* 0x5F */ u8 type;
     // MM3D's: EffectSsEnIce_Init stores FUN_00231cb0's result in unk_68 and 1 in unk_6C.
-    /* 0x60 */ void* unk_60; // EffectEnIceBlock_Draw hands it to FUN_0021a1e4
-    /* 0x64 */ void** unk_64;
+    /* 0x60 */ void* unk_60;             // EffectEnIceBlock_Draw hands it to FUN_0021a1e4
+    /* 0x64 */ class Unk63C030** unk_64; // FUN_001fd604's drawers, set by EffectSs_Spawn (0x22181C)
     /* 0x68 */ struct Model* unk_68;
     /* 0x6C */ s32 unk_6C;
-} EffectSs; // size = 0x70 (at least; mm's is 0x60)
+    /* 0x70 */ struct EffectSs* next; // MM3D's: the entries are in lists
+    /* 0x74 */ struct EffectSs* prev;
+    /* 0x78 */ s32 unk_78; // its index in the table (0x175790)
+} EffectSs;                // size = 0x7C (0x138ECC; mm's is 0x60)
+
+// The heads of two of the lists (FUN_001d8e78).
+extern EffectSs D_007962C0; // 0x7962C0, entries without a model
+extern EffectSs D_0079633C; // 0x79633C, entries that keep theirs
 
 typedef enum EffectSsType {
     /* 0x00 */ EFFECT_SS_DUST,
@@ -101,6 +108,18 @@ typedef struct {
     /* 0x0E */ s16 radiusMax;
     /* 0x10 */ s16 life;
 } EffectSsGRippleInitParams; // size = 0x14
+
+typedef struct {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ Vec3f velocity;
+    /* 0x18 */ Vec3f accel;
+    /* 0x24 */ s16 scale;
+    /* 0x26 */ s16 scaleStep;
+    /* 0x28 */ s16 alpha;
+    /* 0x2A */ s16 alphaStep;
+    /* 0x2C */ s16 fadeDelay;
+    /* 0x30 */ s32 life;
+} EffectSsDFireInitParams; // size = 0x34
 
 typedef struct {
     /* 0x00 */ Vec3f pos;
@@ -291,6 +310,16 @@ typedef struct {
     /* 0x30 */ s32 life;
 } EffectSsDeadDbInitParams; // size = 0x34
 
+typedef struct {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ Vec3f velocity;
+    /* 0x18 */ Vec3f accel;
+    /* 0x24 */ s16 scale;
+    /* 0x26 */ s16 scaleStep;
+    /* 0x28 */ s16 alpha;
+    /* 0x2C */ s32 life;
+} EffectSsDeadDsInitParams; // size = 0x30
+
 typedef enum {
     /* 0 */ DEADDD_TYPE_0,
     /* 1 */ DEADDD_TYPE_1
@@ -355,6 +384,13 @@ void EffectSsBlast_SpawnWhiteCustomScale(struct PlayState* play, Vec3f* pos, Vec
 void EffectSsGRipple_Spawn(struct PlayState* play, Vec3f* pos, s16 radius, s16 radiusMax, s16 life); // 0x1F4CB4
 void EffectSsEnIce_Spawn(struct PlayState* play, Vec3f* pos, f32 scale, Vec3f* velocity, Vec3f* accel,
                          Color_RGBA8* primColor, Color_RGBA8* envColor, s32 life); // 0x49A5B4
+
+// 0x3F33F4
+u32 EffectSsDFire_Init(struct PlayState* play, u32 index, EffectSs* self, void* initParamsx);
+// 0x4C9D48: EffectSsDFire's draw
+void FUN_004c9d48(struct PlayState* play, u32 index, EffectSs* self);
+// 0x4C9EF0
+void EffectSsDFire_Update(struct PlayState* play, u32 index, EffectSs* self);
 
 #ifdef __cplusplus
 }

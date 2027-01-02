@@ -183,9 +183,12 @@ typedef struct Actor {
     /* 0x140 */ ActorFunc update; // Actor_Kill clears update and draw
     /* 0x144 */ ActorFunc draw;
     /* 0x148 */ struct ActorOverlay* overlayEntry;
-    /* 0x14C */ MtxF modelMtx; // MM3D's: the actor's model matrix (ObjFlowerpot_Init, EnIshi's draws)
-    /* 0x17C */ void* unk_17C; // MM3D's; EnKusa_Init passes it to FUN_001b654c, a ModelMaterial
-    /* 0x180 */ char unk_180[0x56];
+    /* 0x14C */ MtxF modelMtx;             // MM3D's: the actor's model matrix (ObjFlowerpot_Init, EnIshi's draws)
+    /* 0x17C */ void* unk_17C;             // MM3D's; EnKusa_Init passes it to FUN_001b654c, a ModelMaterial
+    /* 0x180 */ struct Model* unk_180[20]; // MM3D's: models FUN_00191238 deletes (FUN_001ee4b4)
+    /* 0x1D0 */ struct Model* unk_1D0;     // MM3D's: one more such model
+    /* 0x1D4 */ u8 unk_1D4;                // MM3D's: FUN_00191238 sets 3
+    /* 0x1D5 */ char unk_1D5[0x1];
     /* 0x1D6 */ u8 unk_1D6; // MM3D's: FUN_001f4fec sets it when it makes the actor's models
     /* 0x1D7 */ u8 unk_1D7; // MM3D's: EnBigokuta_Update sets 2 each frame and 1 on an arrow hit
     /* 0x1D8 */ u8 unk_1D8; // MM3D's: FUN_004a781c sets the shape up only while it is 0
@@ -371,6 +374,12 @@ typedef struct FaceChange {
     /* 0x2 */ s16 timer;
 } FaceChange; // size = 0x4
 
+// mm's: how an animation moves the actor (z64animation.h).
+#define ANIM_FLAG_4 (1 << 2)
+#define ANIM_FLAG_ENABLE_MOVEMENT (1 << 3)
+#define ANIM_FLAG_NOMOVE (1 << 4)
+#define ANIM_FLAG_80 (1 << 7)
+
 // How an animation plays (Animation_ChangeImpl); from zeldaret/mm (CC0-1.0), commit c632c7afa7c1,
 // include/z64animation.h.
 typedef enum AnimationMode {
@@ -491,6 +500,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_HAKUROCK 0x17A // mm's 0x1EA (EnHakurock_Stalactite_StuckInGround's test)
 #define ACTOR_EN_MARUTA 0x188   // mm's 0x1F8 (EnKendoJs_SpawnLog)
 #define ACTOR_EN_BOM 0x9
+#define ACTOR_EN_NIW 0x11
 #define ACTOR_EN_BOX 0x6 // its profile (0x671CE8)
 #define ACTOR_EN_OKUTA 0x8
 #define ACTOR_EN_FISH 0x16       // its profile (0x682AA0)
@@ -523,6 +533,7 @@ typedef struct AnimationSpeedInfo {
 #define ACTOR_EN_GRASSHOPPER 0xB1   // EnGrasshopper_Init
 #define ACTOR_ITEM_ETCETERA 0x5A    // mm's 0x80
 #define ACTOR_EN_SW 0x40            // mm's 0x50
+#define ACTOR_EN_KNIGHT 0xBA        // mm's 0x115
 #define ACTOR_EN_MKK 0xFF           // mm's 0x164
 #define ACTOR_EFF_CHANGE 0xFB       // mm's 0x160
 #define ACTOR_EN_TORCH2 0x1F        // mm's 0x21
@@ -931,6 +942,7 @@ typedef struct PlayerImpact {
 #define CLEAR_TAG_PARAMS(type) (type)
 #define DEKU_FLOWER_PARAMS(type) (((type) << 7) & 0xFF80)
 #define DEKU_FLOWER_TYPE_PINK 0
+#define DEKU_FLOWER_TYPE_PINK_WITH_INITIAL_BOUNCE 1
 #define DOOR_GET_TRANSITION_ID(thisx) ((u16)(thisx)->params >> 10)
 #define ENSW_GETS_3(params) ((params & 3) & 0xFF)
 #define ENSW_GETS_3FC(params) ((params & 0xFC) >> 2) // mm reads 8 bits, MM3D 6

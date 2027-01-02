@@ -5,6 +5,10 @@
 
 #include "global.h"
 
+#define ALIEN_COUNT 8
+#define ALIEN_STATE_FLAG_ACTIVE (1 << 0)
+#define INVASION_STATE_ACTIVE 2 // mm's InvasionState
+
 typedef struct EnInvadepohFaceFrames {
     /* 0x0 */ s8* texIndex;
     /* 0x4 */ s8 count;
@@ -87,10 +91,12 @@ typedef struct EnInvadepoh {
 extern "C" {
 #endif
 
-void FUN_0033440c(EnInvadepoh* self, PlayState* play);         // 0x33440C, mm's EnInvadepoh_Romani_Destroy
-void FUN_00445cb8(EnInvadepoh* self, PlayState* play);         // 0x445CB8, mm's EnInvadepoh_SilentRomani_Idle
-void FUN_004d2f84(EnInvadepoh* self);                          // 0x4D2F84, mm's EnInvadepoh_SilentRomani_SetupIdle
-void EnInvadepoh_Dog_SetupWalk(EnInvadepoh* self);             // 0x4AFADC
+void FUN_004f8064(EnInvadepoh* self, PlayState* play); // 0x4F8064, mm's EnInvadepoh_InvasionHandler_IntroCutscene
+void FUN_00381730(EnInvadepoh* self, PlayState* play); // 0x381730, mm's EnInvadepoh_InvasionHandler_Handle
+void FUN_0033440c(EnInvadepoh* self, PlayState* play); // 0x33440C, mm's EnInvadepoh_Romani_Destroy
+void FUN_00445cb8(EnInvadepoh* self, PlayState* play); // 0x445CB8, mm's EnInvadepoh_SilentRomani_Idle
+void FUN_004d2f84(EnInvadepoh* self);                  // 0x4D2F84, mm's EnInvadepoh_SilentRomani_SetupIdle
+void EnInvadepoh_Dog_SetupWalk(EnInvadepoh* self);     // 0x4AFADC
 void EnInvadepoh_Dog_Walk(EnInvadepoh* self, PlayState* play); // 0x3EA8B0
 void EnInvadepoh_Dog_SetupRun(EnInvadepoh* self);              // 0x4915BC
 void FUN_003beb18(EnInvadepoh* self, PlayState* play);         // 0x3BEB18, mm's EnInvadepoh_Dog_Run

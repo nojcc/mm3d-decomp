@@ -40,21 +40,18 @@ typedef struct EnRat {
 } EnRat;
 
 s32 EnRat_IsOnCollisionPoly(PlayState* play, Vec3f* posA, Vec3f* posB, Vec3f* posResult, CollisionPoly** poly,
-                            s32* bgId); // 0x269B3C
-// MM3D only: what EnRat_Draw calls after it sets a model's material up.
-void FUN_00200db4(PlayState* play, Actor* actor, struct ModelMaterial* material); // 0x200DB4
-void FUN_001feb28(PlayState* play, Actor* actor, struct ModelMaterial* material); // 0x1FEB28
-void FUN_002af2cc(void);                                                          // 0x2AF2CC, the limb override
-void FUN_002af310(void* arg0, s32 limbIndex, MtxF* mtx, Actor* actor);            // 0x2AF310, the post limb draw
-void EnRat_Draw(Actor* thisx, PlayState* play);                                   // 0x3A525C
-void EnRat_Idle(EnRat* self, PlayState* play);                                    // 0x55F098
-void EnRat_SpottedPlayer(EnRat* self, PlayState* play);                           // 0x5581B4
-void EnRat_ChasePlayer(EnRat* self, PlayState* play);                             // 0x24E8E8
-void EnRat_Revive(EnRat* self, PlayState* play);                                  // 0x26FE54
-void EnRat_PostDetonation(EnRat* self, PlayState* play);                          // 0x2A567C
-void EnRat_Bounced(EnRat* self, PlayState* play);                                 // 0x2A7E28
-void EnRat_Explode(EnRat* self, PlayState* play);                                 // 0x3BBF58
-void EnRat_InitializeAxes(EnRat* self);                                           // 0x4B07E8
+                            s32* bgId);                                // 0x269B3C
+void FUN_002af2cc(void);                                               // 0x2AF2CC, the limb override
+void FUN_002af310(void* arg0, s32 limbIndex, MtxF* mtx, Actor* actor); // 0x2AF310, the post limb draw
+void EnRat_Draw(Actor* thisx, PlayState* play);                        // 0x3A525C
+void EnRat_Idle(EnRat* self, PlayState* play);                         // 0x55F098
+void EnRat_SpottedPlayer(EnRat* self, PlayState* play);                // 0x5581B4
+void EnRat_ChasePlayer(EnRat* self, PlayState* play);                  // 0x24E8E8
+void EnRat_Revive(EnRat* self, PlayState* play);                       // 0x26FE54
+void EnRat_PostDetonation(EnRat* self, PlayState* play);               // 0x2A567C
+void EnRat_Bounced(EnRat* self, PlayState* play);                      // 0x2A7E28
+void EnRat_Explode(EnRat* self, PlayState* play);                      // 0x3BBF58
+void EnRat_InitializeAxes(EnRat* self);                                // 0x4B07E8
 
 #ifdef __cplusplus
 }

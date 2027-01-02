@@ -120,8 +120,8 @@ void EnTanron2_Init(Actor* thisx, PlayState* play) {
                                          : NULL,
                                      0x6A, 1);
         for (i = 0; i < 82; i++) {
-            self->unk_1F8[i] = (Model*)FUN_001fd6f4(FUN_001f19e8(), cmb1, self->actor.unk_17C);
-            self->unk_340[i] = (Model*)FUN_001fd6f4(FUN_001f19e8(), cmb2, self->actor.unk_17C);
+            self->unk_1F8[i] = FUN_001fd6f4(FUN_001f19e8(), cmb1, self->actor.unk_17C);
+            self->unk_340[i] = FUN_001fd6f4(FUN_001f19e8(), cmb2, self->actor.unk_17C);
         }
     } else {
         self->actor.flags |= ACTOR_FLAG_HOOKSHOT_PULLS_ACTOR;

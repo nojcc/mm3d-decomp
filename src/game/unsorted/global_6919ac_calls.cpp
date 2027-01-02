@@ -6,15 +6,15 @@
 
 extern "C" {
 
-void FUN_001f4e0c(void* arg0, void* arg1) {
-    D_006919AC.unk_C(arg0, arg1);
+void FUN_001f4e0c(Actor* thisx, PlayState* play) {
+    D_006919AC.unk_C(thisx, play);
 }
 
-void FUN_001f4e1c(void* arg0, void* arg1) {
-    D_006919AC.unk_8(arg0, arg1);
+void FUN_001f4e1c(Actor* thisx, PlayState* play) {
+    D_006919AC.unk_8(thisx, play);
 }
 
-void FUN_0043a8d4(void* arg0, void* arg1) {
-    D_006919AC.unk_4(arg0, arg1);
+void FUN_0043a8d4(Actor* thisx, PlayState* play) {
+    D_006919AC.unk_4(thisx, play);
 }
 }

@@ -12,7 +12,7 @@ extern "C" {
 void FUN_001cfd04(u32* handle) {
     u32 newHandle = 0;
 
-    FatalIfFailed(IRUSER_GetSendEvent(&newHandle), __current_pc());
+    FatalIfFailed(FUN_001d5d98(&newHandle), __current_pc());
     if (*handle != 0) {
         Unk1CFD04_CloseHandle(*handle);
         *handle = 0;
@@ -23,7 +23,7 @@ void FUN_001cfd04(u32* handle) {
 void FUN_001d55ac(u32* handle) {
     u32 newHandle = 0;
 
-    FatalIfFailed(IRUSER_GetReceiveEvent(&newHandle), __current_pc());
+    FatalIfFailed(FUN_001d95d0(&newHandle), __current_pc());
     if (*handle != 0) {
         Unk1CFD04_CloseHandle(*handle);
         *handle = 0;
@@ -34,7 +34,7 @@ void FUN_001d55ac(u32* handle) {
 void FUN_001d5d00(u32* handle) {
     u32 newHandle = 0;
 
-    FatalIfFailed(IRUSER_GetConnectionStatusEvent(&newHandle), __current_pc());
+    FatalIfFailed(FUN_001d9648(&newHandle), __current_pc());
     if (*handle != 0) {
         Unk1CFD04_CloseHandle(*handle);
         *handle = 0;

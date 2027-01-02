@@ -12,7 +12,6 @@ void FUN_00609628(void);
 
 extern char D_00774164;
 extern char D_0077500C;
-extern char D_0079BBCC;
 extern char D_0079C8CC;
 extern char D_0079CEC0;
 extern char D_007BFF44;
