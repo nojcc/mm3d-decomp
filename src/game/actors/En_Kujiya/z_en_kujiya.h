@@ -17,10 +17,13 @@ typedef struct EnKujiya {
     /* 0x000 */ Actor actor;
     /* 0x1F8 */ EnKujiyaActionFunc actionFunc;
     /* 0x1FC */ s16 timer;
+    /* 0x1FE */ u16 textId;
 } EnKujiya;
 
-void EnKujiya_SetupWait(EnKujiya* self);            // 0x4CB20C
-void FUN_0042c36c(EnKujiya* self, PlayState* play); // 0x42C36C, mm's EnKujiya_Wait
+void EnKujiya_SetupWait(EnKujiya* self);                   // 0x4CB20C
+void FUN_0042c36c(EnKujiya* self, PlayState* play);        // 0x42C36C, mm's EnKujiya_Wait
+void FUN_0039d464(EnKujiya* self, PlayState* play);        // 0x39D464, mm's EnKujiya_Talk
+void EnKujiya_TurnToOpen(EnKujiya* self, PlayState* play); // 0x2E3200
 
 #ifdef __cplusplus
 }
