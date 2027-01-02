@@ -1,6 +1,7 @@
 /* RVCT 4.1 b1049 matched TU. */
 /* Requests to the GSP service (docs/sdk.md); FUN_0012f7a8 is probably GSPGPU_UnregisterInterruptRelayQueue. No assert
  * string names the file, so the name is a placeholder. Written from the game's code. */
+#include "global.h"
 #include "sdk/gspgpu.h"
 #include "sdk/ipc.h"
 #include "sdk/result.h"
@@ -59,6 +60,19 @@ s32 GSPGPU_TriggerCmdReqQueue(u32* handle) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0xC0000;
+    SdkResult result(svcSendSyncRequest(*handle));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
+
+// GSPGPU_SetLcdForceBlack (0x164EEC): command 0xB. Its byte is copied from the parameter.
+s32 GSPGPU_SetLcdForceBlack(u32* handle, u8 flags) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0xB0040;
+    memcpy(&cmd[1], &flags, sizeof(flags));
     SdkResult result(svcSendSyncRequest(*handle));
     if (result.IsFailure()) {
         return result.value;
