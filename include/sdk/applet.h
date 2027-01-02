@@ -105,6 +105,9 @@ SdkResult APT_Enable(u32 attributes);
 
 // 0x108C90
 SdkResult APT_SetScreenCapturePostPermission(u8 permission);
+
+// 0x115420
+SdkResult APT_CancelLibraryApplet(bool all);
 }
 
 // The three results after which a request is sent again.

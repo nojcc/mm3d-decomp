@@ -155,4 +155,18 @@ SdkResult APT_SetScreenCapturePostPermission(u8 permission) {
     }
     return cmd[1];
 }
+
+// APT_CancelLibraryApplet (0x115420): command 0x3B. The flag is copied into its word through the argument's address
+// (ldrb/strb at 0x115430).
+SdkResult APT_CancelLibraryApplet(bool all) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x3B0040;
+    memcpy(&cmd[1], &all, sizeof(all));
+    SdkResult result(svcSendSyncRequest(D_006A454C));
+    if (result.IsFailure()) {
+        return result;
+    }
+    return cmd[1];
+}
 }
