@@ -6,16 +6,15 @@
 
 extern "C" {
 
-void FUN_001f5c78(void* a, void* b); // 0x1F5C78
-void FUN_001f6fdc(void* a, void* b); // 0x1F6FDC
-void FUN_001f9c70(void* a, void* b); // 0x1F9C70
-void FUN_001f8e28(void* a, void* b); // 0x1F8E28
+void FUN_001f5c78(Actor* thisx, PlayState* play); // 0x1F5C78
+void FUN_001f6fdc(Actor* thisx, PlayState* play); // 0x1F6FDC
+void FUN_001f9c70(Actor* thisx, PlayState* play); // 0x1F9C70
 
-void FUN_001f45dc(void* a, void* b) {
+void FUN_001f45dc(Actor* thisx, PlayState* play) {
     D_006919AC.unk_0 = FUN_001f5c78;
     D_006919AC.unk_4 = FUN_001f6fdc;
     D_006919AC.unk_8 = FUN_001f9c70;
     D_006919AC.unk_C = FUN_001f8e28;
-    FUN_001f5c78(a, b);
+    FUN_001f5c78(thisx, play);
 }
 }

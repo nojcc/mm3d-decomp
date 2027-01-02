@@ -19,7 +19,9 @@
  *   plays nothing (0x231B70).
  * - FUN_0023a368 (mm's Player_Action_40): both animations are -1 (0x23A394, 0x23A3D0), and the count is 23 (mm's 15).
  * - FUN_0023d798 (mm's Player_Action_39): the frame test is FUN_0022dc64 (0x23D7D8); FUN_001f1664 is mm's
- *   func_808309CC. */
+ *   func_808309CC.
+ * - FUN_00417334 (mm's Player_Action_WaitForCutscene): unchanged; FUN_001f8e28 is the draw function that mm's
+ *   func_80859CE0 sets, and mm's Player_Action_CsAction is inlined (0x41739C-0x417420). */
 #include "global.h"
 #include "grezzo/unk_00729000.h"
 
@@ -279,4 +281,18 @@ void FUN_00227a68(Player* self, PlayState* play) {
     func_808345A8(self);
 }
 #endif
+
+// mm's func_80859CE0.
+static inline void func_80859CE0(PlayState* play, Player* self, s32 arg2) {
+    self->actor.draw = FUN_001f8e28;
+}
+
+// mm's Player_Action_WaitForCutscene.
+void FUN_00417334(Player* self, PlayState* play) {
+    if ((DECR(self->av2.csDelayTimer) == 0) && Player_StartCsAction(play, self)) {
+        func_80859CE0(play, self, 0);
+        FUN_001d2ec8(play, self, (void*)FUN_0020d75c, 0);
+        FUN_0020d75c(self, play);
+    }
+}
 }
