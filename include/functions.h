@@ -2486,6 +2486,9 @@ void FUN_004de99c(struct PlayState* play, struct Player* self, s32 animIndex);
 // 0x46AEBC
 void FUN_0046aebc(struct PlayState* play, struct Player* self, struct CsCmdActorCue* cue);
 
+// 0x48BBF0
+void FUN_0048bbf0(struct PlayState* play, struct Player* self, struct CsCmdActorCue* cue);
+
 void FUN_0020af60(struct Unk20AF60* self, s32 index, const Color_RGBAf* color);     // 0x20AF60
 void FUN_0020af68(void* self, s32 index, const Color_RGBAf* color);                 // 0x20AF68
 void FUN_002310a0(struct Unk2310A0* self);                                          // 0x2310A0
