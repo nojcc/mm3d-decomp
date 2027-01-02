@@ -114,6 +114,10 @@ SdkResult APT_Initialize(u32 appId, u32 attributes, u32* signalEvent, u32* resum
 
 // 0x1153C4
 SdkResult APT_GetLockHandle(u32* lockHandle, u32 flags, u32* unk_8, u32* unk_C);
+
+// 0x13FB64
+SdkResult APT_GetAppletManInfo(u8 position, u8* outPosition, u32* requestedAppId, u32* homeMenuAppId,
+                               u32* currentAppId);
 }
 
 // The three results after which a request is sent again.
