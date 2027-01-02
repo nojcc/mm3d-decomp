@@ -39,7 +39,7 @@ typedef struct DmChar07 {
     /* 0x37C */ struct Model* unk_37C;    // the stage's
     /* 0x380 */ struct Model* unk_380;    // the credits stage's
     /* 0x384 */ struct Model* unk_384;    // the dishes'
-} DmChar07; // size = 0x388
+} DmChar07;                               // size = 0x388
 
 void FUN_0041e48c(Actor* thisx, PlayState* play); // 0x41E48C, mm's DmChar07_Draw
 void FUN_0041e69c(Actor* thisx, PlayState* play); // 0x41E69C, mm's DmChar07_Update

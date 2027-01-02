@@ -35,8 +35,8 @@ s32 APT_ReplySleepQuery(u32 appId, s32 reply) {
     return cmd[1];
 }
 
-// APT_PrepareToJumpToHomeMenu (0x13FC24): command 0x2B.
-SdkResult APT_PrepareToJumpToHomeMenu(void) {
+// FUN_0013fc24 (0x13FC24): command 0x2B.
+SdkResult FUN_0013fc24(void) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x2B0000;
@@ -47,8 +47,8 @@ SdkResult APT_PrepareToJumpToHomeMenu(void) {
     return cmd[1];
 }
 
-// APT_PrepareToStartSystemApplet (0x13FC54): command 0x19.
-SdkResult APT_PrepareToStartSystemApplet(u32 appId) {
+// FUN_0013fc54 (0x13FC54): command 0x19.
+SdkResult FUN_0013fc54(u32 appId) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x190040;
@@ -87,8 +87,8 @@ s32 APT_IsRegistered(s32 appId, s8* out) {
     return cmd[1];
 }
 
-// APT_SleepSystem (0x130270): command 0x42, which takes two words.
-SdkResult APT_SleepSystem(u32 unk_0, u32 unk_4) {
+// FUN_00130270 (0x130270): command 0x42, which takes two words.
+SdkResult FUN_00130270(u32 unk_0, u32 unk_4) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x420080;
@@ -101,8 +101,8 @@ SdkResult APT_SleepSystem(u32 unk_0, u32 unk_4) {
     return cmd[1];
 }
 
-// APT_InquireNotification (0x1302A8): command 0xB. The notification is one byte of the answer.
-SdkResult APT_InquireNotification(u32 appId, u8* notification) {
+// FUN_001302a8 (0x1302A8): command 0xB. The notification is one byte of the answer.
+SdkResult FUN_001302a8(u32 appId, u8* notification) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0xB0040;
@@ -115,8 +115,8 @@ SdkResult APT_InquireNotification(u32 appId, u8* notification) {
     return cmd[1];
 }
 
-// APT_Enable (0x1302EC): command 3.
-SdkResult APT_Enable(u32 attributes) {
+// FUN_001302ec (0x1302EC): command 3.
+SdkResult FUN_001302ec(u32 attributes) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x30040;
@@ -128,9 +128,9 @@ SdkResult APT_Enable(u32 attributes) {
     return cmd[1];
 }
 
-// APT_PrepareToCloseApplication (0x108C54): command 0x22. The flag is copied into its word through the argument's
+// FUN_00108c54 (0x108C54): command 0x22. The flag is copied into its word through the argument's
 // address (ldrb/strb at 0x108C64).
-SdkResult APT_PrepareToCloseApplication(bool cancelPreload) {
+SdkResult FUN_00108c54(bool cancelPreload) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x220040;
@@ -142,9 +142,9 @@ SdkResult APT_PrepareToCloseApplication(bool cancelPreload) {
     return cmd[1];
 }
 
-// APT_SetScreenCapturePostPermission (0x108C90): command 0x55. The permission is copied into its word through the
+// FUN_00108c90 (0x108C90): command 0x55. The permission is copied into its word through the
 // argument's address (ldrb/strb at 0x108CA0).
-SdkResult APT_SetScreenCapturePostPermission(u8 permission) {
+SdkResult FUN_00108c90(u8 permission) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x550040;
@@ -156,13 +156,13 @@ SdkResult APT_SetScreenCapturePostPermission(u8 permission) {
     return cmd[1];
 }
 
-// APT_CancelLibraryApplet (0x115420): command 0x3B. The flag is copied into its word through the argument's address
+// FUN_00115420 (0x115420): command 0x3B. The flag is copied into its word through the argument's address
 // (ldrb/strb at 0x115430).
-SdkResult APT_CancelLibraryApplet(bool all) {
+SdkResult FUN_00115420(bool appExiting) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x3B0040;
-    memcpy(&cmd[1], &all, sizeof(all));
+    memcpy(&cmd[1], &appExiting, sizeof(appExiting));
     SdkResult result(svcSendSyncRequest(D_006A454C));
     if (result.IsFailure()) {
         return result;
@@ -205,13 +205,13 @@ SdkResult APT_GetLockHandle(u32* lockHandle, u32 flags, u32* unk_8, u32* unk_C) 
 
 // APT_CancelParameter (0x13FA38): command 0xF. The two checks are sent as one byte each, copied through their
 // arguments' addresses (ldrb/strb at 0x13FA4C and 0x13FA58), and one byte of the answer is copied out (0x13FA78).
-SdkResult APT_CancelParameter(u32 checkSender, u32 sender, u32 checkReceiver, u32 receiver, s8* canceled) {
+SdkResult APT_CancelParameter(u8 checkSender, u32 sender, u8 checkReceiver, u32 receiver, s8* canceled) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0xF0100;
-    memcpy(&cmd[1], &checkSender, sizeof(u8));
+    memcpy(&cmd[1], &checkSender, sizeof(checkSender));
     cmd[2] = sender;
-    memcpy(&cmd[3], &checkReceiver, sizeof(u8));
+    memcpy(&cmd[3], &checkReceiver, sizeof(checkReceiver));
     cmd[4] = receiver;
     SdkResult result(svcSendSyncRequest(D_006A454C));
     if (result.IsFailure()) {

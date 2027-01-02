@@ -71,7 +71,7 @@ void func_809A2FF8(DoorSpiral* self, PlayState* play) {
 void func_809A2DB0(DoorSpiral* self, PlayState* play) {
     if (Object_IsLoaded(&play->objectCtx, self->objectSlot)) {
         SpiralInfo* spiralInfo;
-        void* mgr;
+        Unk1097F4* mgr;
         ZARInfo* zarInfo;
         u32 i;
 

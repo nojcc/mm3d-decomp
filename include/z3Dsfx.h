@@ -171,9 +171,11 @@
 #define NA_SE_EV_BOSS_WARP_HOLE 0x100040E
 #define NA_SE_EV_WARP_HOLE 0x100027B        // the N64 game's passes NA_SE_EV_WARP_HOLE - SFX_FLAG
 #define NA_SE_EV_WARP_HOLE_ENERGY 0x100040D // the N64 game's passes NA_SE_EV_WARP_HOLE_ENERGY - SFX_FLAG
-#define NA_SE_EV_HANKO 0x10003E9            // EnOssan_Hello's stamp; the N64 game's 0x2993
-#define NA_SE_SY_CURSOR 0x1000775           // the shop cursor's move; the N64 game's 0x4809.
-#define NA_SE_SY_DECIDE 0x1000774           // a shop item chosen; the N64 game's 0x4808.
+// ObjWarpstone_BeginOpeningCutscene's switch sound; the N64 game's passes NA_SE_EV_OWL_WARP_SWITCH_ON - SFX_FLAG.
+#define NA_SE_EV_OWL_WARP_SWITCH_ON 0x10003BD
+#define NA_SE_EV_HANKO 0x10003E9  // EnOssan_Hello's stamp; the N64 game's 0x2993
+#define NA_SE_SY_CURSOR 0x1000775 // the shop cursor's move; the N64 game's 0x4809.
+#define NA_SE_SY_DECIDE 0x1000774 // a shop item chosen; the N64 game's 0x4808.
 #define NA_SE_SY_FOUND 0x1000798
 #define NA_SE_SY_MESSAGE_PASS 0x1000784 // a message box advanced (Message_ShouldAdvance)
 #define NA_SE_SY_MESSAGE_END 0x100078D  // a message box closed (Message_CloseTextbox); MM3D's id

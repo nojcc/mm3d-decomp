@@ -13,7 +13,8 @@
  * 1 (0x230F9C), unk_C535 is cleared, and nextCutsceneIndex is set after the transition (0x230FCC to 0x230FEC). The
  * small fanfare's range starts at item 5 (0x230F58), as mm's does with GI_RUPEE_PURPLE, whose id here is 0xBA.
  * FUN_0021ea8c is mm's Player_Action_19: Player_UpperAction_5 ends it too, beside mm's Player_UpperAction_3
- * (FUN_00200c00), and unk_89 is cleared after the change of animation (0x21EB9C).
+ * (FUN_00200c00), the interrupt tests are > PLAYER_INTERRUPT_NEW_ACTION (0x21EB04, 0x21EBE8; mm's
+ * >= PLAYER_INTERRUPT_MOVE, the same test), and unk_89 is cleared after the change of animation (0x21EB9C).
  * FUN_00221488 is mm's func_80839CD8: the phase wraps by unk_12AA1 (0x2214BC; mm's 29), FUN_0022db94 picks the Giant's
  * Mask's animation 0x26 or rows 45 and 46 of D_0068E024 (0x2214F4, 0x2215B8), -1 plays nothing (0x22153C), and unk_89
  * is cleared (0x22158C). */

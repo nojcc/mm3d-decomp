@@ -50,8 +50,8 @@ static inline InfraredResult CheckConnected(void) {
 
 extern "C" {
 
-// IRUSER_Disconnect (0x151700): command 9.
-SdkResult IRUSER_Disconnect(void) {
+// FUN_00151700 (0x151700): command 9.
+SdkResult FUN_00151700(void) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x90000;
@@ -62,8 +62,8 @@ SdkResult IRUSER_Disconnect(void) {
     return cmd[1];
 }
 
-// IRUSER_FinalizeIrNop (0x151730): command 2.
-s32 IRUSER_FinalizeIrNop(void) {
+// FUN_00151730 (0x151730): command 2.
+s32 FUN_00151730(void) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x20000;
@@ -104,7 +104,7 @@ SdkResult FUN_001d016c(void) {
     RETURN_IF_FAILED(CheckNotConnecting());
     InfraredResult result(0);
     if (D_006B0970.readCount > 0) {
-        result = IRUSER_ReleaseReceivedData(D_006B0970.readCount);
+        result = FUN_001d5dd4(D_006B0970.readCount);
         if (!result.IsFailure()) {
             D_006B0970.readCount = 0;
         } else {

@@ -88,12 +88,6 @@ void FUN_0020d75c(Player* self, PlayState* play) {
     FUN_001dec28(play, self, NULL, &D_00690330[self->csAction]);
 }
 
-// mm's func_8082DE50.
-static inline void func_8082DE50(PlayState* play, Player* self) {
-    FUN_0020bea8(play, self);
-    FUN_00211734(play, self);
-}
-
 // mm's func_8082DAD4.
 static inline void func_8082DAD4(Player* self) {
     Player_StopHorizontalMovement(self);
@@ -297,16 +291,6 @@ void FUN_00417334(Player* self, PlayState* play) {
         FUN_001d2ec8(play, self, (void*)FUN_0020d75c, 0);
         FUN_0020d75c(self, play);
     }
-}
-
-// mm's func_808313A8.
-static inline s32 func_808313A8(PlayState* play, Player* self, Actor* heldActor) {
-    if (heldActor == NULL) {
-        func_8082DE50(play, self);
-        FUN_002265d0(self, play);
-        return true;
-    }
-    return false;
 }
 
 // mm's func_808409A8.

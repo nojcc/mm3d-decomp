@@ -50,7 +50,6 @@ typedef struct EnDekunuts {
 #define DEKU_SCRUB_ANIM_PANTING 7            // mm's gDekuScrubPantingAnim, an index
 #define DEKU_SCRUB_ANIM_IDLE 8               // mm's gDekuScrubIdleAnim, an index
 
-#define DEKU_FLOWER_TYPE_PINK_WITH_INITIAL_BOUNCE 1
 #define OBJECT_DEKUNUTS_MM3D 0x40       // MM3D's id
 #define DEKU_SCRUB_FLOWER_FRAGMENT_DL 3 // mm's gDekuScrubFlowerFragmentDL, an index
 

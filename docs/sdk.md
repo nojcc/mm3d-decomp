@@ -453,7 +453,7 @@ also gives the command's parameters and they are the ones the header in the game
 |---|---|---|---|---|
 | `0x108C90` | `APT_SetScreenCapturePostPermission` | APT | `0x00550040` | sends it |
 | `0x114FF0` | `GSPGPU_SetInternalPriorities` | `gsp::Gpu` | `0x001e0080` | sends it |
-| `0x115420` | `APT_CancelLibraryApplet` | APT | `0x003b0040` | sends it |
+| `0x115420` | `APT_CancelLibraryApplet` | APT | `0x003b0040` | sends it; the flag is the one Azahar calls `app_exiting` |
 | `0x122AB4` | `HIDUSER_GetGyroscopeLowCalibrateParam` | `hid:USER` | `0x00160000` | sends it |
 | `0x122B88` | `NDMU_OverrideDefaultDaemons` | `ndm:u` | `0x00140040` | sends it |
 | `0x151700` | `IRUSER_Disconnect` | `ir:USER` | `0x00090000` | sends it |

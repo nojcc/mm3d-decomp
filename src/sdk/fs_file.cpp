@@ -5,7 +5,7 @@
 #include "sdk/ipc.h"
 #include "sdk/result.h"
 
-// FSFILE_SetPriority (0x5C6CCC): command 0x080A.
+// FUN_005c6ccc (0x5C6CCC): command 0x080A.
 s32 Unk63AE28Client::SetPriority(u32 priority) {
     u32* cmd = GetCommandBuffer();
 
@@ -18,7 +18,7 @@ s32 Unk63AE28Client::SetPriority(u32 priority) {
     return cmd[1];
 }
 
-// FSFILE_OpenLinkFile (0x5C6CFC): command 0x080C. The new handle is word 3 of the answer.
+// FUN_005c6cfc (0x5C6CFC): command 0x080C. The new handle is word 3 of the answer.
 s32 Unk63AE28Client::OpenLinkFile(u32* linkHandle) {
     u32* cmd = GetCommandBuffer();
 
@@ -56,7 +56,7 @@ s32 Unk63AE28Client::GetSize(s64* size) {
     return cmd[1];
 }
 
-// FSFILE_SetSize (0x5C6E50): command 0x0805. The size is sent low word first.
+// FUN_005c6e50 (0x5C6E50): command 0x0805. The size is sent low word first.
 s32 Unk63AE28Client::SetSize(s64 size) {
     u32* cmd = GetCommandBuffer();
 

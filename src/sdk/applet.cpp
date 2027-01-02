@@ -8,7 +8,7 @@
 static inline SdkResult PrepareToClose(bool cancel) {
     SdkResult result(0);
 
-    APPLET_REQUEST(result, APT_PrepareToCloseApplication(!cancel));
+    APPLET_REQUEST(result, FUN_00108c54(!cancel));
     return result;
 }
 
@@ -25,7 +25,7 @@ SdkResult FUN_001246d8(bool cancel) {
 SdkResult FUN_0012fefc(void) {
     FUN_0012f858(14);
     SdkResult result(0);
-    APPLET_REQUEST(result, APT_PrepareToJumpToHomeMenu());
+    APPLET_REQUEST(result, FUN_0013fc24());
     return result;
 }
 
@@ -37,7 +37,7 @@ SdkResult FUN_0012ffa8(u32 appId) {
         FUN_0013f3c4(1);
     }
     SdkResult result(0);
-    APPLET_REQUEST(result, APT_PrepareToStartSystemApplet(appId));
+    APPLET_REQUEST(result, FUN_0013fc54(appId));
     Applet_Restore(previous);
     if (FUN_0013f3fc() && result.value == (s32)0xC8A0CFFC) {
         result = 0;
@@ -65,7 +65,7 @@ SdkResult FUN_005d07fc(u32 appId) {
         FUN_0013f3c4(1);
     }
     SdkResult result(0);
-    APPLET_REQUEST(result, APT_PreloadLibraryApplet(appId));
+    APPLET_REQUEST(result, FUN_005d0c60(appId));
     Applet_Restore(previous);
     return result;
 }
@@ -77,7 +77,7 @@ SdkResult FUN_005d0b24(u32 appId) {
         FUN_0013f3c4(1);
     }
     SdkResult result(0);
-    APPLET_REQUEST(result, APT_PrepareToStartLibraryApplet(appId));
+    APPLET_REQUEST(result, FUN_005d0c98(appId));
     Applet_Restore(previous);
     if (result.value == (s32)0xC8A0CFFC) {
         result = 0;

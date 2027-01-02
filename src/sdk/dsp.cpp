@@ -8,8 +8,8 @@
 
 extern "C" {
 
-// DSP_UnloadComponent (0x151C84): command 0x12.
-s32 DSP_UnloadComponent(u32* handle) {
+// FUN_00151c84 (0x151C84): command 0x12.
+s32 FUN_00151c84(u32* handle) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x120000;
@@ -20,8 +20,8 @@ s32 DSP_UnloadComponent(u32* handle) {
     return cmd[1];
 }
 
-// DSP_ForceHeadphoneOut (0x151CAC): command 0x20. Its byte is copied from the parameter.
-s32 DSP_ForceHeadphoneOut(u32* session, s8 force) {
+// FUN_00151cac (0x151CAC): command 0x20. Its byte is copied from the parameter.
+s32 FUN_00151cac(u32* session, s8 force) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x200040;
@@ -33,8 +33,8 @@ s32 DSP_ForceHeadphoneOut(u32* session, s8 force) {
     return cmd[1];
 }
 
-// DSP_SetSemaphoreMask (0x17AC0C): command 0x17. The mask is copied from the parameter.
-s32 DSP_SetSemaphoreMask(u32* session, u16 mask) {
+// FUN_0017ac0c (0x17AC0C): command 0x17. The mask is copied from the parameter.
+s32 FUN_0017ac0c(u32* session, u16 mask) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x170040;
@@ -59,8 +59,8 @@ s32 DSP_GetSemaphoreHandle(u32* session, u32* semaphore) {
     return cmd[1];
 }
 
-// DSP_RegisterInterruptEvents (0x17AC78): command 0x15. The handle follows a descriptor word of 0.
-s32 DSP_RegisterInterruptEvents(u32* session, u32 handle, u32 interrupt, u32 channel) {
+// FUN_0017ac78 (0x17AC78): command 0x15. The handle follows a descriptor word of 0.
+s32 FUN_0017ac78(u32* session, u32 handle, u32 interrupt, u32 channel) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x150082;
@@ -75,8 +75,8 @@ s32 DSP_RegisterInterruptEvents(u32* session, u32 handle, u32 interrupt, u32 cha
     return cmd[1];
 }
 
-// DSP_SetSemaphore (0x192C70): command 0x7. The value is copied into the command word from the stack (0x192C80).
-s32 DSP_SetSemaphore(u32* session, u16 value) {
+// FUN_00192c70 (0x192C70): command 0x7. The value is copied into the command word from the stack (0x192C80).
+s32 FUN_00192c70(u32* session, u16 value) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x70040;
@@ -132,8 +132,8 @@ s32 DSP_RecvData(u32* session, u16 registerNumber, u16* data) {
     return cmd[1];
 }
 
-// DSP_FlushDataCache (0x1B4484): command 0x13. The process's handle follows a descriptor word of 0.
-s32 DSP_FlushDataCache(u32* session, u32 process, u32 address, u32 size) {
+// FUN_001b4484 (0x1B4484): command 0x13. The process's handle follows a descriptor word of 0.
+s32 FUN_001b4484(u32* session, u32 process, u32 address, u32 size) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x130082;

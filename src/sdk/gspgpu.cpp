@@ -20,7 +20,7 @@ s32 FUN_0012f7a8(u32* session) {
     return cmd[1];
 }
 
-s32 GSPGPU_ReleaseRight(u32* handle) {
+s32 FUN_0013f2c0(u32* handle) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x170000;
@@ -31,8 +31,8 @@ s32 GSPGPU_ReleaseRight(u32* handle) {
     return cmd[1];
 }
 
-// GSPGPU_SaveVramSysArea (0x1541A4): command 0x19.
-s32 GSPGPU_SaveVramSysArea(u32* handle) {
+// FUN_001541a4 (0x1541A4): command 0x19.
+s32 FUN_001541a4(u32* handle) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x190000;
@@ -43,8 +43,8 @@ s32 GSPGPU_SaveVramSysArea(u32* handle) {
     return cmd[1];
 }
 
-// GSPGPU_RestoreVramSysArea (0x1541CC): command 0x1A.
-s32 GSPGPU_RestoreVramSysArea(u32* handle) {
+// FUN_001541cc (0x1541CC): command 0x1A.
+s32 FUN_001541cc(u32* handle) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x1A0000;
@@ -55,8 +55,8 @@ s32 GSPGPU_RestoreVramSysArea(u32* handle) {
     return cmd[1];
 }
 
-// GSPGPU_TriggerCmdReqQueue (0x164F24): command 0xC.
-s32 GSPGPU_TriggerCmdReqQueue(u32* handle) {
+// FUN_00164f24 (0x164F24): command 0xC.
+s32 FUN_00164f24(u32* handle) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0xC0000;
@@ -67,8 +67,8 @@ s32 GSPGPU_TriggerCmdReqQueue(u32* handle) {
     return cmd[1];
 }
 
-// GSPGPU_SetLcdForceBlack (0x164EEC): command 0xB. Its byte is copied from the parameter.
-s32 GSPGPU_SetLcdForceBlack(u32* handle, u8 flags) {
+// FUN_00164eec (0x164EEC): command 0xB. Its byte is copied from the parameter.
+s32 FUN_00164eec(u32* handle, u8 flags) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0xB0040;
@@ -94,8 +94,8 @@ s32 GSPGPU_SetInternalPriorities(u32* handle, u32 priority, u32 priorityWithDmaR
     return cmd[1];
 }
 
-// GSPGPU_FlushDataCache (0x13F2E8): command 8. The third word is the descriptor of one shared handle, the process's.
-s32 GSPGPU_FlushDataCache(u32* handle, u32 process, const void* address, u32 size) {
+// FUN_0013f2e8 (0x13F2E8): command 8. The third word is the descriptor of one shared handle, the process's.
+s32 FUN_0013f2e8(u32* handle, u32 process, const void* address, u32 size) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x80082;

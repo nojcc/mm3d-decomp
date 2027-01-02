@@ -454,8 +454,9 @@ typedef struct PlayState {
     /* 0xC2BE */ u16 unk_C2BE;
     /* 0xC2C0 */ char unk_C2C0[0x4];
     /* 0xC2C4 */ int8_t prevRoomNum; // mm's roomCtx.prevRoom.num, the room left last
-    /* 0xC2C5 */ char unk_C2C5[0x6B];
-    /* 0xC330 */ s32 roomCtxStatus; // mm's roomCtx.status: 0 once a room change has finished
+    /* 0xC2C5 */ char unk_C2C5[0x63];
+    /* 0xC328 */ struct Model* roomModels[2]; // FUN_00169b44 deletes them (0x169B88)
+    /* 0xC330 */ s32 roomCtxStatus;           // mm's roomCtx.status: 0 once a room change has finished
     /* 0xC334 */ char unk_C334[0xF0];
     /* 0xC424 */ TransitionActorList transitionActors;
     /* 0xC42C */ void (*playerInit)(struct Player* player, struct PlayState* play, void* skeleton); // mm's

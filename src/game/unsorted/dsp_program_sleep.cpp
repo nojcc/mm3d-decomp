@@ -14,7 +14,7 @@ static inline s32 Load(const void* component, u32 size, u16 programMask, u16 dat
 
 static inline void Unload(void) {
     if (D_006A3EA4.loaded) {
-        DSP_UnloadComponent(D_006A3EA4.session);
+        FUN_00151c84(D_006A3EA4.session);
         D_006A3EA4.loaded = false;
     }
 }
@@ -39,7 +39,7 @@ static inline bool Sleep(void) {
 
 static inline void ForceHeadphoneOut(s8 force) {
     if (D_006A3EA4.session != NULL) {
-        DSP_ForceHeadphoneOut(D_006A3EA4.session, force);
+        FUN_00151cac(D_006A3EA4.session, force);
     }
 }
 

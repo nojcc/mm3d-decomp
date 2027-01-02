@@ -62,14 +62,14 @@ typedef struct Unk6A4540 {
 
 extern Unk6A4540 D_006A4540;
 
-SdkResult APT_PreloadLibraryApplet(u32 appId);
+SdkResult FUN_005d0c60(u32 appId);
 s32 APT_SendCaptureBufferInfo(const void* info, u32 size);
 s32 APT_SendCaptureBufferInfo_Locked(const void* info, u32 size);
-SdkResult APT_CancelParameter(u32 checkSender, u32 sender, u32 checkReceiver, u32 receiver, s8* canceled);
-SdkResult APT_PrepareToStartLibraryApplet(u32 appId);
-SdkResult APT_PrepareToStartSystemApplet(u32 appId);
-SdkResult APT_PrepareToJumpToHomeMenu(void);
-SdkResult APT_PrepareToCloseApplication(bool cancelPreload);
+SdkResult APT_CancelParameter(u8 checkSender, u32 sender, u8 checkReceiver, u32 receiver, s8* canceled);
+SdkResult FUN_005d0c98(u32 appId);
+SdkResult FUN_0013fc54(u32 appId);
+SdkResult FUN_0013fc24(void);
+SdkResult FUN_00108c54(bool cancelPreload);
 
 bool FUN_0011508c(void);                        // 0x11508C
 u32 FUN_0012f7f0(void);                         // 0x12F7F0
@@ -95,19 +95,19 @@ SdkResult FUN_005d07fc(u32 appId); // 0x5D07FC
 SdkResult FUN_005d0b24(u32 appId); // 0x5D0B24
 
 // 0x130270
-SdkResult APT_SleepSystem(u32 unk_0, u32 unk_4);
+SdkResult FUN_00130270(u32 unk_0, u32 unk_4);
 
 // 0x1302A8
-SdkResult APT_InquireNotification(u32 appId, u8* notification);
+SdkResult FUN_001302a8(u32 appId, u8* notification);
 
 // 0x1302EC
-SdkResult APT_Enable(u32 attributes);
+SdkResult FUN_001302ec(u32 attributes);
 
 // 0x108C90
-SdkResult APT_SetScreenCapturePostPermission(u8 permission);
+SdkResult FUN_00108c90(u8 permission);
 
 // 0x115420
-SdkResult APT_CancelLibraryApplet(bool all);
+SdkResult FUN_00115420(bool appExiting);
 
 // 0x115374
 SdkResult APT_Initialize(u32 appId, u32 attributes, u32* signalEvent, u32* resumeEvent);

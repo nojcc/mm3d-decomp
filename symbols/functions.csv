@@ -49,8 +49,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00108a54,FUN_00108a54,,,
 00108a8c,FUN_00108a8c,,,
 00108c00,APT_CloseApplication,,,
-00108c54,APT_PrepareToCloseApplication,,,
-00108c90,APT_SetScreenCapturePostPermission,,,
+00108c54,FUN_00108c54,,APT_PrepareToCloseApplication,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+00108c90,FUN_00108c90,,APT_SetScreenCapturePostPermission,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 001090e0,FUN_001090e0,,,
 00109108,FUN_00109108,_ZN9Unk109108C1Ev,,
 001091ac,FUN_001091ac,,,
@@ -110,7 +110,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00112f58,FUN_00112f58,,,
 00112f94,FUN_00112f94,_ZN9Unk112F94C1Ev,,
 00113174,FSUSER_InitializeWithSdkVersion_WithSession,,,
-001131a0,FSUSER_SetPriority,,,
+001131a0,FUN_001131a0,,FSUSER_SetPriority,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 001131d0,FUN_001131d0,,,
 00114280,FUN_00114280,_ZN9Unk114280C1Ev,,
 001142b0,FUN_001142b0,,,
@@ -125,9 +125,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 001149e4,FUN_001149e4,,,
 001149f0,FUN_001149f0,,,
 00114a78,HIDUSER_GetHandles,,,
-00114af0,HIDUSER_EnableGyroscope,,,
+00114af0,FUN_00114af0,,HIDUSER_EnableGyroscope,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 00114b88,ndmuInit,,,
-00114d10,srvEnableNotification,,,
+00114d10,FUN_00114d10,,srvEnableNotification,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 00114f14,FUN_00114f14,,,
 00114fac,FUN_00114fac,,,
 00114fdc,FUN_00114fdc,,,
@@ -139,7 +139,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001151ac,FUN_001151ac,,,
 00115374,APT_Initialize,,,
 001153c4,APT_GetLockHandle,,,
-00115420,APT_CancelLibraryApplet,,,
+00115420,FUN_00115420,,APT_CancelLibraryApplet,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 001155e8,FUN_001155e8,_ZN9Unk1155E8C1Ev,,
 001156f4,FUN_001156f4,,,
 00115704,FUN_00115704,_ZN9Unk115704C1Ett,,
@@ -227,12 +227,12 @@ vaddr,name,mangled,candidate,candidate_evidence
 0012264c,FUN_0012264c,,,
 00122650,FUN_00122650,,TouchPanelReader_ReadLatest,"the reader's method that takes the newest sample; zeldaret/3ds_sdk declares one of this name, which is a candidate only"
 001226d4,FUN_001226d4,,,
-00122a84,HIDUSER_EnableAccelerometer,,,
+00122a84,FUN_00122a84,,HIDUSER_EnableAccelerometer,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 00122ab4,HIDUSER_GetGyroscopeLowCalibrateParam,,,
 00122b10,HIDUSER_GetGyroscopeRawToDpsCoefficient,,,
-00122b50,NDMU_SuspendDaemons,,,
+00122b50,FUN_00122b50,,NDMU_SuspendDaemons,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 00122b88,NDMU_OverrideDefaultDaemons,,,
-00122bc4,srvReceiveNotification,,,
+00122bc4,FUN_00122bc4,,srvReceiveNotification,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 00122c00,FUN_00122c00,_ZN9Unk122C0012FUN_00122c00EPvjj,,
 00122d0c,FUN_00122d0c,_ZN9Unk122C0012FUN_00122d0cEPvjPKvS0_jjiiiii,,
 00122ecc,FUN_00122ecc,,,
@@ -344,7 +344,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0012d0b8,FUN_0012d0b8,,,
 0012d118,FUN_0012d118,,,
 0012d8a8,FSUSER_OpenArchive,,,
-0012d908,FSUSER_CloseArchive,,,
+0012d908,FUN_0012d908,,FSUSER_CloseArchive,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 0012d938,FSUSER_OpenFileDirectly,,,
 0012da10,FUN_0012da10,,RecursiveLock_TryLock,"libctru: as the lock, without waiting; it returns 1 for success where libctru returns 0"
 0012dac0,FUN_0012dac0,,,
@@ -365,7 +365,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 0012eaa8,FUN_0012eaa8,,,
 0012ec2c,srvGetServiceHandleDirect,,,
 0012ec88,Y2RU_DriverFinalize,,,
-0012ecb8,Y2RU_DriverInitialize,,,
+0012ecb8,FUN_0012ecb8,,Y2RU_DriverInitialize,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 0012ece8,FUN_0012ece8,_ZN9Unk12ECE812FUN_0012ece8EPvj,,
 0012ed3c,FUN_0012ed3c,_ZN9Unk12ECE812FUN_0012ed3cEPvS0_jPKvjjji,,
 0012eff0,FUN_0012eff0,,,
@@ -412,9 +412,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 001300b4,FUN_001300b4,,,
 001300c4,FUN_001300c4,,,
 0013024c,APT_ReplySleepNotificationComplete_Locked,,,
-00130270,APT_SleepSystem,,,
-001302a8,APT_InquireNotification,,,
-001302ec,APT_Enable,,,
+00130270,FUN_00130270,,APT_SleepSystem,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+001302a8,FUN_001302a8,,APT_InquireNotification,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+001302ec,FUN_001302ec,,APT_Enable,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 00130324,APT_GlanceParameter_Locked,,,
 001303c0,FUN_001303c0,,,
 00130a20,FUN_00130a20,_ZN15SeqPlayerHandleC1Ev,,
@@ -578,8 +578,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 0013f18c,GX_DisplayTransfer,,,
 0013f234,GSPGPU_WriteHWRegs,,,
 0013f27c,GSPGPU_AcquireRight,,,
-0013f2c0,GSPGPU_ReleaseRight,,,
-0013f2e8,GSPGPU_FlushDataCache,,,
+0013f2c0,FUN_0013f2c0,,GSPGPU_ReleaseRight,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+0013f2e8,FUN_0013f2e8,,GSPGPU_FlushDataCache,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 0013f324,GSPGPU_WriteHWRegsWithMask,,,
 0013f384,FUN_0013f384,,,
 0013f39c,FUN_0013f39c,,,
@@ -603,8 +603,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 0013fb20,APT_ReplySleepQuery,,,
 0013fb64,APT_GetAppletManInfo,,,
 0013fbd4,APT_StartSystemApplet,,,
-0013fc24,APT_PrepareToJumpToHomeMenu,,,
-0013fc54,APT_PrepareToStartSystemApplet,,,
+0013fc24,FUN_0013fc24,,APT_PrepareToJumpToHomeMenu,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+0013fc54,FUN_0013fc54,,APT_PrepareToStartSystemApplet,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 0013fc8c,APT_ReplySleepNotificationComplete,,,
 0013fcc4,FUN_0013fcc4,,,
 0013fcd8,FUN_0013fcd8,,,
@@ -762,11 +762,11 @@ vaddr,name,mangled,candidate,candidate_evidence
 001512fc,FUN_001512fc,,,
 001514b8,FUN_001514b8,,,
 001514c4,FUN_001514c4,,,
-001515f4,FSUSER_GetPriority,,,
+001515f4,FUN_001515f4,,FSUSER_GetPriority,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 0015162c,FSUSER_ControlArchive,,,
 00151698,FUN_00151698,,,
-00151700,IRUSER_Disconnect,,,
-00151730,IRUSER_FinalizeIrNop,,,
+00151700,FUN_00151700,,IRUSER_Disconnect,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+00151730,FUN_00151730,,IRUSER_FinalizeIrNop,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 00151760,FUN_00151760,,IRUSER_ClearSendBuffer,Azahar: names ir:USER command 0x00040000 but gives no parameters to compare
 00151790,FUN_00151790,,IRUSER_ClearReceiveBuffer,Azahar: names ir:USER command 0x00030000 but gives no parameters to compare
 001517c0,FUN_001517c0,,LightEvent_TryWait,"libctru: true at 1, or when it takes 0 back to -1"
@@ -775,8 +775,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 0015193c,FUN_0015193c,,,
 00151bac,CFGU_SecureInfoGetRegion_ByValue,,,
 00151c24,DSP_LoadComponent,,,
-00151c84,DSP_UnloadComponent,,,
-00151cac,DSP_ForceHeadphoneOut,,,
+00151c84,FUN_00151c84,,DSP_UnloadComponent,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+00151cac,FUN_00151cac,,DSP_ForceHeadphoneOut,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 00151ce4,FUN_00151ce4,,,
 00151d04,FUN_00151d04,,,
 00151f44,FUN_00151f44,,,
@@ -792,8 +792,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00153f18,gspSubmitGxCommand,,,
 00154010,FUN_00154010,,,
 00154020,GSPGPU_SetLcdForceBlack_WithSession,,,
-001541a4,GSPGPU_SaveVramSysArea,,,
-001541cc,GSPGPU_RestoreVramSysArea,,,
+001541a4,FUN_001541a4,,GSPGPU_SaveVramSysArea,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+001541cc,FUN_001541cc,,GSPGPU_RestoreVramSysArea,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 001541f4,GSPGPU_RegisterInterruptRelayQueue,,,
 00154244,FUN_00154244,,,
 00154254,FUN_00154254,,,
@@ -967,7 +967,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00162258,FUN_00162258,,,
 00162268,FUN_00162268,,,
 00162294,FUN_00162294,,PTMU_GetStepHistory_CheckResult,"libctru's name for ptm:u 0x000b00c2, reached through 0x17AD80, then tests the result; its code shape is ambiguous and no named placed function calls it"
-001622b0,CFGU_SecureInfoGetRegion,,,
+001622b0,FUN_001622b0,,CFGU_SecureInfoGetRegion,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 00162344,DSP_SetSemaphoreMask_WithSession,,,
 00162370,DSP_GetSemaphoreHandle_WithSession,,,
 0016239c,FUN_0016239c,,,
@@ -1009,8 +1009,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 00164c48,FUN_00164c48,,,
 00164e24,FUN_00164e24,,,
 00164e98,GSPGPU_ReadHWRegs,,,
-00164eec,GSPGPU_SetLcdForceBlack,,,
-00164f24,GSPGPU_TriggerCmdReqQueue,,,
+00164eec,FUN_00164eec,,GSPGPU_SetLcdForceBlack,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+00164f24,FUN_00164f24,,GSPGPU_TriggerCmdReqQueue,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 00164f4c,APT_SendCaptureBufferInfo,,,
 00164f98,FUN_00164f98,,,
 00165024,FUN_00165024,,,
@@ -1188,9 +1188,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 0017aae0,DSP_ReadPipeIfPossible_WithSession,,,
 0017ab34,DSP_RegisterInterruptEvents_WithSession,,,
 0017abcc,DSP_ConvertProcessAddressFromDspDram_WithSession,,,
-0017ac0c,DSP_SetSemaphoreMask,,,
+0017ac0c,FUN_0017ac0c,,DSP_SetSemaphoreMask,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 0017ac44,DSP_GetSemaphoreHandle,,,
-0017ac78,DSP_RegisterInterruptEvents,,,
+0017ac78,FUN_0017ac78,,DSP_RegisterInterruptEvents,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 0017acb4,DSP_RecvData_WithSession,,,
 0017ace8,FUN_0017ace8,,,
 0017ad80,PTMU_GetStepHistory,,,
@@ -1202,23 +1202,23 @@ vaddr,name,mangled,candidate,candidate_evidence
 0017b108,FUN_0017b108,,,
 0017b150,FUN_0017b150,,,
 0017b1a8,FUN_0017b1a8,_ZN9Unk16344812FUN_0017b1a8EPK15Unk7CD980Record,,
-0017b2d8,Y2RU_SetRotation,,,
-0017b314,Y2RU_SetSendingU,,,
-0017b370,Y2RU_SetSendingV,,,
-0017b3cc,Y2RU_SetSendingY,,,
-0017b428,Y2RU_SetReceiving,,,
-0017b484,Y2RU_SetInputLines,,,
-0017b4c0,Y2RU_SetInputFormat,,,
-0017b4fc,Y2RU_StopConversion,,,
-0017b52c,Y2RU_SetOutputFormat,,,
+0017b2d8,FUN_0017b2d8,,Y2RU_SetRotation,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+0017b314,FUN_0017b314,,Y2RU_SetSendingU,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+0017b370,FUN_0017b370,,Y2RU_SetSendingV,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+0017b3cc,FUN_0017b3cc,,Y2RU_SetSendingY,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+0017b428,FUN_0017b428,,Y2RU_SetReceiving,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+0017b484,FUN_0017b484,,Y2RU_SetInputLines,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+0017b4c0,FUN_0017b4c0,,Y2RU_SetInputFormat,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+0017b4fc,FUN_0017b4fc,,Y2RU_StopConversion,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+0017b52c,FUN_0017b52c,,Y2RU_SetOutputFormat,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 0017b568,Y2RU_StartConversion,,,
 0017b598,Y2RU_IsBusyConversion,,,
-0017b5d4,Y2RU_SetBlockAlignment,,,
-0017b610,Y2RU_SetInputLineWidth,,,
+0017b5d4,FUN_0017b5d4,,Y2RU_SetBlockAlignment,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+0017b610,FUN_0017b610,,Y2RU_SetInputLineWidth,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 0017b64c,Y2RU_GetTransferEndEvent,,,
-0017b688,Y2RU_SetStandardCoefficient,,,
-0017b6c4,Y2RU_SetTransferEndInterrupt,,,
-0017b700,Y2RU_SetAlpha,,,
+0017b688,FUN_0017b688,,Y2RU_SetStandardCoefficient,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+0017b6c4,FUN_0017b6c4,,Y2RU_SetTransferEndInterrupt,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+0017b700,FUN_0017b700,,Y2RU_SetAlpha,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 0017bb6c,GSPGPU_ImportDisplayCaptureInfo,,,
 0017bbbc,FUN_0017bbbc,,,
 0017bc34,FUN_0017bc34,,,
@@ -1403,7 +1403,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00192be0,FUN_00192be0,,RecursiveLock_Lock,"libctru: locks unless the thread-storage tag at +4 is its own, then counts at +8"
 00192c40,FUN_00192c40,,RecursiveLock_Unlock,libctru: drops the count at +8; at 0 it clears the tag at +4 and unlocks
 00192c60,FUN_00192c60,,,
-00192c70,DSP_SetSemaphore,,,
+00192c70,FUN_00192c70,,DSP_SetSemaphore,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 00192ca8,DSP_RecvDataIsReady,,,
 00192cec,DSP_WriteProcessPipe,,,
 00192d34,DSP_ReadPipeIfPossible,,,
@@ -1416,7 +1416,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 00193494,FUN_00193494,,,
 001938f0,FUN_001938f0,,,
 00193908,FUN_00193908,,,
-00193954,srvPublishToSubscriber,,,
+00193954,FUN_00193954,,srvPublishToSubscriber,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 001939f4,FUN_001939f4,,,
 00193b54,FUN_00193b54,,,
 00193dbc,FUN_00193dbc,,,
@@ -1567,7 +1567,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 001b4170,FUN_001b4170,_ZN9Unk7CDB3012FUN_001b4170Ehii,,
 001b41e4,FUN_001b41e4,,,
 001b4448,DSP_FlushDataCache_WithSession,,,
-001b4484,DSP_FlushDataCache,,,
+001b4484,FUN_001b4484,,DSP_FlushDataCache,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 001b45b8,FUN_001b45b8,,,
 001b45c4,FUN_001b45c4,,,
 001b460c,FUN_001b460c,,,
@@ -1844,8 +1844,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 001d5ca8,FUN_001d5ca8,,,
 001d5d00,FUN_001d5d00,,IRUSER_GetConnectionStatusEvent_ToEvent,"Azahar: sends ir:USER command 0x000c0000; other functions compile to the same shape"
 001d5d44,FUN_001d5d44,,,
-001d5d98,IRUSER_GetSendEvent,,,
-001d5dd4,IRUSER_ReleaseReceivedData,,,
+001d5d98,FUN_001d5d98,,IRUSER_GetSendEvent,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+001d5dd4,FUN_001d5dd4,,IRUSER_ReleaseReceivedData,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 001d5e0c,IRUSER_InitializeIrNopShared,,,
 001d60d0,FUN_001d60d0,,,
 001d615c,FUN_001d615c,,,
@@ -1893,9 +1893,9 @@ vaddr,name,mangled,candidate,candidate_evidence
 001d93d0,FUN_001d93d0,,,
 001d9424,FUN_001d9424,,,
 001d9588,FUN_001d9588,,IRUSER_SendIrNopLarge,Azahar: names ir:USER command 0x000e0042 but gives no parameters to compare
-001d95d0,IRUSER_GetReceiveEvent,,,
-001d960c,IRUSER_RequireConnection,,,
-001d9648,IRUSER_GetConnectionStatusEvent,,,
+001d95d0,FUN_001d95d0,,IRUSER_GetReceiveEvent,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+001d960c,FUN_001d960c,,IRUSER_RequireConnection,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+001d9648,FUN_001d9648,,IRUSER_GetConnectionStatusEvent,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 001d9684,IRUSER_SendIrNop,,,
 001d9860,FUN_001d9860,,,
 001d9918,FUN_001d9918,,,
@@ -9053,13 +9053,13 @@ vaddr,name,mangled,candidate,candidate_evidence
 005c6b30,FUN_005c6b30,,,
 005c6c08,FSUSER_DeleteFile,,,
 005c6c58,FSUSER_OpenFile,,,
-005c6ccc,FSFILE_SetPriority,_ZN15Unk63AE28Client11SetPriorityEj,,IPC command 0x080A0040 on a handle
-005c6cfc,FSFILE_OpenLinkFile,_ZN15Unk63AE28Client12OpenLinkFileEPj,,sends the FS file command 0x080C0000 and returns the reply handle
+005c6ccc,FUN_005c6ccc,_ZN15Unk63AE28Client11SetPriorityEj,FSFILE_SetPriority,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+005c6cfc,FUN_005c6cfc,_ZN15Unk63AE28Client12OpenLinkFileEPj,FSFILE_OpenLinkFile,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 005c6d34,FSFILE_Read,_ZN15Unk63AE28Client4ReadEPixPvj,,IPC command 0x080200C2 on a handle
 005c6d8c,FSFILE_Close,_ZN15Unk63AE28Client5CloseEv,,
 005c6db8,FSFILE_Write,,,
 005c6e18,FSFILE_GetSize,_ZN15Unk63AE28Client7GetSizeEPx,,IPC command 0x08040000 on a handle
-005c6e50,FSFILE_SetSize,_ZN15Unk63AE28Client7SetSizeEx,,IPC command 0x08050080 on a handle
+005c6e50,FUN_005c6e50,_ZN15Unk63AE28Client7SetSizeEx,FSFILE_SetSize,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 005c6e80,FUN_005c6e80,,,
 005c6f90,FUN_005c6f90,,,
 005c6fd0,FUN_005c6fd0,,,
@@ -9085,8 +9085,8 @@ vaddr,name,mangled,candidate,candidate_evidence
 005d0b10,FUN_005d0b10,,,
 005d0b24,FUN_005d0b24,,,
 005d0c10,APT_StartLibraryApplet,,,
-005d0c60,APT_PreloadLibraryApplet,,,
-005d0c98,APT_PrepareToStartLibraryApplet,,,
+005d0c60,FUN_005d0c60,,APT_PreloadLibraryApplet,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
+005d0c98,FUN_005d0c98,,APT_PrepareToStartLibraryApplet,"docs/sdk.md records this name; the code shape is shared with other functions, and no placed caller, table, pool or location string names it"
 005d0cfc,FUN_005d0cfc,,,
 005d0df8,FUN_005d0df8,,,
 005d0e28,FUN_005d0e28,,,
@@ -10484,6 +10484,7 @@ vaddr,name,mangled,candidate,candidate_evidence
 006150a8,FUN_006150a8,,,
 006150c4,FUN_006150c4,,,
 006150cc,FUN_006150cc,_ZThn36_N9Unk63A5D08vfunc_04EP13UiStateLayoutffbP15UiScreenContext,,slot 1 of the vtable at 0x63A63C
+0061529c,FUN_0061529c,_ZThn36_N9Unk63A6508OnButtonEP13UiStateLayoutffbbP15UiScreenContext,,slot 2 of the second vtable at 0x63A6BC
 006152b4,FUN_006152b4,_ZN9Unk63A99412FUN_006152b4EP15Unk63A994Windowi,,"slot 0 of the vtable at 0x63A994"
 006152f8,FUN_006152f8,_ZThn36_N9Unk63A9248OnButtonEP13UiStateLayoutffbbP15UiScreenContext,,slot 2 of the vtable at 0x63A990
 006153c0,FUN_006153c0,,,

@@ -167,6 +167,33 @@ From `src/code/z_olib.c`, unchanged: `OLib_ClampMaxDist` (`0x19107C`), `OLib_Vec
 (`0x1BF4A8`), `OLib_Vec3fDistXZ` (`0x26E0C4`) and `OLib_Vec3fToVecGeo` (`0x2B40A4`), which names
 its callee `OLib_Vec3fToVecSph` (`0x1C84DC`).
 
+## Names from zeldaret/mm
+
+Each of these is mm's function of the same name, over MM3D's layouts. The source file's header
+says what MM3D does differently.
+
+| Function | MM3D 1.1 | mm file |
+|---|---|---|
+| `ObjWarpstone_BeginOpeningCutscene` | `0x30E7B8` | `ovl_Obj_Warpstone/z_obj_warpstone.c` |
+| `EffectSsDFire_Init` | `0x3F33F4` | `ovl_Effect_Ss_D_Fire/z_eff_ss_d_fire.c` |
+| `func_80BDEA14` | `0x517320` | `ovl_En_Al/z_en_al.c` |
+| `EnKnight_Retreat` | `0x54BDCC` | `ovl_En_Knight/z_en_knight.c` |
+| `EnCha_Draw` | `0x393F38` | `ovl_En_Cha/z_en_cha.c` |
+| `EnTest4_HandleCutscene` | `0x385898` | `ovl_En_Test4/z_en_test4.c` |
+| `func_80AF95E8` | `0x260748` | `ovl_En_Pm/z_en_pm.c` |
+| `ObjHamishi_Draw` | `0x487838` | `ovl_Obj_Hamishi/z_obj_hamishi.c` |
+| `EffectSpark_Update` | `0x41FFD4` | `z_eff_spark.c` |
+| `EffectSsFhgFlash_Init` | `0x477264` | `ovl_Effect_Ss_Fhg_Flash/z_eff_ss_fhg_flash.c` |
+| `func_808A701C` | `0x51E3DC` | `ovl_En_St/z_en_st.c` |
+| `BgDblueWaterfall_Draw` | `0x4EFDFC` | `ovl_Bg_Dblue_Waterfall/z_bg_dblue_waterfall.c` |
+| `EnBsb_OverrideLimbDrawOpa` | `0x29CEEC` | `ovl_En_Bsb/z_en_bsb.c` |
+| `func_80C0BFE8` | `0x4AE9F0` | `ovl_En_Bsb/z_en_bsb.c` |
+| `EnBaba_OverrideLimbDraw` | `0x535308` | `ovl_En_Baba/z_en_baba.c` |
+| `EnBbfall_Frozen` | `0x56544C` | `ovl_En_Bbfall/z_en_bbfall.c` |
+
+`Unk158448Page_Ctor` (`0x134144`) is the constructor of a page: the pictures' array is built with
+it (`0x126054` to `0x126064`).
+
 ## The candidate list
 
 `config/us/candidates.csv` is the list of functions to match next, written by `tools/candidates.py`. It compiles

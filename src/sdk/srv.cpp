@@ -6,8 +6,8 @@
 
 extern "C" {
 
-// srvEnableNotification (0x114D10): command 2. The answer carries the notification semaphore's handle.
-SdkResult srvEnableNotification(u32* semaphore) {
+// FUN_00114d10 (0x114D10): command 2. The answer carries the notification semaphore's handle.
+SdkResult FUN_00114d10(u32* semaphore) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x20000;
@@ -19,8 +19,8 @@ SdkResult srvEnableNotification(u32* semaphore) {
     return cmd[1];
 }
 
-// srvReceiveNotification (0x122BC4): command 0xB.
-SdkResult srvReceiveNotification(u32* notificationId) {
+// FUN_00122bc4 (0x122BC4): command 0xB.
+SdkResult FUN_00122bc4(u32* notificationId) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0xB0000;
@@ -32,8 +32,8 @@ SdkResult srvReceiveNotification(u32* notificationId) {
     return cmd[1];
 }
 
-// srvPublishToSubscriber (0x193954): command 0xC.
-SdkResult srvPublishToSubscriber(u32 notificationId, u32 flags) {
+// FUN_00193954 (0x193954): command 0xC.
+SdkResult FUN_00193954(u32 notificationId, u32 flags) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0xC0080;

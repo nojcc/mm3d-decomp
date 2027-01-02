@@ -10,7 +10,7 @@
 extern "C" {
 
 void FUN_004d196c(void* owner, ...) {
-    void* mgr;
+    Unk1097F4* mgr;
     va_list args;
     s32 count = 0;
     void** slot;
@@ -37,7 +37,7 @@ void FUN_004d196c(void* owner, ...) {
 }
 
 void FUN_004ff040(void* owner, s32 count, void** slots) {
-    void* mgr;
+    Unk1097F4* mgr;
     s32 freed = 0;
     s32 i;
 
@@ -57,7 +57,7 @@ void FUN_004ff040(void* owner, s32 count, void** slots) {
 
 void* func_003B9C2C(Actor* actor, PlayState* play, s32 index, s32 arg3) {
     ZARInfo* zarInfo;
-    void* mgr;
+    Unk1097F4* mgr;
     void* model;
 
     actor->unk_1D6 = true;
@@ -89,7 +89,7 @@ void func_0048E654(void** model) {
 // 6 words off: the game loads play from the stack before it stores unk_1D6.
 ZARInfo* FUN_001f4fec(Actor* actor, PlayState* play, ...) {
     ZARInfo* zarInfo;
-    void* mgr;
+    Unk1097F4* mgr;
     va_list args;
     s32 count = 0;
     void** slot;

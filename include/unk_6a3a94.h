@@ -14,11 +14,11 @@ typedef struct Unk149370 {
     /* 0x10 */ s32 height;
     /* 0x14 */ u32 format;
     /* 0x18 */ char unk_18[0x8];
-    /* 0x20 */ u32 size;       // of data, in bytes
-    /* 0x24 */ s32 unk_24[6];  // bits of red, green, blue, alpha or depth, stencil (0x1290D4, 0x129130)
-    /* 0x3C */ u32 location;   // of data
-    /* 0x40 */ u32 name;       // a list is sorted by it
-} Unk149370;                   // size = 0x44
+    /* 0x20 */ u32 size;      // of data, in bytes
+    /* 0x24 */ s32 unk_24[6]; // bits of red, green, blue, alpha or depth, stencil (0x1290D4, 0x129130)
+    /* 0x3C */ u32 location;  // of data
+    /* 0x40 */ u32 name;      // a list is sorted by it
+} Unk149370;                  // size = 0x44
 
 // A renderbuffer the graphics library made.
 typedef struct Unk61BD64Renderbuffer {

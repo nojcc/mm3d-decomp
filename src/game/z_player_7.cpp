@@ -9,10 +9,9 @@
  * FUN_002229bc (0x2D4EA0).
  * FUN_001e5c90's animations are numbers (0x1E5CA8), as are its groups 31 to 33 (0x1E5CC0, 0x1E5D54, 0x1E5D78).
  * mm's tests of tatlTextId and of Player_CheckHostileLockOn are not in FUN_002d4d3c.
- * FUN_00541cf0 is mm's Player_Action_41, with func_808313A8, func_8082DE50 (its two calls are written in it) and
- * func_80831814 inlined. MM3D's: a bomb (0x541DB0) also gets the player's rise of the last frame less 4 as its
- * velocity (0x541DB8 to 0x541DC8). FUN_0022dc64 with a speed of 1.0f is where mm has
- * PlayerAnimation_OnFrame (0x541D70). */
+ * FUN_00541cf0 is mm's Player_Action_41, with func_808313A8 and func_80831814 inlined. MM3D's: a bomb (0x541DB0) also
+ * gets the player's rise of the last frame less 4 as its velocity (0x541DB8 to 0x541DC8). FUN_0022dc64 with a speed
+ * of 1.0f is where mm has PlayerAnimation_OnFrame (0x541D70). */
 #include "z3Dplayer.h"
 #include "global.h"
 #include "grezzo/unk_00729000.h"
@@ -89,16 +88,6 @@ void FUN_001e5c90(Player* self, PlayState* play) {
         self->actor.flags &= ~ACTOR_FLAG_TALK;
         Camera_SetFinishedFlag(Play_GetCamera(play, CAM_ID_MAIN));
     }
-}
-
-static s32 func_808313A8(PlayState* play, Player* self, Actor* actor) {
-    if (actor == NULL) {
-        FUN_0020bea8(play, self);
-        FUN_00211734(play, self);
-        FUN_002265d0(self, play);
-        return true;
-    }
-    return false;
 }
 
 void FUN_00541cf0(Player* self, PlayState* play) {

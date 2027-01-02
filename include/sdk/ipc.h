@@ -5,7 +5,11 @@
 
 #include "types.h"
 
+#ifdef __CC_ARM
 __svc(0x32) s32 svcSendSyncRequest(u32 handle);
+#else
+s32 svcSendSyncRequest(u32 handle);
+#endif
 
 // A thread's local storage.
 struct ThreadLocalStorage {
@@ -17,9 +21,13 @@ struct ThreadLocalStorage {
 };
 
 static inline ThreadLocalStorage* GetThreadLocalStorage(void) {
+#ifdef __CC_ARM
     register ThreadLocalStorage* tls __asm("cp15:0:c13:c0:3");
 
     return tls;
+#else
+    return NULL;
+#endif
 }
 
 static inline u32* GetCommandBuffer(void) {

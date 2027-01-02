@@ -6,6 +6,8 @@
 #include "grezzo/player_skel_anime.h"
 #include "sdk/sound.h"
 
+struct EnSob1;
+
 extern "C" {
 
 void FUN_001054e0(void) {
@@ -228,7 +230,7 @@ void FUN_002dfc30(void) {
 void FUN_002e41c4(void) {
 }
 
-void FUN_002ea848(void) {
+void FUN_002ea848(EnSob1*, PlayState*) {
 }
 
 void FUN_002ed184(void) {

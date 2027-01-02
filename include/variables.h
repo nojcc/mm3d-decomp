@@ -253,9 +253,11 @@ typedef struct UnkData_006A403C {
 
 extern UnkData_006A403C D_006A403C;
 
+struct ThreadLocalStorage;
+
 typedef struct UnkData_006A404C {
-    /* 0x0 */ void* unk_0; // an object FUN_0012a0f4 calls through its vtable
-    /* 0x4 */ void* unk_4; // the thread local storage of the thread that called FUN_00108314
+    /* 0x0 */ void* unk_0;                      // an object FUN_0012a0f4 calls through its vtable
+    /* 0x4 */ struct ThreadLocalStorage* unk_4; // the thread local storage of the thread that called FUN_00108314
 } UnkData_006A404C;
 
 extern UnkData_006A404C D_006A404C;

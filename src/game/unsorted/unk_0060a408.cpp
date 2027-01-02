@@ -15,7 +15,7 @@ extern "C" void FUN_0060a408(Unk60A408* self, void* cmb, CmabResource* anim, f32
         Model** model = &self->unk_C8[i];
 
         if (*model == NULL) {
-            *model = (Model*)FUN_001fd6f4(FUN_001f19e8(), cmb, NULL);
+            *model = FUN_001fd6f4(FUN_001f19e8(), cmb, NULL);
             FUN_002240e8(*model, x, y, z);
 
             if (anim != NULL) {

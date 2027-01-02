@@ -6,7 +6,8 @@
  * animation 1 (0x43223C); no textures are converted; FUN_003db6a8 stands where mm calls Audio_StopSubBgm (0x4322AC);
  * the animations are indices, 9 for mm's object_bg_Anim_001384 and 12 for object_bg_Anim_00AD98; and unk_DDE is set
  * where the minigame timer is not in TIMER_STATE_6 and the kickout time has not passed (0x432364). The current
- * animation is read with the getter FUN_00610858 (0x432284). */
+ * animation is read with the getter FUN_00610858 (0x432284). func_80ADF6DC sets the talk flag before eyeTexIndex
+ * (0x432348, 0x43234C); mm sets eyeTexIndex first. */
 #include "game/actors/En_Takaraya/z_en_takaraya.h"
 
 static InitChainEntry sInitChain[] = {

@@ -17,13 +17,13 @@ SdkResult FUN_0013c804(u32* session, const char* name);                         
 extern u32 D_006B08C8;
 
 // 0x114D10
-SdkResult srvEnableNotification(u32* semaphore);
+SdkResult FUN_00114d10(u32* semaphore);
 
 // 0x122BC4
-SdkResult srvReceiveNotification(u32* notificationId);
+SdkResult FUN_00122bc4(u32* notificationId);
 
 // 0x193954
-SdkResult srvPublishToSubscriber(u32 notificationId, u32 flags);
+SdkResult FUN_00193954(u32 notificationId, u32 flags);
 }
 
 #endif

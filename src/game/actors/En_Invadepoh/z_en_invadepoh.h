@@ -93,10 +93,10 @@ extern "C" {
 
 void FUN_004f8064(EnInvadepoh* self, PlayState* play); // 0x4F8064, mm's EnInvadepoh_InvasionHandler_IntroCutscene
 void FUN_00381730(EnInvadepoh* self, PlayState* play); // 0x381730, mm's EnInvadepoh_InvasionHandler_Handle
-void FUN_0033440c(EnInvadepoh* self, PlayState* play);         // 0x33440C, mm's EnInvadepoh_Romani_Destroy
-void FUN_00445cb8(EnInvadepoh* self, PlayState* play);         // 0x445CB8, mm's EnInvadepoh_SilentRomani_Idle
-void FUN_004d2f84(EnInvadepoh* self);                          // 0x4D2F84, mm's EnInvadepoh_SilentRomani_SetupIdle
-void EnInvadepoh_Dog_SetupWalk(EnInvadepoh* self);             // 0x4AFADC
+void FUN_0033440c(EnInvadepoh* self, PlayState* play); // 0x33440C, mm's EnInvadepoh_Romani_Destroy
+void FUN_00445cb8(EnInvadepoh* self, PlayState* play); // 0x445CB8, mm's EnInvadepoh_SilentRomani_Idle
+void FUN_004d2f84(EnInvadepoh* self);                  // 0x4D2F84, mm's EnInvadepoh_SilentRomani_SetupIdle
+void EnInvadepoh_Dog_SetupWalk(EnInvadepoh* self);     // 0x4AFADC
 void EnInvadepoh_Dog_Walk(EnInvadepoh* self, PlayState* play); // 0x3EA8B0
 void EnInvadepoh_Dog_SetupRun(EnInvadepoh* self);              // 0x4915BC
 void FUN_003beb18(EnInvadepoh* self, PlayState* play);         // 0x3BEB18, mm's EnInvadepoh_Dog_Run

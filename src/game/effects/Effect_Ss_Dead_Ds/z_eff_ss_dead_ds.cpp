@@ -1,7 +1,8 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/effects/ovl_Effect_Ss_Dead_Ds/z_eff_ss_dead_ds.c and
- * .h. EffectSsDeadDs_Init. `this` is `self`. The three vectors are copied through core registers (CopyVec3f). */
+ * .h. EffectSsDeadDs_Init. `this` is `self`. The three vectors are copied through core registers (CopyVec3f).
+ * FUN_004207fc takes half of the scaled life (0x420878); mm takes half of initParams->life. */
 #include "global.h"
 #include "copy_vec3f.h"
 

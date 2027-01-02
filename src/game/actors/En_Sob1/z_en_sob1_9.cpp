@@ -15,6 +15,6 @@ void FUN_003daa74(EnSob1* self, PlayState* play) {
     FUN_0046bf8c(&self->skelAnime, 0, 1.0f, 0.0f, FUN_00240c08(&self->skelAnime, 0), ANIMMODE_LOOP, 0.0f);
     self->actor.unk_020[0] |= 8;
     self->actor.draw = FUN_00245c98;
-    self->changeObjectFunc = (EnSob1ActionFunc)FUN_002ea848;
+    self->changeObjectFunc = FUN_002ea848;
 }
 }

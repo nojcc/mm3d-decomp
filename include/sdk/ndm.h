@@ -10,7 +10,7 @@ extern "C" {
 extern u32 D_006B09B4;
 
 // 0x122B50
-SdkResult NDMU_SuspendDaemons(u32 daemonMask);
+SdkResult FUN_00122b50(u32 daemonMask);
 }
 
 #endif

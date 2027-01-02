@@ -115,8 +115,8 @@ typedef struct SaveData {
     /* 0x12CB */ uint8_t unk_12CB; // MM3D's flags; FUN_0046bedc sets 0x20
     /* 0x12CC */ uint8_t unk_12CC; // MM3D's flags; func_80BC6F14 (EnGuruguru) tests 0x20
     /* 0x12CD */ uint8_t unk_12CD; // MM3D's flags; func_80B5CD40 (EnOt) sets 0x02 after the seahorse's first talk
-    /* 0x12CE */ u8 unk_12CE; // MM3D's flags; FUN_00288528 sets 0x80
-    /* 0x12CF */ u8 unk_12CF; // EnJso_TellHint sets a bit of this, unk_12D0 or unk_12D1 for each hint but the last
+    /* 0x12CE */ u8 unk_12CE;      // MM3D's flags; FUN_00288528 sets 0x80
+    /* 0x12CF */ u8 unk_12CF;      // EnJso_TellHint sets a bit of this, unk_12D0 or unk_12D1 for each hint but the last
     /* 0x12D0 */ u8 unk_12D0;
     /* 0x12D1 */ u8 unk_12D1; // bit 2: EnTrt_ShopkeeperGone's text id 0x84A, and EnTrt_Hello's text id 0x835
     /* 0x12D2 */ u8 unk_12D2; // bit 5: FUN_0052b980 has played its first cutscene

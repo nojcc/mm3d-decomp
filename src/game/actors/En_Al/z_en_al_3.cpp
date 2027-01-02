@@ -3,8 +3,8 @@
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Al/z_en_al.c.
  * func_80BDE7FC, with func_80BDE408 and func_80BDE484 inlined. `this` is `self`. MM3D's: CutsceneManager_IsNext takes 0
  * (0x2B3B7C) and CutsceneManager_Queue takes 1 (0x2B3BEC).
- * func_80BDEA14 (0x517320), with func_80BDE4E0 and func_80BDE678 inlined. MM3D's: the two turn for up to 30 frames, mm's
- * 20 (0x517424, 0x5174D8), and take both quotients at the test, without mm's `temp` (0x5173F8, 0x5174BC). */
+ * func_80BDEA14 (0x517320), with func_80BDE4E0 and func_80BDE678 inlined. MM3D's: the two turn for up to 30 frames,
+ * mm's 20 (0x517424, 0x5174D8), and take both quotients at the test, without mm's `temp` (0x5173F8, 0x5174BC). */
 #include "game/actors/En_Al/z_en_al.h"
 
 extern "C" {

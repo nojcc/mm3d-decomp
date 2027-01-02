@@ -14,7 +14,7 @@ s32 FUN_001cb5f4(void) {
     if (!D_006B0970.initialized) {
         return 0xD8210FF8;
     }
-    FatalIfFailed(IRUSER_FinalizeIrNop(), __current_pc());
+    FatalIfFailed(FUN_00151730(), __current_pc());
     FUN_001c1254(&D_007C9088);
     FatalIfFailed(Unk1CB5F4_CloseHandle(D_006B09B0), __current_pc());
     FatalIfFailed(FUN_001c1af8(), __current_pc());

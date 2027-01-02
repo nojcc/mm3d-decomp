@@ -6,8 +6,8 @@
 
 extern "C" {
 
-// NDMU_SuspendDaemons (0x122B50): command 6.
-SdkResult NDMU_SuspendDaemons(u32 daemonMask) {
+// FUN_00122b50 (0x122B50): command 6.
+SdkResult FUN_00122b50(u32 daemonMask) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x60040;

@@ -13,8 +13,6 @@
  * (0x30E8F4). */
 #include "game/actors/Obj_Warpstone/z_obj_warpstone.h"
 
-#define NA_SE_EV_OWL_WARP_SWITCH_ON 0x10003BD
-
 extern "C" {
 
 s32 ObjWarpstone_BeginOpeningCutscene(ObjWarpstone* self, PlayState* play) {

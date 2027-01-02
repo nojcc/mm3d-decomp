@@ -7,8 +7,8 @@
 
 extern "C" {
 
-// CFGU_SecureInfoGetRegion (0x1622B0): command 0x2. Its byte is copied out of the answer.
-SdkResult CFGU_SecureInfoGetRegion(u8* region) {
+// FUN_001622b0 (0x1622B0): command 0x2. Its byte is copied out of the answer.
+SdkResult FUN_001622b0(u8* region) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x20000;

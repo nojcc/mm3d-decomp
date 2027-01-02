@@ -4,6 +4,7 @@
 #define MM3D_Z_EN_OSSAN_H
 
 #include "global.h"
+#include "game/actors/En_Fsn/z_en_fsn.h"
 #include "game/actors/En_GirlA/z_en_girla.h"
 
 #ifdef __cplusplus
@@ -107,7 +108,6 @@ void EnOssan_CursorUpDown(EnOssan* self);                                      /
 // The animations EnOssan_Hello names, indices into the tables of mm's sAnimationInfoList.
 #define ANI_ANIM_STANDING_NORMAL_LOOP_2 1
 #define ANI_ANIM_APOLOGY_LOOP 9
-#define FSN_ANIM_SLAM_COUNTER_LOOP 11
 
 void EnOssan_Idle(EnOssan* self, PlayState* play); // 0x40C4C0
 

@@ -15,7 +15,7 @@ void FUN_00162294(void) {
 }
 
 void FUN_001635a0(u8 rotation) {
-    if (Result(Y2RU_SetRotation(rotation)).IsFailure()) {
+    if (Result(FUN_0017b2d8(rotation)).IsFailure()) {
         FUN_001622ec();
     }
 }
@@ -24,7 +24,7 @@ void FUN_001635a0(u8 rotation) {
 // About 4 words off. It matches with the call in a helper that nothing shows the game has, which is steering
 // (CONTRIBUTING section 6).
 void FUN_001635bc(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (Result(Y2RU_SetSendingU(D_006306F0, arg0, arg1, arg2, arg3)).IsFailure()) {
+    if (Result(FUN_0017b314(D_006306F0, arg0, arg1, arg2, arg3)).IsFailure()) {
         FUN_001622ec();
     }
 }
@@ -34,7 +34,7 @@ void FUN_001635bc(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 // About 4 words off. It matches with the call in a helper that nothing shows the game has, which is steering
 // (CONTRIBUTING section 6).
 void FUN_001635f8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (Result(Y2RU_SetSendingV(D_006306F0, arg0, arg1, arg2, arg3)).IsFailure()) {
+    if (Result(FUN_0017b370(D_006306F0, arg0, arg1, arg2, arg3)).IsFailure()) {
         FUN_001622ec();
     }
 }
@@ -44,7 +44,7 @@ void FUN_001635f8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 // About 4 words off. It matches with the call in a helper that nothing shows the game has, which is steering
 // (CONTRIBUTING section 6).
 void FUN_00163634(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (Result(Y2RU_SetSendingY(D_006306F0, arg0, arg1, arg2, arg3)).IsFailure()) {
+    if (Result(FUN_0017b3cc(D_006306F0, arg0, arg1, arg2, arg3)).IsFailure()) {
         FUN_001622ec();
     }
 }
@@ -54,32 +54,32 @@ void FUN_00163634(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 // About 4 words off. It matches with the call in a helper that nothing shows the game has, which is steering
 // (CONTRIBUTING section 6).
 void FUN_00163670(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (Result(Y2RU_SetReceiving(D_006306F0, arg0, arg1, arg2, arg3)).IsFailure()) {
+    if (Result(FUN_0017b428(D_006306F0, arg0, arg1, arg2, arg3)).IsFailure()) {
         FUN_001622ec();
     }
 }
 #endif
 
 void FUN_001636ac(u16 lines) {
-    if (Result(Y2RU_SetInputLines(lines)).IsFailure()) {
+    if (Result(FUN_0017b484(lines)).IsFailure()) {
         FUN_001622ec();
     }
 }
 
 void FUN_001636c8(u8 format) {
-    if (Result(Y2RU_SetInputFormat(format)).IsFailure()) {
+    if (Result(FUN_0017b4c0(format)).IsFailure()) {
         FUN_001622ec();
     }
 }
 
 void FUN_001636e4(void) {
-    if (Result(Y2RU_StopConversion()).IsFailure()) {
+    if (Result(FUN_0017b4fc()).IsFailure()) {
         FUN_001622ec();
     }
 }
 
 void FUN_00163700(u8 format) {
-    if (Result(Y2RU_SetOutputFormat(format)).IsFailure()) {
+    if (Result(FUN_0017b52c(format)).IsFailure()) {
         FUN_001622ec();
     }
 }
@@ -94,13 +94,13 @@ s8 Y2RU_IsBusyConversion_ByValue(void) {
 }
 
 void FUN_00163760(u8 alignment) {
-    if (Result(Y2RU_SetBlockAlignment(alignment)).IsFailure()) {
+    if (Result(FUN_0017b5d4(alignment)).IsFailure()) {
         FUN_001622ec();
     }
 }
 
 void FUN_0016377c(u16 width) {
-    if (Result(Y2RU_SetInputLineWidth(width)).IsFailure()) {
+    if (Result(FUN_0017b610(width)).IsFailure()) {
         FUN_001622ec();
     }
 }
@@ -119,19 +119,19 @@ void Y2RU_GetTransferEndEvent_ToEvent(u32* handle) {
 }
 
 void FUN_001637d8(u8 coefficient) {
-    if (Result(Y2RU_SetStandardCoefficient(coefficient)).IsFailure()) {
+    if (Result(FUN_0017b688(coefficient)).IsFailure()) {
         FUN_001622ec();
     }
 }
 
 void FUN_001637f4(bool enable) {
-    if (Result(Y2RU_SetTransferEndInterrupt(enable)).IsFailure()) {
+    if (Result(FUN_0017b6c4(enable)).IsFailure()) {
         FUN_001622ec();
     }
 }
 
 void FUN_00163810(u16 alpha) {
-    if (Result(Y2RU_SetAlpha(alpha)).IsFailure()) {
+    if (Result(FUN_0017b700(alpha)).IsFailure()) {
         FUN_001622ec();
     }
 }

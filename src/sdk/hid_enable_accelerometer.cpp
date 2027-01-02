@@ -1,5 +1,5 @@
 /* RVCT 4.1 b1049 matched TU. */
-/* HIDUSER_EnableAccelerometer (0x122a84): a request to the input service, command 0x110000 (docs/sdk.md). No assert
+/* FUN_00122a84 (0x122a84): a request to the input service, command 0x110000 (docs/sdk.md). No assert
  * string names the file, so the name is a placeholder. Written from the game's code. */
 #include "sdk/hid.h"
 #include "sdk/result.h"
@@ -7,7 +7,7 @@
 
 extern "C" {
 
-s32 HIDUSER_EnableAccelerometer(void) {
+s32 FUN_00122a84(void) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x110000;

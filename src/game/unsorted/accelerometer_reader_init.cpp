@@ -38,7 +38,7 @@ Unk1149F0* FUN_001149f0(Unk1149F0* self, void* hid) {
     self->unk_48 = 0;
     self->unk_49 = 0;
     self->unk_50 = self->unk_4C = -1;
-    HIDUSER_EnableAccelerometer();
+    FUN_00122a84();
     self->unk_08 = 0;
     self->unk_0A = 0;
     self->unk_0C = 0;

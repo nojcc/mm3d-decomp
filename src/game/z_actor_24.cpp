@@ -13,7 +13,7 @@ extern "C" {
 // and target, the last camera first (0x1912D4 to 0x191360), and from two of the sub-cameras' focal actors
 // (FUN_0018eb1c, FUN_0018efb0).
 void FUN_00191238(Actor* actor, PlayState* play) {
-    void* mgr;
+    Unk1097F4* mgr;
     Camera* camera;
     u32 i;
     s32 camId;

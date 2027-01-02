@@ -1,19 +1,26 @@
-/* armcc 5.04 b82 matched TU. */
+/* armcc 5.04 b82. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_En_Bigslime/z_en_bigslime.c.
  * FUN_0043cd5c (0x43CD5C) is mm's EnBigslime_SetSysMatrix. MM3D's: the matrix is a local of 3 rows, filled by column
- * (0x43CDC4 to 0x43CE00), with the position's x and z copied through core registers; the clamped height is used where
- * it is computed, without mm's yDistMinY (0x43CD80 to 0x43CDB8); a model is drawn in place of mm's display list, and
- * alpha is not read, though the callers set it (0x478FF0, 0x5010CC, 0x5013A0). */
+ * (0x43CDC4 to 0x43CE00), with the position's x and z copied through core registers; the height and the scale stay in
+ * mm's yDistMinY and zx; a model is drawn in place of mm's display list, and alpha is not read, though the callers set
+ * it (0x478FF0, 0x5010CC, 0x5013A0). It is NON_MATCHING: with those locals the rotation at 0x43CE30 writes s4 where
+ * the game writes s1. */
 #include "game/actors/En_Bigslime/z_en_bigslime.h"
 
 extern "C" {
 
+#ifdef NON_MATCHING
+// mm's yDistMinY and zx. The rotation then uses s4 for the first product (0x43CE30); the game uses s1.
 void FUN_0043cd5c(Vec3f* pos, PlayState* play, Model* shadowModel, f32 scaleX, f32 scaleZ, f32 scaleY, s16 rotation,
                   f32 alpha) {
+    f32 yDistMinY;
+    f32 zx;
     MtxF mtx;
-    f32 zx = 1.0f - CLAMP(pos->y - scaleY - GBT_ROOM_5_MIN_Y, 0.0f, (GBT_ROOM_5_CENTER_Y - GBT_ROOM_5_MIN_Y) / 2) *
-                        (1.0f / 1550.0f);
+
+    yDistMinY = pos->y - scaleY - GBT_ROOM_5_MIN_Y;
+    yDistMinY = CLAMP(yDistMinY, 0.0f, (GBT_ROOM_5_CENTER_Y - GBT_ROOM_5_MIN_Y) / 2);
+    zx = 1.0f - (yDistMinY * (1.0f / 1550.0f));
 
     mtx.mf[0][0] = zx;
     mtx.mf[1][0] = 0.0f;
@@ -33,4 +40,5 @@ void FUN_0043cd5c(Vec3f* pos, PlayState* play, Model* shadowModel, f32 scaleX, f
     FUN_001fe898(shadowModel, &mtx);
     FUN_0020a898(shadowModel, 1);
 }
+#endif
 }

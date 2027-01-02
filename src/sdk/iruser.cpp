@@ -8,8 +8,8 @@
 
 extern "C" {
 
-// IRUSER_GetSendEvent (0x1D5D98): command 0xB. The event's handle is word 3 of the answer.
-s32 IRUSER_GetSendEvent(u32* event) {
+// FUN_001d5d98 (0x1D5D98): command 0xB. The event's handle is word 3 of the answer.
+s32 FUN_001d5d98(u32* event) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0xB0000;
@@ -21,8 +21,8 @@ s32 IRUSER_GetSendEvent(u32* event) {
     return cmd[1];
 }
 
-// IRUSER_ReleaseReceivedData (0x1D5DD4): command 0x19.
-SdkResult IRUSER_ReleaseReceivedData(s32 count) {
+// FUN_001d5dd4 (0x1D5DD4): command 0x19.
+SdkResult FUN_001d5dd4(s32 count) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x190040;
@@ -34,8 +34,8 @@ SdkResult IRUSER_ReleaseReceivedData(s32 count) {
     return cmd[1];
 }
 
-// IRUSER_GetReceiveEvent (0x1D95D0): command 0xA. The event's handle is word 3 of the answer.
-s32 IRUSER_GetReceiveEvent(u32* event) {
+// FUN_001d95d0 (0x1D95D0): command 0xA. The event's handle is word 3 of the answer.
+s32 FUN_001d95d0(u32* event) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0xA0000;
@@ -47,8 +47,8 @@ s32 IRUSER_GetReceiveEvent(u32* event) {
     return cmd[1];
 }
 
-// IRUSER_RequireConnection (0x1D960C): command 0x6. Its byte is copied from its parameter (0x1D961C).
-s32 IRUSER_RequireConnection(u8 value) {
+// FUN_001d960c (0x1D960C): command 0x6. Its byte is copied from its parameter (0x1D961C).
+s32 FUN_001d960c(u8 value) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0x60040;
@@ -60,8 +60,8 @@ s32 IRUSER_RequireConnection(u8 value) {
     return cmd[1];
 }
 
-// IRUSER_GetConnectionStatusEvent (0x1D9648): command 0xC. The event's handle is word 3 of the answer.
-s32 IRUSER_GetConnectionStatusEvent(u32* event) {
+// FUN_001d9648 (0x1D9648): command 0xC. The event's handle is word 3 of the answer.
+s32 FUN_001d9648(u32* event) {
     u32* cmd = GetCommandBuffer();
 
     cmd[0] = 0xC0000;

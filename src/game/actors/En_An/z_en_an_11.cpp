@@ -6,7 +6,7 @@
  * - where mm scrolls the food tray's textures (EnAn_DrawAccessory), under the same two tests, a face animation
  *   unk_D8C is stepped through 60 frames with trayTexScrollTimer1 (0x35152C to 0x35157C);
  * - the eyes and mouth are frames of a face material animation where mm sets texture segments, and face 10 takes the
- *   eyes' frame from a second table (0x351580 to 0x3515AC);
+ *   eyes' frame from a second table of four (0x624038: 3, 6, 7, 6; 0x351580 to 0x3515AC);
  * - the skeleton is drawn with SkelAnime_DrawOpa and one limb callback, FUN_00532568. */
 #include "game/actors/En_An/z_en_an.h"
 
@@ -17,7 +17,7 @@ void FUN_003514cc(Actor* thisx, PlayState* play) {
 
     if (self->scheduleResult || self->forceDraw) {
         static const s32 sEyeTextures[] = { 0, 1, 2, 1, 3, 4, 5 };
-        static const s32 DAT_00624038[] = { 3, 6, 7, 6, 0, 1, 0 };
+        static const s32 DAT_00624038[] = { 3, 6, 7, 6 };
 
         if (self->unk_FCC) {
             FUN_0021aa04(self->skelAnime.model, 3);

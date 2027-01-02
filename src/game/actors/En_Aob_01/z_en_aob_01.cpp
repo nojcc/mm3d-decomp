@@ -10,10 +10,11 @@
  * does not. EnAob01's textId and stateFlags sit next to each other at 0xBF0 (mm: 0x210 and 0x2D2).
  * FUN_003ca4d8 is mm's EnAob01_AfterRace_GiveReward, with EnAob01_ProcessIdleAnim inlined. MM3D's: the end of the
  * animation is tested with FUN_0022dc60 at 2/3 speed (0x3CA530), the message closes with FUN_001d17fc (0x3CA57C),
- * ProcessIdleAnim passes animIndex to the change of animation (0x3CA53C), taking the reward clears parent before the
- * rotations are restored (0x3CA5AC) and queues the notebook events 192 and 193 (0x3CA5EC, 0x3CA5FC), the rupee is
- * purple (0x3CA630) and textId is set to 0xCF or 0xC after the offer (0x3CA660). The surprise start animation morphs
- * over -4 frames in sAnimationInfo (0x66FE68; mm: 0).
+ * ProcessIdleAnim passes self->animIndex to the change of animation after storing it (0x3CA53C puts 5 in r2 and
+ * 0x3CA548 stores r2; mm passes EN_AOB01_ANIM_IDLE_MORPH), taking the reward clears parent before the rotations are
+ * restored (0x3CA5AC) and queues the notebook events 192 and 193 (0x3CA5EC, 0x3CA5FC), the rupee is purple (0x3CA630)
+ * and textId is set to 0xCF or 0xC after the offer (0x3CA660). The surprise start animation morphs over -4 frames in
+ * sAnimationInfo (0x66FE68; mm: 0).
  */
 #include "game/actors/En_Aob_01/z_en_aob_01.h"
 
