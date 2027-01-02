@@ -66,8 +66,8 @@ void FUN_001636ac(u16 lines) {
     }
 }
 
-void FUN_001636c8(void) {
-    if (Result(Y2RU_SetInputFormat()).IsFailure()) {
+void FUN_001636c8(u8 format) {
+    if (Result(Y2RU_SetInputFormat(format)).IsFailure()) {
         FUN_001622ec();
     }
 }
