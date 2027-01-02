@@ -99,8 +99,8 @@ void FUN_00163760(u8 alignment) {
     }
 }
 
-void FUN_0016377c(void) {
-    if (Result(Y2RU_SetInputLineWidth()).IsFailure()) {
+void FUN_0016377c(u16 width) {
+    if (Result(Y2RU_SetInputLineWidth(width)).IsFailure()) {
         FUN_001622ec();
     }
 }

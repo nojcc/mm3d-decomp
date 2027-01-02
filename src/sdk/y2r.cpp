@@ -137,4 +137,18 @@ s32 Y2RU_SetBlockAlignment(u8 alignment) {
     }
     return cmd[1];
 }
+
+// Y2RU_SetInputLineWidth (0x17B610): command 0x1A. The value is copied into the command word from the stack
+// (0x17B620).
+s32 Y2RU_SetInputLineWidth(u16 width) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x1A0040;
+    memcpy(&cmd[1], &width, sizeof(width));
+    SdkResult result(svcSendSyncRequest(D_006A4080));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }
