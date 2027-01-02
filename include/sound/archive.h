@@ -318,6 +318,8 @@ struct Unk18048CResult {
 extern "C" {
 char* FUN_00180420(Unk180420* self);                                    // 0x180420: what a bank plays, a Unk5D5F2CTable
 bool FUN_0018048c(Unk18048C* self, Unk18048CResult* result, u32 index); // 0x18048C: a file of a group
+u32 FUN_00180700(Unk63B0D4* archive, u32 id);                           // 0x180700: an item's file id
+bool FUN_0016a880(Unk63B168Lookup* self, u32 archiveId, u32 waveIndex); // 0x16A880: loads a wave, or all with -1
 s32 FUN_001805e8(Unk17CF94* self, Unk1805E8Out* out, s32 index, s32 arg3); // 0x1805E8
 // 0x155954: loads the item and what it uses, up to kind, for the entry
 bool FUN_00155954(Unk63B168Lookup* self, u32 id, struct Unk5D1114Entry* entry, s32 kind, s32 arg4);
