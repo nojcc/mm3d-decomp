@@ -1,0 +1,22 @@
+// A request to a service: written to the thread's command buffer and sent with svc 0x32 (docs/sdk.md). For the files in
+// src/sdk/. Written from the game's code.
+#ifndef MM3D_SDK_IPC_H
+#define MM3D_SDK_IPC_H
+
+#include "types.h"
+
+__svc(0x32) s32 svcSendSyncRequest(u32 handle);
+
+// A thread's local storage.
+struct ThreadLocalStorage {
+    /* 0x00 */ char unk_00[0x80];
+    /* 0x80 */ u32 commandBuffer[64]; // where a request to a service is written and its answer read
+};
+
+static inline u32* GetCommandBuffer(void) {
+    register ThreadLocalStorage* tls __asm("cp15:0:c13:c0:3");
+
+    return tls->commandBuffer;
+}
+
+#endif
