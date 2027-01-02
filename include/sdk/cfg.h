@@ -12,6 +12,9 @@ typedef struct CfgServiceName {
 
 extern "C" {
 extern CfgServiceName D_00630AA8; // "cfg:u"
+extern u32 D_006A455C;            // cfg:u's session, which the requests use
+
+SdkResult CFGU_SecureInfoGetRegion(u8* region); // 0x1622B0
 
 SdkResult FUN_0013c7c0(u32* session); // 0x13C7C0: closes a session
 }
