@@ -6,6 +6,9 @@
 #include "types.h"
 
 extern "C" {
+// The session of the camera service, which the requests use.
+extern u32 D_006B094C;
+
 SdkResult FUN_0013fcd8(void);        // 0x13FCD8
 void FUN_0013fd48(void);             // 0x13FD48
 SdkResult FUN_00154de4(u8* cameras); // 0x154DE4: probably CAMU_GetSleepCamera
