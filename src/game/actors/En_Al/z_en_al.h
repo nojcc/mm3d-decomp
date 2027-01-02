@@ -38,12 +38,15 @@ typedef struct EnAl {
     /* 0xD18 */ char unk_D18[0x184];
     /* 0xE9C */ ColliderCylinder unk_310;
     /* 0xEF4 */ u8 scheduleResult;
-    /* 0xEF5 */ char unk_EF5[0x27];
+    /* 0xEF5 */ char unk_EF5[0xB];
+    /* 0xF00 */ Actor* unk_368; // mm's unk_368
+    /* 0xF04 */ char unk_F04[0x18];
     /* 0xF1C */ f32 animPlaySpeed;
     /* 0xF20 */ char unk_F20[0x18];
     /* 0xF38 */ s16 unk_4E4; // mm's unk_4E4
     /* 0xF3A */ s16 unk_4E6; // mm's unk_4E6
-    /* 0xF3C */ char unk_F3C[0x10];
+    /* 0xF3C */ s16 unk_4E8; // mm's unk_4E8
+    /* 0xF3E */ char unk_F3E[0xE];
     /* 0xF4C */ s32 animIndex;
     /* 0xF50 */ char unk_F50[0x4];
 } EnAl; // size = 0xF54
@@ -52,10 +55,11 @@ extern AnimationInfoS sEnAlAnimationInfo[];         // 0x0066EE00, mm's sAnimati
 extern ColliderCylinderInit sEnAlCylinderInit;      // 0x0066EDBC, mm's sCylinderInit
 extern CollisionCheckInfoInit2 sEnAlColChkInfoInit; // 0x0066EDF4, mm's sColChkInfoInit
 
-void EnAl_Init(Actor* thisx, PlayState* play);  // 0x2D9800
-void FUN_00348640(EnAl* self, PlayState* play); // 0x348640, mm's func_80BDF5E8
-s32 FUN_0028f8dc(EnAl* self, s32 animIndex);    // 0x28F8DC, mm's EnAl_ChangeAnim
-void FUN_00330798(EnAl* self, PlayState* play); // 0x330798, mm's func_80BDEFE4
+void EnAl_Init(Actor* thisx, PlayState* play);    // 0x2D9800
+s32 func_80BDEA14(Actor* thisx, PlayState* play); // 0x517320
+void FUN_00348640(EnAl* self, PlayState* play);   // 0x348640, mm's func_80BDF5E8
+s32 FUN_0028f8dc(EnAl* self, s32 animIndex);      // 0x28F8DC, mm's EnAl_ChangeAnim
+void FUN_00330798(EnAl* self, PlayState* play);   // 0x330798, mm's func_80BDEFE4
 
 #ifdef __cplusplus
 }
