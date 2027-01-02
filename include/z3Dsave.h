@@ -132,7 +132,9 @@ typedef struct SaveData {
     /* 0x1387 */ int8_t bomberCode[5];            // mm's saveInfo.bomberCode
     /* 0x138C */ u8 unk_138C[0x4];                // bits for the Bombers (EnBombers_Init)
     /* 0x1390 */ int16_t horseSceneId;            // mm's saveInfo.horseData.sceneId
-    /* 0x1392 */ char unk_1392[0x14E];
+    /* 0x1392 */ Vec3s horsePos;                  // mm's saveInfo.horseData.pos (FUN_0039c118)
+    /* 0x1398 */ int16_t horseYaw;                // mm's saveInfo.horseData.yaw
+    /* 0x139A */ char unk_139A[0x146];
     /* 0x14E0 */ int8_t unk_14E0; // FUN_00370af0 takes from it, to no less than 0
     /* 0x14E1 */ char unk_14E1[0x2];
     /* 0x14E3 */ uint8_t unk_14E3; // the Ocarina screen sets bit (1 << the player's form) when it closes in play
