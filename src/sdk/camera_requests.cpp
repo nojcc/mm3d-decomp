@@ -32,4 +32,17 @@ SdkResult FUN_00154e20(u8 cameras) {
     }
     return cmd[1];
 }
+
+// FUN_00154e5c (0x154E5C): command 0x3B. Its byte is copied out of the answer.
+SdkResult FUN_00154e5c(u8* cameras) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x3B0000;
+    SdkResult result(svcSendSyncRequest(D_006B094C));
+    if (result.IsFailure()) {
+        return result;
+    }
+    memcpy(cameras, &cmd[2], sizeof(*cameras));
+    return cmd[1];
+}
 }
