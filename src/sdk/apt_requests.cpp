@@ -35,6 +35,18 @@ s32 APT_ReplySleepQuery(u32 appId, s32 reply) {
     return cmd[1];
 }
 
+// APT_PrepareToJumpToHomeMenu (0x13FC24): command 0x2B.
+SdkResult APT_PrepareToJumpToHomeMenu(void) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x2B0000;
+    SdkResult result(svcSendSyncRequest(D_006A454C));
+    if (result.IsFailure()) {
+        return result;
+    }
+    return cmd[1];
+}
+
 // APT_PrepareToStartSystemApplet (0x13FC54): command 0x19.
 SdkResult APT_PrepareToStartSystemApplet(u32 appId) {
     u32* cmd = GetCommandBuffer();
