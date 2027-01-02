@@ -416,6 +416,11 @@ void Player_CsAction_9(PlayState* play, Player* self, CsCmdActorCue* cue) {
     FUN_00231adc(self, play, -6.0f);
 }
 
+// 0x40E804: the body of mm's Player_CsAction_11; FUN_001efa70 is mm's func_80840F90.
+void FUN_0040e804(PlayState* play, Player* self, CsCmdActorCue* cue) {
+    FUN_001efa70(play, self, cue, 0.0f, 0, 0);
+}
+
 void FUN_0023ac3c(Player* self, PlayState* play) {
     s32 animFinished = PlayerAnimation_Update(play, &self->skelAnime);
 
