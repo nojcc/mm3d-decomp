@@ -20,4 +20,17 @@ s32 APT_NotifyToWait(u32 appId) {
     }
     return cmd[1];
 }
+
+// APT_PrepareToStartSystemApplet (0x13FC54): command 0x19.
+SdkResult APT_PrepareToStartSystemApplet(u32 appId) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x190040;
+    cmd[1] = appId;
+    SdkResult result(svcSendSyncRequest(D_006A454C));
+    if (result.IsFailure()) {
+        return result;
+    }
+    return cmd[1];
+}
 }
