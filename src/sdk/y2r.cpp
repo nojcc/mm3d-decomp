@@ -21,6 +21,18 @@ s32 Y2RU_DriverFinalize(void) {
     return cmd[1];
 }
 
+// Y2RU_DriverInitialize (0x12ECB8): command 0x2B.
+s32 Y2RU_DriverInitialize(void) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x2B0000;
+    SdkResult result(svcSendSyncRequest(D_006A4080));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
+
 SdkResult Y2RU_StartConversion_CheckResult(void) {
     SdkResult result(Y2RU_StartConversion());
 
