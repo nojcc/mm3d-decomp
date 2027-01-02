@@ -19,7 +19,6 @@ extern char D_0063CCDC;
 extern char D_006A4030;
 extern char D_006A41B4;
 extern char D_006A453C;
-extern char D_006B0838;
 extern char D_006B08AC;
 extern char D_006B08B0;
 extern char D_006B08B4;
