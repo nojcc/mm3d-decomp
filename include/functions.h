@@ -312,6 +312,16 @@ void FUN_004f9854(Actor* actor, struct PlayState* play, struct Unk1F202C** sampl
 void EffectSsKirakira_SpawnSmall(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel,
                                  Color_RGBA8* primColor, Color_RGBA8* envColor);                           // 0x23FE9C
 void EffectSsKirakira_SpawnSmallYellow(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel); // 0x4E9C04
+
+// Effect_Ss_Kirakira's functions. FUN_00475464 reads as mm's EffectSsKirakira_Init and FUN_004f25ac, which it stores
+// as the draw function, as mm's EffectSsKirakira_Draw; FUN_004f2950 is where mm has func_80977DB4.
+u32 FUN_00475464(struct PlayState* play, u32 index, struct EffectSs* self, void* initParamsx); // 0x475464
+void FUN_004f25ac(struct PlayState* play, u32 index, struct EffectSs* self);                   // 0x4F25AC
+void FUN_004f2950(struct PlayState* play, u32 index, struct EffectSs* self);                   // 0x4F2950
+void func_80977E6C(struct PlayState* play, u32 index, struct EffectSs* self);                  // 0x50C168
+void func_80977F28(struct PlayState* play, u32 index, struct EffectSs* self);                  // 0x511DEC
+extern const f32 D_00623DDC[8]; // 0x623DDC: the coordinates FUN_00475464 gives FUN_0021a1d4
+
 void EffectSsHahen_SpawnBurst(struct PlayState* play, Vec3f* pos, f32 burstScale, s16 flags, s16 scale,
                               s16 randScaleRange, s16 count, s16 objectId, s16 life, s32 dList); // 0x1EBEB0
 // MM3D passes a model index where mm passes a display list.
