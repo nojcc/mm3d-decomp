@@ -62,4 +62,17 @@ s32 DSP_RegisterInterruptEvents(u32* session, u32 handle, u32 interrupt, u32 cha
     }
     return cmd[1];
 }
+
+// DSP_SetSemaphore (0x192C70): command 0x7. The value is copied into the command word from the stack (0x192C80).
+s32 DSP_SetSemaphore(u32* session, u16 value) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0x70040;
+    memcpy(&cmd[1], &value, sizeof(value));
+    SdkResult result(svcSendSyncRequest(*session));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    return cmd[1];
+}
 }
