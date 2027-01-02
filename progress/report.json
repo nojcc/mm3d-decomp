@@ -9,7 +9,7 @@
     "matched_functions": 8194,
     "matched_functions_percent": 46.493416,
     "complete_data_percent": 100.0,
-    "total_units": 4038
+    "total_units": 4039
   },
   "units": [
     {
@@ -218232,12 +218232,12 @@
       "name": "src/sdk/infrared",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "452",
-        "matched_code": "452",
+        "total_code": "276",
+        "matched_code": "276",
         "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 6,
-        "matched_functions": 6,
+        "total_functions": 2,
+        "matched_functions": 2,
         "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
@@ -218257,53 +218257,25 @@
         },
         {
           "name": "i",
-          "size": "488",
+          "size": "296",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "FUN_00151700",
-          "size": "44",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {},
-          "address": "0"
-        },
-        {
-          "name": "FUN_00151730",
-          "size": "44",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {},
-          "address": "48"
-        },
-        {
-          "name": "FUN_00151760",
-          "size": "44",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {},
-          "address": "96"
-        },
-        {
-          "name": "FUN_00151790",
-          "size": "44",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {},
-          "address": "144"
-        },
-        {
           "name": "FUN_001d016c",
           "size": "196",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "192"
+          "address": "0"
         },
         {
           "name": "FUN_001d5d44",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "404"
+          "address": "212"
         }
       ],
       "metadata": {
@@ -218438,6 +218410,78 @@
       ],
       "metadata": {
         "source_path": "src/sdk/iruser.cpp",
+        "progress_categories": [
+          "sdk"
+        ],
+        "auto_generated": false
+      }
+    },
+    {
+      "name": "src/sdk/iruser_requests",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "176",
+        "matched_code": "176",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 4,
+        "matched_functions": 4,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "metadata": {}
+        },
+        {
+          "name": ".data",
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "metadata": {}
+        },
+        {
+          "name": "i",
+          "size": "192",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "FUN_00151700",
+          "size": "44",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        },
+        {
+          "name": "FUN_00151730",
+          "size": "44",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "48"
+        },
+        {
+          "name": "FUN_00151760",
+          "size": "44",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "96"
+        },
+        {
+          "name": "FUN_00151790",
+          "size": "44",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "144"
+        }
+      ],
+      "metadata": {
+        "source_path": "src/sdk/iruser_requests.cpp",
         "progress_categories": [
           "sdk"
         ],
@@ -288290,14 +288334,14 @@
       "id": "game",
       "name": "Game",
       "measures": {
-        "fuzzy_match_percent": 17.34601,
-        "total_code": "5274896",
-        "matched_code": "914984",
-        "matched_code_percent": 17.34601,
+        "fuzzy_match_percent": 17.343252,
+        "total_code": "5274720",
+        "matched_code": "914808",
+        "matched_code_percent": 17.343252,
         "matched_data_percent": 100.0,
-        "total_functions": 17296,
-        "matched_functions": 8092,
-        "matched_functions_percent": 46.785385,
+        "total_functions": 17292,
+        "matched_functions": 8088,
+        "matched_functions_percent": 46.77307,
         "complete_data_percent": 100.0,
         "total_units": 3974
       }
@@ -288317,16 +288361,16 @@
       "id": "sdk",
       "name": "Nintendo SDK",
       "measures": {
-        "fuzzy_match_percent": 25.00912,
-        "total_code": "21928",
-        "matched_code": "5484",
-        "matched_code_percent": 25.009119,
+        "fuzzy_match_percent": 25.606226,
+        "total_code": "22104",
+        "matched_code": "5660",
+        "matched_code_percent": 25.606224,
         "matched_data_percent": 100.0,
-        "total_functions": 220,
-        "matched_functions": 102,
-        "matched_functions_percent": 46.363636,
+        "total_functions": 224,
+        "matched_functions": 106,
+        "matched_functions_percent": 47.32143,
         "complete_data_percent": 100.0,
-        "total_units": 46
+        "total_units": 47
       }
     }
   ]
