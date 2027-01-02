@@ -27,6 +27,8 @@ typedef enum EnTkAnimation {
 
 struct EnTk;
 
+#define ENTK_GET_PATH_INDEX(thisx) (((thisx)->params >> 0xB) & 0x1F) // mm's
+
 typedef void (*EnTkActionFunc)(struct EnTk*, PlayState*);
 
 typedef struct EnTk {
@@ -36,7 +38,8 @@ typedef struct EnTk {
     /* 0x288 */ ColliderCylinder collider;
     /* 0x2E0 */ char unk_2E0[0x9A8];
     /* 0xC88 */ Actor* unk_C88; // MM3D's own: the ACTOR_EN_BSB found in room 1
-    /* 0xC8C */ char unk_C8C[0x4];
+    /* 0xC8C */ u8 unk_2B0;
+    /* 0xC8D */ char unk_C8D[0x3];
     /* 0xC90 */ Vec3f unk_2B4; // mm's names, after their offsets there
     /* 0xC9C */ s16 unk_2C0;
     /* 0xC9E */ s16 unk_2C2;
@@ -60,6 +63,15 @@ typedef struct EnTk {
     /* 0xCF8 */ f32 animCurFrame;
     /* 0xCFC */ Vec3f unk_324[6];
     /* 0xD44 */ s32 unk_36C;
+    /* 0xD48 */ char unk_D48[0x64];
+    /* 0xDAC */ Path* timePath;
+    /* 0xDB0 */ char unk_DB0[0x2];
+    /* 0xDB2 */ u16 unk_3CE;
+    /* 0xDB4 */ char unk_DB4[0x14];
+    /* 0xDC8 */ s32 timePathTotalTime;
+    /* 0xDCC */ s32 timePathWaypointTime;
+    /* 0xDD0 */ s32 timePathWaypoint;
+    /* 0xDD4 */ f32 timePathElapsedTime; // MM3D's is a float (0x370D6C); mm's an s32
 } EnTk;
 
 void func_80AEE9B0(EnTk* self, PlayState* play); // 0x44491C
@@ -73,6 +85,8 @@ void func_80AEE4D0(EnTk* self, PlayState* play);   // 0x3BD6C4
 void func_80AEE6B8(EnTk* self, PlayState* play);   // 0x3BBC10
 void FUN_00564654(EnTk* self, PlayState* play);    // 0x564654, mm's func_80AEDC4C
 void func_80AEF2D8(Actor* thisx, PlayState* play); // 0x4634C0
+// 0x48C7A4, mm's EnTk_PostLimbDraw
+void FUN_0048c7a4(void* arg0, s32 limbIndex, MtxF* mtx, Actor* thisx);
 
 #ifdef __cplusplus
 }
