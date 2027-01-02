@@ -7,6 +7,8 @@
  * FireArrow_Fly also clears the arrow's child and its own parent when the arrow hits, and tests
  * `self->height <= 1.0f` (mm's `< 1.0f`). NA_SE_IT_EXPLOSION_FRAME is MM3D's 0x1000221.
  * ArrowFire_SetupAction and FireArrow_Lerp are static because MM3D inlines them.
+ * FUN_003f0a00 (0x3F0A00) is mm's ArrowFire_Init with MM3D's model added: after the colliders, the model's material
+ * animation 2 is set to loop at twice the speed.
  * CopyF32 copies a float where the game's bytes copy it through a core register (CONTRIBUTING section 6). */
 #include "game/actors/Arrow_Fire/z_arrow_fire.h"
 #include "game/actors/En_Arrow/z_en_arrow.h"
@@ -22,11 +24,31 @@ void FUN_00381e3c(ArrowFire* self, PlayState* play) {
     }
 }
 
-#ifdef NON_MATCHING
 static void ArrowFire_SetupAction(ArrowFire* self, ArrowFireActionFunc actionFunc) {
     self->actionFunc = actionFunc;
 }
 
+void FUN_003f0a00(Actor* thisx, PlayState* play) {
+    ArrowFire* self = (ArrowFire*)thisx;
+
+    Actor_ProcessInitChain(&self->actor, DAT_0065c274);
+    self->radius = 0;
+    self->height = 1.0f;
+    ArrowFire_SetupAction(self, FUN_0058bcec);
+    Actor_SetScale(&self->actor, 0.01f);
+    self->alpha = 160;
+    self->timer = 0;
+    self->screenFillIntensity = 0.0f;
+    Collider_InitAndSetQuad(play, &self->collider1, &self->actor, &DAT_0065c298);
+    Collider_InitAndSetQuad(play, &self->collider2, &self->actor, &DAT_0065c298);
+
+    ZARInfo* zarInfo = FUN_001f4fec(&self->actor, play, &self->model, 2, 0);
+    self->model->materialAnim->SetAnim(FUN_001f269c(zarInfo, 2));
+    self->model->materialAnim->SetLoop(true);
+    self->model->materialAnim->SetSpeed(2.0f);
+}
+
+#ifdef NON_MATCHING
 static void FireArrow_Lerp(Vec3f* firedPos, Vec3f* pos, f32 scale) {
     VEC3F_LERPIMPDST(firedPos, firedPos, pos, scale);
 }
