@@ -801,6 +801,10 @@ s32 FUN_004e7848(struct Actor* actor, struct PlayState* play, SkelAnime* skelAni
 void SkelAnime_SetFaceAnimations(void* faceAnims, SkelAnime* skelAnime, s32 index0, s32 index1,
                                  s32 index2); // 0x609E60
 
+// Set up a model's material for its actor's draw.
+void FUN_00200db4(struct PlayState* play, struct Actor* actor, struct ModelMaterial* material); // 0x200DB4
+void FUN_001feb28(struct PlayState* play, struct Actor* actor, struct ModelMaterial* material); // 0x1FEB28
+
 void FUN_001b654c(struct ModelMaterial* self, s8 value); // 0x1B654C (MM3D only; EnKusa_Init passes 0)
 s32 FUN_00406344(struct PlayState* play);                // 0x406344 (MM3D only: 3 once every 30 frames, else 1)
 void FUN_003f3338(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* arg3, s16 gravity, s16 arg5, s16 arg6,

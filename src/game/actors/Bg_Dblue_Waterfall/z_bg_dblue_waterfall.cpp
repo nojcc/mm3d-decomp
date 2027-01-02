@@ -1,7 +1,7 @@
 /* armcc 5.04 b82 matched TU. */
 /* From zeldaret/mm (https://github.com/zeldaret/mm, CC0-1.0),
  * commit c632c7afa7c1501e44cff42e5f45f8ef14d40b69, src/overlays/actors/ovl_Bg_Dblue_Waterfall/z_bg_dblue_waterfall.c.
- * Function body as mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's frame counts and
+ * func_80B84F20's body is mm's but for `this`, which is `self` in C++ as in zeldaret/oot3d, and MM3D's frame counts and
  * steps (past 86 and under 75 frames for mm's 58 and 50; alpha steps of 3 for mm's 5), with a fountain sound MM3D plays
  * once the water is more than half visible.
  * FUN_004eff6c (0x4EFF6C) is mm's BgDblueWaterfall_Update. */
@@ -85,6 +85,33 @@ void func_80B84F20(BgDblueWaterfall* self, PlayState* play) {
 
     if (self->unk_19E > 128) {
         Actor_PlaySfx(&self->actor, NA_SE_EV_FOUNTAIN);
+    }
+}
+
+// BgDblueWaterfall_Draw (0x4EFDFC), by its place in the actor's profile (0x65CA90). MM3D draws two models where mm
+// builds display lists: the water at unk_19E's alpha, stretched in y by unk_274 (0x4EFE68), and the ice at unk_19F's,
+// after setting up its material (0x4EFEC8 to 0x4EFF30). mm's third, the frozen waterfall at unk_1A0's, is not there.
+void BgDblueWaterfall_Draw(Actor* thisx, PlayState* play) {
+    BgDblueWaterfall* self = (BgDblueWaterfall*)thisx;
+
+    if ((self->unk_19E > 0) && (self->unk_1F8 != NULL)) {
+        Mtx34 mtx(self->actor.modelMtx);
+
+        FUN_0020eac4(self->unk_1F8, 5, 2, 0.0f, 0.0f, 0.0f, self->unk_19E / 255.0f);
+        Mtx_Scale(&mtx, 1.0f, self->unk_274, 1.0f);
+        FUN_001fe898(self->unk_1F8, &mtx);
+        FUN_0020a898(self->unk_1F8, 0);
+    }
+
+    if ((self->unk_19F > 0) && (self->unk_1FC != NULL)) {
+        f32 alpha = self->unk_19F / 255.0f;
+
+        FUN_001e4d54(FUN_001f26c8(self->unk_1FC), 4);
+        FUN_005e7cdc(FUN_001f26c8(self->unk_1FC), 4, 0.0f, 0.0f, 0.0f, alpha);
+        FUN_00200db4(play, &self->actor, FUN_001f26c8(self->unk_1FC));
+        FUN_001feb28(play, &self->actor, FUN_001f26c8(self->unk_1FC));
+        FUN_001fe898(self->unk_1FC, &self->actor.modelMtx);
+        FUN_0020a898(self->unk_1FC, 0);
     }
 }
 
