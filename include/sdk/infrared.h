@@ -21,6 +21,7 @@ SdkResult FUN_001d9588(const void* buffer, s32 size); // 0x1D9588: probably IRUS
 SdkResult IRUSER_ReleaseReceivedData(s32 count);
 SdkResult IRUSER_Disconnect(void);                    // 0x151700
 s32 FUN_00151760(void);                               // 0x151760
+s32 FUN_00151790(void);                               // 0x151790
 SdkResult FUN_001d016c(void);                         // 0x1D016C
 SdkResult FUN_001d5d44(const void* buffer, s32 size); // 0x1D5D44
 }
