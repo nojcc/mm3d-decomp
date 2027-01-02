@@ -13,10 +13,14 @@ struct ThreadLocalStorage {
     /* 0x80 */ u32 commandBuffer[64]; // where a request to a service is written and its answer read
 };
 
-static inline u32* GetCommandBuffer(void) {
+static inline ThreadLocalStorage* GetThreadLocalStorage(void) {
     register ThreadLocalStorage* tls __asm("cp15:0:c13:c0:3");
 
-    return tls->commandBuffer;
+    return tls;
+}
+
+static inline u32* GetCommandBuffer(void) {
+    return GetThreadLocalStorage()->commandBuffer;
 }
 
 #endif
