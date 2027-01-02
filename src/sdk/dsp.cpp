@@ -90,4 +90,18 @@ s32 DSP_RecvDataIsReady(u32* session, u16 registerNumber, u8* isReady) {
     memcpy(isReady, &cmd[2], sizeof(*isReady));
     return cmd[1];
 }
+
+// DSP_ConvertProcessAddressFromDspDram (0x192D9C): command 0xC.
+s32 DSP_ConvertProcessAddressFromDspDram(u32* session, u32 address, u32* out) {
+    u32* cmd = GetCommandBuffer();
+
+    cmd[0] = 0xC0040;
+    cmd[1] = address;
+    SdkResult result(svcSendSyncRequest(*session));
+    if (result.IsFailure()) {
+        return result.value;
+    }
+    *out = cmd[2];
+    return cmd[1];
+}
 }
