@@ -450,7 +450,7 @@ extern struct Unk6A39F8 {
 } D_006A39F8;                                              // 0x006A39F8
 extern OsCriticalSection D_007B377C;                       // 0x007B377C: a ring's lock (FUN_0016b5ac)
 extern u32 D_006A0160;                                     // 0x006A0160
-extern char D_006A4080;                                    // 0x006A4080: the color conversion service's session
+extern u32 D_006A4080;                                     // 0x006A4080: the color conversion service's handle
 extern char D_007B2D30;                                    // 0x007B2D30
 extern char D_007B2E14;                                    // 0x007B2E14
 extern char D_007C2D58;                                    // 0x007C2D58

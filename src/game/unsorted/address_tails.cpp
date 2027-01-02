@@ -13,7 +13,7 @@ void FUN_0017adcc(char* arg);
 void FUN_005cfdf0(char* arg);
 
 void FUN_001514c4(void) {
-    y2rExit((u32*)&D_006A4080);
+    y2rExit(&D_006A4080);
 }
 
 void FUN_00151f50(void* address, s32 value) {
