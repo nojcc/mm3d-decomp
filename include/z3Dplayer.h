@@ -173,6 +173,7 @@ typedef struct PlayerOverrideInputEntry {
 #define PLAYER_STATE1_TALKING (1 << 6)
 #define PLAYER_STATE1_100 (1 << 8)
 #define PLAYER_STATE1_DEAD (1 << 7)
+#define PLAYER_STATE1_Z_TARGETING (1 << 15)
 #define PLAYER_STATE1_CARRYING_ACTOR (1 << 11)
 #define PLAYER_STATE1_CHARGING_SPIN_ATTACK (1 << 12)
 #define PLAYER_STATE1_2000 (1 << 13)
@@ -355,7 +356,12 @@ typedef struct BlureColors {
 
 // The player code's static variables, as far as the C reads them.
 typedef struct PlayerStatics {
-    /* 0x000 */ char unk_000[0x54];
+    /* 0x000 */ char unk_000[0x3];
+    /* 0x003 */ u8 unk_003; // FUN_001fe9bc gives 0x003 to 0x006 back to Player::unk_11E3F
+    /* 0x004 */ u8 unk_004;
+    /* 0x005 */ u8 unk_005;
+    /* 0x006 */ u8 unk_006;
+    /* 0x007 */ char unk_007[0x4D];
     /* 0x054 */ f32 waterSpeedFactor; // mm's sWaterSpeedFactor
     /* 0x058 */ char unk_058[0xF0];
     /* 0x148 */ f32 unk_148; // FUN_0022ac64's top speed for the animation
@@ -497,7 +503,7 @@ typedef struct Player {
     /* 0x11E3C */ s8 unk_ADC;               // mm's name, at mm's offset plus 0x11360
     /* 0x11E3D */ s8 unk_ADD;               // mm's name; func_8083FCF0 reads it signed (0x21FC94)
     /* 0x11E3E */ u8 controlStickDataIndex; // where controlStickSpinAngles was written last
-    /* 0x11E3F */ char unk_11E3F[0x1];
+    /* 0x11E3F */ u8 unk_11E3F;
     /* 0x11E40 */ s8 controlStickSpinAngles[6]; // mm keeps 4; its frames are shorter
     /* 0x11E46 */ char unk_11E46[0x6];
     /* 0x11E4C */ union {

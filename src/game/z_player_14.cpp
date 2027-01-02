@@ -10,9 +10,13 @@
  *   the focus's, and it leaves yaw alone;
  * - func_808373A4 also clears unk_B10[2] (0x1F00EC);
  * - unk_ADC is 6, mm's 4 (0x1F00C4), and both animations are 0x267 through FUN_00226e64 (0x1F00E8, 0x1F014C);
+ * - FUN_001fe9bc (mm's func_80839ED0): for a human in view mode 3 it clears unk_11E3F (0x1FEA70 to 0x1FEA7C);
+ *   leaving a view it also calls FUN_00224404 and FUN_002229bc (0x1FEA80 to 0x1FEA94), and it restores unk_11E3F
+ *   while PLAYER_STATE1_100000 is set (0x1FEA98 to 0x1FEAF8);
  * - FUN_001d2ec8, FUN_001e9e2c and FUN_001f54f0 are where mm has Player_SetAction, Player_Action_93 and
  *   SurfaceType_IsFloorDekuFlower. */
 #include "global.h"
+#include "grezzo/unk_00729000.h"
 
 static void func_80836D8C(Player* self) {
     self->actor.focus.rot.y = self->actor.shape.rot.y;
@@ -24,6 +28,11 @@ static void func_80836D8C(Player* self) {
     self->upperLimbRot.x = 0;
     self->upperLimbRot.y = 0;
     self->upperLimbRot.z = 0;
+}
+
+// mm's
+static bool func_8083213C(Player* self) {
+    return (FUN_001efd08 == self->actionFunc) || (FUN_001e5b1c == self->actionFunc);
 }
 
 static s32 func_80836DC0(PlayState* play, Player* self) {
@@ -68,5 +77,45 @@ s32 func_80839A84(PlayState* play, Player* self) {
     self->unk_ADC = 6;
     func_808373A4(play, self);
     return true;
+}
+
+// mm's func_80839ED0.
+void FUN_001fe9bc(Player* self, PlayState* play) {
+    if (!(self->stateFlags3 & PLAYER_STATE3_80) && (FUN_001d8850 != self->actionFunc) && !func_8083213C(self)) {
+        func_80836D8C(self);
+        if (!(self->stateFlags1 & PLAYER_STATE1_TALKING)) {
+            if (func_801242B4(self)) {
+                FUN_00200ab4(play, self);
+            } else {
+                FUN_002265d0(self, play);
+            }
+        }
+        if (self->viewMode < PLAYER_VIEW_5) {
+            if ((self->transformation == PLAYER_FORM_HUMAN) && (self->viewMode == PLAYER_VIEW_3)) {
+                self->unk_11E3F = 0;
+            }
+            self->viewMode = PLAYER_VIEW_NONE;
+            FUN_00224404(&D_00729000);
+            FUN_002229bc(play, 0);
+        }
+    }
+
+    if ((self->unk_11E3F != 0) && (self->stateFlags1 & PLAYER_STATE1_100000)) {
+        if (self->transformation == PLAYER_FORM_DEKU) {
+            if (self->stateFlags1 & PLAYER_STATE1_PARALLEL) {
+                self->unk_11E3F = D_0068D59C.unk_003;
+            } else if (self->stateFlags1 & PLAYER_STATE1_Z_TARGETING) {
+                self->unk_11E3F = D_0068D59C.unk_004;
+            }
+        } else {
+            if (self->stateFlags1 & PLAYER_STATE1_PARALLEL) {
+                self->unk_11E3F = D_0068D59C.unk_005;
+            } else if (self->stateFlags1 & PLAYER_STATE1_Z_TARGETING) {
+                self->unk_11E3F = D_0068D59C.unk_006;
+            }
+        }
+    }
+
+    self->stateFlags1 &= ~(PLAYER_STATE1_4 | PLAYER_STATE1_2000 | PLAYER_STATE1_4000 | PLAYER_STATE1_100000);
 }
 }
