@@ -26,15 +26,14 @@ void FUN_0050b05c(PlayState* play, Player* self, s32 animIndex) {
                                 ANIM_FLAG_4 | ANIM_FLAG_ENABLE_MOVEMENT | ANIM_FLAG_NOMOVE | ANIM_FLAG_80);
 }
 
-#ifdef NON_MATCHING
-// 0 words off now that Player_AnimReplace_PlayLoopSetSpeed uses SkelAnime_SetUnk89; still to be placed.
 static inline void Player_AnimReplace_PlayLoopAdjusted(PlayState* play, Player* self, s32 animIndex,
                                                        s32 movementFlags) {
     Player_AnimReplace_PlayLoopSetSpeed(play, self, animIndex, movementFlags, PLAYER_ANIM_ADJUSTED_SPEED);
 }
 
 static inline void Player_AnimReplace_PlayLoopNormalAdjusted(PlayState* play, Player* self, s32 animIndex) {
-    Player_AnimReplace_PlayLoopAdjusted(play, self, animIndex, 0x1C);
+    Player_AnimReplace_PlayLoopAdjusted(play, self, animIndex,
+                                        ANIM_FLAG_4 | ANIM_FLAG_ENABLE_MOVEMENT | ANIM_FLAG_NOMOVE);
 }
 
 void FUN_00507e14(PlayState* play, Player* self, s32 animIndex) {
@@ -66,5 +65,4 @@ void FUN_00507e14(PlayState* play, Player* self, s32 animIndex) {
         }
     }
 }
-#endif
 }
