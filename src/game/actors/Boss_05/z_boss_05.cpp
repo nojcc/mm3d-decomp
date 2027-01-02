@@ -5,7 +5,12 @@
  * the timer's index, written as the 0 mm's TIMER_CURRENT_ACTION stands for.
  * FUN_00380c4c (0x380C4C) is mm's Boss05_WalkingHead_Charge with Boss05_WalkingHead_SetupAttack inlined. MM3D's: the
  * sounds are its own ids, the skeleton is updated through FUN_004cfab0 (0x380C64), the morph is FUN_00515538 and the
- * last frame FUN_00240c08 of the same skeleton, both by animation index 0 (0x380CEC, 0x380CF8). */
+ * last frame FUN_00240c08 of the same skeleton, both by animation index 0 (0x380CEC, 0x380CF8).
+ * FUN_00281edc (0x281EDC) is mm's Boss05_WalkingHead_Walk with Boss05_WalkingHead_TrySpottingPlayer,
+ * Boss05_WalkingHead_IsLookingAtPlayer and Boss05_WalkingHead_SetupSpottedPlayer inlined. MM3D's: the sound is its own
+ * id (0x281EE4), the skeleton is updated through FUN_004cfab0 (0x281EF8), the setup of the idle state is a call
+ * (0x281FA0), the yaw difference has no local of its own (0x281FA4), the morph is FUN_00515538 by animation index 4 and
+ * the timer is 1.5 times as long (0x282004). */
 #include "game/actors/Boss_05/z_boss_05.h"
 
 extern "C" {
@@ -73,5 +78,45 @@ void FUN_00380c4c(Boss05* self, PlayState* play) {
     if ((self->timers[0] == 0) || (self->dyna.actor.xyzDistToPlayerSq <= SQ(150.0f))) {
         Boss05_WalkingHead_SetupAttack(self, play);
     }
+}
+
+static s32 Boss05_WalkingHead_IsLookingAtPlayer(Boss05* self, PlayState* play) {
+    if (ABS_ALT((s16)(self->dyna.actor.yawTowardsPlayer - self->dyna.actor.shape.rot.y)) < 0x3000) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+static void Boss05_WalkingHead_SetupSpottedPlayer(Boss05* self, PlayState* play) {
+    self->actionFunc = FUN_002aa2fc;
+    FUN_00515538(&self->skelAnime, 4, 0.0f);
+    self->timers[0] = 30;
+}
+
+static void Boss05_WalkingHead_TrySpottingPlayer(Boss05* self, PlayState* play) {
+    if (Boss05_WalkingHead_IsLookingAtPlayer(self, play) && (self->dyna.actor.xyzDistToPlayerSq <= SQ(200.0f)) &&
+        (fabsf(self->dyna.actor.playerHeightRel) < 70.0f)) {
+        Boss05_WalkingHead_SetupSpottedPlayer(self, play);
+    }
+}
+
+void FUN_00281edc(Boss05* self, PlayState* play) {
+    f32 diffX;
+    f32 diffZ;
+
+    Actor_PlaySfx(&self->dyna.actor, 0x100048F);
+    FUN_004cfab0(&self->skelAnime);
+    Math_ApproachF(&self->dyna.actor.speed, 5.0f, 1.0f, 2.0f);
+    diffX = self->walkTargetPos.x - self->dyna.actor.world.pos.x;
+    diffZ = self->walkTargetPos.z - self->dyna.actor.world.pos.z;
+    Math_ApproachS(&self->dyna.actor.world.rot.y, Math_Atan2S(diffX, diffZ), 5, self->walkAngularVelocityY);
+    Math_ApproachF(&self->walkAngularVelocityY, 2000.0f, 1.0f, 100.0f);
+
+    if ((self->timers[0] == 0) || ((SQ(diffX) + SQ(diffZ)) < SQ(50.0f))) {
+        FUN_00380d54(self, play);
+    }
+
+    Boss05_WalkingHead_TrySpottingPlayer(self, play);
 }
 }

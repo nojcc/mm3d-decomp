@@ -25,7 +25,8 @@ typedef struct Boss05 {
     /* 0x0220 */ Boss05ActionFunc actionFunc;
     /* 0x0224 */ char unk_0224[0x548];
     /* 0x076C */ Vec3f fragmentPos;
-    /* 0x0778 */ char unk_0778[0x28];
+    /* 0x0778 */ char unk_0778[0x1C];
+    /* 0x0794 */ Vec3f walkTargetPos;
     /* 0x07A0 */ f32 walkAngularVelocityY;
     /* 0x07A4 */ char unk_07A4[0x4];
     /* 0x07A8 */ f32 unk_07A8;
@@ -41,6 +42,9 @@ extern "C" {
 void FUN_002aa398(Boss05* self, PlayState* play); // 0x2AA398, mm's Boss05_Fragment_Move
 void FUN_00380c4c(Boss05* self, PlayState* play); // 0x380C4C, mm's Boss05_WalkingHead_Charge
 void FUN_002aa2b4(Boss05* self, PlayState* play); // 0x2AA2B4, mm's Boss05_WalkingHead_Attack
+void FUN_00281edc(Boss05* self, PlayState* play); // 0x281EDC, mm's Boss05_WalkingHead_Walk
+void FUN_00380d54(Boss05* self, PlayState* play); // 0x380D54, mm's Boss05_WalkingHead_SetupIdle
+void FUN_002aa2fc(Boss05* self, PlayState* play); // 0x2AA2FC, mm's Boss05_WalkingHead_SpottedPlayer
 }
 
 #endif
