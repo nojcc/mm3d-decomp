@@ -109,7 +109,7 @@ void EnOssan_InitShop(EnOssan* self, PlayState* play) {
         self->blinkFunc = EnOssan_WaitForBlink;
         self->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
         EnOssan_SetupAction(self, EnOssan_Idle);
-        FUN_004de8b4(&self->actor, play, self->unk_D04, self->unk_D14, self->unk_D18);
+        FUN_004de8b4(&self->actor, play, self->unk_D04, &self->unk_D14, &self->unk_D18);
     }
 }
 #endif

@@ -67,9 +67,9 @@ typedef struct EnOssan {
     /* 0xCFA */ Vec3s partTimerHeadRot;
     /* 0xD00 */ u16 flags;
     /* 0xD02 */ char unk_D02[0x2];
-    /* 0xD04 */ char unk_D04[0x10];
-    /* 0xD14 */ char unk_D14[0x4];
-    /* 0xD18 */ char unk_D18[0x4];
+    /* 0xD04 */ Model* unk_D04[4]; // FUN_004de8b4 makes these
+    /* 0xD14 */ struct Unk63BADC* unk_D14;
+    /* 0xD18 */ struct Unk63BADC* unk_D18;
 } EnOssan;
 
 void EnOssan_Blink(EnOssan* self);                               // 0x246A54
@@ -121,7 +121,6 @@ extern EnOssanShopItem D_0067F868[][8]; // 0x0067F868, mm's sShops
 extern f32 D_0067F858[];                // 0x0067F858, mm's sActorScales
 extern u16 D_00624DF6[];                // 0x00624DF6, mm's sWelcomeHumanTextIds
 extern EnOssanActionFunc D_0067F860[];  // 0x0067F860, mm's sInitFuncs
-void FUN_004de8b4(Actor* actor, PlayState* play, void* arg2, void* arg3, void* arg4); // 0x4DE8B4, MM3D's
 
 extern s16 sEnOssanObjectIds[];                     // 0x0067F844, mm's sObjectIds
 extern InitChainEntry sEnOssanInitChain[];          // 0x0067F848, mm's sInitChain
